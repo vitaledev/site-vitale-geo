@@ -12,6 +12,17 @@ export interface GameItem {
 
 export const gamesDB: GameItem[] = [
   {
+    id: "nomes-literais",
+    titulo: "Nomes Literais do Mundo",
+    desc: "Descubra o país pelo significado literal de seu nome na história e na etimologia mundial, com mapa cartográfico interativo.",
+    icon: "ph-fill ph-translate",
+    cover: "/assets/img/jogos/nomes-literais.svg",
+    link: "/jogos/nomes-literais/",
+    categoria: "Quiz & Geopolítica",
+    badge: "DESAFIO DIÁRIO",
+    tags: ["nomes literais", "etimologia", "toponimia", "historia dos paises", "diario", "sobrevivencia", "blitz", "significado"]
+  },
+  {
     id: "rota-de-fronteiras",
     titulo: "Rota de Fronteiras",
     desc: "Conecte dois países por terra cruzando o menor número possível de fronteiras internacionais no mapa interativo.",

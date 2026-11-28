@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth bg-[#F5F2EB]">
+<head>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="canonical" href="https://www.vitalegeo.com.br/ferramentas/gerador-passaporte/">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Passaporte &amp; Carimbos de Viagem (SVG &amp; PNG) | VitaleGeo</title>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="alternate" type="application/rss+xml" title="VitaleGeo | Feed RSS" href="https://www.vitalegeo.com.br/rss.xml">
+    <meta name="description" content="Monte seu passaporte cartográfico com até 6 carimbos consulares de 198 países, código ICAO MRZ, rota geodésica no mapa-múndi e exportação em SVG e PNG.">
+    <meta name="keywords" content="gerador de passaporte, carimbos de viagem, passaporte personalizado, carimbo visto, roteiro viagem, mapa mundi rota, codigo mrz, vitalegeo">
+
+    <!-- Open Graph / Redes Sociais -->
+    <meta property="og:title" content="Gerador de Passaporte &amp; Carimbos de Viagem | VitaleGeo">
+    <meta property="og:description" content="Personalize sua folha de vistos com carimbos consulares de qualquer país do mundo, visualize a rota geodésica e baixe em SVG ou PNG.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.vitalegeo.com.br/ferramentas/gerador-passaporte/">
+    <meta property="og:image" content="https://www.vitalegeo.com.br/assets/img/ferramentas/gerador-passaporte.svg">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Gerador de Passaporte &amp; Carimbos de Viagem | VitaleGeo">
+    <meta name="twitter:description" content="Crie sua página de passaporte com carimbos consulares autênticos, cálculo de distância geodésica e exportação em PNG e SVG.">
+    <meta name="twitter:image" content="https://www.vitalegeo.com.br/assets/img/ferramentas/gerador-passaporte.svg">
+
+    <!-- Google AdSense Oficial VitaleGeo -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6879770260785828" crossorigin="anonymous"></script>
+
+    <!-- Tailwind CSS & Estilos VitaleGeo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/assets/css/style.css">
+
+    <!-- Tipografia Oficial VitaleGeo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- D3.js v7 & TopoJSON -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://unpkg.com/topojson-client@3"></script>
+
+    <!-- Base Geográfica Local (CerebroGeo) -->
+    <script src="/assets/js/cerebro-geo.js"></script>
+
+    <!-- Schema.org Estruturado -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Gerador de Passaporte & Carimbos de Viagem",
+      "url": "https://www.vitalegeo.com.br/ferramentas/gerador-passaporte/",
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "pt-BR",
+      "description": "Ferramenta interativa para gerar passaporte cartográfico personalizado com carimbos consulares de até 6 países, código ICAO MRZ, rota geodésica e exportação em SVG e PNG.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "VitaleGeo"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      }
+    }
+    </script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'system-ui', 'sans-serif'],
+                        heading: ['Montserrat', 'system-ui', 'sans-serif'],
+                        display: ['Orbitron', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    },
+                    colors: {
+                        geoBg: '#F5F2EB',
+                        geoCard: '#FFFFFF',
+                        geoNavy: '#0A192F',
+                        geoSage: '#A8C3A6',
+                        geoRed: '#C8102E',
+                        geoSlate: '#53647C'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .dropdown-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .dropdown-scroll::-webkit-scrollbar-thumb {
+            background: rgba(10, 25, 47, 0.25);
+            border-radius: 9999px;
+        }
+        .country-poly {
+            fill: #FFFFFF;
+            stroke: #0A192F;
+            stroke-width: 0.45;
+            stroke-opacity: 0.45;
+            transition: fill 0.18s cubic-bezier(0.16, 1, 0.3, 1), stroke-width 0.18s ease;
+            cursor: pointer;
+        }
+        .country-poly:hover {
+            fill: #EDE8DF;
+            stroke-opacity: 0.95;
+            stroke-width: 1.05;
+        }
+        .country-origin {
+            fill: #0A192F !important;
+            stroke: #F5F2EB !important;
+            stroke-width: 0.8 !important;
+        }
+        .country-stamped {
+            fill: rgba(200, 16, 46, 0.24) !important;
+            stroke: #C8102E !important;
+            stroke-width: 0.9 !important;
+        }
+        .country-stamped:hover {
+            fill: rgba(200, 16, 46, 0.38) !important;
+        }
+    </style>
+</head>
+<body class="bg-[#F5F2EB] text-[#0A192F] font-sans antialiased selection:bg-[#C8102E] selection:text-white min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+    <!-- Navegação Flutuante em Pílula -->
+    <nav class="floating-pill-nav">
+        <div class="px-4 sm:px-6 h-16 flex justify-between items-center w-full">
+            <a href="/" class="flex items-center gap-2.5 group" aria-label="VitaleGeo Início">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center text-[#0A192F] group-hover:text-[#C8102E] group-hover:scale-105 transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" class="w-full h-full" fill="none">
+                        <path stroke="currentColor" stroke-width="15" stroke-linecap="butt" stroke-linejoin="miter" d="M 193 63 A 92 92 0 1 0 220 128 L 154 128" />
+                        <rect x="123" y="14" width="10" height="20" rx="2" fill="currentColor"/>
+                        <rect x="123" y="222" width="10" height="20" rx="2" fill="currentColor"/>
+                        <rect x="14" y="123" width="20" height="10" rx="2" fill="currentColor"/>
+                        <ellipse cx="128" cy="128" rx="48" ry="92" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5" opacity="0.4"/>
+                        <line x1="128" y1="36" x2="128" y2="220" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 5" opacity="0.35"/>
+                        <line x1="36" y1="128" x2="136" y2="128" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5" opacity="0.4"/>
+                        <path fill="currentColor" d="M 74 76 L 94 76 L 118 156 L 142 76 L 162 76 L 128 180 C 124 190 112 190 108 180 Z"/>
+                    </svg>
+                </div>
+                <span class="text-base sm:text-lg font-['Orbitron',sans-serif] font-black tracking-wider leading-none text-[#0A192F] group-hover:text-[#C8102E] transition">
+                    VITALEGEO
+                </span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-1 text-xs font-medium text-[#53647C] bg-white/75 p-1 rounded-full border border-[#0A192F]/10 shadow-sm">
+                <a href="/" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Início</a>
+                <a href="/blog" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Posts</a>
+                <a href="/ferramentas" class="px-3 py-1 rounded-full text-[#0A192F] bg-white font-semibold shadow-xs">Ferramentas</a>
+                <a href="/jogos" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Jogos</a>
+                <a href="/videos" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Vídeos</a>
+            </div>
+
+            <a href="/ferramentas" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0A192F] hover:text-[#C8102E] transition px-3 min-h-[44px] sm:min-h-[36px] rounded-full bg-white border border-[#0A192F]/10 shadow-sm">
+                <i class="ph-bold ph-arrow-left"></i>
+                <span class="hidden sm:inline">Ferramentas</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Grade Desktop 3 Colunas com AdSense Lateral Não Intrusivo -->
+    <div class="w-full max-w-[1700px] mx-auto flex justify-center gap-6 px-4 pt-28 sm:pt-32 pb-12">
+
+        <!-- Skyscraper AdSense Lateral Esquerdo (Desktop xl:) -->
+        <aside class="hidden xl:flex flex-col w-[160px] 2xl:w-[200px] shrink-0 sticky top-24 h-[600px] items-center justify-center bg-white/50 rounded-xl border border-[#0A192F]/10 overflow-hidden text-center text-xs text-[#53647C]">
+            <ins class="adsbygoogle"
+                 style="display:inline-block;width:160px;height:600px"
+                 data-ad-client="ca-pub-6879770260785828"
+                 data-ad-slot="5140105675"></ins>
+            <script>
+                 try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+            </script>
+        </aside>
+
+        <!-- Área Principal da Ferramenta -->
+        <main class="max-w-5xl flex-1 w-full min-w-0">
+
+            <!-- Cabeçalho Enxuto com Popover Explicativo -->
+            <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 pb-4 border-b border-[#0A192F]/12">
+                <div>
+                    <span class="text-[11px] font-mono font-semibold uppercase tracking-[0.15em] text-[#C8102E] block mb-1">
+                        Cultura &amp; Viagens · Cartografia Pessoal
+                    </span>
+                    <h1 class="text-2xl sm:text-3xl font-heading font-extrabold text-[#0A192F] tracking-tight">
+                        Gerador de Passaporte &amp; Carimbos
+                    </h1>
+                    <p class="text-xs sm:text-sm text-[#53647C] mt-1 max-w-2xl">
+                        Monte seu passaporte ilustrativo com até 6 carimbos consulares, código ICAO MRZ, distância geodésica e exportação vetorial em SVG ou PNG.
+                    </p>
+                </div>
+
+                <div class="hover-info-container self-start sm:self-end shrink-0">
+                    <button type="button" id="btnInfoPopover" class="hover-info-trigger min-h-[44px] sm:min-h-[38px]" aria-label="Como funciona o gerador de passaporte">
+                        <i class="ph-bold ph-info text-[#C8102E]"></i>
+                        <span>Como funciona?</span>
+                    </button>
+                    <div class="hover-info-popover">
+                        <h4 class="font-heading font-bold text-[#0A192F] text-xs uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <i class="ph-fill ph-passport text-[#C8102E]"></i> Padrão Consular &amp; ICAO 9303
+                        </h4>
+                        <p class="mb-2 text-[#1F334E]">
+                            Esta ferramenta gera uma folha recreativa e artística de passaporte 100% no seu navegador, sem enviar nenhum dado pessoal para servidores.
+                        </p>
+                        <ul class="space-y-1.5 text-[11px] text-[#53647C] border-t border-[#0A192F]/10 pt-2">
+                            <li><strong>Carimbos Consulares:</strong> Cada país recebe código IATA de porto de entrada, coordenadas geodésicas e geometria consular (Schengen, circular, octogonal ou oval).</li>
+                            <li><strong>Zona MRZ:</strong> As duas linhas inferiores seguem a sintaxe de leitura óptica ICAO 9303 (<code>P&lt;ISO</code> + nome normalizado).</li>
+                            <li><strong>Rota Geodésica:</strong> O mapa traça arcos de grande círculo e soma a distância ortodrômica entre a origem e os destinos.</li>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Estúdio Principal Acima da Dobra: Controles à Esquerda + Preview Vetorial à Direita -->
+            <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-6 items-start" aria-label="Configuração do passaporte e carimbos">
+
+                <!-- Coluna Esquerda: Identidade, Roteiro e Carimbos -->
+                <div class="lg:col-span-5 space-y-4">
+
+                    <!-- Bloco 1: Dados do Portador -->
+                    <div class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm p-4 sm:p-5">
+                        <div class="flex items-center justify-between mb-3">
+                            <h2 class="font-heading font-bold text-xs uppercase tracking-wider text-[#0A192F] flex items-center gap-1.5">
+                                <i class="ph-bold ph-identification-card text-[#C8102E]"></i>
+                                <span>Portador &amp; Documento</span>
+                            </h2>
+                            <span class="text-[10px] font-mono text-[#53647C]">100% LOCAL</span>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div>
+                                <label for="inputNome" class="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#53647C] mb-1">
+                                    Nome do Viajante
+                                </label>
+                                <input id="inputNome" type="text" maxlength="28" value="VIAJANTE ATLAS" placeholder="Ex: MARINA COSTA"
+                                       class="w-full min-h-[44px] px-3 py-2 bg-[#F5F2EB]/60 border border-[#0A192F]/15 rounded-xl text-sm font-semibold text-[#0A192F] focus:outline-none focus:ring-2 focus:ring-[#0A192F]/30 focus:border-[#0A192F] transition uppercase">
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <!-- Seletor de Nacionalidade -->
+                                <div class="relative" id="wrapNat">
+                                    <label for="inputNat" class="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#53647C] mb-1">
+                                        Nacionalidade
+                                    </label>
+                                    <div class="relative flex items-center">
+                                        <img id="flagNat" src="/assets/flags/br.svg" alt="" class="w-5 h-3.5 object-cover rounded-[2px] border border-[#0A192F]/15 absolute left-2.5 pointer-events-none">
+                                        <input id="inputNat" type="text" autocomplete="off" value="Brasil" placeholder="País de origem..."
+                                               class="w-full min-h-[44px] pl-9 pr-7 py-2 bg-[#F5F2EB]/60 border border-[#0A192F]/15 rounded-xl text-xs font-semibold text-[#0A192F] focus:outline-none focus:ring-2 focus:ring-[#0A192F]/30 transition">
+                                        <button type="button" id="toggleNatList" aria-label="Abrir lista de nacionalidades" class="absolute right-1.5 w-7 h-7 flex items-center justify-center text-[#53647C] hover:text-[#C8102E]">
+                                            <i class="ph-bold ph-caret-down text-xs"></i>
+                                        </button>
+                                    </div>
+                                    <div id="listaNat" class="hidden absolute z-40 mt-1 w-full max-h-56 overflow-y-auto dropdown-scroll bg-white border border-[#0A192F]/15 rounded-xl shadow-xl p-1"></div>
+                                </div>
+
+                                <!-- Papel / Acabamento -->
+                                <div>
+                                    <label for="selectTema" class="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#53647C] mb-1">
+                                        Acabamento
+                                    </label>
+                                    <select id="selectTema" class="w-full min-h-[44px] px-3 py-2 bg-[#F5F2EB]/60 border border-[#0A192F]/15 rounded-xl text-xs font-semibold text-[#0A192F] focus:outline-none focus:ring-2 focus:ring-[#0A192F]/30 transition">
+                                        <option value="atlas">Atlas Bege Clássico</option>
+                                        <option value="marinho">Marinho Diplomático</option>
+                                        <option value="salvia">Arquivo Sálvia</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bloco 2: Adicionar Países & Roteiros Prontos -->
+                    <div class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm p-4 sm:p-5">
+                        <div class="flex items-center justify-between mb-3">
+                            <h2 class="font-heading font-bold text-xs uppercase tracking-wider text-[#0A192F] flex items-center gap-1.5">
+                                <i class="ph-bold ph-stamp text-[#C8102E]"></i>
+                                <span>Carimbos de Destino</span>
+                            </h2>
+                            <span id="badgeCountStamps" class="px-2 py-0.5 rounded bg-[#0A192F] text-white font-mono text-[10px] font-bold">
+                                4 / 6
+                            </span>
+                        </div>
+
+                        <!-- Busca para Adicionar País -->
+                        <div class="relative mb-3" id="wrapAddCountry">
+                            <label for="inputAddCountry" class="sr-only">Adicionar país ao passaporte</label>
+                            <div class="relative flex items-center">
+                                <i class="ph-bold ph-magnifying-glass text-[#53647C] absolute left-3 pointer-events-none text-sm"></i>
+                                <input id="inputAddCountry" type="text" autocomplete="off" placeholder="Adicionar país (ex: Japão, Islândia, Egito)..."
+                                       class="w-full min-h-[44px] pl-9 pr-9 py-2 bg-[#F5F2EB]/60 border border-[#0A192F]/15 rounded-xl text-xs sm:text-sm font-medium text-[#0A192F] focus:outline-none focus:ring-2 focus:ring-[#0A192F]/30 transition">
+                                <button type="button" id="toggleAddList" aria-label="Listar todos os países" class="absolute right-2 w-8 h-8 flex items-center justify-center text-[#53647C] hover:text-[#C8102E]">
+                                    <i class="ph-bold ph-plus-circle text-base"></i>
+                                </button>
+                            </div>
+                            <div id="listaAddCountry" class="hidden absolute z-40 mt-1.5 w-full max-h-64 overflow-y-auto dropdown-scroll bg-white border border-[#0A192F]/15 rounded-xl shadow-xl p-1.5"></div>
+                        </div>
+
+                        <!-- Roteiros Rápidos -->
+                        <div class="mb-3.5">
+                            <span class="block text-[10px] font-mono font-bold uppercase tracking-wider text-[#53647C] mb-1.5">
+                                Roteiros Temáticos:
+                            </span>
+                            <div class="flex flex-wrap gap-1.5">
+                                <button type="button" data-preset="volta-mundo" class="preset-btn min-h-[34px] px-2.5 py-1 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] text-[#0A192F] hover:text-white border border-[#0A192F]/10 text-[11px] font-mono font-semibold transition">
+                                    Volta ao Mundo
+                                </button>
+                                <button type="button" data-preset="rota-seda" class="preset-btn min-h-[34px] px-2.5 py-1 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] text-[#0A192F] hover:text-white border border-[#0A192F]/10 text-[11px] font-mono font-semibold transition">
+                                    Rota da Seda
+                                </button>
+                                <button type="button" data-preset="extremos" class="preset-btn min-h-[34px] px-2.5 py-1 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] text-[#0A192F] hover:text-white border border-[#0A192F]/10 text-[11px] font-mono font-semibold transition">
+                                    Extremos do Globo
+                                </button>
+                                <button type="button" data-preset="america-sul" class="preset-btn min-h-[34px] px-2.5 py-1 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] text-[#0A192F] hover:text-white border border-[#0A192F]/10 text-[11px] font-mono font-semibold transition">
+                                    América do Sul
+                                </button>
+                                <button type="button" data-preset="mediterraneo" class="preset-btn min-h-[34px] px-2.5 py-1 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] text-[#0A192F] hover:text-white border border-[#0A192F]/10 text-[11px] font-mono font-semibold transition">
+                                    Mediterrâneo
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Lista Editável de Carimbos Selecionados -->
+                        <div id="stampsEditorList" class="space-y-2 max-h-[340px] overflow-y-auto dropdown-scroll pr-0.5"></div>
+
+                        <div id="emptyStampsNotice" class="hidden text-center py-6 px-3 rounded-xl bg-[#F5F2EB]/70 border border-dashed border-[#0A192F]/20 text-xs text-[#53647C]">
+                            Nenhum carimbo adicionado. Escolha um país acima ou selecione no mapa abaixo.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna Direita: Passaporte Vetorial em Tempo Real & Exportação -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm p-4 sm:p-5 relative overflow-hidden">
+                        <img src="/brand/shapes/topo-ripples-corner.svg" alt="" aria-hidden="true" class="pointer-events-none absolute -top-12 -right-12 w-44 h-44 opacity-15">
+
+                        <!-- Barra de Controles de Visualização e Download -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-[#0A192F]/10 relative z-10">
+                            <div class="inline-flex bg-[#F5F2EB] p-1 rounded-xl border border-[#0A192F]/10">
+                                <button type="button" id="btnViewSpread" class="min-h-[36px] px-3 py-1 rounded-lg bg-[#0A192F] text-white font-heading font-bold text-[11px] transition inline-flex items-center gap-1.5">
+                                    <i class="ph-bold ph-book-open"></i>
+                                    <span>Passaporte Aberto</span>
+                                </button>
+                                <button type="button" id="btnViewSheet" class="min-h-[36px] px-3 py-1 rounded-lg text-[#53647C] hover:text-[#0A192F] font-heading font-bold text-[11px] transition inline-flex items-center gap-1.5">
+                                    <i class="ph-bold ph-square"></i>
+                                    <span>Folha Quadrada</span>
+                                </button>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <button type="button" id="btnShuffleStamps" title="Reorganizar ângulos dos carimbos"
+                                        class="min-h-[40px] sm:min-h-[36px] px-2.5 py-1 rounded-xl bg-[#F5F2EB] hover:bg-[#0A192F] text-[#0A192F] hover:text-white border border-[#0A192F]/12 font-mono font-bold text-[11px] inline-flex items-center gap-1.5 transition">
+                                    <i class="ph-bold ph-arrows-clockwise"></i>
+                                    <span class="hidden sm:inline">Girar Carimbos</span>
+                                </button>
+                                <button type="button" id="btnDownloadSvg"
+                                        class="min-h-[40px] sm:min-h-[36px] px-3 py-1 rounded-xl bg-[#0A192F] hover:bg-[#172B4D] text-white font-mono font-bold text-[11px] inline-flex items-center gap-1.5 transition">
+                                    <i class="ph-bold ph-file-svg"></i>
+                                    <span>SVG</span>
+                                </button>
+                                <button type="button" id="btnDownloadPng"
+                                        class="min-h-[40px] sm:min-h-[36px] px-3.5 py-1 rounded-xl bg-[#C8102E] hover:bg-[#A00D24] text-white font-heading font-bold text-[11px] inline-flex items-center gap-1.5 transition shadow-xs">
+                                    <i class="ph-bold ph-download-simple"></i>
+                                    <span>Baixar PNG</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Palco SVG do Passaporte -->
+                        <div id="passportPreviewMount" class="w-full flex items-center justify-center bg-[#F5F2EB]/70 rounded-xl border border-[#0A192F]/10 p-2 sm:p-4 relative z-10"></div>
+
+                        <!-- Telemetria da Rota & Compartilhamento Viral -->
+                        <div class="mt-4 pt-3.5 border-t border-[#0A192F]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 relative z-10">
+                            <div class="grid grid-cols-3 gap-3 text-center sm:text-left">
+                                <div>
+                                    <span class="block text-[10px] font-mono uppercase text-[#53647C]">Países</span>
+                                    <span id="statCountries" class="font-display font-black text-base text-[#0A192F]">4</span>
+                                </div>
+                                <div>
+                                    <span class="block text-[10px] font-mono uppercase text-[#53647C]">Continentes</span>
+                                    <span id="statContinents" class="font-display font-black text-base text-[#0A192F]">3</span>
+                                </div>
+                                <div>
+                                    <span class="block text-[10px] font-mono uppercase text-[#53647C]">Rota Geodésica</span>
+                                    <span id="statDistance" class="font-mono font-bold text-sm text-[#C8102E]">0 km</span>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                                <a id="btnShareWhatsApp" href="#" target="_blank" rel="noopener"
+                                   class="min-h-[44px] sm:min-h-[38px] px-3.5 py-2 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-xs inline-flex items-center gap-1.5 transition shadow-xs">
+                                    <i class="ph-bold ph-whatsapp-logo text-base"></i>
+                                    <span>WhatsApp</span>
+                                </a>
+                                <button type="button" id="btnCopyLink"
+                                        class="min-h-[44px] sm:min-h-[38px] px-3 py-2 rounded-xl bg-[#F5F2EB] hover:bg-[#0A192F] text-[#0A192F] hover:text-white border border-[#0A192F]/15 font-mono font-bold text-xs inline-flex items-center gap-1.5 transition">
+                                    <i class="ph-bold ph-link"></i>
+                                    <span id="txtCopyLink">Copiar link</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mapa Mundial Interativo de Rota Geodésica & Seleção Direta -->
+            <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm p-4 sm:p-5 mb-6" aria-label="Mapa interativo de carimbos e rota geodésica">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-[#0A192F]/10">
+                    <div>
+                        <h2 class="font-heading font-bold text-sm sm:text-base text-[#0A192F] flex items-center gap-2">
+                            <i class="ph-bold ph-globe-hemisphere-west text-[#C8102E]"></i>
+                            <span>Mapa da Rota Consular</span>
+                        </h2>
+                        <p class="text-[11px] font-mono text-[#53647C] mt-0.5">
+                            Selecione qualquer país no atlas para carimbar ou remover do passaporte
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3 text-[11px] font-mono text-[#53647C]">
+                        <span class="inline-flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded-sm bg-[#0A192F] inline-block"></span>
+                            Origem
+                        </span>
+                        <span class="inline-flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded-sm bg-[#C8102E]/30 border border-[#C8102E] inline-block"></span>
+                            Carimbado
+                        </span>
+                    </div>
+                </div>
+
+                <div class="relative bg-[#F5F2EB]/60 rounded-xl border border-[#0A192F]/10 overflow-hidden h-[46vh] min-h-[320px] sm:h-[430px]">
+                    <img src="/brand/shapes/globe-grid-minimal.svg" alt="" aria-hidden="true" class="pointer-events-none absolute -bottom-10 -left-10 w-44 h-44 opacity-15">
+
+                    <div id="loadingMap" class="absolute inset-0 flex flex-col items-center justify-center gap-2 text-xs font-mono text-[#53647C] bg-[#F5F2EB]/85 z-20">
+                        <i class="ph-bold ph-spinner-gap animate-spin text-2xl text-[#C8102E]"></i>
+                        <span>Carregando atlas vetorial mundial...</span>
+                    </div>
+
+                    <!-- Controles de Zoom -->
+                    <div class="absolute top-3 right-3 z-20 flex flex-col gap-1.5">
+                        <button type="button" id="btnZoomIn" aria-label="Aproximar mapa" class="w-10 h-10 rounded-xl bg-white/95 hover:bg-[#0A192F] text-[#0A192F] hover:text-white border border-[#0A192F]/15 shadow-sm flex items-center justify-center transition">
+                            <i class="ph-bold ph-plus"></i>
+                        </button>
+                        <button type="button" id="btnZoomOut" aria-label="Afastar mapa" class="w-10 h-10 rounded-xl bg-white/95 hover:bg-[#0A192F] text-[#0A192F] hover:text-white border border-[#0A192F]/15 shadow-sm flex items-center justify-center transition">
+                            <i class="ph-bold ph-minus"></i>
+                        </button>
+                        <button type="button" id="btnResetZoom" aria-label="Centralizar mapa" class="w-10 h-10 rounded-xl bg-white/95 hover:bg-[#C8102E] text-[#0A192F] hover:text-white border border-[#0A192F]/15 shadow-sm flex items-center justify-center transition">
+                            <i class="ph-bold ph-arrows-out"></i>
+                        </button>
+                    </div>
+
+                    <!-- Tooltip do Mapa -->
+                    <div id="mapTooltip" class="hidden pointer-events-none absolute left-3 bottom-3 z-20 bg-white/95 backdrop-blur-sm border border-[#0A192F]/15 rounded-xl px-3 py-2 shadow-md flex items-center gap-2.5 max-w-[280px]">
+                        <img id="ttFlag" src="" alt="" class="w-6 h-4 object-cover rounded-[3px] border border-[#0A192F]/15 shrink-0">
+                        <div class="min-w-0">
+                            <div id="ttNome" class="font-heading font-bold text-xs text-[#0A192F] truncate">País</div>
+                            <div id="ttInfo" class="font-mono text-[10px] text-[#53647C] truncate">Capital</div>
+                        </div>
+                    </div>
+
+                    <svg id="svgMapa" class="w-full h-full block"></svg>
+                </div>
+            </section>
+
+            <!-- Banner AdSense Inferior Responsivo -->
+            <div class="w-full my-6 text-center min-h-[120px] sm:min-h-[250px] bg-white/50 rounded-xl border border-[#0A192F]/10 flex items-center justify-center overflow-hidden">
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-client="ca-pub-6879770260785828"
+                     data-ad-slot="5140105675"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"></ins>
+                <script>
+                     try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+                </script>
+            </div>
+
+            <!-- Box Discreto de Retenção -->
+            <div class="p-5 rounded-2xl bg-[#0A192F] text-white flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                    <h4 class="font-heading font-bold text-sm text-white">Quer consultar a força real do seu passaporte?</h4>
+                    <p class="text-xs text-slate-300 mt-1">Descubra onde cada passaporte entra sem visto e simule dupla cidadania no mapa mundial.</p>
+                </div>
+                <a href="/ferramentas/forca-passaportes/" class="min-h-[44px] px-4 py-2 rounded-xl bg-[#C8102E] hover:bg-[#A00D24] text-white font-heading font-bold text-xs inline-flex items-center gap-2 transition shadow-sm shrink-0">
+                    <i class="ph-bold ph-passport"></i>
+                    <span>Abrir Força de Passaportes</span>
+                </a>
+            </div>
+
+        </main>
+
+        <!-- Skyscraper AdSense Lateral Direito (Desktop xl:) -->
+        <aside class="hidden xl:flex flex-col w-[160px] 2xl:w-[200px] shrink-0 sticky top-24 h-[600px] items-center justify-center bg-white/50 rounded-xl border border-[#0A192F]/10 overflow-hidden text-center text-xs text-[#53647C]">
+            <ins class="adsbygoogle"
+                 style="display:inline-block;width:160px;height:600px"
+                 data-ad-client="ca-pub-6879770260785828"
+                 data-ad-slot="5140105675"></ins>
+            <script>
+                 try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+            </script>
+        </aside>
+
+    </div>
+
+    <!-- Rodapé VitaleGeo -->
+    <footer class="border-t border-[#0A192F]/10 bg-white py-8 px-6 text-center text-xs text-[#53647C]">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <span class="font-mono">© 2026 VitaleGeo — Observatório &amp; Cartografia Independente</span>
+            <div class="flex items-center gap-4">
+                <a href="/sobre" class="hover:text-[#0A192F] transition">Sobre</a>
+                <a href="/politica" class="hover:text-[#0A192F] transition">Privacidade</a>
+                <a href="/ferramentas" class="hover:text-[#0A192F] transition">Ferramentas</a>
+                <a href="/jogos" class="hover:text-[#0A192F] transition">Jogos</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            const PAISES = (window.CerebroGeo && window.CerebroGeo.paises) ? window.CerebroGeo.paises : [];
+            const paisByIso = new Map(PAISES.map(p => [p.iso2.toLowerCase(), p]));
+            const norm = (s) => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+            const escapeXml = (str) => String(str || '').replace(/[<>&'"]/g, c => ({
+                '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;'
+            }[c]));
+
+            // Principais códigos IATA de portas de entrada aéreas/marítimas
+            const PORT_CODES = {
+                br: 'GRU', pt: 'LIS', es: 'MAD', fr: 'CDG', it: 'FCO', de: 'FRA', gb: 'LHR',
+                us: 'JFK', ca: 'YYZ', mx: 'MEX', ar: 'EZE', cl: 'SCL', pe: 'LIM', co: 'BOG',
+                uy: 'MVD', py: 'ASU', bo: 'VVI', ec: 'UIO', jp: 'HND', kr: 'ICN', cn: 'PEK',
+                in: 'DEL', th: 'BKK', sg: 'SIN', id: 'CGK', vn: 'HAN', my: 'KUL', ph: 'MNL',
+                au: 'SYD', nz: 'AKL', za: 'JNB', eg: 'CAI', ma: 'CMN', ke: 'NBO', et: 'ADD',
+                tr: 'IST', gr: 'ATH', ch: 'ZRH', nl: 'AMS', be: 'BRU', at: 'VIE', se: 'ARN',
+                no: 'OSL', dk: 'CPH', fi: 'HEL', is: 'KEF', ie: 'DUB', pl: 'WAW', cz: 'PRG',
+                hu: 'BUD', ro: 'OTP', ru: 'SVO', ae: 'DXB', sa: 'RUH', qa: 'DOH', il: 'TLV',
+                jo: 'AMM', uz: 'TAS', kz: 'NQZ', np: 'KTM', na: 'WDH', tz: 'JRO', cu: 'HAV',
+                cr: 'SJO', pa: 'PTY', do: 'PUJ'
+            };
+
+            const STAMP_INKS = ['#0A192F', '#C8102E', '#2A6F5B', '#53647C', '#7C4D25'];
+            const STAMP_SHAPES = ['schengen', 'circle', 'octagon', 'oval', 'diamond'];
+
+            const THEMES = {
+                atlas: {
+                    cover: '#0A192F',
+                    paper: '#FAF7F2',
+                    paperAlt: '#F5F2EB',
+                    ink: '#0A192F',
+                    muted: '#53647C',
+                    accent: '#C8102E',
+                    sage: '#A8C3A6'
+                },
+                marinho: {
+                    cover: '#061121',
+                    paper: '#FFFFFF',
+                    paperAlt: '#F1F4F8',
+                    ink: '#0A192F',
+                    muted: '#53647C',
+                    accent: '#C8102E',
+                    sage: '#7EA2B8'
+                },
+                salvia: {
+                    cover: '#1D352B',
+                    paper: '#F6F9F5',
+                    paperAlt: '#EBF2E9',
+                    ink: '#0A192F',
+                    muted: '#4A6356',
+                    accent: '#C8102E',
+                    sage: '#A8C3A6'
+                }
+            };
+
+            const PRESETS = {
+                'volta-mundo': ['jp', 'it', 'ma', 'is', 'pe', 'au'],
+                'rota-seda': ['tr', 'uz', 'kz', 'cn', 'in'],
+                'extremos': ['no', 'cl', 'np', 'na', 'is'],
+                'america-sul': ['ar', 'cl', 'pe', 'co', 'uy'],
+                'mediterraneo': ['pt', 'es', 'fr', 'it', 'gr', 'eg']
+            };
+
+            const MONTHS_PT = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'];
+
+            function getPortCode(country) {
+                const iso = (country.iso2 || '').toLowerCase();
+                if (PORT_CODES[iso]) return PORT_CODES[iso];
+                const cap = norm(country.capital || country.nome || iso).replace(/[^a-z]/g, '').toUpperCase();
+                return (cap.slice(0, 3) || (country.iso3 || 'INT').toUpperCase());
+            }
+
+            function formatCoordShort(lat, lng) {
+                const ns = lat >= 0 ? 'N' : 'S';
+                const ew = lng >= 0 ? 'E' : 'W';
+                return `${Math.abs(lat).toFixed(1)}°${ns} ${Math.abs(lng).toFixed(1)}°${ew}`;
+            }
+
+            function formatIsoDateLabel(isoDate) {
+                if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return '28 NOV 2026';
+                const [y, m, d] = isoDate.split('-').map(Number);
+                return `${String(d).padStart(2, '0')} ${MONTHS_PT[(m - 1) % 12]} ${y}`;
+            }
+
+            function defaultDateOffset(daysOffset) {
+                const base = new Date(2026, 10, 28); // 28 Nov 2026
+                base.setDate(base.getDate() + daysOffset);
+                const y = base.getFullYear();
+                const m = String(base.getMonth() + 1).padStart(2, '0');
+                const d = String(base.getDate()).padStart(2, '0');
+                return `${y}-${m}-${d}`;
+            }
+
+            function hashStr(str) {
+                let h = 2166136261;
+                for (let i = 0; i < str.length; i++) {
+                    h ^= str.charCodeAt(i);
+                    h = Math.imul(h, 16777619);
+                }
+                return Math.abs(h);
+            }
+
+            function distanciaHaversineKm(lat1, lon1, lat2, lon2) {
+                const R = 6371;
+                const dLat = (lat2 - lat1) * Math.PI / 180;
+                const dLon = (lon2 - lon1) * Math.PI / 180;
+                const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                          Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                          Math.sin(dLon / 2) * Math.sin(dLon / 2);
+                const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+                return Math.round(R * c);
+            }
+
+            // Estado Principal
+            const estado = {
+                nome: 'VIAJANTE ATLAS',
+                natIso2: 'br',
+                tema: 'atlas',
+                viewMode: 'spread', // 'spread' | 'sheet'
+                docNumber: 'VG2026841',
+                stamps: []
+            };
+
+            function criarCarimbo(iso2, idx) {
+                const h = hashStr(iso2 + ':' + idx);
+                const angles = [-11, 8, -6, 10, -9, 6];
+                return {
+                    iso2: iso2.toLowerCase(),
+                    date: defaultDateOffset(idx * 6),
+                    type: idx % 3 === 2 ? 'SAÍDA' : 'ENTRADA',
+                    shape: STAMP_SHAPES[(h + idx) % STAMP_SHAPES.length],
+                    color: STAMP_INKS[(h + idx) % STAMP_INKS.length],
+                    angle: angles[idx % angles.length] + ((h % 5) - 2)
+                };
+            }
+
+            // Inicializa com 4 carimbos padrão
+            ['jp', 'it', 'is', 'pe'].forEach((iso, idx) => {
+                if (paisByIso.has(iso)) estado.stamps.push(criarCarimbo(iso, idx));
+            });
+
+            // =========================================================================
+            // GERADOR DE CÓDIGO ICAO 9303 MRZ
+            // =========================================================================
+            function buildMrzLines() {
+                const natCountry = paisByIso.get(estado.natIso2) || { iso3: 'BRA' };
+                const iso3 = (natCountry.iso3 || 'BRA').toUpperCase().slice(0, 3).padEnd(3, '<');
+                const cleanName = norm(estado.nome || 'VIAJANTE').toUpperCase().replace(/[^A-Z ]/g, ' ').trim();
+                const parts = cleanName.split(/\s+/).filter(Boolean);
+                const surname = parts.length > 1 ? parts[parts.length - 1] : (parts[0] || 'VIAJANTE');
+                const given = parts.length > 1 ? parts.slice(0, -1).join('<') : 'ATLAS';
+                const line1 = (`P<${iso3}${surname}<<${given}`).slice(0, 44).padEnd(44, '<');
+
+                const doc = (estado.docNumber || 'VG2026841').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 9).padEnd(9, '<');
+                const stampsCount = String(estado.stamps.length).padStart(2, '0');
+                const line2 = (`${doc}4${iso3}9605142M3611286VG${stampsCount}<<<<<<<08`).slice(0, 44).padEnd(44, '<');
+                return { line1, line2 };
+            }
+
+            // =========================================================================
+            // RENDERIZADOR VETORIAL DE CARIMBOS CONSULARES
+            // =========================================================================
+            function renderStampSvg(stamp, cx, cy, scaleFactor) {
+                const c = paisByIso.get(stamp.iso2);
+                if (!c) return '';
+                const port = getPortCode(c);
+                const countryName = escapeXml(c.nome.toUpperCase().slice(0, 17));
+                const iso3 = escapeXml((c.iso3 || c.iso2).toUpperCase());
+                const dateTxt = escapeXml(formatIsoDateLabel(stamp.date));
+                const typeTxt = escapeXml(stamp.type);
+                const coordTxt = escapeXml(formatCoordShort(c.lat, c.lng));
+                const color = stamp.color;
+                const sc = scaleFactor || 1;
+                const rot = stamp.angle || 0;
+
+                const isEntry = stamp.type === 'ENTRADA';
+                const arrowSvg = isEntry
+                    ? `<path d="M-8 0 H6 M2 -4 L7 0 L2 4" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`
+                    : `<path d="M8 0 H-6 M-2 -4 L-7 0 L-2 4" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+
+                let body = '';
+                if (stamp.shape === 'schengen') {
+                    body = `
+                      <rect x="-86" y="-48" width="172" height="96" rx="14" fill="${color}" fill-opacity="0.03" stroke="${color}" stroke-width="2.6" stroke-dasharray="18 2.5 5 2.5"/>
+                      <rect x="-79" y="-41" width="158" height="82" rx="10" fill="none" stroke="${color}" stroke-width="1"/>
+                      <rect x="-79" y="-41" width="42" height="24" rx="4" fill="none" stroke="${color}" stroke-width="1.2"/>
+                      <text x="-58" y="-25" fill="${color}" font-family="'Orbitron', sans-serif" font-size="11" font-weight="900" text-anchor="middle">${iso3}</text>
+                      <text x="16" y="-23" fill="${color}" font-family="'Montserrat', sans-serif" font-size="11.5" font-weight="800" text-anchor="middle">${countryName}</text>
+                      <line x1="-70" y1="-9" x2="70" y2="-9" stroke="${color}" stroke-width="0.9" stroke-opacity="0.5"/>
+                      <text x="-8" y="8" fill="${color}" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="700" text-anchor="middle">${dateTxt}</text>
+                      <g transform="translate(56, 4)">${arrowSvg}</g>
+                      <text x="0" y="29" fill="${color}" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" text-anchor="middle">${port} · ${typeTxt} · ${coordTxt}</text>
+                    `;
+                } else if (stamp.shape === 'circle') {
+                    body = `
+                      <circle cx="0" cy="0" r="64" fill="${color}" fill-opacity="0.03" stroke="${color}" stroke-width="2.8"/>
+                      <circle cx="0" cy="0" r="56" fill="none" stroke="${color}" stroke-width="1" stroke-dasharray="3 2.5"/>
+                      <circle cx="0" cy="0" r="36" fill="none" stroke="${color}" stroke-width="1" stroke-opacity="0.45"/>
+                      <text x="0" y="-41" fill="${color}" font-family="'Orbitron', sans-serif" font-size="10.5" font-weight="900" text-anchor="middle">${countryName}</text>
+                      <text x="0" y="-12" fill="${color}" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" text-anchor="middle">${iso3} · ${port}</text>
+                      <text x="0" y="7" fill="${color}" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700" text-anchor="middle">${dateTxt}</text>
+                      <g transform="translate(0, 22)">${arrowSvg}</g>
+                      <text x="0" y="47" fill="${color}" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="700" text-anchor="middle">${typeTxt} · ${coordTxt}</text>
+                    `;
+                } else if (stamp.shape === 'octagon') {
+                    body = `
+                      <polygon points="-64,-44 64,-44 82,-24 82,24 64,44 -64,44 -82,24 -82,-24" fill="${color}" fill-opacity="0.03" stroke="${color}" stroke-width="2.5"/>
+                      <polygon points="-60,-38 60,-38 75,-21 75,21 60,38 -60,38 -75,21 -75,-21" fill="none" stroke="${color}" stroke-width="1"/>
+                      <text x="0" y="-19" fill="${color}" font-family="'Orbitron', sans-serif" font-size="11.5" font-weight="900" text-anchor="middle">${countryName}</text>
+                      <line x1="-60" y1="-10" x2="60" y2="-10" stroke="${color}" stroke-width="0.9" stroke-opacity="0.45"/>
+                      <text x="-10" y="8" fill="${color}" font-family="'JetBrains Mono', monospace" font-size="12.5" font-weight="700" text-anchor="middle">${dateTxt}</text>
+                      <g transform="translate(52, 4)">${arrowSvg}</g>
+                      <text x="0" y="27" fill="${color}" font-family="'JetBrains Mono', monospace" font-size="8.8" font-weight="700" text-anchor="middle">${port} · ${typeTxt} · ${iso3}</text>
+                    `;
+                } else if (stamp.shape === 'oval') {
+                    body = `
+                      <ellipse cx="0" cy="0" rx="84" ry="50" fill="${color}" fill-opacity="0.03" stroke="${color}" stroke-width="2.6"/>
+                      <ellipse cx="0" cy="0" rx="76" ry="42" fill="none" stroke="${color}" stroke-width="1" stroke-dasharray="5 2.5"/>
+                      <text x="0" y="-21" fill="${color}" font-family="'Montserrat', sans-serif" font-size="11.5" font-weight="800" text-anchor="middle">${countryName}</text>
+                      <text x="0" y="-4" fill="${color}" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700" text-anchor="middle">CONTROLE · ${port} (${iso3})</text>
+                      <text x="0" y="14" fill="${color}" font-family="'JetBrains Mono', monospace" font-size="12.5" font-weight="700" text-anchor="middle">${dateTxt}</text>
+                      <text x="0" y="31" fill="${color}" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="700" text-anchor="middle">${typeTxt} · ${coordTxt}</text>
+                    `;
+                } else {
+                    // diamond
+                    body = `
+                      <polygon points="0,-58 92,0 0,58 -92,0" fill="${color}" fill-opacity="0.03" stroke="${color}" stroke-width="2.5"/>
+                      <polygon points="0,-49 80,0 0,49 -80,0" fill="none" stroke="${color}" stroke-width="1"/>
+                      <text x="0" y="-14" fill="${color}" font-family="'Orbitron', sans-serif" font-size="10.5" font-weight="900" text-anchor="middle">${iso3} · ${port}</text>
+                      <text x="0" y="4" fill="${color}" font-family="'Montserrat', sans-serif" font-size="10.5" font-weight="800" text-anchor="middle">${countryName}</text>
+                      <text x="0" y="21" fill="${color}" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" text-anchor="middle">${dateTxt}</text>
+                      <text x="0" y="36" fill="${color}" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="700" text-anchor="middle">${typeTxt}</text>
+                    `;
+                }
+
+                return `<g transform="translate(${cx}, ${cy}) rotate(${rot}) scale(${sc})" opacity="0.92">${body}</g>`;
+            }
+
+            // =========================================================================
+            // CONSTRUÇÃO COMPLETA DO SVG DO PASSAPORTE (SPREAD OU FOLHA QUADRADA)
+            // =========================================================================
+            function calcularEstatisticasRota() {
+                const origin = paisByIso.get(estado.natIso2);
+                const destinos = estado.stamps.map(s => paisByIso.get(s.iso2)).filter(Boolean);
+                const continents = new Set();
+                if (origin && origin.continente) continents.add(origin.continente);
+                destinos.forEach(d => { if (d.continente) continents.add(d.continente); });
+
+                let totalKm = 0;
+                if (origin && destinos.length > 0) {
+                    let prev = origin;
+                    destinos.forEach(dest => {
+                        totalKm += distanciaHaversineKm(prev.lat, prev.lng, dest.lat, dest.lng);
+                        prev = dest;
+                    });
+                } else if (destinos.length > 1) {
+                    for (let i = 1; i < destinos.length; i++) {
+                        totalKm += distanciaHaversineKm(destinos[i - 1].lat, destinos[i - 1].lng, destinos[i].lat, destinos[i].lng);
+                    }
+                }
+                return {
+                    count: destinos.length,
+                    continents: destinos.length > 0 ? continents.size : (origin ? 1 : 0),
+                    totalKm
+                };
+            }
+
+            function buildPassportSvgString() {
+                const th = THEMES[estado.tema] || THEMES.atlas;
+                const nat = paisByIso.get(estado.natIso2) || { nome: 'Brasil', iso3: 'BRA', lat: -14.2, lng: -51.9 };
+                const nomeExibicao = escapeXml((estado.nome || 'VIAJANTE ATLAS').toUpperCase());
+                const natNome = escapeXml(nat.nome.toUpperCase());
+                const natIso3 = escapeXml((nat.iso3 || 'BRA').toUpperCase());
+                const stats = calcularEstatisticasRota();
+                const mrz = buildMrzLines();
+
+                if (estado.viewMode === 'sheet') {
+                    // MODO FOLHA QUADRADA (900x900)
+                    const slotCoords = [
+                        [245, 295], [655, 295],
+                        [245, 495], [655, 495],
+                        [245, 695], [655, 695]
+                    ];
+                    const stampsSvg = estado.stamps.slice(0, 6).map((st, idx) => {
+                        const [sx, sy] = slotCoords[idx];
+                        return renderStampSvg(st, sx, sy, 1.32);
+                    }).join('');
+
+                    const emptyWatermark = estado.stamps.length === 0
+                        ? `<text x="450" y="490" fill="${th.muted}" font-family="'JetBrains Mono', monospace" font-size="18" font-weight="700" text-anchor="middle" opacity="0.5">ADICIONE PAÍSES PARA CARIMBAR ESTA PÁGINA</text>`
+                        : '';
+
+                    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900" fill="none">
+  <rect width="900" height="900" fill="${th.cover}"/>
+  <rect x="24" y="24" width="852" height="852" rx="22" fill="${th.paper}"/>
+  <rect x="38" y="38" width="824" height="824" rx="16" stroke="${th.ink}" stroke-width="1.2" stroke-opacity="0.18"/>
+
+  <!-- Marca d'água topográfica de segurança -->
+  <g stroke="${th.sage}" stroke-width="1.4" opacity="0.32">
+    <circle cx="450" cy="480" r="150"/>
+    <circle cx="450" cy="480" r="220"/>
+    <circle cx="450" cy="480" r="290"/>
+    <path d="M38 190 Q240 160 450 190 T862 190"/>
+    <path d="M38 780 Q240 750 450 780 T862 780"/>
+  </g>
+
+  <!-- Cabeçalho Consular -->
+  <text x="68" y="88" fill="${th.ink}" font-family="'Orbitron', sans-serif" font-size="22" font-weight="900" letter-spacing="2">VISTOS &amp; CARIMBOS</text>
+  <text x="68" y="114" fill="${th.muted}" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="700" letter-spacing="1.5">PORTADOR: ${nomeExibicao} · ORIGEM: ${natIso3}</text>
+  <rect x="704" y="64" width="128" height="36" rx="8" fill="${th.ink}"/>
+  <text x="768" y="87" fill="#FFFFFF" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="700" text-anchor="middle">PÁG. 04 / 32</text>
+  <line x1="68" y1="138" x2="832" y2="138" stroke="${th.ink}" stroke-width="1.5" stroke-opacity="0.18"/>
+
+  <!-- Grade Sutil de Segurança -->
+  <g stroke="${th.ink}" stroke-width="0.7" opacity="0.06">
+    <path d="M68 395h764M68 595h764M450 165v625"/>
+  </g>
+
+  ${emptyWatermark}
+  ${stampsSvg}
+
+  <!-- Rodapé Oficial VitaleGeo -->
+  <line x1="68" y1="800" x2="832" y2="800" stroke="${th.ink}" stroke-width="1.2" stroke-opacity="0.15"/>
+  <text x="68" y="832" fill="${th.ink}" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="700">${stats.count} PAÍS(ES) · ${stats.continents} CONTINENTE(S) · ${stats.totalKm.toLocaleString('pt-BR')} KM</text>
+  <text x="832" y="832" fill="${th.accent}" font-family="'Orbitron', sans-serif" font-size="13" font-weight="900" text-anchor="end">VITALEGEO.COM.BR</text>
+</svg>`;
+                }
+
+                // MODO PASSAPORTE ABERTO (SPREAD DUPLO 1200x780)
+                const spreadSlots = [
+                    [742, 225], [1008, 225],
+                    [742, 405], [1008, 405],
+                    [742, 585], [1008, 585]
+                ];
+                const stampsSpreadSvg = estado.stamps.slice(0, 6).map((st, idx) => {
+                    const [sx, sy] = spreadSlots[idx];
+                    return renderStampSvg(st, sx, sy, 1.05);
+                }).join('');
+
+                const emptySpread = estado.stamps.length === 0
+                    ? `<text x="875" y="405" fill="${th.muted}" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700" text-anchor="middle" opacity="0.55">CLIQUE EM UM PAÍS PARA CARIMBAR</text>`
+                    : '';
+
+                return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="1200" height="780" fill="none">
+  <!-- Capa Externa do Passaporte -->
+  <rect width="1200" height="780" rx="28" fill="${th.cover}"/>
+  <!-- Páginas Internas -->
+  <rect x="22" y="22" width="572" height="736" rx="14" fill="${th.paper}"/>
+  <rect x="606" y="22" width="572" height="736" rx="14" fill="${th.paper}"/>
+  <!-- Sombra da Lombada Central -->
+  <rect x="582" y="22" width="36" height="736" fill="${th.cover}" fill-opacity="0.08"/>
+  <line x1="600" y1="22" x2="600" y2="758" stroke="${th.cover}" stroke-width="2" stroke-opacity="0.28"/>
+
+  <!-- Textura Topográfica de Segurança em Ambas as Páginas -->
+  <g stroke="${th.sage}" stroke-width="1.3" opacity="0.32">
+    <circle cx="308" cy="340" r="130"/>
+    <circle cx="308" cy="340" r="190"/>
+    <circle cx="892" cy="390" r="140"/>
+    <circle cx="892" cy="390" r="215"/>
+  </g>
+
+  <!-- PÁGINA ESQUERDA: IDENTIFICAÇÃO & MRZ -->
+  <rect x="42" y="42" width="532" height="696" rx="10" stroke="${th.ink}" stroke-width="1" stroke-opacity="0.14"/>
+  <text x="64" y="82" fill="${th.ink}" font-family="'Orbitron', sans-serif" font-size="20" font-weight="900" letter-spacing="2">PASSAPORTE</text>
+  <text x="64" y="103" fill="${th.muted}" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" letter-spacing="1.5">DOCUMENTO CARTOGRÁFICO · VITALEGEO</text>
+  <rect x="454" y="62" width="98" height="28" rx="6" fill="${th.accent}"/>
+  <text x="503" y="81" fill="#FFFFFF" font-family="'Orbitron', sans-serif" font-size="12" font-weight="900" text-anchor="middle">${natIso3}</text>
+  <line x1="64" y1="122" x2="552" y2="122" stroke="${th.ink}" stroke-width="1.2" stroke-opacity="0.16"/>
+
+  <!-- Retrato / Selo Geodésico de Segurança -->
+  <rect x="64" y="144" width="164" height="206" rx="10" fill="${th.paperAlt}" stroke="${th.ink}" stroke-width="1.5" stroke-opacity="0.22"/>
+  <g transform="translate(146, 232)">
+    <circle cx="0" cy="0" r="52" fill="${th.paper}" stroke="${th.ink}" stroke-width="2.2"/>
+    <ellipse cx="0" cy="0" rx="26" ry="52" stroke="${th.sage}" stroke-width="2"/>
+    <line x1="-52" y1="0" x2="52" y2="0" stroke="${th.ink}" stroke-width="1.4" stroke-opacity="0.4"/>
+    <path d="M-44 -26h88M-44 26h88" stroke="${th.ink}" stroke-width="1" stroke-opacity="0.25"/>
+    <circle cx="0" cy="-52" r="5" fill="${th.accent}"/>
+    <path d="M-16 -18 L-6 -18 L0 12 L6 -18 L16 -18 L4 24 C2 29 -2 29 -4 24 Z" fill="${th.ink}"/>
+  </g>
+  <text x="146" y="328" fill="${th.muted}" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" text-anchor="middle">ATLAS · WGS84</text>
+
+  <!-- Campos Oficiais -->
+  <g font-family="'JetBrains Mono', monospace">
+    <text x="250" y="160" fill="${th.muted}" font-size="10" font-weight="700">TIPO / TYPE</text>
+    <text x="250" y="179" fill="${th.ink}" font-family="'Montserrat', sans-serif" font-size="14" font-weight="800">P · ATLAS</text>
+
+    <text x="395" y="160" fill="${th.muted}" font-size="10" font-weight="700">DOCUMENTO Nº</text>
+    <text x="395" y="179" fill="${th.accent}" font-size="14" font-weight="700">${escapeXml(estado.docNumber)}</text>
+
+    <text x="250" y="214" fill="${th.muted}" font-size="10" font-weight="700">PORTADOR / HOLDER</text>
+    <text x="250" y="236" fill="${th.ink}" font-family="'Montserrat', sans-serif" font-size="17" font-weight="800">${nomeExibicao}</text>
+
+    <text x="250" y="272" fill="${th.muted}" font-size="10" font-weight="700">NACIONALIDADE / ORIGIN</text>
+    <text x="250" y="293" fill="${th.ink}" font-family="'Montserrat', sans-serif" font-size="15" font-weight="700">${natNome} (${natIso3})</text>
+
+    <text x="250" y="328" fill="${th.muted}" font-size="10" font-weight="700">EMISSÃO / VALIDADE</text>
+    <text x="250" y="347" fill="${th.ink}" font-size="13" font-weight="700">28 NOV 2026 — 28 NOV 2036</text>
+  </g>
+
+  <!-- Resumo Geodésico da Viagem -->
+  <rect x="64" y="376" width="488" height="148" rx="12" fill="${th.paperAlt}" stroke="${th.ink}" stroke-width="1" stroke-opacity="0.14"/>
+  <text x="84" y="404" fill="${th.ink}" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" letter-spacing="1">TELEMETRIA DO ITINERÁRIO</text>
+  <line x1="84" y1="416" x2="532" y2="416" stroke="${th.ink}" stroke-width="1" stroke-opacity="0.12"/>
+
+  <text x="84" y="448" fill="${th.muted}" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">DESTINOS</text>
+  <text x="84" y="482" fill="${th.ink}" font-family="'Orbitron', sans-serif" font-size="28" font-weight="900">${stats.count} / 6</text>
+
+  <text x="242" y="448" fill="${th.muted}" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">CONTINENTES</text>
+  <text x="242" y="482" fill="${th.ink}" font-family="'Orbitron', sans-serif" font-size="28" font-weight="900">${stats.continents}</text>
+
+  <text x="382" y="448" fill="${th.muted}" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">DISTÂNCIA TOTAL</text>
+  <text x="382" y="482" fill="${th.accent}" font-family="'Orbitron', sans-serif" font-size="24" font-weight="900">${stats.totalKm.toLocaleString('pt-BR')} km</text>
+  <text x="84" y="508" fill="${th.muted}" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600">ORIGEM: ${escapeXml(formatCoordShort(nat.lat, nat.lng))}</text>
+
+  <!-- Zona ICAO 9303 MRZ -->
+  <rect x="42" y="556" width="532" height="148" rx="8" fill="${th.paperAlt}" stroke="${th.ink}" stroke-width="1" stroke-opacity="0.14"/>
+  <text x="64" y="582" fill="${th.muted}" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700" letter-spacing="1.5">ZONA LEGÍVEL POR MÁQUINA // ICAO 9303</text>
+  <text x="64" y="628" fill="${th.ink}" font-family="'JetBrains Mono', monospace" font-size="15.5" font-weight="700" letter-spacing="1.4">${escapeXml(mrz.line1)}</text>
+  <text x="64" y="662" fill="${th.ink}" font-family="'JetBrains Mono', monospace" font-size="15.5" font-weight="700" letter-spacing="1.4">${escapeXml(mrz.line2)}</text>
+
+  <!-- PÁGINA DIREITA: CARIMBOS CONSULARES -->
+  <rect x="626" y="42" width="532" height="696" rx="10" stroke="${th.ink}" stroke-width="1" stroke-opacity="0.14"/>
+  <text x="648" y="82" fill="${th.ink}" font-family="'Orbitron', sans-serif" font-size="18" font-weight="900" letter-spacing="1.5">VISTOS &amp; ENTRADAS</text>
+  <text x="1136" y="82" fill="${th.muted}" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700" text-anchor="end">FOLHA 04</text>
+  <line x1="648" y1="102" x2="1136" y2="102" stroke="${th.ink}" stroke-width="1.2" stroke-opacity="0.16"/>
+
+  <g stroke="${th.ink}" stroke-width="0.7" opacity="0.06">
+    <path d="M648 315h488M648 495h488M892 120v560"/>
+  </g>
+
+  ${emptySpread}
+  ${stampsSpreadSvg}
+
+  <line x1="648" y1="696" x2="1136" y2="696" stroke="${th.ink}" stroke-width="1" stroke-opacity="0.15"/>
+  <text x="648" y="720" fill="${th.muted}" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700">REGISTRO CONSULAR ILUSTRATIVO</text>
+  <text x="1136" y="720" fill="${th.accent}" font-family="'Orbitron', sans-serif" font-size="11" font-weight="900" text-anchor="end">VITALEGEO.COM.BR</text>
+</svg>`;
+            }
+
+            // =========================================================================
+            // ATUALIZAÇÃO DA INTERFACE E COMPARTILHAMENTO
+            // =========================================================================
+            function atualizarPreviewEShare() {
+                const svgStr = buildPassportSvgString();
+                const mount = document.getElementById('passportPreviewMount');
+                mount.innerHTML = svgStr;
+                const svgEl = mount.querySelector('svg');
+                if (svgEl) {
+                    svgEl.removeAttribute('width');
+                    svgEl.removeAttribute('height');
+                    svgEl.setAttribute('class', 'w-full h-auto max-h-[540px] drop-shadow-sm select-none');
+                }
+
+                const stats = calcularEstatisticasRota();
+                document.getElementById('statCountries').textContent = stats.count;
+                document.getElementById('statContinents').textContent = stats.continents;
+                document.getElementById('statDistance').textContent = `${stats.totalKm.toLocaleString('pt-BR')} km`;
+                document.getElementById('badgeCountStamps').textContent = `${stats.count} / 6`;
+
+                // Atualiza URL e link do WhatsApp
+                const params = new URLSearchParams();
+                if (estado.nome && estado.nome !== 'VIAJANTE ATLAS') params.set('nome', estado.nome);
+                if (estado.natIso2 !== 'br') params.set('nat', estado.natIso2);
+                if (estado.tema !== 'atlas') params.set('tema', estado.tema);
+                if (estado.stamps.length > 0) params.set('paises', estado.stamps.map(s => s.iso2).join(','));
+                const shareUrl = `${window.location.origin}/ferramentas/gerador-passaporte/${params.toString() ? '?' + params.toString() : ''}`;
+
+                const nomesPaises = estado.stamps.map(s => (paisByIso.get(s.iso2) || {}).nome).filter(Boolean);
+                const listaTxt = nomesPaises.length > 0 ? nomesPaises.join(', ') : 'Nenhum destino ainda';
+                const waText = `Montei meu Passaporte Cartografico no VitaleGeo: ${stats.count} pais(es) (${listaTxt}), percorrendo ${stats.totalKm.toLocaleString('pt-BR')} km em ${stats.continents} continente(s). Monte o seu aqui: ${shareUrl}`;
+                document.getElementById('btnShareWhatsApp').href = `https://wa.me/?text=${encodeURIComponent(waText)}`;
+            }
+
+            function renderEditorStamps() {
+                const container = document.getElementById('stampsEditorList');
+                const emptyBox = document.getElementById('emptyStampsNotice');
+                if (estado.stamps.length === 0) {
+                    container.innerHTML = '';
+                    emptyBox.classList.remove('hidden');
+                    return;
+                }
+                emptyBox.classList.add('hidden');
+                container.innerHTML = estado.stamps.map((st, idx) => {
+                    const c = paisByIso.get(st.iso2);
+                    if (!c) return '';
+                    const port = getPortCode(c);
+                    return `
+                    <div class="p-2.5 rounded-xl bg-[#F5F2EB]/65 border border-[#0A192F]/12 flex flex-col gap-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <img src="/assets/flags/${c.iso2}.svg" alt="${escapeXml(c.nome)}" class="w-6 h-4 object-cover rounded-[3px] border border-[#0A192F]/15 shrink-0">
+                                <span class="font-heading font-bold text-xs text-[#0A192F] truncate">${escapeXml(c.nome)}</span>
+                                <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-white border border-[#0A192F]/10 text-[#53647C]">${port}</span>
+                            </div>
+                            <div class="flex items-center gap-1 shrink-0">
+                                <button type="button" data-action="rotate" data-idx="${idx}" title="Girar carimbo" class="w-7 h-7 rounded-lg bg-white hover:bg-[#0A192F] text-[#53647C] hover:text-white border border-[#0A192F]/10 flex items-center justify-center transition">
+                                    <i class="ph-bold ph-arrow-clockwise text-xs"></i>
+                                </button>
+                                <button type="button" data-action="remove" data-idx="${idx}" title="Remover carimbo" class="w-7 h-7 rounded-lg bg-white hover:bg-[#C8102E] text-[#53647C] hover:text-white border border-[#0A192F]/10 flex items-center justify-center transition">
+                                    <i class="ph-bold ph-x text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <input type="date" value="${st.date}" data-action="date" data-idx="${idx}" aria-label="Data do carimbo ${escapeXml(c.nome)}"
+                                   class="min-h-[34px] px-2 py-1 rounded-lg bg-white border border-[#0A192F]/12 font-mono text-[11px] text-[#0A192F]">
+                            <button type="button" data-action="toggleType" data-idx="${idx}"
+                                    class="min-h-[34px] px-2 py-1 rounded-lg border font-mono text-[11px] font-bold transition ${st.type === 'ENTRADA' ? 'bg-[#0A192F] text-white border-[#0A192F]' : 'bg-white text-[#C8102E] border-[#C8102E]/30'}">
+                                ${st.type}
+                            </button>
+                        </div>
+                    </div>`;
+                }).join('');
+            }
+
+            function atualizarTudo() {
+                renderEditorStamps();
+                atualizarPreviewEShare();
+                atualizarMapa();
+            }
+
+            // =========================================================================
+            // MANIPULAÇÃO DE CARIMBOS & PRESETS
+            // =========================================================================
+            function toggleCountryStamp(iso2) {
+                const iso = iso2.toLowerCase();
+                if (!paisByIso.has(iso)) return;
+                const existingIdx = estado.stamps.findIndex(s => s.iso2 === iso);
+                if (existingIdx >= 0) {
+                    estado.stamps.splice(existingIdx, 1);
+                } else {
+                    if (estado.stamps.length >= 6) {
+                        estado.stamps.shift();
+                    }
+                    estado.stamps.push(criarCarimbo(iso, estado.stamps.length));
+                }
+                atualizarTudo();
+            }
+
+            function addCountryStamp(iso2) {
+                const iso = iso2.toLowerCase();
+                if (!paisByIso.has(iso)) return;
+                if (estado.stamps.some(s => s.iso2 === iso)) return;
+                if (estado.stamps.length >= 6) {
+                    estado.stamps.shift();
+                }
+                estado.stamps.push(criarCarimbo(iso, estado.stamps.length));
+                atualizarTudo();
+            }
+
+            document.getElementById('stampsEditorList').addEventListener('click', (e) => {
+                const btn = e.target.closest('button[data-action]');
+                if (!btn) return;
+                const idx = parseInt(btn.dataset.idx, 10);
+                const action = btn.dataset.action;
+                if (isNaN(idx) || !estado.stamps[idx]) return;
+
+                if (action === 'remove') {
+                    estado.stamps.splice(idx, 1);
+                } else if (action === 'rotate') {
+                    estado.stamps[idx].angle = ((estado.stamps[idx].angle + 7 + 15) % 30) - 15;
+                } else if (action === 'toggleType') {
+                    estado.stamps[idx].type = estado.stamps[idx].type === 'ENTRADA' ? 'SAÍDA' : 'ENTRADA';
+                }
+                atualizarTudo();
+            });
+
+            document.getElementById('stampsEditorList').addEventListener('change', (e) => {
+                const input = e.target.closest('input[data-action="date"]');
+                if (!input) return;
+                const idx = parseInt(input.dataset.idx, 10);
+                if (!isNaN(idx) && estado.stamps[idx] && input.value) {
+                    estado.stamps[idx].date = input.value;
+                    atualizarPreviewEShare();
+                }
+            });
+
+            document.querySelectorAll('.preset-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const list = PRESETS[btn.dataset.preset] || [];
+                    estado.stamps = list.filter(iso => paisByIso.has(iso)).slice(0, 6).map((iso, idx) => criarCarimbo(iso, idx));
+                    atualizarTudo();
+                });
+            });
+
+            // =========================================================================
+            // DROPDOWNS PESQUISÁVEIS (NACIONALIDADE E DESTINO)
+            // =========================================================================
+            function setupSearchDropdown(inputId, listId, toggleId, wrapId, onSelect) {
+                const input = document.getElementById(inputId);
+                const list = document.getElementById(listId);
+                const toggle = document.getElementById(toggleId);
+                const wrap = document.getElementById(wrapId);
+
+                function renderItems(query) {
+                    const q = norm(query);
+                    const matches = PAISES.filter(p => !q || norm(p.nome).includes(q) || norm(p.capital).includes(q) || norm(p.iso3).includes(q))
+                        .slice(0, 45);
+                    if (matches.length === 0) {
+                        list.innerHTML = '<div class="px-3 py-2 text-xs font-mono text-[#53647C]">Nenhum país encontrado.</div>';
+                        return;
+                    }
+                    list.innerHTML = matches.map(p => `
+                        <button type="button" data-iso="${p.iso2}" class="w-full flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-[#F5F2EB] text-left transition">
+                            <span class="flex items-center gap-2 min-w-0">
+                                <img src="/assets/flags/${p.iso2}.svg" alt="" class="w-5 h-3.5 object-cover rounded-[2px] border border-[#0A192F]/15 shrink-0">
+                                <span class="text-xs font-semibold text-[#0A192F] truncate">${escapeXml(p.nome)}</span>
+                            </span>
+                            <span class="text-[10px] font-mono text-[#53647C] shrink-0 ml-2">${escapeXml((p.iso3 || '').toUpperCase())}</span>
+                        </button>
+                    `).join('');
+                }
+
+                input.addEventListener('focus', () => {
+                    renderItems(inputId === 'inputNat' ? '' : input.value);
+                    list.classList.remove('hidden');
+                });
+                input.addEventListener('input', () => {
+                    renderItems(input.value);
+                    list.classList.remove('hidden');
+                });
+                toggle.addEventListener('click', () => {
+                    const isHidden = list.classList.contains('hidden');
+                    if (isHidden) {
+                        renderItems('');
+                        list.classList.remove('hidden');
+                        input.focus();
+                    } else {
+                        list.classList.add('hidden');
+                    }
+                });
+                list.addEventListener('click', (e) => {
+                    const btn = e.target.closest('button[data-iso]');
+                    if (!btn) return;
+                    const p = paisByIso.get(btn.dataset.iso);
+                    if (p) onSelect(p);
+                    list.classList.add('hidden');
+                });
+                document.addEventListener('click', (e) => {
+                    if (!wrap.contains(e.target)) list.classList.add('hidden');
+                });
+            }
+
+            setupSearchDropdown('inputNat', 'listaNat', 'toggleNatList', 'wrapNat', (p) => {
+                estado.natIso2 = p.iso2;
+                document.getElementById('inputNat').value = p.nome;
+                document.getElementById('flagNat').src = `/assets/flags/${p.iso2}.svg`;
+                atualizarTudo();
+            });
+
+            setupSearchDropdown('inputAddCountry', 'listaAddCountry', 'toggleAddList', 'wrapAddCountry', (p) => {
+                addCountryStamp(p.iso2);
+                document.getElementById('inputAddCountry').value = '';
+            });
+
+            // =========================================================================
+            // CONTROLES GERAIS & EXPORTAÇÃO SVG / PNG
+            // =========================================================================
+            document.getElementById('inputNome').addEventListener('input', (e) => {
+                estado.nome = e.target.value;
+                atualizarPreviewEShare();
+            });
+            document.getElementById('selectTema').addEventListener('change', (e) => {
+                estado.tema = e.target.value;
+                atualizarPreviewEShare();
+            });
+
+            document.getElementById('btnViewSpread').addEventListener('click', () => {
+                estado.viewMode = 'spread';
+                document.getElementById('btnViewSpread').className = 'min-h-[36px] px-3 py-1 rounded-lg bg-[#0A192F] text-white font-heading font-bold text-[11px] transition inline-flex items-center gap-1.5';
+                document.getElementById('btnViewSheet').className = 'min-h-[36px] px-3 py-1 rounded-lg text-[#53647C] hover:text-[#0A192F] font-heading font-bold text-[11px] transition inline-flex items-center gap-1.5';
+                atualizarPreviewEShare();
+            });
+
+            document.getElementById('btnViewSheet').addEventListener('click', () => {
+                estado.viewMode = 'sheet';
+                document.getElementById('btnViewSheet').className = 'min-h-[36px] px-3 py-1 rounded-lg bg-[#0A192F] text-white font-heading font-bold text-[11px] transition inline-flex items-center gap-1.5';
+                document.getElementById('btnViewSpread').className = 'min-h-[36px] px-3 py-1 rounded-lg text-[#53647C] hover:text-[#0A192F] font-heading font-bold text-[11px] transition inline-flex items-center gap-1.5';
+                atualizarPreviewEShare();
+            });
+
+            document.getElementById('btnShuffleStamps').addEventListener('click', () => {
+                estado.stamps.forEach((st, idx) => {
+                    st.angle = Math.round((Math.random() * 26) - 13);
+                    st.shape = STAMP_SHAPES[(STAMP_SHAPES.indexOf(st.shape) + 1 + idx) % STAMP_SHAPES.length];
+                });
+                atualizarPreviewEShare();
+            });
+
+            document.getElementById('btnDownloadSvg').addEventListener('click', () => {
+                const svgStr = buildPassportSvgString();
+                const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `passaporte-vitalegeo-${estado.viewMode}.svg`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                URL.revokeObjectURL(url);
+            });
+
+            document.getElementById('btnDownloadPng').addEventListener('click', () => {
+                const isSheet = estado.viewMode === 'sheet';
+                const exportW = isSheet ? 1200 : 1600;
+                const exportH = isSheet ? 1200 : 1040;
+                const svgStr = buildPassportSvgString();
+                const svgBlob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+                const url = URL.createObjectURL(svgBlob);
+
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = exportW;
+                    canvas.height = exportH;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, exportW, exportH);
+                    URL.revokeObjectURL(url);
+
+                    canvas.toBlob((pngBlob) => {
+                        if (!pngBlob) return;
+                        const pngUrl = URL.createObjectURL(pngBlob);
+                        const a = document.createElement('a');
+                        a.href = pngUrl;
+                        a.download = `passaporte-vitalegeo-${estado.viewMode}.png`;
+                        document.body.appendChild(a);
+                        a.click();
+                        a.remove();
+                        URL.revokeObjectURL(pngUrl);
+                    }, 'image/png');
+                };
+                img.src = url;
+            });
+
+            document.getElementById('btnCopyLink').addEventListener('click', async () => {
+                const params = new URLSearchParams();
+                if (estado.nome && estado.nome !== 'VIAJANTE ATLAS') params.set('nome', estado.nome);
+                if (estado.natIso2 !== 'br') params.set('nat', estado.natIso2);
+                if (estado.tema !== 'atlas') params.set('tema', estado.tema);
+                if (estado.stamps.length > 0) params.set('paises', estado.stamps.map(s => s.iso2).join(','));
+                const shareUrl = `${window.location.origin}/ferramentas/gerador-passaporte/${params.toString() ? '?' + params.toString() : ''}`;
+                try {
+                    await navigator.clipboard.writeText(shareUrl);
+                    const lbl = document.getElementById('txtCopyLink');
+                    lbl.textContent = 'Copiado!';
+                    setTimeout(() => { lbl.textContent = 'Copiar link'; }, 1800);
+                } catch {}
+            });
+
+            // =========================================================================
+            // MAPA MUNDIAL INTERATIVO DE ROTA GEODÉSICA (D3 + TOPOJSON)
+            // =========================================================================
+            let mapInitialized = false;
+            let svgMapa, gMapa, gPaises, gOverlay, projecao, pathGen, zoomBehavior;
+            const featureByIso = new Map();
+            const isoByFeature = new Map();
+
+            function mapearFeatures(features) {
+                featureByIso.clear();
+                isoByFeature.clear();
+                const usados = new Set();
+
+                const fCyprus = features.find(f => String(f.id) === '196');
+                if (fCyprus) { featureByIso.set('cy', fCyprus); isoByFeature.set(fCyprus, 'cy'); usados.add(fCyprus); }
+                const fKosovo = features.find(f => f.properties && f.properties.name === 'Kosovo');
+                if (fKosovo) { featureByIso.set('xk', fKosovo); isoByFeature.set(fKosovo, 'xk'); usados.add(fKosovo); }
+
+                PAISES.forEach(p => {
+                    const iso = p.iso2.toLowerCase();
+                    if (featureByIso.has(iso)) return;
+                    let match = features.find(ft => !usados.has(ft) && d3.geoContains(ft, [p.lng, p.lat]));
+                    if (!match) {
+                        let best = null, bestD = Infinity;
+                        features.forEach(ft => {
+                            if (usados.has(ft)) return;
+                            const c = d3.geoCentroid(ft);
+                            const d = Math.hypot(c[0] - p.lng, c[1] - p.lat);
+                            if (d < bestD) { bestD = d; best = ft; }
+                        });
+                        if (bestD < 4.5) match = best;
+                    }
+                    if (match) {
+                        featureByIso.set(iso, match);
+                        isoByFeature.set(match, iso);
+                        usados.add(match);
+                    }
+                });
+            }
+
+            function atualizarMapa() {
+                if (!mapInitialized || !gPaises || !gOverlay) return;
+                const stampedSet = new Set(estado.stamps.map(s => s.iso2));
+
+                gPaises.selectAll('path')
+                    .attr('class', d => {
+                        const iso = isoByFeature.get(d);
+                        if (iso && iso === estado.natIso2) return 'country-poly country-origin';
+                        if (iso && stampedSet.has(iso)) return 'country-poly country-stamped';
+                        return 'country-poly';
+                    });
+
+                gOverlay.selectAll('*').remove();
+
+                const origin = paisByIso.get(estado.natIso2);
+                const points = [];
+                if (origin) points.push({ country: origin, isOrigin: true, idx: 0 });
+                estado.stamps.forEach((s, idx) => {
+                    const c = paisByIso.get(s.iso2);
+                    if (c) points.push({ country: c, isOrigin: false, idx: idx + 1 });
+                });
+
+                // Traçar arcos geodésicos de Grande Círculo
+                for (let i = 1; i < points.length; i++) {
+                    const a = points[i - 1].country;
+                    const b = points[i].country;
+                    const arcLine = {
+                        type: 'LineString',
+                        coordinates: [[a.lng, a.lat], [b.lng, b.lat]]
+                    };
+                    gOverlay.append('path')
+                        .datum(arcLine)
+                        .attr('d', pathGen)
+                        .attr('fill', 'none')
+                        .attr('stroke', '#C8102E')
+                        .attr('stroke-width', 1.7)
+                        .attr('stroke-dasharray', '4,3')
+                        .attr('stroke-opacity', 0.8)
+                        .attr('pointer-events', 'none');
+                }
+
+                // Marcadores numerados
+                points.forEach(pt => {
+                    const xy = projecao([pt.country.lng, pt.country.lat]);
+                    if (!xy) return;
+                    const gPin = gOverlay.append('g')
+                        .attr('transform', `translate(${xy[0]}, ${xy[1]})`)
+                        .attr('pointer-events', 'none');
+                    if (pt.isOrigin) {
+                        gPin.append('circle').attr('r', 6).attr('fill', '#0A192F').attr('stroke', '#F5F2EB').attr('stroke-width', 2);
+                    } else {
+                        gPin.append('circle').attr('r', 8).attr('fill', '#C8102E').attr('stroke', '#FFFFFF').attr('stroke-width', 1.5);
+                        gPin.append('text')
+                            .attr('y', 3)
+                            .attr('fill', '#FFFFFF')
+                            .attr('font-family', "'JetBrains Mono', monospace")
+                            .attr('font-size', '9px')
+                            .attr('font-weight', '700')
+                            .attr('text-anchor', 'middle')
+                            .text(pt.idx);
+                    }
+                });
+            }
+
+            function inicializarMapa(world) {
+                const features = topojson.feature(world, world.objects.countries).features
+                    .filter(f => !(f.properties && f.properties.name === 'Antarctica'));
+                mapearFeatures(features);
+
+                const svgEl = document.getElementById('svgMapa');
+                const w = svgEl.clientWidth || 880;
+                const h = svgEl.clientHeight || 430;
+
+                svgMapa = d3.select('#svgMapa').attr('viewBox', `0 0 ${w} ${h}`);
+                svgMapa.selectAll('*').remove();
+
+                projecao = d3.geoNaturalEarth1().fitExtent([[12, 12], [w - 12, h - 12]], {
+                    type: 'FeatureCollection',
+                    features
+                });
+                pathGen = d3.geoPath().projection(projecao);
+
+                gMapa = svgMapa.append('g');
+                gMapa.append('path')
+                    .datum(d3.geoGraticule10())
+                    .attr('d', pathGen)
+                    .attr('fill', 'none')
+                    .attr('stroke', '#0A192F')
+                    .attr('stroke-width', 0.35)
+                    .attr('stroke-opacity', 0.14);
+
+                gPaises = gMapa.append('g');
+                const tooltip = document.getElementById('mapTooltip');
+
+                gPaises.selectAll('path')
+                    .data(features)
+                    .enter()
+                    .append('path')
+                    .attr('class', 'country-poly')
+                    .attr('d', pathGen)
+                    .on('mouseenter', function(event, d) {
+                        const iso = isoByFeature.get(d);
+                        const p = iso ? paisByIso.get(iso) : null;
+                        if (p) {
+                            document.getElementById('ttFlag').src = `/assets/flags/${p.iso2}.svg`;
+                            document.getElementById('ttFlag').classList.remove('hidden');
+                            document.getElementById('ttNome').textContent = p.nome;
+                            const isStamped = estado.stamps.some(s => s.iso2 === p.iso2);
+                            document.getElementById('ttInfo').textContent = `${p.capital} · ${isStamped ? 'Remover carimbo' : 'Carimbar passaporte'}`;
+                        } else {
+                            document.getElementById('ttFlag').classList.add('hidden');
+                            document.getElementById('ttNome').textContent = (d.properties && d.properties.name) || 'Território';
+                            document.getElementById('ttInfo').textContent = 'Território fora da base';
+                        }
+                        tooltip.classList.remove('hidden');
+                    })
+                    .on('mouseleave', () => tooltip.classList.add('hidden'))
+                    .on('click', function(event, d) {
+                        const iso = isoByFeature.get(d);
+                        if (iso) toggleCountryStamp(iso);
+                    });
+
+                gOverlay = gMapa.append('g');
+
+                zoomBehavior = d3.zoom()
+                    .scaleExtent([1, 8])
+                    .on('zoom', (event) => {
+                        gMapa.attr('transform', event.transform);
+                        gPaises.selectAll('path').style('stroke-width', (0.45 / Math.sqrt(event.transform.k)) + 'px');
+                    });
+
+                svgMapa.call(zoomBehavior);
+                document.getElementById('btnZoomIn').onclick = () => svgMapa.transition().duration(250).call(zoomBehavior.scaleBy, 1.5);
+                document.getElementById('btnZoomOut').onclick = () => svgMapa.transition().duration(250).call(zoomBehavior.scaleBy, 0.67);
+                document.getElementById('btnResetZoom').onclick = () => svgMapa.transition().duration(350).call(zoomBehavior.transform, d3.zoomIdentity);
+
+                mapInitialized = true;
+                atualizarMapa();
+            }
+
+            async function carregarMapa() {
+                try {
+                    let res = await fetch('/data/maps/countries-110m.json');
+                    if (!res.ok) res = await fetch('https://unpkg.com/world-atlas@2.0.2/countries-110m.json');
+                    const world = await res.json();
+                    document.getElementById('loadingMap').style.display = 'none';
+                    inicializarMapa(world);
+                } catch (err) {
+                    document.getElementById('loadingMap').innerHTML = '<span class="text-xs font-mono text-[#C8102E]">Não foi possível carregar o atlas vetorial.</span>';
+                }
+            }
+
+            function carregarParametrosUrl() {
+                const params = new URLSearchParams(window.location.search);
+                const nomeP = params.get('nome');
+                if (nomeP) {
+                    estado.nome = nomeP.slice(0, 28).toUpperCase();
+                    document.getElementById('inputNome').value = estado.nome;
+                }
+                const natP = (params.get('nat') || '').toLowerCase();
+                if (natP && paisByIso.has(natP)) {
+                    const np = paisByIso.get(natP);
+                    estado.natIso2 = natP;
+                    document.getElementById('inputNat').value = np.nome;
+                    document.getElementById('flagNat').src = `/assets/flags/${np.iso2}.svg`;
+                }
+                const temaP = params.get('tema');
+                if (temaP && THEMES[temaP]) {
+                    estado.tema = temaP;
+                    document.getElementById('selectTema').value = temaP;
+                }
+                const paisesP = params.get('paises');
+                if (paisesP) {
+                    const list = paisesP.split(',').map(s => s.trim().toLowerCase()).filter(iso => paisByIso.has(iso)).slice(0, 6);
+                    if (list.length > 0) {
+                        estado.stamps = list.map((iso, idx) => criarCarimbo(iso, idx));
+                    }
+                }
+            }
+
+            window.addEventListener('DOMContentLoaded', () => {
+                carregarParametrosUrl();
+                atualizarTudo();
+                carregarMapa();
+            });
+        })();
+    </script>
+</body>
+</html>

@@ -132,5 +132,12 @@ const toolsDB = [
         icon: "ph-bold ph-sun-horizon",
         cover: "/assets/img/ferramentas/fuso-solar-real.svg",
         link: "/ferramentas/fuso-solar-real/"
+    },
+    {
+        titulo: "Gerador de Passaporte & Carimbos",
+        desc: "Monte seu passaporte ilustrativo com até 6 carimbos consulares, código ICAO MRZ, rota geodésica no mapa e exportação em SVG e PNG.",
+        icon: "ph-bold ph-stamp",
+        cover: "/assets/img/ferramentas/gerador-passaporte.svg",
+        link: "/ferramentas/gerador-passaporte/"
     }
 ];

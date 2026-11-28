@@ -220,5 +220,16 @@ export const toolsDB: ToolItem[] = [
     categoria: "Tempo & Fusos",
     badge: "FUSO SOLAR",
     tags: ["fuso solar", "horario solar", "meio dia solar", "astronomia", "meridiano", "desvio horario", "espanha", "china", "brasil"]
+  },
+  {
+    id: "gerador-passaporte",
+    titulo: "Gerador de Passaporte & Carimbos",
+    desc: "Monte seu passaporte ilustrativo com até 6 carimbos consulares, código ICAO MRZ, rota geodésica no mapa e exportação em SVG e PNG.",
+    icon: "ph-bold ph-stamp",
+    cover: "/assets/img/ferramentas/gerador-passaporte.svg",
+    link: "/ferramentas/gerador-passaporte/",
+    categoria: "Cultura & Viagens",
+    badge: "SVG & PNG",
+    tags: ["passaporte", "carimbos", "viagem", "vistos", "mrz", "rota geodesica", "svg", "png", "roteiro"]
   }
 ];

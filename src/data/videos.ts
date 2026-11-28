@@ -94,6 +94,21 @@ export const videosLongos: VideoItem[] = [
 
 export const videosShorts: VideoItem[] = [
   {
+    "titulo": "O corredor de Suvalki e o perigo no Báltico",
+    "id": "AetL-liJ_tE",
+    "link": "https://www.youtube.com/watch?v=AetL-liJ_tE"
+  },
+  {
+    "titulo": "A geografia que facilita invasões na Europa",
+    "id": "L7jMsqQ8Aes",
+    "link": "https://www.youtube.com/watch?v=L7jMsqQ8Aes"
+  },
+  {
+    "titulo": "Por que a Rússia desafia o orçamento da OTAN",
+    "id": "sNcVwqkY9V0",
+    "link": "https://www.youtube.com/watch?v=sNcVwqkY9V0"
+  },
+  {
     "titulo": "O Vietnã será a nova potência da Ásia?",
     "id": "8n0nyCrfK9o",
     "link": "https://www.youtube.com/watch?v=8n0nyCrfK9o"

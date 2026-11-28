@@ -1,6 +1,14 @@
 // BANCO DE DADOS DE JOGOS — VITALEGEO ARCADE
 const gamesDB = [
     {
+        titulo: "Nomes Literais do Mundo",
+        desc: "Descubra o país pelo significado literal de seu nome na história e na etimologia mundial, com mapa cartográfico interativo.",
+        icon: "ph-fill ph-translate",
+        cover: "/assets/img/jogos/nomes-literais.svg",
+        link: "/jogos/nomes-literais/",
+        badge: "DESAFIO DIÁRIO"
+    },
+    {
         titulo: "Rota de Fronteiras",
         desc: "Conecte dois países por terra cruzando o menor número possível de fronteiras internacionais no mapa interativo.",
         icon: "ph-fill ph-path",

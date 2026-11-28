@@ -3,6 +3,86 @@
 
 const blogPosts = [
     {
+        titulo: "Como Guerras e Tratados Com Cinco Vizinhos Fizeram a Bolívia Perder Metade do Seu Território?",
+        categoria: "História",
+        data: "28 Nov 2026 - 07:30",
+        img: "/assets/img/blog/historia-da-bolivia-perda-litoral-acre-chaco-fronteiras.png",
+        link: "historia-da-bolivia-perda-litoral-acre-chaco-fronteiras/",
+        resumo: "De 2.363.769 km² na independência de 1825 aos atuais 1.098.581 km²: entenda os tratados com Chile, Brasil, Paraguai, Peru e Argentina que redesenharam a Bolívia."
+    },
+    {
+        titulo: "Como Dez Fronteiras Terrestres e a Amazônia Azul Moldam a Geopolítica do Brasil?",
+        categoria: "Geopolítica",
+        data: "28 Nov 2026 - 09:15",
+        img: "/assets/img/blog/geopolitica-do-brasil-atlantico-sul-amazonia-azul-corredores.jpg",
+        link: "geopolitica-do-brasil-atlantico-sul-amazonia-azul-corredores/",
+        resumo: "Com 16.886 km de divisas terrestres, dez vizinhos, 5,7 milhões de km² na Amazônia Azul e rotas do pré-sal ao Pacífico, entenda a posição estratégica do Brasil."
+    },
+    {
+        titulo: "Como a Bacia do Mississippi e o Xisto Permiano Transformaram os Estados Unidos em Superpotência Energética?",
+        categoria: "Geoeconomia",
+        data: "28 Nov 2026 - 11:00",
+        img: "/assets/img/blog/geoeconomia-dos-estados-unidos-bacia-permiana-mississippi-gnl.png",
+        link: "geoeconomia-dos-estados-unidos-bacia-permiana-mississippi-gnl/",
+        resumo: "Produzindo quase 13,8 milhões de barris/dia com foco na Bacia Permiana, liderando o GNL global e escoando grãos pelo Rio Mississippi, entenda a geoeconomia dos EUA."
+    },
+    {
+        titulo: "Como Um Canal Soviético de Cem Quilômetros Tirou o Mar Cáspio do Isolamento Oceânico?",
+        categoria: "Geopolítica",
+        data: "28 Nov 2026 - 12:45",
+        img: "/assets/img/blog/canal-volga-don-mar-caspio-mar-negro-russia-rotas.jpg",
+        link: "canal-volga-don-mar-caspio-mar-negro-russia-rotas/",
+        resumo: "Com 101 km de extensão e 13 eclusas entre Volgogrado e Kalach-na-Donu, o Canal Volga–Don liga o Mar Cáspio ao Mar Negro e virou rota vital entre Rússia e Irã."
+    },
+    {
+        titulo: "Por Que a Passagem dos Ventos Entre Cuba e Haiti É a Estrada Naval do Canal do Panamá?",
+        categoria: "Geopolítica",
+        data: "28 Nov 2026 - 14:30",
+        img: "/assets/img/blog/passagem-dos-ventos-cuba-haiti-caribe-canal-panama-rotas.png",
+        link: "passagem-dos-ventos-cuba-haiti-caribe-canal-panama-rotas/",
+        resumo: "Com 80 km de largura e 1.700 metros de profundidade entre Cuba e Haiti, a Passagem dos Ventos liga a Costa Leste dos EUA ao Canal do Panamá sob vigília de Guantánamo."
+    },
+    {
+        titulo: "Por Que o Degelo das Geleiras Está Movendo a Fronteira Entre a Suíça e a Itália nos Alpes?",
+        categoria: "Fronteiras",
+        data: "28 Nov 2026 - 16:15",
+        img: "/assets/img/blog/fronteira-movel-alpes-suica-italia-degelo-geleiras.jpg",
+        link: "fronteira-movel-alpes-suica-italia-degelo-geleiras/",
+        resumo: "Definida pelo divisor de águas de gelo no Matterhorn, a fronteira em Plateau Rosa e no Refúgio Carrel precisou ser redesenhada após o recuo acelerado da Geleira Theodul."
+    },
+    {
+        titulo: "Como Um Rochedo Desabitado de Vinte e Cinco Metros No Atlântico Norte Coloca Quatro Países em Disputa?",
+        categoria: "Fronteiras",
+        data: "28 Nov 2026 - 18:00",
+        img: "/assets/img/blog/rochedo-de-rockall-atlantico-norte-reino-unido-irlanda-zee.jpg",
+        link: "rochedo-de-rockall-atlantico-norte-reino-unido-irlanda-zee/",
+        resumo: "Situado a 300 km da Escócia, o rochedo de Rockall gerou disputa entre Reino Unido, Irlanda, Islândia e Dinamarca pelo direito sobre reservas e pesca no Atlântico Norte."
+    },
+    {
+        titulo: "Por Que o Alasca É ao Mesmo Tempo o Ponto Mais a Oeste e Mais a Leste dos Estados Unidos?",
+        categoria: "Curiosidades",
+        data: "28 Nov 2026 - 19:30",
+        img: "/assets/img/blog/meridiano-180-ilhas-aleutas-alasca-extremo-leste-oeste-eua.jpg",
+        link: "meridiano-180-ilhas-aleutas-alasca-extremo-leste-oeste-eua/",
+        resumo: "Ao cruzar o Meridiano 180° nas Ilhas Aleutas, a Ilha Semisopochnoi fica a 179°46' Leste — tornando o Alasca simultaneamente o ponto mais ocidental e oriental dos EUA."
+    },
+    {
+        titulo: "Quais São os Dez Países Mais Altos do Mundo em Altitude Média Segundo a Cartografia Global?",
+        categoria: "Rankings",
+        data: "28 Nov 2026 - 21:00",
+        img: "/assets/img/blog/ranking-paises-mais-altos-do-mundo-altitude-media.jpg",
+        link: "ranking-paises-mais-altos-do-mundo-altitude-media/",
+        resumo: "Liderados por Butão (3.280 m), Nepal (3.265 m), Tajiquistão (3.190 m) e Quirguistão (2.990 m), conheça os dez países mais elevados da Terra e como a altitude molda sua logística."
+    },
+    {
+        titulo: "Quais São os Dez Países com as Maiores Reservas de Carvão Mineral do Mundo?",
+        categoria: "Rankings",
+        data: "28 Nov 2026 - 22:30",
+        img: "/assets/img/blog/ranking-maiores-reservas-de-carvao-do-mundo-energia-eia.jpg",
+        link: "ranking-maiores-reservas-de-carvao-do-mundo-energia-eia/",
+        resumo: "Liderados por Estados Unidos (~249 bi t), Rússia (~162 bi t), Austrália (~150 bi t), China (~143 bi t) e Índia (~111 bi t), veja o mapa das reservas globais de carvão."
+    },
+    {
         titulo: "Como Tratados no Pacífico, na Amazônia e nos Andes Desenharam as Fronteiras do Peru?",
         categoria: "História",
         data: "26 Nov 2026 - 07:30",
