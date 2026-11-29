@@ -231,5 +231,16 @@ export const toolsDB: ToolItem[] = [
     categoria: "Cultura & Viagens",
     badge: "SVG & PNG",
     tags: ["passaporte", "carimbos", "viagem", "vistos", "mrz", "rota geodesica", "svg", "png", "roteiro"]
+  },
+  {
+    id: "simulador-blocos",
+    titulo: "Simulador de Superpotências & Blocos",
+    desc: "Monte sua própria superpotência ou simule BRICS+, OTAN, UE e Mercosul somando PIB, população, área e efetivo militar no ranking mundial.",
+    icon: "ph-bold ph-buildings",
+    cover: "/assets/img/ferramentas/simulador-blocos.svg",
+    link: "/ferramentas/simulador-blocos/",
+    categoria: "Geopolítica & Blocos",
+    badge: "SIMULADOR",
+    tags: ["blocos economicos", "superpotencias", "brics", "otan", "mercosul", "uniao europeia", "pib", "populacao", "geopolitica", "ranking"]
   }
 ];

@@ -3,6 +3,86 @@
 
 const blogPosts = [
     {
+        titulo: "Como a Batalha de Adwa e a Independência da Eritreia Moldaram o Mapa Sem Mar da Etiópia?",
+        categoria: "História",
+        data: "29 Nov 2026 - 07:30",
+        img: "/assets/img/blog/historia-da-etiopia-imperio-adwa-eritrea-fronteiras.png",
+        link: "historia-da-etiopia-imperio-adwa-eritrea-fronteiras/",
+        resumo: "De 1.104.300 km² no Planalto Abissínio à perda definitiva do Mar Vermelho em 1993: entenda o Tratado de Wuchale, Adwa, Ogaden e a sentença de Badme."
+    },
+    {
+        titulo: "Por Que a Planície Europeia e Dois Mares Definem a Geopolítica da Alemanha?",
+        categoria: "Geopolítica",
+        data: "29 Nov 2026 - 09:15",
+        img: "/assets/img/blog/geopolitica-da-alemanha-planicie-europeia-baltico-corredores.png",
+        link: "geopolitica-da-alemanha-planicie-europeia-baltico-corredores/",
+        resumo: "Sem barreiras nos 357.592 km² da Planície Norte-Europeia, com 9 vizinhos terrestres, o Canal Reno–Meno–Danúbio e terminais em Wilhelmshaven, entenda a Alemanha."
+    },
+    {
+        titulo: "Como o Gás do Saara e os Gasodutos Submarinos Transformaram a Argélia em Pilar Energético da Europa?",
+        categoria: "Geoeconomia",
+        data: "29 Nov 2026 - 11:00",
+        img: "/assets/img/blog/geoeconomia-da-argelia-gasodutos-mediterraneo-saara-energia.png",
+        link: "geoeconomia-da-argelia-gasodutos-mediterraneo-saara-energia/",
+        resumo: "Maior país da África com 2.381.741 km², a Argélia bombeia gás de Hassi R'Mel pelos dutos TransMed e Medgaz e ergue a ferrovia do ferro em Gara Djebilet."
+    },
+    {
+        titulo: "Por Que o Estreito da Flórida Entre Cuba e Miami É a Porta de Saída do Petróleo do Golfo?",
+        categoria: "Geopolítica",
+        data: "29 Nov 2026 - 12:45",
+        img: "/assets/img/blog/estreito-da-florida-eua-cuba-corrente-golfo-rotas-petroleo.jpg",
+        link: "estreito-da-florida-eua-cuba-corrente-golfo-rotas-petroleo/",
+        resumo: "Com 150 km entre Key West e Havana e 1.800 m de profundidade, o Estreito da Flórida escoa petróleo do Golfo, gera a Corrente do Golfo e divide EUA e Cuba."
+    },
+    {
+        titulo: "Como Quinze Eclusas Fazem Navios Oceânicos Subir Cento e Oitenta Metros até o Coração da América do Norte?",
+        categoria: "Geopolítica",
+        data: "29 Nov 2026 - 14:30",
+        img: "/assets/img/blog/via-maritima-sao-lourenco-grandes-lagos-eua-canada-eclusas.png",
+        link: "via-maritima-sao-lourenco-grandes-lagos-eua-canada-eclusas/",
+        resumo: "Aberta em 1959 com 15 eclusas entre Montreal e os Grandes Lagos, a Via Marítima do São Lourenço eleva navios a 183 m no coração da América do Norte."
+    },
+    {
+        titulo: "Por Que a França Possui Um Corredor Marítimo em Forma de Buraco de Fechadura Dentro das Águas do Canadá?",
+        categoria: "Fronteiras",
+        data: "29 Nov 2026 - 16:15",
+        img: "/assets/img/blog/saint-pierre-e-miquelon-corredor-maritimo-franca-canada-atlantico.png",
+        link: "saint-pierre-e-miquelon-corredor-maritimo-franca-canada-atlantico/",
+        resumo: "A 25 km de Terra Nova, Saint-Pierre e Miquelon ganhou em 1992 um corredor marítimo de 10,5 por 188 milhas náuticas dentro das águas do Canadá."
+    },
+    {
+        titulo: "Por Que a Polônia Cortou Uma Península Ao Meio Para Evitar Pedir Permissão Naval à Rússia?",
+        categoria: "Fronteiras",
+        data: "29 Nov 2026 - 18:00",
+        img: "/assets/img/blog/canal-do-vistula-polonia-mar-baltico-kaliningrado-rotas.jpg",
+        link: "canal-do-vistula-polonia-mar-baltico-kaliningrado-rotas/",
+        resumo: "Aberto em 17 de setembro de 2022, o Canal do Vístula de 1,54 km rompeu o bloqueio russo no Estreito de Baltiysk e ligou Elbląg ao Báltico."
+    },
+    {
+        titulo: "Por Que Apenas Quatro Por Cento da Superfície da Terra Tem Terra Firme Nos Dois Lados Opostos do Planeta?",
+        categoria: "Curiosidades",
+        data: "29 Nov 2026 - 19:30",
+        img: "/assets/img/blog/antipodas-da-terra-por-que-quase-todo-planeta-tem-oceano-oposto.png",
+        link: "antipodas-da-terra-por-que-quase-todo-planeta-tem-oceano-oposto/",
+        resumo: "Embora 29% da Terra seja continente, apenas 4,4% da superfície possui terra dos dois lados opostos — entenda o Hemisfério Aquático e as antípodas."
+    },
+    {
+        titulo: "Quais São os Dez Países com Mais Patrimônios Mundiais da UNESCO no Planeta?",
+        categoria: "Rankings",
+        data: "29 Nov 2026 - 21:00",
+        img: "/assets/img/blog/ranking-paises-mais-patrimonios-mundiais-unesco.png",
+        link: "ranking-paises-mais-patrimonios-mundiais-unesco/",
+        resumo: "Liderados por Itália (62), China (61), França (56), Alemanha (55) e Espanha (50), conheça os dez países com mais sítios da UNESCO no planeta."
+    },
+    {
+        titulo: "Quais São os Dez Países com as Maiores Reservas de Prata do Mundo Segundo o USGS?",
+        categoria: "Rankings",
+        data: "29 Nov 2026 - 22:30",
+        img: "/assets/img/blog/ranking-maiores-reservas-de-prata-do-mundo-usgs.jpg",
+        link: "ranking-maiores-reservas-de-prata-do-mundo-usgs/",
+        resumo: "Liderados por Peru (110 mil t), Rússia (92 mil t), Austrália (91 mil t) e China (67 mil t), veja o mapa das 610 mil toneladas de reservas de prata."
+    },
+    {
         titulo: "Como Guerras e Tratados Com Cinco Vizinhos Fizeram a Bolívia Perder Metade do Seu Território?",
         categoria: "História",
         data: "28 Nov 2026 - 07:30",

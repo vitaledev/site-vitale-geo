@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth bg-[#F5F2EB]">
+<head>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="canonical" href="https://www.vitalegeo.com.br/ferramentas/simulador-blocos/">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Superpotências &amp; Blocos Econômicos | VitaleGeo</title>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="alternate" type="application/rss+xml" title="VitaleGeo | Feed RSS" href="https://www.vitalegeo.com.br/rss.xml">
+    <meta name="description" content="Simule blocos econômicos e alianças geopolíticas como BRICS+, OTAN, União Europeia, Mercosul ou crie sua própria superpotência somando PIB, população, área territorial e efetivo militar no ranking mundial.">
+    <meta name="keywords" content="simulador de blocos economicos, simulador de superpotencias, brics, otan, mercosul, uniao europeia, pib mundial, ranking paises, geopolitica, vitalegeo">
+
+    <!-- Open Graph / Redes Sociais -->
+    <meta property="og:title" content="Simulador de Superpotências &amp; Blocos Econômicos | VitaleGeo">
+    <meta property="og:description" content="E se a América do Sul se unisse em um único país? Simule alianças prontas ou monte seu bloco no mapa e veja o ranking contra EUA e China.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.vitalegeo.com.br/ferramentas/simulador-blocos/">
+    <meta property="og:image" content="https://www.vitalegeo.com.br/assets/img/ferramentas/simulador-blocos.svg">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Simulador de Superpotências &amp; Blocos Econômicos | VitaleGeo">
+    <meta name="twitter:description" content="Soma instantânea de PIB nominal, população, área territorial e efetivo militar para qualquer bloco ou aliança no mapa mundial.">
+    <meta name="twitter:image" content="https://www.vitalegeo.com.br/assets/img/ferramentas/simulador-blocos.svg">
+
+    <!-- Google AdSense Oficial VitaleGeo -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6879770260785828" crossorigin="anonymous"></script>
+
+    <!-- Tailwind CSS & Estilos VitaleGeo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/assets/css/style.css">
+
+    <!-- Tipografia Oficial VitaleGeo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- D3.js v7 & TopoJSON -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://unpkg.com/topojson-client@3"></script>
+
+    <!-- Base Geográfica Local -->
+    <script src="/assets/js/cerebro-geo.js"></script>
+
+    <!-- Schema.org Estruturado -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Simulador de Superpotências & Blocos Econômicos",
+      "url": "https://www.vitalegeo.com.br/ferramentas/simulador-blocos/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "pt-BR",
+      "description": "Simulador interativo que consolida PIB nominal, população, área territorial e efetivo militar de alianças geopolíticas ou blocos customizados e calcula sua posição no ranking mundial.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "VitaleGeo"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      }
+    }
+    </script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'system-ui', 'sans-serif'],
+                        heading: ['Montserrat', 'system-ui', 'sans-serif'],
+                        display: ['Orbitron', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    },
+                    colors: {
+                        geoBg: '#F5F2EB',
+                        geoCard: '#FFFFFF',
+                        geoNavy: '#0A192F',
+                        geoSage: '#A8C3A6',
+                        geoRed: '#C8102E',
+                        geoSlate: '#53647C'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .dropdown-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .dropdown-scroll::-webkit-scrollbar-thumb {
+            background: rgba(10, 25, 47, 0.25);
+            border-radius: 9999px;
+        }
+        .country-poly {
+            fill: #FFFFFF;
+            stroke: #0A192F;
+            stroke-width: 0.45;
+            stroke-opacity: 0.45;
+            transition: fill 0.18s cubic-bezier(0.16, 1, 0.3, 1), stroke-width 0.18s ease;
+            cursor: pointer;
+        }
+        .country-poly:hover {
+            fill: #EDE8DF;
+            stroke-opacity: 0.95;
+            stroke-width: 1.05;
+        }
+        .country-in-bloc {
+            fill: #A8C3A6 !important;
+            stroke: #0A192F !important;
+            stroke-width: 1.1 !important;
+            stroke-opacity: 0.95 !important;
+        }
+        .country-in-bloc:hover {
+            fill: #8FB38C !important;
+        }
+    </style>
+</head>
+<body class="bg-[#F5F2EB] text-[#0A192F] font-sans antialiased selection:bg-[#C8102E] selection:text-white min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+    <!-- Navegação Flutuante em Pílula -->
+    <nav class="floating-pill-nav">
+        <div class="px-4 sm:px-6 h-16 flex justify-between items-center w-full">
+            <a href="/" class="flex items-center gap-2.5 group" aria-label="VitaleGeo Início">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center text-[#0A192F] group-hover:text-[#C8102E] group-hover:scale-105 transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" class="w-full h-full" fill="none">
+                        <path stroke="currentColor" stroke-width="15" stroke-linecap="butt" stroke-linejoin="miter" d="M 193 63 A 92 92 0 1 0 220 128 L 154 128" />
+                        <rect x="123" y="14" width="10" height="20" rx="2" fill="currentColor"/>
+                        <rect x="123" y="222" width="10" height="20" rx="2" fill="currentColor"/>
+                        <rect x="14" y="123" width="20" height="10" rx="2" fill="currentColor"/>
+                        <ellipse cx="128" cy="128" rx="48" ry="92" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5" opacity="0.4"/>
+                        <line x1="128" y1="36" x2="128" y2="220" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 5" opacity="0.35"/>
+                        <line x1="36" y1="128" x2="136" y2="128" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5" opacity="0.4"/>
+                        <path fill="currentColor" d="M 74 76 L 94 76 L 118 156 L 142 76 L 162 76 L 128 180 C 124 190 112 190 108 180 Z"/>
+                    </svg>
+                </div>
+                <span class="text-base sm:text-lg font-['Orbitron',sans-serif] font-black tracking-wider leading-none text-[#0A192F] group-hover:text-[#C8102E] transition">
+                    VITALEGEO
+                </span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-1 text-xs font-medium text-[#53647C] bg-white/75 p-1 rounded-full border border-[#0A192F]/10 shadow-sm">
+                <a href="/" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Início</a>
+                <a href="/blog" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Posts</a>
+                <a href="/ferramentas" class="px-3 py-1 rounded-full text-[#0A192F] bg-white font-semibold shadow-xs">Ferramentas</a>
+                <a href="/jogos" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Jogos</a>
+                <a href="/videos" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Vídeos</a>
+            </div>
+
+            <a href="/ferramentas" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0A192F] hover:text-[#C8102E] transition px-3 min-h-[44px] sm:min-h-[36px] rounded-full bg-white border border-[#0A192F]/10 shadow-sm">
+                <i class="ph-bold ph-arrow-left"></i>
+                <span class="hidden sm:inline">Ferramentas</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Grade Desktop 3 Colunas com AdSense Lateral Não Intrusivo -->
+    <div class="w-full max-w-[1700px] mx-auto flex justify-center gap-6 px-4 pt-28 sm:pt-32 pb-12">
+
+        <!-- Skyscraper AdSense Lateral Esquerdo (Desktop xl:) -->
+        <aside class="hidden xl:flex flex-col w-[160px] 2xl:w-[200px] shrink-0 sticky top-24 h-[600px] items-center justify-center bg-white/50 rounded-xl border border-[#0A192F]/10 overflow-hidden text-center text-xs text-[#53647C]">
+            <ins class="adsbygoogle"
+                 style="display:inline-block;width:160px;height:600px"
+                 data-ad-client="ca-pub-6879770260785828"
+                 data-ad-slot="5140105675"></ins>
+            <script>
+                 try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+            </script>
+        </aside>
+
+        <!-- Área Principal da Ferramenta -->
+        <main class="max-w-5xl flex-1 w-full min-w-0">
+
+            <!-- Cabeçalho Enxuto com Popover Explicativo -->
+            <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 pb-4 border-b border-[#0A192F]/12">
+                <div>
+                    <span class="text-[11px] font-mono font-semibold uppercase tracking-[0.15em] text-[#C8102E] block mb-1">
+                        Geopolítica &amp; Macroeconomia
+                    </span>
+                    <h1 class="text-2xl sm:text-3xl font-heading font-extrabold text-[#0A192F] tracking-tight">
+                        Simulador de Superpotências &amp; Blocos
+                    </h1>
+                    <p class="text-xs sm:text-sm text-[#53647C] mt-1 max-w-2xl">
+                        Escolha alianças prontas ou monte seu próprio bloco no mapa para somar PIB, população, área territorial e efetivo militar frente às grandes potências.
+                    </p>
+                </div>
+
+                <div class="hover-info-container self-start sm:self-end shrink-0">
+                    <button type="button" id="btnInfoPopover" class="hover-info-trigger min-h-[44px] sm:min-h-[38px]" aria-label="Metodologia e fontes dos dados">
+                        <i class="ph-bold ph-info text-[#C8102E]"></i>
+                        <span>Como funciona?</span>
+                    </button>
+                    <div class="hover-info-popover">
+                        <h4 class="font-heading font-bold text-[#0A192F] text-xs uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <i class="ph-fill ph-bank text-[#C8102E]"></i> Critérios da Simulação
+                        </h4>
+                        <p class="mb-2 text-[#1F334E]">
+                            Os países selecionados são consolidados como uma única entidade soberana hipotética, permitindo medir seu peso imediato no sistema internacional.
+                        </p>
+                        <ul class="space-y-1.5 text-[11px] text-[#53647C] border-t border-[#0A192F]/10 pt-2">
+                            <li><strong>PIB Nominal:</strong> Estimativas anuais em dólares correntes (FMI / Banco Mundial).</li>
+                            <li><strong>População &amp; Área:</strong> Base consolidada de 198 países (ONU / CerebroGeo).</li>
+                            <li><strong>Efetivo Militar:</strong> Contingente ativo estimado (IISS / Global Firepower).</li>
+                            <li><strong>Ranking Dinâmico:</strong> Países integrados ao bloco saem da lista individual para evitar dupla contagem.</li>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Painel de Seleção de Alianças & Países (Acima da Dobra) -->
+            <section class="bg-white p-4 sm:p-5 rounded-2xl border border-[#0A192F]/12 shadow-sm mb-5" aria-label="Montar bloco ou escolher aliança">
+
+                <!-- Alianças Pré-Definidas -->
+                <div class="flex flex-wrap items-center gap-1.5 pb-4 mb-4 border-b border-[#0A192F]/10">
+                    <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#53647C] mr-1 flex items-center gap-1">
+                        <i class="ph-bold ph-lightning text-[#C8102E]"></i> Alianças:
+                    </span>
+                    <button type="button" data-preset="america-sul" class="preset-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-[#0A192F] text-white text-xs font-semibold transition">
+                        América do Sul
+                    </button>
+                    <button type="button" data-preset="brics" class="preset-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-semibold transition">
+                        BRICS+
+                    </button>
+                    <button type="button" data-preset="otan" class="preset-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-semibold transition">
+                        OTAN
+                    </button>
+                    <button type="button" data-preset="ue" class="preset-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-semibold transition">
+                        União Europeia
+                    </button>
+                    <button type="button" data-preset="mercosul" class="preset-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-semibold transition">
+                        Mercosul
+                    </button>
+                    <button type="button" data-preset="g7" class="preset-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-semibold transition">
+                        G7
+                    </button>
+                    <button type="button" data-preset="asean" class="preset-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-semibold transition">
+                        ASEAN
+                    </button>
+                    <button type="button" data-preset="africa" class="preset-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-semibold transition">
+                        União Africana
+                    </button>
+                    <button type="button" id="btnLimparBloco" class="ml-auto min-h-[38px] px-3 py-1.5 rounded-lg bg-white hover:bg-[#C8102E] text-[#53647C] hover:text-white border border-[#0A192F]/15 text-xs font-mono font-bold inline-flex items-center gap-1 transition">
+                        <i class="ph-bold ph-trash"></i>
+                        <span>Limpar</span>
+                    </button>
+                </div>
+
+                <!-- Nome do Bloco + Busca de País -->
+                <div class="grid grid-cols-1 md:grid-cols-[240px_1fr] gap-3 items-end">
+                    <div>
+                        <label for="inputNomeBloco" class="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#0A192F] mb-1.5">
+                            Nome da Coalizão
+                        </label>
+                        <input id="inputNomeBloco" type="text" maxlength="40" value="América do Sul Unida"
+                               class="w-full min-h-[44px] px-3.5 py-2 bg-[#F5F2EB]/60 border border-[#0A192F]/15 rounded-xl text-sm font-bold text-[#0A192F] focus:outline-none focus:ring-2 focus:ring-[#0A192F]/30 focus:border-[#0A192F] transition">
+                    </div>
+
+                    <div class="relative" id="wrapBuscaPais">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label for="inputPais" class="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#0A192F]">
+                                Incluir ou Remover País
+                            </label>
+                            <span id="lblTotalMembros" class="text-[11px] font-mono font-bold text-[#C8102E]">
+                                12 países no bloco
+                            </span>
+                        </div>
+                        <div class="relative flex items-center">
+                            <i class="ph-bold ph-magnifying-glass text-[#53647C] absolute left-3.5 pointer-events-none"></i>
+                            <input id="inputPais" type="text" autocomplete="off" placeholder="Buscar país (ex: Brasil, Japão, Alemanha, Nigéria)..."
+                                   class="w-full min-h-[44px] pl-10 pr-10 py-2 bg-[#F5F2EB]/60 border border-[#0A192F]/15 rounded-xl text-sm font-semibold text-[#0A192F] focus:outline-none focus:ring-2 focus:ring-[#0A192F]/30 focus:border-[#0A192F] transition">
+                            <button type="button" id="toggleListaPais" aria-label="Abrir lista de países" class="absolute right-2 w-8 h-8 flex items-center justify-center text-[#53647C] hover:text-[#C8102E] transition">
+                                <i class="ph-bold ph-caret-down"></i>
+                            </button>
+                        </div>
+                        <div id="listaPais" class="hidden absolute z-40 mt-1.5 w-full max-h-72 overflow-y-auto dropdown-scroll bg-white border border-[#0A192F]/15 rounded-xl shadow-xl p-1.5"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Painel Consolidado da Superpotência (4 KPIs + Compartilhamento) -->
+            <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm p-4 sm:p-6 mb-5 relative overflow-hidden" aria-label="Telemetria consolidada do bloco">
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-[#0A192F]/10">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded bg-[#0A192F] text-white font-mono text-[10px] font-bold uppercase tracking-wider">BLOCO SIMULADO</span>
+                            <span id="badgeContinentes" class="font-mono text-[11px] text-[#53647C]">1 continente</span>
+                        </div>
+                        <h2 id="tituloBloco" class="font-heading font-extrabold text-xl sm:text-2xl text-[#0A192F] mt-1">
+                            América do Sul Unida
+                        </h2>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <a id="btnShareWhatsApp" href="#" target="_blank" rel="noopener noreferrer"
+                           class="min-h-[44px] sm:min-h-[38px] px-3.5 py-2 rounded-xl bg-[#0A192F] hover:bg-[#C8102E] text-white font-heading font-bold text-xs inline-flex items-center gap-1.5 transition shadow-sm">
+                            <i class="ph-bold ph-whatsapp-logo text-base"></i>
+                            <span>Compartilhar</span>
+                        </a>
+                        <button type="button" id="btnCopiarResumo"
+                                class="min-h-[44px] sm:min-h-[38px] px-3 py-2 rounded-xl bg-[#F5F2EB] hover:bg-[#0A192F] text-[#0A192F] hover:text-white border border-[#0A192F]/15 font-mono font-bold text-xs inline-flex items-center gap-1.5 transition">
+                            <i class="ph-bold ph-copy"></i>
+                            <span id="txtCopiarResumo">Copiar resumo</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Grade dos 4 Indicadores Principais -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
+                    <!-- KPI 1: PIB Nominal -->
+                    <div class="bg-[#0A192F] text-white rounded-xl p-4 flex flex-col justify-between relative overflow-hidden">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono text-[10px] uppercase tracking-widest text-[#A8C3A6]">PIB Nominal</span>
+                            <span id="rankPib" class="font-display font-black text-base text-[#C8102E] bg-white px-2 py-0.5 rounded">#1</span>
+                        </div>
+                        <div id="valPib" class="font-display font-black text-2xl sm:text-[26px] tracking-tight text-white mt-2">US$ 0</div>
+                        <div class="flex items-center justify-between text-[11px] font-mono text-slate-300 mt-2 pt-2 border-t border-white/10">
+                            <span id="sharePib">0% do mundo</span>
+                            <span id="perCapitaPib">US$ 0/hab</span>
+                        </div>
+                    </div>
+
+                    <!-- KPI 2: População -->
+                    <div class="bg-[#F5F2EB] rounded-xl p-4 border border-[#0A192F]/12 flex flex-col justify-between">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono text-[10px] uppercase tracking-widest text-[#53647C]">População</span>
+                            <span id="rankPop" class="font-display font-black text-sm text-white bg-[#0A192F] px-2 py-0.5 rounded">#1</span>
+                        </div>
+                        <div id="valPop" class="font-display font-black text-2xl sm:text-[26px] tracking-tight text-[#0A192F] mt-2">0</div>
+                        <div class="flex items-center justify-between text-[11px] font-mono text-[#53647C] mt-2 pt-2 border-t border-[#0A192F]/10">
+                            <span id="sharePop">0% global</span>
+                            <span>ONU</span>
+                        </div>
+                    </div>
+
+                    <!-- KPI 3: Área Territorial -->
+                    <div class="bg-[#F5F2EB] rounded-xl p-4 border border-[#0A192F]/12 flex flex-col justify-between">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono text-[10px] uppercase tracking-widest text-[#53647C]">Área Territorial</span>
+                            <span id="rankArea" class="font-display font-black text-sm text-white bg-[#0A192F] px-2 py-0.5 rounded">#1</span>
+                        </div>
+                        <div id="valArea" class="font-display font-black text-2xl sm:text-[26px] tracking-tight text-[#0A192F] mt-2">0 km²</div>
+                        <div class="flex items-center justify-between text-[11px] font-mono text-[#53647C] mt-2 pt-2 border-t border-[#0A192F]/10">
+                            <span id="shareArea">0% terrestre</span>
+                            <span>Dimensão real</span>
+                        </div>
+                    </div>
+
+                    <!-- KPI 4: Efetivo Militar -->
+                    <div class="bg-[#F5F2EB] rounded-xl p-4 border border-[#0A192F]/12 flex flex-col justify-between">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono text-[10px] uppercase tracking-widest text-[#53647C]">Efetivo Ativo</span>
+                            <span id="rankMil" class="font-display font-black text-sm text-white bg-[#0A192F] px-2 py-0.5 rounded">#1</span>
+                        </div>
+                        <div id="valMil" class="font-display font-black text-2xl sm:text-[26px] tracking-tight text-[#0A192F] mt-2">0</div>
+                        <div class="flex items-center justify-between text-[11px] font-mono text-[#53647C] mt-2 pt-2 border-t border-[#0A192F]/10">
+                            <span id="shareMil">0% global</span>
+                            <span>IISS / GFP</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Duelo Direto vs. EUA e China -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#F5F2EB]/60 p-3.5 rounded-xl border border-[#0A192F]/10">
+                    <div class="flex items-center justify-between gap-3 bg-white px-3.5 py-2.5 rounded-lg border border-[#0A192F]/10">
+                        <div class="flex items-center gap-2.5">
+                            <img src="/assets/flags/us.svg" alt="Estados Unidos" class="w-6 h-4 object-cover rounded-[3px] border border-[#0A192F]/15">
+                            <div>
+                                <div class="text-xs font-heading font-bold text-[#0A192F]">Comparado aos EUA</div>
+                                <div id="cmpUsSub" class="text-[11px] font-mono text-[#53647C]">PIB US$ 29,2 tri · 335 mi hab</div>
+                            </div>
+                        </div>
+                        <div id="cmpUsRatio" class="font-mono font-bold text-xs px-2.5 py-1 rounded bg-[#0A192F] text-white shrink-0">0.0x</div>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-3 bg-white px-3.5 py-2.5 rounded-lg border border-[#0A192F]/10">
+                        <div class="flex items-center gap-2.5">
+                            <img src="/assets/flags/cn.svg" alt="China" class="w-6 h-4 object-cover rounded-[3px] border border-[#0A192F]/15">
+                            <div>
+                                <div class="text-xs font-heading font-bold text-[#0A192F]">Comparado à China</div>
+                                <div id="cmpCnSub" class="text-[11px] font-mono text-[#53647C]">PIB US$ 18,5 tri · 1,41 bi hab</div>
+                            </div>
+                        </div>
+                        <div id="cmpCnRatio" class="font-mono font-bold text-xs px-2.5 py-1 rounded bg-[#C8102E] text-white shrink-0">0.0x</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mapa Mundial Interativo + Ranking Mundial -->
+            <div class="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-5 mb-5">
+
+                <!-- Mapa Interativo de Coalizão -->
+                <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm p-4 sm:p-5 flex flex-col" aria-label="Mapa interativo do bloco">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-[#0A192F]/10">
+                        <div>
+                            <h2 class="font-heading font-bold text-sm sm:text-base text-[#0A192F] flex items-center gap-2">
+                                <i class="ph-bold ph-globe-hemisphere-west text-[#C8102E]"></i>
+                                <span>Mapa da Coalizão</span>
+                            </h2>
+                            <p class="text-[11px] font-mono text-[#53647C] mt-0.5">
+                                Selecione ou remova países diretamente no mapa
+                            </p>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 text-[11px] font-mono text-[#53647C]">
+                            <span class="w-3 h-3 rounded-sm bg-[#A8C3A6] border border-[#0A192F] inline-block"></span>
+                            No bloco
+                        </span>
+                    </div>
+
+                    <div class="relative bg-[#F5F2EB]/60 rounded-xl border border-[#0A192F]/10 overflow-hidden h-[44vh] min-h-[300px] sm:h-[400px] flex-1">
+                        <img src="/brand/shapes/topo-ripples-corner.svg" alt="" aria-hidden="true" class="pointer-events-none absolute -top-12 -right-12 w-48 h-48 opacity-20">
+
+                        <div id="loadingMap" class="absolute inset-0 flex flex-col items-center justify-center gap-2 text-xs font-mono text-[#53647C] bg-[#F5F2EB]/85 z-20">
+                            <i class="ph-bold ph-spinner-gap animate-spin text-2xl text-[#C8102E]"></i>
+                            <span>Carregando atlas mundial...</span>
+                        </div>
+
+                        <!-- Controles de Zoom -->
+                        <div class="absolute top-3 right-3 z-20 flex flex-col gap-1.5">
+                            <button type="button" id="btnZoomIn" aria-label="Aproximar mapa" class="w-10 h-10 rounded-xl bg-white/95 hover:bg-[#0A192F] text-[#0A192F] hover:text-white border border-[#0A192F]/15 shadow-sm flex items-center justify-center transition">
+                                <i class="ph-bold ph-plus"></i>
+                            </button>
+                            <button type="button" id="btnZoomOut" aria-label="Afastar mapa" class="w-10 h-10 rounded-xl bg-white/95 hover:bg-[#0A192F] text-[#0A192F] hover:text-white border border-[#0A192F]/15 shadow-sm flex items-center justify-center transition">
+                                <i class="ph-bold ph-minus"></i>
+                            </button>
+                            <button type="button" id="btnResetZoom" aria-label="Centralizar mapa" class="w-10 h-10 rounded-xl bg-white/95 hover:bg-[#C8102E] text-[#0A192F] hover:text-white border border-[#0A192F]/15 shadow-sm flex items-center justify-center transition">
+                                <i class="ph-bold ph-arrows-out"></i>
+                            </button>
+                        </div>
+
+                        <!-- Tooltip do Mapa -->
+                        <div id="mapTooltip" class="hidden pointer-events-none absolute left-3 bottom-3 z-20 bg-white/95 backdrop-blur-sm border border-[#0A192F]/15 rounded-xl px-3 py-2 shadow-md flex items-center gap-2.5 max-w-[260px]">
+                            <img id="ttFlag" src="" alt="" class="w-6 h-4 object-cover rounded-[3px] border border-[#0A192F]/15 shrink-0">
+                            <div class="min-w-0">
+                                <div id="ttNome" class="font-heading font-bold text-xs text-[#0A192F] truncate">País</div>
+                                <div id="ttInfo" class="font-mono text-[10px] text-[#53647C] truncate">Dados</div>
+                            </div>
+                        </div>
+
+                        <svg id="svgMapa" class="w-full h-full block"></svg>
+                    </div>
+                </section>
+
+                <!-- Ranking Mundial Dinâmico -->
+                <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm p-4 sm:p-5 flex flex-col" aria-label="Ranking comparativo mundial">
+                    <div class="pb-3 mb-3 border-b border-[#0A192F]/10">
+                        <h2 class="font-heading font-bold text-sm sm:text-base text-[#0A192F] flex items-center gap-2">
+                            <i class="ph-bold ph-ranking text-[#C8102E]"></i>
+                            <span>Posição no Ranking Global</span>
+                        </h2>
+                        <div class="flex flex-wrap gap-1.5 mt-2.5" role="tablist">
+                            <button type="button" role="tab" aria-selected="true" data-metric="gdp" class="metric-tab min-h-[36px] px-2.5 py-1 rounded-lg bg-[#0A192F] text-white font-mono text-[11px] font-bold transition">PIB</button>
+                            <button type="button" role="tab" aria-selected="false" data-metric="pop" class="metric-tab min-h-[36px] px-2.5 py-1 rounded-lg bg-[#F5F2EB] text-[#53647C] hover:text-[#0A192F] font-mono text-[11px] font-bold transition">População</button>
+                            <button type="button" role="tab" aria-selected="false" data-metric="area" class="metric-tab min-h-[36px] px-2.5 py-1 rounded-lg bg-[#F5F2EB] text-[#53647C] hover:text-[#0A192F] font-mono text-[11px] font-bold transition">Área</button>
+                            <button type="button" role="tab" aria-selected="false" data-metric="mil" class="metric-tab min-h-[36px] px-2.5 py-1 rounded-lg bg-[#F5F2EB] text-[#53647C] hover:text-[#0A192F] font-mono text-[11px] font-bold transition">Militar</button>
+                        </div>
+                    </div>
+
+                    <div id="listaRanking" class="space-y-2.5 flex-1 overflow-y-auto dropdown-scroll max-h-[390px] pr-1"></div>
+                </section>
+            </div>
+
+            <!-- Lista de Países Membros do Bloco -->
+            <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm p-4 sm:p-5 mb-6" aria-label="Países integrantes do bloco">
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-3 mb-4 border-b border-[#0A192F]/10">
+                    <div>
+                        <h2 class="font-heading font-bold text-sm sm:text-base text-[#0A192F] flex items-center gap-2">
+                            <i class="ph-bold ph-flag text-[#C8102E]"></i>
+                            <span>Países Integrantes</span>
+                        </h2>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <label for="sortMembros" class="text-[11px] font-mono text-[#53647C]">Ordenar:</label>
+                        <select id="sortMembros" class="min-h-[38px] px-2.5 py-1 bg-[#F5F2EB] border border-[#0A192F]/15 rounded-lg text-xs font-mono font-bold text-[#0A192F] focus:outline-none">
+                            <option value="gdp">Maior PIB</option>
+                            <option value="pop">Maior População</option>
+                            <option value="area">Maior Área</option>
+                            <option value="mil">Maior Efetivo</option>
+                            <option value="name">Ordem A–Z</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="gridMembros" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-[360px] overflow-y-auto dropdown-scroll pr-1"></div>
+            </section>
+
+            <!-- Banner AdSense Inferior Responsivo -->
+            <div class="w-full my-6 text-center min-h-[120px] sm:min-h-[250px] bg-white/50 rounded-xl border border-[#0A192F]/10 flex items-center justify-center overflow-hidden">
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-client="ca-pub-6879770260785828"
+                     data-ad-slot="5140105675"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"></ins>
+                <script>
+                     try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+                </script>
+            </div>
+
+            <!-- Box Discreto de Retenção -->
+            <div class="p-5 rounded-2xl bg-[#0A192F] text-white flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                    <h4 class="font-heading font-bold text-sm text-white">Quer descobrir o menor caminho terrestre entre dois países?</h4>
+                    <p class="text-xs text-slate-300 mt-1">Calcule quantas fronteiras internacionais separam quaisquer duas nações no globo.</p>
+                </div>
+                <a href="/ferramentas/graus-fronteiras/" class="min-h-[44px] px-4 py-2 rounded-xl bg-[#C8102E] hover:bg-[#A00D24] text-white font-heading font-bold text-xs inline-flex items-center gap-2 transition shadow-sm shrink-0">
+                    <i class="ph-bold ph-signpost"></i>
+                    <span>Abrir Graus de Fronteiras</span>
+                </a>
+            </div>
+
+        </main>
+
+        <!-- Skyscraper AdSense Lateral Direito (Desktop xl:) -->
+        <aside class="hidden xl:flex flex-col w-[160px] 2xl:w-[200px] shrink-0 sticky top-24 h-[600px] items-center justify-center bg-white/50 rounded-xl border border-[#0A192F]/10 overflow-hidden text-center text-xs text-[#53647C]">
+            <ins class="adsbygoogle"
+                 style="display:inline-block;width:160px;height:600px"
+                 data-ad-client="ca-pub-6879770260785828"
+                 data-ad-slot="5140105675"></ins>
+            <script>
+                 try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+            </script>
+        </aside>
+
+    </div>
+
+    <!-- Rodapé VitaleGeo -->
+    <footer class="border-t border-[#0A192F]/10 bg-white py-8 px-6 text-center text-xs text-[#53647C]">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <span class="font-mono">© 2026 VitaleGeo — Observatório &amp; Cartografia Independente</span>
+            <div class="flex items-center gap-4">
+                <a href="/sobre" class="hover:text-[#0A192F] transition">Sobre</a>
+                <a href="/politica" class="hover:text-[#0A192F] transition">Privacidade</a>
+                <a href="/ferramentas" class="hover:text-[#0A192F] transition">Ferramentas</a>
+                <a href="/jogos" class="hover:text-[#0A192F] transition">Jogos</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            const CEREBRO = (window.CerebroGeo && window.CerebroGeo.paises) ? window.CerebroGeo.paises : [];
+            const norm = (s) => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+            // =========================================================================
+            // BASE MACROECONÔMICA & DEFESA (PIB Nominal US$ Bi · Efetivo Ativo Mil)
+            // Fontes consolidadas: FMI / Banco Mundial & IISS / Global Firepower
+            // =========================================================================
+            const MACRO = {
+                us: [29168, 1328], cn: [18533, 2035], de: [4660, 181], jp: [4070, 247], in: [3889, 1455],
+                gb: [3588, 184], fr: [3174, 200], it: [2376, 165], br: [2188, 360], ca: [2215, 68],
+                ru: [2184, 1320], mx: [1848, 242], kr: [1869, 500], au: [1797, 57], es: [1731, 133],
+                id: [1402, 400], tr: [1344, 355], nl: [1218, 41], sa: [1101, 257], ch: [942, 21],
+                pl: [863, 202], tw: [803, 169], be: [662, 24], se: [623, 24], ar: [604, 83],
+                ie: [564, 8], at: [536, 22], il: [531, 170], th: [529, 360], ae: [545, 65],
+                sg: [531, 51], no: [504, 25], ph: [472, 150], vn: [468, 482], bd: [451, 163],
+                my: [445, 113], dk: [421, 20], co: [417, 293], ir: [434, 610], za: [403, 73],
+                eg: [380, 440], ro: [381, 72], pk: [375, 654], cz: [343, 27], cl: [334, 80],
+                fi: [306, 24], pt: [303, 27], kz: [293, 39], pe: [283, 81], iq: [264, 193],
+                gr: [253, 142], dz: [260, 130], nz: [252, 9], hu: [228, 32], qa: [221, 16],
+                ua: [189, 900], kw: [162, 18], ma: [157, 195], et: [145, 162], sk: [142, 19],
+                do: [126, 56], ec: [121, 41], gt: [113, 21], om: [109, 42], bg: [108, 37],
+                ve: [106, 123], uz: [112, 48], ke: [116, 24], ao: [113, 107], cr: [95, 0],
+                lu: [91, 1], hr: [89, 15], pa: [87, 0], ci: [87, 27], lk: [84, 346],
+                lt: [83, 23], rs: [82, 28], uy: [83, 22], tz: [80, 27], gh: [75, 16],
+                by: [73, 48], cd: [72, 134], az: [75, 67], si: [73, 7], mm: [64, 406],
+                tm: [83, 37], tn: [53, 36], jo: [53, 100], cm: [53, 40], ug: [56, 45],
+                bh: [48, 8], bo: [48, 34], lv: [46, 17], py: [45, 14], ee: [43, 7],
+                np: [44, 96], ly: [45, 35], sv: [36, 24], hn: [37, 15], sn: [34, 19],
+                kh: [47, 124], zw: [35, 29], cy: [35, 12], ge: [33, 20], pg: [32, 4],
+                is: [33, 0], zm: [29, 16], ba: [29, 10], tt: [28, 4], sd: [28, 100],
+                gn: [25, 10], ht: [24, 2], am: [25, 44], al: [25, 8], mz: [23, 11],
+                bf: [22, 12], ml: [22, 21], mn: [23, 10], mt: [23, 2], bw: [21, 9],
+                la: [16, 29], jm: [20, 6], ni: [19, 12], ga: [21, 5], sy: [20, 169],
+                af: [17, 150], ne: [19, 10], md: [18, 5], gy: [24, 3], mg: [17, 14],
+                mk: [16, 8], td: [19, 33], cd_: [72, 134], ye: [17, 67], bn: [16, 7],
+                bj: [21, 7], ps: [18, 0], kg: [16, 11], rw: [14, 33], mu: [15, 0],
+                bs: [15, 2], na: [13, 9], tj: [13, 9], mr: [11, 16], mw: [11, 11],
+                so: [12, 20], gq: [11, 2], tg: [10, 5], xk: [11, 4], me: [8, 2],
+                mv: [7, 1], bb: [7, 1], ss: [7, 185], fj: [6, 4], sz: [5, 3],
+                cg: [15, 10], sr: [4, 2], sl: [5, 8], dj: [4, 10], lr: [5, 2],
+                bi: [3, 30], mc: [9, 0], li: [8, 0], ad: [4, 0], bt: [3, 6],
+                cf: [3, 9], er: [3, 201], bz: [3, 2], lc: [3, 0], gm: [3, 4],
+                sc: [2, 1], tl: [2, 2], gw: [2, 4], cv: [3, 1], ag: [2, 0],
+                sm: [2, 0], sb: [2, 0], km: [1.4, 0], gd: [1.4, 0], vu: [1.2, 0],
+                vc: [1.1, 0], kn: [1.1, 0], ws: [1.0, 0], dm: [0.7, 0], st: [0.7, 0],
+                to: [0.6, 0], fm: [0.5, 0], pw: [0.3, 0], mh: [0.3, 0], ki: [0.3, 0],
+                nr: [0.2, 0], tv: [0.1, 0], va: [0.05, 0], eh: [0.9, 0], kp: [18, 1280],
+                cu: [107, 49], lb: [22, 60]
+            };
+
+            // Enriquecer base de 198 países
+            const PAISES = CEREBRO.map(c => {
+                const m = MACRO[c.iso2] || [2, 5];
+                return {
+                    ...c,
+                    gdp_bi: m[0],
+                    mil_k: m[1]
+                };
+            });
+            const paisByIso = new Map(PAISES.map(p => [p.iso2, p]));
+
+            const TOTAL_MUNDO = {
+                gdp: PAISES.reduce((acc, p) => acc + p.gdp_bi, 0),
+                pop: PAISES.reduce((acc, p) => acc + (p.populacao || 0), 0),
+                area: PAISES.reduce((acc, p) => acc + (p.area_km2 || 0), 0),
+                mil: PAISES.reduce((acc, p) => acc + p.mil_k, 0)
+            };
+
+            const PRESETS = {
+                'america-sul': {
+                    nome: 'América do Sul Unida',
+                    isos: PAISES.filter(p => p.continente === 'América do Sul').map(p => p.iso2)
+                },
+                'brics': {
+                    nome: 'BRICS+',
+                    isos: ['br', 'ru', 'in', 'cn', 'za', 'eg', 'et', 'ir', 'ae', 'id']
+                },
+                'otan': {
+                    nome: 'OTAN',
+                    isos: ['us', 'ca', 'gb', 'fr', 'de', 'it', 'es', 'pt', 'nl', 'be', 'lu', 'dk', 'no', 'is', 'pl', 'cz', 'sk', 'hu', 'ro', 'bg', 'gr', 'tr', 'ee', 'lv', 'lt', 'fi', 'se', 'hr', 'si', 'al', 'me', 'mk']
+                },
+                'ue': {
+                    nome: 'União Europeia',
+                    isos: ['de', 'fr', 'it', 'es', 'pl', 'ro', 'nl', 'be', 'cz', 'gr', 'pt', 'se', 'hu', 'at', 'bg', 'dk', 'fi', 'sk', 'ie', 'hr', 'lt', 'si', 'lv', 'ee', 'cy', 'lu', 'mt']
+                },
+                'mercosul': {
+                    nome: 'Mercosul',
+                    isos: ['br', 'ar', 'uy', 'py', 'bo']
+                },
+                'g7': {
+                    nome: 'G7',
+                    isos: ['us', 'jp', 'de', 'gb', 'fr', 'it', 'ca']
+                },
+                'asean': {
+                    nome: 'ASEAN',
+                    isos: ['id', 'th', 'sg', 'my', 'ph', 'vn', 'mm', 'kh', 'la', 'bn']
+                },
+                'africa': {
+                    nome: 'União Africana',
+                    isos: PAISES.filter(p => p.continente === 'África').map(p => p.iso2)
+                }
+            };
+
+            const estado = {
+                nomeBloco: PRESETS['america-sul'].nome,
+                selecionados: new Set(PRESETS['america-sul'].isos),
+                metricRank: 'gdp',
+                sortMembros: 'gdp',
+                presetAtivo: 'america-sul'
+            };
+
+            // =========================================================================
+            // FORMATAÇÃO NUMÉRICA LIMPA (PT-BR)
+            // =========================================================================
+            function fmtGdp(bi) {
+                if (bi >= 1000) return `US$ ${(bi / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 2, minimumFractionDigits: 1 })} tri`;
+                if (bi >= 1) return `US$ ${Math.round(bi).toLocaleString('pt-BR')} bi`;
+                return `US$ ${Math.round(bi * 1000).toLocaleString('pt-BR')} mi`;
+            }
+
+            function fmtPop(n) {
+                if (n >= 1e9) return `${(n / 1e9).toLocaleString('pt-BR', { maximumFractionDigits: 2, minimumFractionDigits: 2 })} bi`;
+                if (n >= 1e6) return `${(n / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} mi`;
+                if (n >= 1e3) return `${Math.round(n / 1e3).toLocaleString('pt-BR')} mil`;
+                return n.toLocaleString('pt-BR');
+            }
+
+            function fmtArea(km2) {
+                if (km2 >= 1e6) return `${(km2 / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 2 })} mi km²`;
+                return `${Math.round(km2).toLocaleString('pt-BR')} km²`;
+            }
+
+            function fmtMil(k) {
+                if (k >= 1000) return `${(k / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 2 })} mi`;
+                if (k >= 1) return `${Math.round(k).toLocaleString('pt-BR')} mil`;
+                return '0';
+            }
+
+            function fmtPct(part, total) {
+                if (!total) return '0%';
+                const pct = (part / total) * 100;
+                return `${pct >= 10 ? pct.toFixed(1).replace('.', ',') : pct.toFixed(2).replace('.', ',')}%`;
+            }
+
+            function fmtRatio(a, b) {
+                if (!b) return '—';
+                const r = a / b;
+                if (r >= 10) return `${r.toFixed(1).replace('.', ',')}x`;
+                return `${r.toFixed(2).replace('.', ',')}x`;
+            }
+
+            // =========================================================================
+            // CÁLCULO CONSOLIDADO & RANKINGS
+            // =========================================================================
+            function calcularBloco() {
+                const membros = [...estado.selecionados].map(iso => paisByIso.get(iso)).filter(Boolean);
+                const sums = {
+                    gdp: membros.reduce((a, p) => a + p.gdp_bi, 0),
+                    pop: membros.reduce((a, p) => a + (p.populacao || 0), 0),
+                    area: membros.reduce((a, p) => a + (p.area_km2 || 0), 0),
+                    mil: membros.reduce((a, p) => a + p.mil_k, 0),
+                    continentes: new Set(membros.map(p => p.continente))
+                };
+
+                const externos = PAISES.filter(p => !estado.selecionados.has(p.iso2));
+                const calcRank = (val, getter) => {
+                    if (!membros.length) return '—';
+                    const acima = externos.filter(p => getter(p) > val).length;
+                    return `#${acima + 1}`;
+                };
+
+                return {
+                    membros,
+                    sums,
+                    ranks: {
+                        gdp: calcRank(sums.gdp, p => p.gdp_bi),
+                        pop: calcRank(sums.pop, p => p.populacao || 0),
+                        area: calcRank(sums.area, p => p.area_km2 || 0),
+                        mil: calcRank(sums.mil, p => p.mil_k)
+                    },
+                    externos
+                };
+            }
+
+            // =========================================================================
+            // RENDERIZAÇÃO DA INTERFACE
+            // =========================================================================
+            function renderKPIs(res) {
+                const { membros, sums, ranks } = res;
+                const nome = estado.nomeBloco.trim() || 'Bloco Personalizado';
+
+                document.getElementById('tituloBloco').textContent = nome;
+                const nMem = membros.length;
+                document.getElementById('lblTotalMembros').textContent = `${nMem} ${nMem === 1 ? 'país' : 'países'} no bloco`;
+
+                const nCont = sums.continentes.size;
+                document.getElementById('badgeContinentes').textContent = nMem
+                    ? `${nCont} ${nCont === 1 ? 'continente' : 'continentes'} · ${nMem} ${nMem === 1 ? 'nação' : 'nações'}`
+                    : 'Nenhum país selecionado';
+
+                document.getElementById('valPib').textContent = fmtGdp(sums.gdp);
+                document.getElementById('rankPib').textContent = ranks.gdp;
+                document.getElementById('sharePib').textContent = `${fmtPct(sums.gdp, TOTAL_MUNDO.gdp)} global`;
+                const pc = sums.pop > 0 ? Math.round((sums.gdp * 1e9) / sums.pop) : 0;
+                document.getElementById('perCapitaPib').textContent = `US$ ${pc.toLocaleString('pt-BR')}/hab`;
+
+                document.getElementById('valPop').textContent = fmtPop(sums.pop);
+                document.getElementById('rankPop').textContent = ranks.pop;
+                document.getElementById('sharePop').textContent = `${fmtPct(sums.pop, TOTAL_MUNDO.pop)} global`;
+
+                document.getElementById('valArea').textContent = fmtArea(sums.area);
+                document.getElementById('rankArea').textContent = ranks.area;
+                document.getElementById('shareArea').textContent = `${fmtPct(sums.area, TOTAL_MUNDO.area)} emersa`;
+
+                document.getElementById('valMil').textContent = fmtMil(sums.mil);
+                document.getElementById('rankMil').textContent = ranks.mil;
+                document.getElementById('shareMil').textContent = `${fmtPct(sums.mil, TOTAL_MUNDO.mil)} global`;
+
+                // Duelo vs EUA e China (em PIB)
+                const us = paisByIso.get('us');
+                const cn = paisByIso.get('cn');
+                if (us) {
+                    document.getElementById('cmpUsRatio').textContent = `${fmtRatio(sums.gdp, us.gdp_bi)} PIB`;
+                    document.getElementById('cmpUsSub').textContent = estado.selecionados.has('us')
+                        ? 'Os EUA fazem parte do bloco'
+                        : `PIB ${fmtGdp(us.gdp_bi)} · ${fmtPop(us.populacao)} hab`;
+                }
+                if (cn) {
+                    document.getElementById('cmpCnRatio').textContent = `${fmtRatio(sums.gdp, cn.gdp_bi)} PIB`;
+                    document.getElementById('cmpCnSub').textContent = estado.selecionados.has('cn')
+                        ? 'A China faz parte do bloco'
+                        : `PIB ${fmtGdp(cn.gdp_bi)} · ${fmtPop(cn.populacao)} hab`;
+                }
+
+                // Compartilhamento WhatsApp & URL
+                atualizarCompartilhamento(res, nome);
+            }
+
+            function renderRanking(res) {
+                const container = document.getElementById('listaRanking');
+                const metric = estado.metricRank;
+                const getter = {
+                    gdp: p => p.gdp_bi,
+                    pop: p => p.populacao || 0,
+                    area: p => p.area_km2 || 0,
+                    mil: p => p.mil_k
+                }[metric];
+
+                const formatter = {
+                    gdp: fmtGdp,
+                    pop: fmtPop,
+                    area: fmtArea,
+                    mil: fmtMil
+                }[metric];
+
+                const blocoVal = res.sums[metric];
+                const entries = res.externos.map(p => ({
+                    isBloc: false,
+                    nome: p.nome,
+                    iso2: p.iso2,
+                    val: getter(p)
+                }));
+
+                if (res.membros.length > 0) {
+                    entries.push({
+                        isBloc: true,
+                        nome: estado.nomeBloco.trim() || 'Bloco Simulado',
+                        iso2: '',
+                        val: blocoVal
+                    });
+                }
+
+                entries.sort((a, b) => b.val - a.val);
+
+                // Exibe top 8 + garante que o bloco apareça visível se estiver fora do top 8
+                const blocIndex = entries.findIndex(e => e.isBloc);
+                let visible = entries.slice(0, 8).map((e, idx) => ({ ...e, pos: idx + 1 }));
+                if (blocIndex >= 8) {
+                    visible.push({ isDivider: true });
+                    visible.push({ ...entries[blocIndex], pos: blocIndex + 1 });
+                }
+
+                const maxVal = entries[0] ? Math.max(entries[0].val, 1) : 1;
+
+                container.innerHTML = visible.map(item => {
+                    if (item.isDivider) {
+                        return `<div class="text-center font-mono text-[10px] text-[#53647C] py-0.5">• • •</div>`;
+                    }
+                    const pctW = Math.max(3, Math.round((item.val / maxVal) * 100));
+                    if (item.isBloc) {
+                        return `
+                            <div class="p-2.5 rounded-xl bg-[#0A192F] text-white border border-[#C8102E]">
+                                <div class="flex items-center justify-between gap-2 text-xs mb-1.5">
+                                    <div class="flex items-center gap-2 min-w-0">
+                                        <span class="font-display font-black text-xs text-[#C8102E] bg-white px-1.5 py-0.5 rounded">#${item.pos}</span>
+                                        <span class="font-heading font-bold truncate">${item.nome}</span>
+                                    </div>
+                                    <span class="font-mono font-bold text-xs text-[#A8C3A6] shrink-0">${formatter(item.val)}</span>
+                                </div>
+                                <div class="w-full h-1.5 bg-white/15 rounded-full overflow-hidden">
+                                    <div class="h-full bg-[#C8102E] rounded-full transition-all duration-300" style="width:${pctW}%"></div>
+                                </div>
+                            </div>
+                        `;
+                    }
+                    return `
+                        <div class="p-2 rounded-xl bg-[#F5F2EB]/65 border border-[#0A192F]/10">
+                            <div class="flex items-center justify-between gap-2 text-xs mb-1">
+                                <div class="flex items-center gap-2 min-w-0">
+                                    <span class="font-mono font-bold text-[11px] text-[#53647C] w-6 shrink-0">#${item.pos}</span>
+                                    <img src="/assets/flags/${item.iso2}.svg" alt="" class="w-5 h-3.5 object-cover rounded-[2px] border border-[#0A192F]/15 shrink-0">
+                                    <span class="font-heading font-semibold text-[#0A192F] truncate">${item.nome}</span>
+                                </div>
+                                <span class="font-mono font-bold text-[11px] text-[#0A192F] shrink-0">${formatter(item.val)}</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-[#0A192F]/10 rounded-full overflow-hidden">
+                                <div class="h-full bg-[#0A192F] rounded-full transition-all duration-300" style="width:${pctW}%"></div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            function renderMembros(res) {
+                const grid = document.getElementById('gridMembros');
+                if (!res.membros.length) {
+                    grid.innerHTML = `
+                        <div class="col-span-full py-8 text-center text-xs font-mono text-[#53647C]">
+                            Nenhum país no bloco. Clique no mapa ou use a busca acima para adicionar nações.
+                        </div>
+                    `;
+                    return;
+                }
+
+                const sorted = [...res.membros];
+                const mode = estado.sortMembros;
+                sorted.sort((a, b) => {
+                    if (mode === 'gdp') return b.gdp_bi - a.gdp_bi;
+                    if (mode === 'pop') return (b.populacao || 0) - (a.populacao || 0);
+                    if (mode === 'area') return (b.area_km2 || 0) - (a.area_km2 || 0);
+                    if (mode === 'mil') return b.mil_k - a.mil_k;
+                    return a.nome.localeCompare(b.nome, 'pt-BR');
+                });
+
+                grid.innerHTML = sorted.map(p => `
+                    <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#F5F2EB]/60 border border-[#0A192F]/12">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <img src="/assets/flags/${p.iso2}.svg" alt="${p.nome}" class="w-6 h-4 object-cover rounded-[3px] border border-[#0A192F]/15 shrink-0">
+                            <div class="min-w-0">
+                                <div class="font-heading font-bold text-xs text-[#0A192F] truncate">${p.nome}</div>
+                                <div class="font-mono text-[10px] text-[#53647C] truncate">${fmtGdp(p.gdp_bi)} · ${fmtPop(p.populacao || 0)}</div>
+                            </div>
+                        </div>
+                        <button type="button" data-remove="${p.iso2}" aria-label="Remover ${p.nome}"
+                                class="w-8 h-8 rounded-lg bg-white hover:bg-[#C8102E] text-[#53647C] hover:text-white border border-[#0A192F]/12 flex items-center justify-center transition shrink-0">
+                            <i class="ph-bold ph-x text-xs"></i>
+                        </button>
+                    </div>
+                `).join('');
+
+                grid.querySelectorAll('[data-remove]').forEach(btn => {
+                    btn.addEventListener('click', () => togglePais(btn.getAttribute('data-remove')));
+                });
+            }
+
+            function atualizarCompartilhamento(res, nome) {
+                if (window.history && window.history.replaceState) {
+                    const params = new URLSearchParams();
+                    params.set('nome', nome);
+                    if (estado.selecionados.size > 0 && estado.selecionados.size <= 60) {
+                        params.set('paises', [...estado.selecionados].join(','));
+                    } else if (estado.presetAtivo) {
+                        params.set('bloco', estado.presetAtivo);
+                    }
+                    window.history.replaceState(null, '', `${window.location.pathname}?${params.toString()}`);
+                }
+
+                const shareUrl = window.location.href;
+                const msg = res.membros.length
+                    ? `Simulei o bloco "${nome}" (${res.membros.length} países) no VitaleGeo: PIB de ${fmtGdp(res.sums.gdp)} (${res.ranks.gdp} no mundo), ${fmtPop(res.sums.pop)} habitantes (${res.ranks.pop}) e ${fmtArea(res.sums.area)} (${res.ranks.area}). Monte a sua superpotência: ${shareUrl}`
+                    : `Monte e simule superpotências e blocos econômicos no mapa do VitaleGeo: ${shareUrl}`;
+
+                document.getElementById('btnShareWhatsApp').href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+                document.getElementById('btnCopiarResumo').dataset.summary = msg;
+            }
+
+            function atualizarTudo() {
+                const res = calcularBloco();
+                renderKPIs(res);
+                renderRanking(res);
+                renderMembros(res);
+                atualizarMapaEstilos();
+            }
+
+            function togglePais(iso2) {
+                if (!paisByIso.has(iso2)) return;
+                estado.presetAtivo = '';
+                if (estado.selecionados.has(iso2)) {
+                    estado.selecionados.delete(iso2);
+                } else {
+                    estado.selecionados.add(iso2);
+                }
+                atualizarBotoesPreset();
+                atualizarTudo();
+            }
+
+            function atualizarBotoesPreset() {
+                document.querySelectorAll('.preset-btn').forEach(btn => {
+                    const active = btn.getAttribute('data-preset') === estado.presetAtivo;
+                    btn.className = active
+                        ? 'preset-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-[#0A192F] text-white text-xs font-semibold transition'
+                        : 'preset-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-semibold transition';
+                });
+            }
+
+            // =========================================================================
+            // BUSCA & DROPDOWN DE PAÍSES
+            // =========================================================================
+            const inputPais = document.getElementById('inputPais');
+            const listaPais = document.getElementById('listaPais');
+
+            function renderDropdownPaises(query) {
+                const q = norm(query);
+                const matches = PAISES
+                    .filter(p => !q || norm(p.nome).includes(q) || norm(p.continente).includes(q) || norm(p.capital).includes(q))
+                    .slice(0, 24);
+
+                if (!matches.length) {
+                    listaPais.innerHTML = '<div class="p-3 text-xs font-mono text-[#53647C] text-center">Nenhum país encontrado.</div>';
+                    return;
+                }
+
+                listaPais.innerHTML = matches.map(p => {
+                    const inBloc = estado.selecionados.has(p.iso2);
+                    return `
+                        <button type="button" data-pick="${p.iso2}"
+                                class="w-full text-left px-2.5 py-2 rounded-lg hover:bg-[#F5F2EB] flex items-center justify-between gap-2 transition">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <img src="/assets/flags/${p.iso2}.svg" alt="" class="w-5 h-3.5 object-cover rounded-[2px] border border-[#0A192F]/15 shrink-0">
+                                <div class="min-w-0">
+                                    <div class="text-xs font-bold text-[#0A192F] truncate">${p.nome}</div>
+                                    <div class="text-[10px] font-mono text-[#53647C] truncate">${p.continente} · ${fmtGdp(p.gdp_bi)}</div>
+                                </div>
+                            </div>
+                            <span class="px-2 py-0.5 rounded font-mono text-[10px] font-bold shrink-0 ${inBloc ? 'bg-[#A8C3A6] text-[#0A192F]' : 'bg-[#0A192F]/8 text-[#0A192F]'}">
+                                ${inBloc ? 'No bloco' : '+ Incluir'}
+                            </span>
+                        </button>
+                    `;
+                }).join('');
+
+                listaPais.querySelectorAll('[data-pick]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        togglePais(btn.getAttribute('data-pick'));
+                        renderDropdownPaises(inputPais.value);
+                    });
+                });
+            }
+
+            inputPais.addEventListener('focus', () => {
+                renderDropdownPaises(inputPais.value);
+                listaPais.classList.remove('hidden');
+            });
+            inputPais.addEventListener('input', () => {
+                renderDropdownPaises(inputPais.value);
+                listaPais.classList.remove('hidden');
+            });
+            document.getElementById('toggleListaPais').addEventListener('click', () => {
+                if (listaPais.classList.contains('hidden')) {
+                    renderDropdownPaises(inputPais.value);
+                    listaPais.classList.remove('hidden');
+                } else {
+                    listaPais.classList.add('hidden');
+                }
+            });
+            document.addEventListener('click', (e) => {
+                if (!document.getElementById('wrapBuscaPais').contains(e.target)) {
+                    listaPais.classList.add('hidden');
+                }
+            });
+
+            // Eventos de Presets, Nome, Tabs e Ordenação
+            document.querySelectorAll('.preset-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const key = btn.getAttribute('data-preset');
+                    const preset = PRESETS[key];
+                    if (!preset) return;
+                    estado.presetAtivo = key;
+                    estado.nomeBloco = preset.nome;
+                    document.getElementById('inputNomeBloco').value = preset.nome;
+                    estado.selecionados = new Set(preset.isos.filter(iso => paisByIso.has(iso)));
+                    atualizarBotoesPreset();
+                    atualizarTudo();
+                });
+            });
+
+            document.getElementById('btnLimparBloco').addEventListener('click', () => {
+                estado.presetAtivo = '';
+                estado.nomeBloco = 'Meu Bloco Personalizado';
+                document.getElementById('inputNomeBloco').value = estado.nomeBloco;
+                estado.selecionados.clear();
+                atualizarBotoesPreset();
+                atualizarTudo();
+            });
+
+            document.getElementById('inputNomeBloco').addEventListener('input', (e) => {
+                estado.nomeBloco = e.target.value;
+                atualizarTudo();
+            });
+
+            document.querySelectorAll('.metric-tab').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    estado.metricRank = btn.getAttribute('data-metric');
+                    document.querySelectorAll('.metric-tab').forEach(b => {
+                        const active = b === btn;
+                        b.setAttribute('aria-selected', active ? 'true' : 'false');
+                        b.className = active
+                            ? 'metric-tab min-h-[36px] px-2.5 py-1 rounded-lg bg-[#0A192F] text-white font-mono text-[11px] font-bold transition'
+                            : 'metric-tab min-h-[36px] px-2.5 py-1 rounded-lg bg-[#F5F2EB] text-[#53647C] hover:text-[#0A192F] font-mono text-[11px] font-bold transition';
+                    });
+                    renderRanking(calcularBloco());
+                });
+            });
+
+            document.getElementById('sortMembros').addEventListener('change', (e) => {
+                estado.sortMembros = e.target.value;
+                renderMembros(calcularBloco());
+            });
+
+            document.getElementById('btnCopiarResumo').addEventListener('click', async () => {
+                const btn = document.getElementById('btnCopiarResumo');
+                const txt = document.getElementById('txtCopiarResumo');
+                try {
+                    await navigator.clipboard.writeText(btn.dataset.summary || window.location.href);
+                    txt.textContent = 'Copiado!';
+                    setTimeout(() => { txt.textContent = 'Copiar resumo'; }, 2000);
+                } catch {
+                    txt.textContent = 'Use Ctrl+C';
+                }
+            });
+
+            // =========================================================================
+            // MAPA MUNDIAL INTERATIVO (D3 + TOPOJSON)
+            // =========================================================================
+            let mapInitialized = false;
+            let gPaises, svgMapa, gMapa, zoomBehavior;
+            const isoByFeature = new Map();
+
+            function mapearFeatures(features) {
+                isoByFeature.clear();
+                const usados = new Set();
+
+                const fCyprus = features.find(f => String(f.id) === '196');
+                if (fCyprus) { isoByFeature.set(fCyprus, 'cy'); usados.add(fCyprus); }
+                const fKosovo = features.find(f => f.properties && f.properties.name === 'Kosovo');
+                if (fKosovo) { isoByFeature.set(fKosovo, 'xk'); usados.add(fKosovo); }
+
+                PAISES.forEach(p => {
+                    if ([...isoByFeature.values()].includes(p.iso2)) return;
+                    let match = features.find(ft => !usados.has(ft) && d3.geoContains(ft, [p.lng, p.lat]));
+                    if (!match) {
+                        let best = null, bestD = Infinity;
+                        features.forEach(ft => {
+                            if (usados.has(ft)) return;
+                            const c = d3.geoCentroid(ft);
+                            const d = Math.hypot(c[0] - p.lng, c[1] - p.lat);
+                            if (d < bestD) { bestD = d; best = ft; }
+                        });
+                        if (bestD < 4.5) match = best;
+                    }
+                    if (match) {
+                        isoByFeature.set(match, p.iso2);
+                        usados.add(match);
+                    }
+                });
+            }
+
+            function atualizarMapaEstilos() {
+                if (!mapInitialized || !gPaises) return;
+                gPaises.selectAll('path')
+                    .attr('class', d => {
+                        const iso = isoByFeature.get(d);
+                        return (iso && estado.selecionados.has(iso)) ? 'country-poly country-in-bloc' : 'country-poly';
+                    });
+            }
+
+            function inicializarMapa(world) {
+                const features = topojson.feature(world, world.objects.countries).features
+                    .filter(f => !(f.properties && f.properties.name === 'Antarctica'));
+                mapearFeatures(features);
+
+                const svgEl = document.getElementById('svgMapa');
+                const w = svgEl.clientWidth || 620;
+                const h = svgEl.clientHeight || 400;
+
+                svgMapa = d3.select('#svgMapa').attr('viewBox', `0 0 ${w} ${h}`);
+                svgMapa.selectAll('*').remove();
+
+                const projecao = d3.geoNaturalEarth1().fitExtent([[10, 10], [w - 10, h - 10]], {
+                    type: 'FeatureCollection',
+                    features
+                });
+                const pathGen = d3.geoPath().projection(projecao);
+
+                gMapa = svgMapa.append('g');
+                gPaises = gMapa.append('g');
+                const tooltip = document.getElementById('mapTooltip');
+
+                gPaises.selectAll('path')
+                    .data(features)
+                    .enter()
+                    .append('path')
+                    .attr('class', 'country-poly')
+                    .attr('d', pathGen)
+                    .on('mouseenter', function(event, d) {
+                        const iso = isoByFeature.get(d);
+                        const p = iso ? paisByIso.get(iso) : null;
+                        if (p) {
+                            document.getElementById('ttFlag').src = `/assets/flags/${p.iso2}.svg`;
+                            document.getElementById('ttFlag').classList.remove('hidden');
+                            document.getElementById('ttNome').textContent = p.nome;
+                            const inBloc = estado.selecionados.has(p.iso2);
+                            document.getElementById('ttInfo').textContent = `${fmtGdp(p.gdp_bi)} · ${inBloc ? 'No bloco' : 'Fora do bloco'}`;
+                            tooltip.classList.remove('hidden');
+                        }
+                    })
+                    .on('mouseleave', () => tooltip.classList.add('hidden'))
+                    .on('click', function(event, d) {
+                        const iso = isoByFeature.get(d);
+                        if (iso) {
+                            togglePais(iso);
+                            const p = paisByIso.get(iso);
+                            if (p) {
+                                const inBloc = estado.selecionados.has(p.iso2);
+                                document.getElementById('ttInfo').textContent = `${fmtGdp(p.gdp_bi)} · ${inBloc ? 'No bloco' : 'Fora do bloco'}`;
+                            }
+                        }
+                    });
+
+                zoomBehavior = d3.zoom()
+                    .scaleExtent([1, 8])
+                    .on('zoom', (event) => {
+                        gMapa.attr('transform', event.transform);
+                        gPaises.selectAll('path').style('stroke-width', (0.45 / Math.sqrt(event.transform.k)) + 'px');
+                    });
+
+                svgMapa.call(zoomBehavior);
+                document.getElementById('btnZoomIn').onclick = () => svgMapa.transition().duration(250).call(zoomBehavior.scaleBy, 1.5);
+                document.getElementById('btnZoomOut').onclick = () => svgMapa.transition().duration(250).call(zoomBehavior.scaleBy, 0.67);
+                document.getElementById('btnResetZoom').onclick = () => svgMapa.transition().duration(350).call(zoomBehavior.transform, d3.zoomIdentity);
+
+                mapInitialized = true;
+                atualizarMapaEstilos();
+            }
+
+            async function carregarMapa() {
+                try {
+                    let res = await fetch('/data/maps/countries-110m.json');
+                    if (!res.ok) res = await fetch('https://unpkg.com/world-atlas@2.0.2/countries-110m.json');
+                    const world = await res.json();
+                    document.getElementById('loadingMap').style.display = 'none';
+                    inicializarMapa(world);
+                } catch {
+                    document.getElementById('loadingMap').innerHTML = '<span class="text-xs font-mono text-[#C8102E]">Não foi possível carregar o atlas vetorial.</span>';
+                }
+            }
+
+            function carregarDeUrl() {
+                const params = new URLSearchParams(window.location.search);
+                const blocoParam = params.get('bloco');
+                const paisesParam = params.get('paises');
+                const nomeParam = params.get('nome');
+
+                if (blocoParam && PRESETS[blocoParam]) {
+                    estado.presetAtivo = blocoParam;
+                    estado.nomeBloco = nomeParam || PRESETS[blocoParam].nome;
+                    estado.selecionados = new Set(PRESETS[blocoParam].isos.filter(iso => paisByIso.has(iso)));
+                } else if (paisesParam) {
+                    const lista = paisesParam.split(',').map(s => s.trim().toLowerCase()).filter(iso => paisByIso.has(iso));
+                    if (lista.length) {
+                        estado.presetAtivo = '';
+                        estado.nomeBloco = nomeParam || 'Bloco Compartilhado';
+                        estado.selecionados = new Set(lista);
+                    }
+                }
+                document.getElementById('inputNomeBloco').value = estado.nomeBloco;
+                atualizarBotoesPreset();
+            }
+
+            window.addEventListener('DOMContentLoaded', () => {
+                carregarDeUrl();
+                atualizarTudo();
+                carregarMapa();
+            });
+        })();
+    </script>
+</body>
+</html>

@@ -1,6 +1,14 @@
 // BANCO DE DADOS DE JOGOS — VITALEGEO ARCADE
 const gamesDB = [
     {
+        titulo: "Ordem Cartográfica",
+        desc: "Ordene 4 países por extensão territorial, população, latitude norte-sul, longitude oeste-leste ou número de fronteiras no mapa interativo.",
+        icon: "ph-fill ph-list-numbers",
+        cover: "/assets/img/jogos/ordem-cartografica.svg",
+        link: "/jogos/ordem-cartografica/",
+        badge: "DESAFIO DIÁRIO"
+    },
+    {
         titulo: "Nomes Literais do Mundo",
         desc: "Descubra o país pelo significado literal de seu nome na história e na etimologia mundial, com mapa cartográfico interativo.",
         icon: "ph-fill ph-translate",

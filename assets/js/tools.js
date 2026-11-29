@@ -139,5 +139,12 @@ const toolsDB = [
         icon: "ph-bold ph-stamp",
         cover: "/assets/img/ferramentas/gerador-passaporte.svg",
         link: "/ferramentas/gerador-passaporte/"
+    },
+    {
+        titulo: "Simulador de Superpotências & Blocos",
+        desc: "Monte sua própria superpotência ou simule BRICS+, OTAN, UE e Mercosul somando PIB, população, área e efetivo militar no ranking mundial.",
+        icon: "ph-bold ph-buildings",
+        cover: "/assets/img/ferramentas/simulador-blocos.svg",
+        link: "/ferramentas/simulador-blocos/"
     }
 ];
