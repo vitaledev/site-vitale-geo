@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth bg-[#F5F2EB]">
+<head>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="canonical" href="https://www.vitalegeo.com.br/ferramentas/luz-solar/">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Luz Solar &amp; Noite Polar | VitaleGeo</title>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="alternate" type="application/rss+xml" title="VitaleGeo | Feed RSS" href="https://www.vitalegeo.com.br/rss.xml">
+    <meta name="description" content="Calcule o horário exato do nascer e pôr do sol, duração do dia, crepúsculo, golden hour, Sol da Meia-Noite e Noite Polar em qualquer coordenada do planeta ao longo dos 365 dias do ano.">
+    <meta name="keywords" content="calculadora luz solar, duracao do dia, nascer do sol, por do sol, noite polar, sol da meia noite, crepusculo, golden hour, terminador solar, equinocio, solsticio, vitalegeo">
+
+    <!-- Open Graph / Redes Sociais -->
+    <meta property="og:title" content="Calculadora de Luz Solar &amp; Noite Polar | VitaleGeo">
+    <meta property="og:description" content="Descubra quantas horas de luz solar existem em qualquer cidade ou latitude do planeta e visualize o terminador dia/noite em tempo real.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.vitalegeo.com.br/ferramentas/luz-solar/">
+    <meta property="og:image" content="https://www.vitalegeo.com.br/assets/img/ferramentas/luz-solar.svg">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Calculadora de Luz Solar &amp; Noite Polar | VitaleGeo">
+    <meta name="twitter:description" content="Simule o ciclo de luz solar, crepúsculo, Sol da Meia-Noite e Noite Polar em qualquer ponto da Terra.">
+    <meta name="twitter:image" content="https://www.vitalegeo.com.br/assets/img/ferramentas/luz-solar.svg">
+
+    <!-- Google AdSense Oficial VitaleGeo -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6879770260785828" crossorigin="anonymous"></script>
+
+    <!-- Tailwind CSS & Estilos VitaleGeo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/assets/css/style.css">
+
+    <!-- Tipografia Oficial VitaleGeo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- D3.js v7 & TopoJSON -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://unpkg.com/topojson-client@3"></script>
+
+    <!-- Bases Geográficas & Motor Astronômico Locais -->
+    <script src="/assets/js/cerebro-geo.js"></script>
+    <script src="/ferramentas/que-horas-sao/paises-fusos.js"></script>
+    <script src="/assets/js/suncalc.js"></script>
+
+    <!-- Schema.org Estruturado -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Calculadora de Luz Solar & Noite Polar",
+      "url": "https://www.vitalegeo.com.br/ferramentas/luz-solar/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "pt-BR",
+      "description": "Calculadora astronômica interativa que determina o nascer e pôr do sol, duração da luz diária, crepúsculos, golden hour, Sol da Meia-Noite e Noite Polar em qualquer ponto do globo terrestre.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "VitaleGeo"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      }
+    }
+    </script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'system-ui', 'sans-serif'],
+                        heading: ['Montserrat', 'system-ui', 'sans-serif'],
+                        display: ['Orbitron', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    },
+                    colors: {
+                        geoBg: '#F5F2EB',
+                        geoCard: '#FFFFFF',
+                        geoNavy: '#0A192F',
+                        geoSage: '#A8C3A6',
+                        geoRed: '#C8102E',
+                        geoSlate: '#53647C'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .dropdown-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .dropdown-scroll::-webkit-scrollbar-thumb {
+            background: rgba(10, 25, 47, 0.25);
+            border-radius: 9999px;
+        }
+        .range-geo {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 6px;
+            border-radius: 9999px;
+            background: rgba(10, 25, 47, 0.14);
+            outline: none;
+        }
+        .range-geo::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 9999px;
+            background: #C8102E;
+            border: 3px solid #FFFFFF;
+            box-shadow: 0 2px 6px rgba(10, 25, 47, 0.35);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        .range-geo::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+        }
+        .range-geo::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 9999px;
+            background: #C8102E;
+            border: 3px solid #FFFFFF;
+            box-shadow: 0 2px 6px rgba(10, 25, 47, 0.35);
+            cursor: pointer;
+        }
+        .country-poly {
+            fill: #FFFFFF;
+            stroke: #0A192F;
+            stroke-width: 0.45;
+            stroke-opacity: 0.42;
+            transition: fill 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: crosshair;
+        }
+        .country-poly:hover {
+            fill: #EDE8DF;
+        }
+    </style>
+</head>
+<body class="bg-[#F5F2EB] text-[#0A192F] font-sans antialiased selection:bg-[#C8102E] selection:text-white min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+    <!-- Navegação Flutuante em Pílula -->
+    <nav class="floating-pill-nav">
+        <div class="px-4 sm:px-6 h-16 flex justify-between items-center w-full">
+            <a href="/" class="flex items-center gap-2.5 group" aria-label="VitaleGeo Início">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center text-[#0A192F] group-hover:text-[#C8102E] group-hover:scale-105 transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" class="w-full h-full" fill="none">
+                        <path stroke="currentColor" stroke-width="15" stroke-linecap="butt" stroke-linejoin="miter" d="M 193 63 A 92 92 0 1 0 220 128 L 154 128" />
+                        <rect x="123" y="14" width="10" height="20" rx="2" fill="currentColor"/>
+                        <rect x="123" y="222" width="10" height="20" rx="2" fill="currentColor"/>
+                        <rect x="14" y="123" width="20" height="10" rx="2" fill="currentColor"/>
+                        <ellipse cx="128" cy="128" rx="48" ry="92" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5" opacity="0.4"/>
+                        <line x1="128" y1="36" x2="128" y2="220" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 5" opacity="0.35"/>
+                        <line x1="36" y1="128" x2="136" y2="128" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5" opacity="0.4"/>
+                        <path fill="currentColor" d="M 74 76 L 94 76 L 118 156 L 142 76 L 162 76 L 128 180 C 124 190 112 190 108 180 Z"/>
+                    </svg>
+                </div>
+                <span class="text-base sm:text-lg font-['Orbitron',sans-serif] font-black tracking-wider leading-none text-[#0A192F] group-hover:text-[#C8102E] transition">
+                    VITALEGEO
+                </span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-1 text-xs font-medium text-[#53647C] bg-white/75 p-1 rounded-full border border-[#0A192F]/10 shadow-sm">
+                <a href="/" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Início</a>
+                <a href="/blog" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Posts</a>
+                <a href="/ferramentas" class="px-3 py-1 rounded-full text-[#0A192F] bg-white font-semibold shadow-xs">Ferramentas</a>
+                <a href="/jogos" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Jogos</a>
+                <a href="/videos" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Vídeos</a>
+            </div>
+
+            <a href="/ferramentas" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0A192F] hover:text-[#C8102E] transition px-3 min-h-[44px] sm:min-h-[36px] rounded-full bg-white border border-[#0A192F]/10 shadow-sm">
+                <i class="ph-bold ph-arrow-left"></i>
+                <span class="hidden sm:inline">Ferramentas</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Grade Desktop 3 Colunas com AdSense Lateral Não Intrusivo -->
+    <div class="w-full max-w-[1700px] mx-auto flex justify-center gap-6 px-4 pt-28 sm:pt-32 pb-12">
+
+        <!-- Skyscraper AdSense Lateral Esquerdo (Desktop xl:) -->
+        <aside class="hidden xl:flex flex-col w-[160px] 2xl:w-[200px] shrink-0 sticky top-24 h-[600px] items-center justify-center bg-white/50 rounded-xl border border-[#0A192F]/10 overflow-hidden text-center text-xs text-[#53647C]">
+            <ins class="adsbygoogle"
+                 style="display:inline-block;width:160px;height:600px"
+                 data-ad-client="ca-pub-6879770260785828"
+                 data-ad-slot="5140105675"></ins>
+            <script>
+                 try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+            </script>
+        </aside>
+
+        <!-- Área Principal da Ferramenta -->
+        <main class="max-w-5xl flex-1 w-full min-w-0">
+
+            <!-- Cabeçalho Enxuto com Popover Explicativo -->
+            <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 pb-4 border-b border-[#0A192F]/12">
+                <div>
+                    <span class="text-[11px] font-mono font-semibold uppercase tracking-[0.15em] text-[#C8102E] block mb-1">
+                        Astronomia &amp; Geografia Física
+                    </span>
+                    <h1 class="text-2xl sm:text-3xl font-heading font-extrabold text-[#0A192F] tracking-tight">
+                        Calculadora de Luz Solar &amp; Noite Polar
+                    </h1>
+                    <p class="text-xs sm:text-sm text-[#53647C] mt-1 max-w-2xl">
+                        Explore a duração do dia, crepúsculos, Sol da Meia-Noite e Noite Polar em qualquer cidade ou coordenada do globo ao longo dos 365 dias do ano.
+                    </p>
+                </div>
+
+                <div class="hover-info-container self-start sm:self-end shrink-0">
+                    <button type="button" id="btnInfoPopover" class="hover-info-trigger min-h-[44px] sm:min-h-[38px]" aria-label="Metodologia astronômica">
+                        <i class="ph-bold ph-info text-[#C8102E]"></i>
+                        <span>Como funciona?</span>
+                    </button>
+                    <div class="hover-info-popover">
+                        <h4 class="font-heading font-bold text-[#0A192F] text-xs uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <i class="ph-fill ph-sun-horizon text-[#C8102E]"></i> Efemérides Solares
+                        </h4>
+                        <p class="mb-2 text-[#1F334E]">
+                            A inclinação axial de 23,44° da Terra faz o círculo de iluminação variar ao longo da órbita, gerando dias contínuos acima de 66,56° no verão local.
+                        </p>
+                        <ul class="space-y-1.5 text-[11px] text-[#53647C] border-t border-[#0A192F]/10 pt-2">
+                            <li><strong>Nascer / Pôr do Sol:</strong> Centro solar a -0,833° (refração atmosférica + raio solar).</li>
+                            <li><strong>Crepúsculo Civil:</strong> Sol entre 0° e -6° abaixo do horizonte (leitura sem luz artificial).</li>
+                            <li><strong>Crepúsculo Náutico:</strong> Sol entre -6° e -12° (horizonte marítimo ainda visível).</li>
+                            <li><strong>Golden Hour:</strong> Faixa de luz quente entre 0° e +6° de altitude solar.</li>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Painel de Controles (Acima da Dobra) -->
+            <section class="bg-white p-4 sm:p-5 rounded-2xl border border-[#0A192F]/12 shadow-sm mb-5" aria-label="Controles de local e data">
+
+                <!-- Presets de Cidades & Extremos Polares -->
+                <div class="flex flex-wrap items-center gap-1.5 pb-4 mb-4 border-b border-[#0A192F]/10">
+                    <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#53647C] mr-1 flex items-center gap-1">
+                        <i class="ph-bold ph-map-pin text-[#C8102E]"></i> Pontos:
+                    </span>
+                    <button type="button" data-preset="tromso" class="preset-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-[#0A192F] text-white text-xs font-semibold transition">
+                        Tromsø (69.6° N)
+                    </button>
+                    <button type="button" data-preset="longyearbyen" class="preset-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-semibold transition">
+                        Svalbard (78.2° N)
+                    </button>
+                    <button type="button" data-preset="reykjavik" class="preset-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-semibold transition">
+                        Reykjavík (64.1° N)
+                    </button>
+                    <button type="button" data-preset="brasilia" class="preset-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-semibold transition">
+                        Brasília
+                    </button>
+                    <button type="button" data-preset="macapa" class="preset-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-semibold transition">
+                        Macapá (0° Equador)
+                    </button>
+                    <button type="button" data-preset="ushuaia" class="preset-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-semibold transition">
+                        Ushuaia (54.8° S)
+                    </button>
+                    <button type="button" id="btnMinhaLocalizacao" class="ml-auto min-h-[38px] px-3 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#C8102E] text-[#0A192F] hover:text-white border border-[#0A192F]/15 text-xs font-mono font-bold inline-flex items-center gap-1.5 transition">
+                        <i class="ph-bold ph-crosshair"></i>
+                        <span>Minha posição</span>
+                    </button>
+                </div>
+
+                <!-- Busca de País / Cidade + Data -->
+                <div class="grid grid-cols-1 md:grid-cols-[1fr_200px_auto] gap-3 items-end mb-4">
+                    <div class="relative" id="wrapBuscaLocal">
+                        <label for="inputLocal" class="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#0A192F] mb-1.5">
+                            Buscar País, Capital ou Ponto Polar
+                        </label>
+                        <div class="relative flex items-center">
+                            <i class="ph-bold ph-magnifying-glass text-[#53647C] absolute left-3.5 pointer-events-none"></i>
+                            <input id="inputLocal" type="text" autocomplete="off" placeholder="Digite país ou cidade (ex: Noruega, Japão, Brasil, Ushuaia)..."
+                                   class="w-full min-h-[44px] pl-10 pr-10 py-2 bg-[#F5F2EB]/60 border border-[#0A192F]/15 rounded-xl text-sm font-semibold text-[#0A192F] focus:outline-none focus:ring-2 focus:ring-[#0A192F]/30 focus:border-[#0A192F] transition">
+                            <button type="button" id="toggleListaLocal" aria-label="Abrir lista de locais" class="absolute right-2 w-8 h-8 flex items-center justify-center text-[#53647C] hover:text-[#C8102E] transition">
+                                <i class="ph-bold ph-caret-down"></i>
+                            </button>
+                        </div>
+                        <div id="listaLocal" class="hidden absolute z-40 mt-1.5 w-full max-h-72 overflow-y-auto dropdown-scroll bg-white border border-[#0A192F]/15 rounded-xl shadow-xl p-1.5"></div>
+                    </div>
+
+                    <div>
+                        <label for="inputData" class="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#0A192F] mb-1.5">
+                            Data da Simulação
+                        </label>
+                        <input id="inputData" type="date"
+                               class="w-full min-h-[44px] px-3 py-2 bg-[#F5F2EB]/60 border border-[#0A192F]/15 rounded-xl text-sm font-mono font-bold text-[#0A192F] focus:outline-none focus:ring-2 focus:ring-[#0A192F]/30 focus:border-[#0A192F] transition">
+                    </div>
+
+                    <button type="button" id="btnPlayAno" class="min-h-[44px] px-4 py-2 rounded-xl bg-[#0A192F] hover:bg-[#C8102E] text-white font-heading font-bold text-xs inline-flex items-center justify-center gap-1.5 transition shadow-sm">
+                        <i id="iconPlayAno" class="ph-bold ph-play text-sm"></i>
+                        <span id="txtPlayAno">Animar ano</span>
+                    </button>
+                </div>
+
+                <!-- Slider Anual 365 Dias + Atalhos Astronômicos -->
+                <div class="bg-[#F5F2EB]/70 rounded-xl p-3.5 border border-[#0A192F]/10">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="font-mono text-[11px] font-bold text-[#0A192F] flex items-center gap-1.5">
+                            <i class="ph-bold ph-calendar-blank text-[#C8102E]"></i>
+                            <span id="lblDataExtenso">21 de junho</span>
+                            <span id="lblEstacao" class="px-2 py-0.5 rounded bg-white border border-[#0A192F]/10 text-[10px] text-[#53647C]">Solstício</span>
+                        </span>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button type="button" data-doy="hoje" class="doy-btn min-h-[32px] px-2.5 py-1 rounded-md bg-white hover:bg-[#0A192F] hover:text-white border border-[#0A192F]/12 font-mono text-[10px] font-bold text-[#0A192F] transition">Hoje</button>
+                            <button type="button" data-doy="79" class="doy-btn min-h-[32px] px-2.5 py-1 rounded-md bg-white hover:bg-[#0A192F] hover:text-white border border-[#0A192F]/12 font-mono text-[10px] font-bold text-[#0A192F] transition">Equinócio Mar</button>
+                            <button type="button" data-doy="172" class="doy-btn min-h-[32px] px-2.5 py-1 rounded-md bg-white hover:bg-[#0A192F] hover:text-white border border-[#0A192F]/12 font-mono text-[10px] font-bold text-[#0A192F] transition">Solstício Jun</button>
+                            <button type="button" data-doy="265" class="doy-btn min-h-[32px] px-2.5 py-1 rounded-md bg-white hover:bg-[#0A192F] hover:text-white border border-[#0A192F]/12 font-mono text-[10px] font-bold text-[#0A192F] transition">Equinócio Set</button>
+                            <button type="button" data-doy="355" class="doy-btn min-h-[32px] px-2.5 py-1 rounded-md bg-white hover:bg-[#0A192F] hover:text-white border border-[#0A192F]/12 font-mono text-[10px] font-bold text-[#0A192F] transition">Solstício Dez</button>
+                        </div>
+                    </div>
+                    <input id="sliderDiaAno" type="range" min="1" max="365" value="172" class="w-full range-geo" aria-label="Dia do ano">
+                    <div class="flex justify-between text-[10px] font-mono text-[#53647C] mt-1.5">
+                        <span>JAN</span><span>MAR</span><span>JUN</span><span>SET</span><span>DEZ</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Painel de Resultados Solares (4 KPIs + Compartilhamento) -->
+            <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm p-4 sm:p-6 mb-5" aria-label="Resultados astronômicos do dia">
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-[#0A192F]/10">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <img id="imgFlagAtual" src="/assets/flags/no.svg" alt="" class="w-10 h-7 object-cover rounded border border-[#0A192F]/15 shrink-0">
+                        <div class="min-w-0">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span id="badgeRegime" class="px-2 py-0.5 rounded bg-[#C8102E] text-white font-mono text-[10px] font-bold uppercase tracking-wider">SOL DA MEIA-NOITE</span>
+                                <span id="lblCoordsHeader" class="font-mono text-[11px] text-[#53647C]">69.65° N, 18.96° E</span>
+                            </div>
+                            <h2 id="tituloLocal" class="font-heading font-extrabold text-xl sm:text-2xl text-[#0A192F] mt-0.5 truncate">
+                                Tromsø, Noruega
+                            </h2>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <a id="btnShareWhatsApp" href="#" target="_blank" rel="noopener noreferrer"
+                           class="min-h-[44px] sm:min-h-[38px] px-3.5 py-2 rounded-xl bg-[#0A192F] hover:bg-[#C8102E] text-white font-heading font-bold text-xs inline-flex items-center gap-1.5 transition shadow-sm">
+                            <i class="ph-bold ph-whatsapp-logo text-base"></i>
+                            <span>Compartilhar</span>
+                        </a>
+                        <button type="button" id="btnCopiarResumo"
+                                class="min-h-[44px] sm:min-h-[38px] px-3 py-2 rounded-xl bg-[#F5F2EB] hover:bg-[#0A192F] text-[#0A192F] hover:text-white border border-[#0A192F]/15 font-mono font-bold text-xs inline-flex items-center gap-1.5 transition">
+                            <i class="ph-bold ph-copy"></i>
+                            <span id="txtCopiarResumo">Copiar resumo</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Grade dos 4 KPIs Principais -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
+                    <!-- KPI 1: Duração do Dia -->
+                    <div class="bg-[#0A192F] text-white rounded-xl p-4 flex flex-col justify-between">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono text-[10px] uppercase tracking-widest text-[#A8C3A6]">Luz do Dia</span>
+                            <span id="pctDia" class="font-mono font-bold text-xs text-[#C8102E] bg-white px-2 py-0.5 rounded">100%</span>
+                        </div>
+                        <div id="valDuracao" class="font-display font-black text-2xl sm:text-[26px] tracking-tight text-white mt-2">24h 00min</div>
+                        <div class="flex items-center justify-between text-[11px] font-mono text-slate-300 mt-2 pt-2 border-t border-white/10">
+                            <span id="diffEquinocio">+12h 00min</span>
+                            <span>vs. 12h</span>
+                        </div>
+                    </div>
+
+                    <!-- KPI 2: Nascer & Pôr do Sol -->
+                    <div class="bg-[#F5F2EB] rounded-xl p-4 border border-[#0A192F]/12 flex flex-col justify-between">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono text-[10px] uppercase tracking-widest text-[#53647C]">Nascer &amp; Pôr</span>
+                            <span id="lblFusoTag" class="font-mono font-bold text-[10px] text-[#0A192F] bg-white px-2 py-0.5 rounded border border-[#0A192F]/10">UTC+2</span>
+                        </div>
+                        <div id="valNascerPor" class="font-display font-black text-xl sm:text-[22px] tracking-tight text-[#0A192F] mt-2">Sol contínuo</div>
+                        <div class="flex items-center justify-between text-[11px] font-mono text-[#53647C] mt-2 pt-2 border-t border-[#0A192F]/10">
+                            <span id="valMeioDia">Meio-dia: 12:46</span>
+                            <span id="valElevacaoMax">Alt: 43.8°</span>
+                        </div>
+                    </div>
+
+                    <!-- KPI 3: Crepúsculos & Golden Hour -->
+                    <div class="bg-[#F5F2EB] rounded-xl p-4 border border-[#0A192F]/12 flex flex-col justify-between">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono text-[10px] uppercase tracking-widest text-[#53647C]">Crepúsculo Civil</span>
+                            <i class="ph-bold ph-sun-horizon text-[#C8102E]"></i>
+                        </div>
+                        <div id="valCrepusculo" class="font-mono font-bold text-base sm:text-lg text-[#0A192F] mt-2">Sem noite civil</div>
+                        <div class="flex items-center justify-between text-[11px] font-mono text-[#53647C] mt-2 pt-2 border-t border-[#0A192F]/10">
+                            <span id="valNautico">Náutico: —</span>
+                            <span id="valGolden">Golden: —</span>
+                        </div>
+                    </div>
+
+                    <!-- KPI 4: Extremos da Latitude -->
+                    <div class="bg-[#F5F2EB] rounded-xl p-4 border border-[#0A192F]/12 flex flex-col justify-between">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono text-[10px] uppercase tracking-widest text-[#53647C]">Extremos Anuais</span>
+                            <span id="lblZonaLat" class="font-mono font-bold text-[10px] text-[#0A192F] bg-[#A8C3A6]/40 px-2 py-0.5 rounded">Ártico</span>
+                        </div>
+                        <div id="valAmplitude" class="font-display font-black text-xl sm:text-[22px] tracking-tight text-[#0A192F] mt-2">0h a 24h</div>
+                        <div class="flex items-center justify-between text-[11px] font-mono text-[#53647C] mt-2 pt-2 border-t border-[#0A192F]/10">
+                            <span id="valDiaLongo">Máx: 24h00</span>
+                            <span id="valDiaCurto">Mín: 00h00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Barra Visual das 24 Horas do Dia -->
+                <div>
+                    <div class="flex items-center justify-between text-[11px] font-mono text-[#53647C] mb-1.5">
+                        <span class="font-bold text-[#0A192F]">Ciclo de 24 Horas (00:00 → 24:00 local)</span>
+                        <div class="flex items-center gap-3">
+                            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-[#F5F2EB] border border-[#0A192F]/25 inline-block"></span> Dia</span>
+                            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-[#A8C3A6] inline-block"></span> Crepúsculo</span>
+                            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-[#0A192F] inline-block"></span> Noite</span>
+                        </div>
+                    </div>
+                    <div id="barra24h" class="w-full h-7 rounded-lg overflow-hidden border border-[#0A192F]/20 bg-[#0A192F] relative flex"></div>
+                    <div class="flex justify-between text-[10px] font-mono text-[#53647C] mt-1">
+                        <span>00h</span><span>06h</span><span>12h</span><span>18h</span><span>24h</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mapa-Múndi com Terminador Solar + Curva Anual de Fotoperíodo -->
+            <div class="grid grid-cols-1 lg:grid-cols-[1.35fr_1fr] gap-5 mb-5">
+
+                <!-- Mapa com Terminador Dia/Noite -->
+                <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm overflow-hidden flex flex-col" aria-label="Mapa mundial com terminador solar">
+                    <div class="px-4 py-3 border-b border-[#0A192F]/10 flex flex-wrap items-center justify-between gap-2 bg-[#F5F2EB]/40">
+                        <div class="flex items-center gap-2">
+                            <i class="ph-bold ph-globe-hemisphere-west text-[#C8102E] text-lg"></i>
+                            <div>
+                                <h2 class="font-heading font-bold text-sm text-[#0A192F]">Terminador Dia &amp; Noite no Globo</h2>
+                                <p class="text-[11px] font-mono text-[#53647C]">Selecione qualquer ponto do mapa para calcular</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <span id="lblHoraUtcMapa" class="font-mono text-xs font-bold text-[#0A192F] bg-white px-2.5 py-1 rounded-lg border border-[#0A192F]/12">12:00 UTC</span>
+                            <button type="button" id="btnAgoraUtc" class="min-h-[34px] px-2.5 py-1 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white border border-[#0A192F]/12 font-mono text-[11px] font-bold transition">Agora</button>
+                        </div>
+                    </div>
+
+                    <div class="relative w-full h-[320px] sm:h-[370px] bg-[#F5F2EB]">
+                        <div id="loadingMap" class="absolute inset-0 flex flex-col items-center justify-center z-10 text-[#53647C] bg-[#F5F2EB]/90">
+                            <i class="ph-bold ph-spinner animate-spin text-2xl text-[#C8102E] mb-2"></i>
+                            <span class="text-xs font-mono">Carregando atlas vetorial...</span>
+                        </div>
+                        <svg id="svgMapa" class="w-full h-full block"></svg>
+
+                        <div id="mapTooltip" class="hidden pointer-events-none absolute top-3 left-3 z-20 bg-white/95 backdrop-blur-sm border border-[#0A192F]/15 rounded-xl px-3 py-2 shadow-md">
+                            <div class="flex items-center gap-2">
+                                <img id="ttFlag" src="" alt="" class="w-5 h-3.5 object-cover rounded-[2px] border border-[#0A192F]/15 hidden">
+                                <span id="ttNome" class="font-heading font-bold text-xs text-[#0A192F]"></span>
+                            </div>
+                            <span id="ttInfo" class="font-mono text-[10px] text-[#53647C] block mt-0.5"></span>
+                        </div>
+                    </div>
+
+                    <!-- Slider de Hora UTC para girar a sombra da Terra -->
+                    <div class="px-4 py-3 border-t border-[#0A192F]/10 bg-[#F5F2EB]/40 flex items-center gap-3">
+                        <span class="font-mono text-[11px] font-bold text-[#53647C] shrink-0">Hora UTC:</span>
+                        <input id="sliderUtcMapa" type="range" min="0" max="1439" step="15" value="720" class="w-full range-geo" aria-label="Horário UTC do terminador solar">
+                        <span class="font-mono text-[10px] text-[#53647C] shrink-0 hidden sm:inline">00h–24h</span>
+                    </div>
+                </section>
+
+                <!-- Gráfico Duplo: Curva Anual de Fotoperíodo & Arco Solar -->
+                <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm p-4 sm:p-5 flex flex-col justify-between" aria-label="Curva anual de luz solar">
+                    <div>
+                        <div class="pb-3 mb-3 border-b border-[#0A192F]/10 flex items-center justify-between">
+                            <div>
+                                <h2 class="font-heading font-bold text-sm sm:text-base text-[#0A192F] flex items-center gap-2">
+                                    <i class="ph-bold ph-chart-line text-[#C8102E]"></i>
+                                    <span>Fotoperíodo ao Longo do Ano</span>
+                                </h2>
+                                <p class="text-[11px] font-mono text-[#53647C] mt-0.5">Horas de luz solar (0h a 24h) de Jan a Dez</p>
+                            </div>
+                        </div>
+
+                        <div class="w-full bg-[#F5F2EB]/55 rounded-xl border border-[#0A192F]/10 p-2.5 mb-4">
+                            <svg id="svgCurvaAnual" viewBox="0 0 420 210" class="w-full h-auto block"></svg>
+                        </div>
+                    </div>
+
+                    <!-- Arco de Elevação Solar do Dia -->
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="font-heading font-bold text-xs text-[#0A192F] flex items-center gap-1.5">
+                                <i class="ph-bold ph-sun text-[#C8102E]"></i>
+                                <span>Elevação Solar Diária (00h–24h)</span>
+                            </span>
+                            <span id="lblPicoSolar" class="font-mono text-[11px] font-bold text-[#53647C]">Pico: 43.8°</span>
+                        </div>
+                        <div class="w-full bg-[#F5F2EB]/55 rounded-xl border border-[#0A192F]/10 p-2.5">
+                            <svg id="svgArcoSolar" viewBox="0 0 420 130" class="w-full h-auto block"></svg>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Comparativo Instantâneo de Latitudes na Mesma Data -->
+            <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm p-4 sm:p-5 mb-6" aria-label="Comparativo entre latitudes na data selecionada">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-[#0A192F]/10">
+                    <h2 class="font-heading font-bold text-sm sm:text-base text-[#0A192F] flex items-center gap-2">
+                        <i class="ph-bold ph-arrows-left-right text-[#C8102E]"></i>
+                        <span>Contraste por Latitude na Mesma Data</span>
+                    </h2>
+                    <span id="lblDataTabela" class="font-mono text-[11px] text-[#53647C]">21 de junho</span>
+                </div>
+
+                <div id="gridComparativo" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+            </section>
+
+            <!-- Banner AdSense Inferior Responsivo -->
+            <div class="w-full my-6 text-center min-h-[120px] sm:min-h-[250px] bg-white/50 rounded-xl border border-[#0A192F]/10 flex items-center justify-center overflow-hidden">
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-client="ca-pub-6879770260785828"
+                     data-ad-slot="5140105675"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"></ins>
+                <script>
+                     try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+                </script>
+            </div>
+
+            <!-- Box Discreto de Retenção -->
+            <div class="p-5 rounded-2xl bg-[#0A192F] text-white flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                    <h4 class="font-heading font-bold text-sm text-white">O relógio da sua cidade bate com o meio-dia do Sol?</h4>
+                    <p class="text-xs text-slate-300 mt-1">Compare o horário oficial com o fuso solar astronômico e descubra desvios circadianos no mapa.</p>
+                </div>
+                <a href="/ferramentas/fuso-solar-real/" class="min-h-[44px] px-4 py-2 rounded-xl bg-[#C8102E] hover:bg-[#A00D24] text-white font-heading font-bold text-xs inline-flex items-center gap-2 transition shadow-sm shrink-0">
+                    <i class="ph-bold ph-sun-horizon"></i>
+                    <span>Abrir Fuso Solar Real</span>
+                </a>
+            </div>
+
+        </main>
+
+        <!-- Skyscraper AdSense Lateral Direito (Desktop xl:) -->
+        <aside class="hidden xl:flex flex-col w-[160px] 2xl:w-[200px] shrink-0 sticky top-24 h-[600px] items-center justify-center bg-white/50 rounded-xl border border-[#0A192F]/10 overflow-hidden text-center text-xs text-[#53647C]">
+            <ins class="adsbygoogle"
+                 style="display:inline-block;width:160px;height:600px"
+                 data-ad-client="ca-pub-6879770260785828"
+                 data-ad-slot="5140105675"></ins>
+            <script>
+                 try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+            </script>
+        </aside>
+
+    </div>
+
+    <!-- Rodapé VitaleGeo -->
+    <footer class="border-t border-[#0A192F]/10 bg-white py-8 px-6 text-center text-xs text-[#53647C]">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <span class="font-mono">© 2026 VitaleGeo — Observatório &amp; Cartografia Independente</span>
+            <div class="flex items-center gap-4">
+                <a href="/sobre" class="hover:text-[#0A192F] transition">Sobre</a>
+                <a href="/politica" class="hover:text-[#0A192F] transition">Privacidade</a>
+                <a href="/ferramentas" class="hover:text-[#0A192F] transition">Ferramentas</a>
+                <a href="/jogos" class="hover:text-[#0A192F] transition">Jogos</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            const CEREBRO = (window.CerebroGeo && window.CerebroGeo.paises) ? window.CerebroGeo.paises : [];
+            const FUSOS = Array.isArray(window.PAISES_FUSOS) ? window.PAISES_FUSOS : [];
+            const norm = (s) => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+            // Mapa de fusos por iso2 a partir de PAISES_FUSOS
+            const fusoByIso = new Map(FUSOS.map(f => [f.iso2, f.defaultZone]));
+
+            // Pontos especiais e cidades icônicas para busca e presets
+            const PONTOS_ESPECIAIS = [
+                { id: 'tromso', nome: 'Tromsø, Noruega', sub: 'Círculo Polar Ártico', iso2: 'no', lat: 69.6492, lng: 18.9553, tz: 'Europe/Oslo' },
+                { id: 'longyearbyen', nome: 'Longyearbyen, Svalbard', sub: 'Ártico Extremo', iso2: 'no', lat: 78.2232, lng: 15.6267, tz: 'Arctic/Longyearbyen' },
+                { id: 'reykjavik', nome: 'Reykjavík, Islândia', sub: 'Subártico Atlântico', iso2: 'is', lat: 64.1466, lng: -21.9426, tz: 'Atlantic/Reykjavik' },
+                { id: 'brasilia', nome: 'Brasília, Brasil', sub: 'Planalto Central', iso2: 'br', lat: -15.7939, lng: -47.8828, tz: 'America/Sao_Paulo' },
+                { id: 'saopaulo', nome: 'São Paulo, Brasil', sub: 'Trópico de Capricórnio', iso2: 'br', lat: -23.5505, lng: -46.6333, tz: 'America/Sao_Paulo' },
+                { id: 'macapa', nome: 'Macapá, Brasil', sub: 'Linha do Equador', iso2: 'br', lat: 0.0349, lng: -51.0694, tz: 'America/Belem' },
+                { id: 'ushuaia', nome: 'Ushuaia, Argentina', sub: 'Terra do Fogo', iso2: 'ar', lat: -54.8019, lng: -68.3030, tz: 'America/Argentina/Ushuaia' },
+                { id: 'barrow', nome: 'Utqiaġvik (Barrow), Alasca', sub: 'Extremo Norte EUA', iso2: 'us', lat: 71.2906, lng: -156.7886, tz: 'America/Anchorage' },
+                { id: 'rovaniemi', nome: 'Rovaniemi, Finlândia', sub: 'Lapônia · Círculo Polar', iso2: 'fi', lat: 66.5039, lng: 25.7294, tz: 'Europe/Helsinki' },
+                { id: 'murmansk', nome: 'Murmansk, Rússia', sub: 'Maior cidade além do Círculo Ártico', iso2: 'ru', lat: 68.9585, lng: 33.0827, tz: 'Europe/Moscow' },
+                { id: 'mcmurdo', nome: 'Estação McMurdo, Antártida', sub: 'Ilha de Ross', iso2: 'aq', lat: -77.8419, lng: 166.6863, tz: 'Pacific/Auckland' },
+                { id: 'ferraz', nome: 'Estação Comandante Ferraz', sub: 'Antártida · Brasil', iso2: 'br', lat: -62.0853, lng: -58.3911, tz: 'America/Punta_Arenas' }
+            ];
+
+            // Catálogo unificado de busca (pontos especiais + 198 países)
+            const LOCAIS_BUSCA = [
+                ...PONTOS_ESPECIAIS.map(p => ({ ...p, tipo: 'Cidade / Ponto' })),
+                ...CEREBRO.map(c => ({
+                    id: 'iso-' + c.iso2,
+                    nome: `${c.capital}, ${c.nome}`,
+                    sub: `${c.nome} · ${c.continente}`,
+                    iso2: c.iso2,
+                    lat: c.lat,
+                    lng: c.lng,
+                    tz: fusoByIso.get(c.iso2) || null,
+                    tipo: 'País'
+                }))
+            ];
+
+            const PRESETS = Object.fromEntries(PONTOS_ESPECIAIS.map(p => [p.id, p]));
+            const ANO_REF = 2026;
+
+            // Estado da aplicação
+            const hoje = new Date();
+            const diaAnoHoje = dateToDoy(hoje);
+
+            const estado = {
+                nome: 'Tromsø, Noruega',
+                iso2: 'no',
+                lat: 69.6492,
+                lng: 18.9553,
+                tz: 'Europe/Oslo',
+                doy: 172, // Solstício de Junho por padrão para impacto imediato (Sol da Meia-Noite)
+                utcMinutes: 720, // 12:00 UTC
+                presetAtivo: 'tromso',
+                animando: false
+            };
+
+            let animTimer = null;
+            let mapInitialized = false;
+            let svgMapa = null;
+            let projecao = null;
+            let pathGen = null;
+            let gNight = null;
+            let gMarker = null;
+            let gSubsolar = null;
+            let isoByFeature = new Map();
+            const paisByIso = new Map(CEREBRO.map(p => [p.iso2, p]));
+
+            // =========================================================================
+            // UTILITÁRIOS DE DATA, FUSO E ASTRONOMIA
+            // =========================================================================
+            function dateToDoy(d) {
+                const start = new Date(d.getFullYear(), 0, 0);
+                const diff = d - start + ((start.getTimezoneOffset() - d.getTimezoneOffset()) * 60000);
+                return Math.min(365, Math.max(1, Math.floor(diff / 86400000)));
+            }
+
+            function doyToDateParts(doy, year = ANO_REF) {
+                const d = new Date(Date.UTC(year, 0, doy));
+                return {
+                    year: d.getUTCFullYear(),
+                    month: d.getUTCMonth() + 1,
+                    day: d.getUTCDate()
+                };
+            }
+
+            function partsToIsoDate(parts) {
+                return `${parts.year}-${String(parts.month).padStart(2, '0')}-${String(parts.day).padStart(2, '0')}`;
+            }
+
+            function formatarDataPt(parts) {
+                const d = new Date(Date.UTC(parts.year, parts.month - 1, parts.day, 12, 0, 0));
+                return d.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+            }
+
+            function getTimezoneOffsetMinutes(utcDate, timeZone, fallbackLng) {
+                if (!timeZone) {
+                    return Math.round(fallbackLng / 15) * 60;
+                }
+                try {
+                    const fmt = new Intl.DateTimeFormat('en-US', {
+                        timeZone,
+                        year: 'numeric', month: '2-digit', day: '2-digit',
+                        hour: '2-digit', minute: '2-digit', second: '2-digit',
+                        hour12: false
+                    });
+                    const parts = Object.fromEntries(fmt.formatToParts(utcDate).map(p => [p.type, p.value]));
+                    const h = parts.hour === '24' ? 0 : Number(parts.hour);
+                    const localUtc = Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day), h, Number(parts.minute), Number(parts.second));
+                    return Math.round((localUtc - utcDate.getTime()) / 60000);
+                } catch {
+                    return Math.round(fallbackLng / 15) * 60;
+                }
+            }
+
+            function formatHoraOffset(dateObj, offsetMin) {
+                if (!dateObj || isNaN(dateObj.getTime())) return '—';
+                const shifted = new Date(dateObj.getTime() + offsetMin * 60000);
+                const hh = String(shifted.getUTCHours()).padStart(2, '0');
+                const mm = String(shifted.getUTCMinutes()).padStart(2, '0');
+                return `${hh}:${mm}`;
+            }
+
+            function formatUtcTag(offsetMin) {
+                const sign = offsetMin >= 0 ? '+' : '-';
+                const abs = Math.abs(offsetMin);
+                const h = Math.floor(abs / 60);
+                const m = abs % 60;
+                return m ? `UTC${sign}${h}:${String(m).padStart(2, '0')}` : `UTC${sign}${h}`;
+            }
+
+            function formatDuracao(totalMin) {
+                const m = Math.max(0, Math.min(1440, Math.round(totalMin)));
+                const h = Math.floor(m / 60);
+                const min = m % 60;
+                return `${String(h).padStart(2, '0')}h ${String(min).padStart(2, '0')}min`;
+            }
+
+            function formatCoord(lat, lng) {
+                const ns = lat >= 0 ? 'N' : 'S';
+                const ew = lng >= 0 ? 'E' : 'W';
+                return `${Math.abs(lat).toFixed(2)}° ${ns}, ${Math.abs(lng).toFixed(2)}° ${ew}`;
+            }
+
+            function getZonaLatitude(lat) {
+                const a = Math.abs(lat);
+                if (a >= 66.56) return lat >= 0 ? 'Círculo Ártico' : 'Círculo Antártico';
+                if (a >= 23.44) return lat >= 0 ? 'Temperada Norte' : 'Temperada Sul';
+                return 'Zona Tropical';
+            }
+
+            function getEtiquetaEstacao(doy) {
+                if (Math.abs(doy - 79) <= 2) return 'Equinócio de Março';
+                if (Math.abs(doy - 172) <= 2) return 'Solstício de Junho';
+                if (Math.abs(doy - 265) <= 2) return 'Equinócio de Setembro';
+                if (Math.abs(doy - 355) <= 2) return 'Solstício de Dezembro';
+                if (doy > 79 && doy < 172) return 'Primavera N / Outono S';
+                if (doy >= 172 && doy < 265) return 'Verão N / Inverno S';
+                if (doy >= 265 && doy < 355) return 'Outono N / Primavera S';
+                return 'Inverno N / Verão S';
+            }
+
+            // Calcula todos os dados solares de um ponto para um dia do ano
+            function calcularDiaSolar(lat, lng, doy, tz) {
+                const parts = doyToDateParts(doy);
+                const approxUtc = new Date(Date.UTC(parts.year, parts.month - 1, parts.day, 12, 0, 0));
+                const offsetMin = getTimezoneOffsetMinutes(approxUtc, tz, lng);
+                const civilNoonUtc = new Date(Date.UTC(parts.year, parts.month - 1, parts.day, 12, 0, 0) - offsetMin * 60000);
+                const times = window.SunCalc.getTimes(civilNoonUtc, lat, lng, 0, offsetMin);
+
+                let duracaoMin = 0;
+                if (times.alwaysUp) {
+                    duracaoMin = 1440;
+                } else if (times.alwaysDown) {
+                    duracaoMin = 0;
+                } else if (times.sunrise && times.sunset) {
+                    duracaoMin = Math.max(0, Math.min(1440, (times.sunset.getTime() - times.sunrise.getTime()) / 60000));
+                }
+
+                // Elevação máxima ao meio-dia solar
+                const posNoon = window.SunCalc.getPosition(times.solarNoon, lat, lng);
+                const elevMaxDeg = posNoon.altitude * 180 / Math.PI;
+
+                return {
+                    parts,
+                    offsetMin,
+                    civilNoonUtc,
+                    times,
+                    duracaoMin,
+                    elevMaxDeg
+                };
+            }
+
+            // Calcula extremos anuais (solstícios) para uma latitude
+            function calcularExtremosAnuais(lat, lng, tz) {
+                const dJun = calcularDiaSolar(lat, lng, 172, tz).duracaoMin;
+                const dDez = calcularDiaSolar(lat, lng, 355, tz).duracaoMin;
+                return {
+                    maxMin: Math.max(dJun, dDez),
+                    minMin: Math.min(dJun, dDez)
+                };
+            }
+
+            // Calcula ponto subsolar exato para o terminador no mapa
+            function calcularPontoSubsolar(utcDate) {
+                // Declinação e equação do tempo simplificadas (Meeus)
+                const start = new Date(Date.UTC(utcDate.getUTCFullYear(), 0, 0));
+                const diff = utcDate - start;
+                const dayFrac = diff / 86400000;
+                const gamma = (2 * Math.PI / 365) * (dayFrac - 1);
+
+                const eqTime = 229.18 * (
+                    0.000075 +
+                    0.001868 * Math.cos(gamma) -
+                    0.032077 * Math.sin(gamma) -
+                    0.014615 * Math.cos(2 * gamma) -
+                    0.040849 * Math.sin(2 * gamma)
+                );
+
+                const decl = (
+                    0.006918 -
+                    0.399912 * Math.cos(gamma) +
+                    0.070257 * Math.sin(gamma) -
+                    0.006758 * Math.cos(2 * gamma) +
+                    0.000907 * Math.sin(2 * gamma) -
+                    0.002697 * Math.cos(3 * gamma) +
+                    0.00148 * Math.sin(3 * gamma)
+                );
+
+                const subLat = decl * 180 / Math.PI;
+                const utcHours = utcDate.getUTCHours() + utcDate.getUTCMinutes() / 60 + utcDate.getUTCSeconds() / 3600;
+                let subLng = -((utcHours - 12) * 15 + eqTime / 4);
+                while (subLng > 180) subLng -= 360;
+                while (subLng < -180) subLng += 360;
+                return { lat: subLat, lng: subLng };
+            }
+
+            // =========================================================================
+            // RENDERIZAÇÃO PRINCIPAL
+            // =========================================================================
+            function atualizarTudo() {
+                const res = calcularDiaSolar(estado.lat, estado.lng, estado.doy, estado.tz);
+                const ext = calcularExtremosAnuais(estado.lat, estado.lng, estado.tz);
+                const { times, duracaoMin, offsetMin, elevMaxDeg, parts } = res;
+
+                // Cabeçalho de data & slider
+                const dataIso = partsToIsoDate(parts);
+                document.getElementById('inputData').value = dataIso;
+                document.getElementById('sliderDiaAno').value = estado.doy;
+                const dataPt = formatarDataPt(parts);
+                document.getElementById('lblDataExtenso').textContent = dataPt;
+                document.getElementById('lblDataTabela').textContent = dataPt;
+                document.getElementById('lblEstacao').textContent = getEtiquetaEstacao(estado.doy);
+
+                // Cabeçalho do local
+                document.getElementById('tituloLocal').textContent = estado.nome;
+                document.getElementById('lblCoordsHeader').textContent = formatCoord(estado.lat, estado.lng);
+                const flagEl = document.getElementById('imgFlagAtual');
+                if (estado.iso2 && estado.iso2 !== 'aq') {
+                    flagEl.src = `/assets/flags/${estado.iso2}.svg`;
+                    flagEl.classList.remove('hidden');
+                } else {
+                    flagEl.classList.add('hidden');
+                }
+
+                // Regime solar
+                const badgeEl = document.getElementById('badgeRegime');
+                if (times.alwaysUp) {
+                    badgeEl.textContent = 'SOL DA MEIA-NOITE';
+                    badgeEl.className = 'px-2 py-0.5 rounded bg-[#C8102E] text-white font-mono text-[10px] font-bold uppercase tracking-wider';
+                } else if (times.alwaysDown) {
+                    badgeEl.textContent = times.dawn ? 'NOITE POLAR (CREPÚSCULO)' : 'NOITE POLAR TOTAL';
+                    badgeEl.className = 'px-2 py-0.5 rounded bg-[#0A192F] text-[#A8C3A6] font-mono text-[10px] font-bold uppercase tracking-wider';
+                } else if (duracaoMin >= 900) {
+                    badgeEl.textContent = 'DIA LONGO DE VERÃO';
+                    badgeEl.className = 'px-2 py-0.5 rounded bg-[#A8C3A6] text-[#0A192F] font-mono text-[10px] font-bold uppercase tracking-wider';
+                } else if (duracaoMin <= 540) {
+                    badgeEl.textContent = 'DIA CURTO DE INVERNO';
+                    badgeEl.className = 'px-2 py-0.5 rounded bg-[#0A192F] text-white font-mono text-[10px] font-bold uppercase tracking-wider';
+                } else {
+                    badgeEl.textContent = 'CICLO EQUINOCIAL';
+                    badgeEl.className = 'px-2 py-0.5 rounded bg-[#0A192F] text-white font-mono text-[10px] font-bold uppercase tracking-wider';
+                }
+
+                // KPI 1: Duração do Dia
+                const pct = ((duracaoMin / 1440) * 100).toFixed(1).replace('.', ',');
+                document.getElementById('pctDia').textContent = `${pct}%`;
+                document.getElementById('valDuracao').textContent = formatDuracao(duracaoMin);
+                const diffMin = Math.round(duracaoMin - 720);
+                const diffSign = diffMin >= 0 ? '+' : '-';
+                const absDiff = Math.abs(diffMin);
+                document.getElementById('diffEquinocio').textContent = `${diffSign}${Math.floor(absDiff / 60)}h ${String(absDiff % 60).padStart(2, '0')}min`;
+
+                // KPI 2: Nascer & Pôr
+                document.getElementById('lblFusoTag').textContent = formatUtcTag(offsetMin);
+                if (times.alwaysUp) {
+                    document.getElementById('valNascerPor').textContent = 'Sol contínuo (24h)';
+                } else if (times.alwaysDown) {
+                    document.getElementById('valNascerPor').textContent = 'Sem nascer solar';
+                } else {
+                    document.getElementById('valNascerPor').textContent = `${formatHoraOffset(times.sunrise, offsetMin)} · ${formatHoraOffset(times.sunset, offsetMin)}`;
+                }
+                document.getElementById('valMeioDia').textContent = `Meio-dia: ${formatHoraOffset(times.solarNoon, offsetMin)}`;
+                document.getElementById('valElevacaoMax').textContent = `Alt: ${elevMaxDeg.toFixed(1)}°`;
+                document.getElementById('lblPicoSolar').textContent = `Pico: ${elevMaxDeg.toFixed(1)}°`;
+
+                // KPI 3: Crepúsculos
+                if (times.alwaysUp) {
+                    document.getElementById('valCrepusculo').textContent = 'Luz solar 24h';
+                    document.getElementById('valNautico').textContent = 'Sem crepúsculo';
+                    document.getElementById('valGolden').textContent = 'Sol baixo à noite';
+                } else if (times.dawn && times.dusk) {
+                    document.getElementById('valCrepusculo').textContent = `${formatHoraOffset(times.dawn, offsetMin)} · ${formatHoraOffset(times.dusk, offsetMin)}`;
+                    document.getElementById('valNautico').textContent = times.nauticalDawn
+                        ? `Náutico: ${formatHoraOffset(times.nauticalDawn, offsetMin)}`
+                        : 'Náutico contínuo';
+                    document.getElementById('valGolden').textContent = times.goldenHour
+                        ? `Golden: ${formatHoraOffset(times.goldenHour, offsetMin)}`
+                        : 'Golden contínuo';
+                } else {
+                    document.getElementById('valCrepusculo').textContent = 'Escuridão civil 24h';
+                    document.getElementById('valNautico').textContent = times.nauticalDawn
+                        ? `Náutico: ${formatHoraOffset(times.nauticalDawn, offsetMin)}–${formatHoraOffset(times.nauticalDusk, offsetMin)}`
+                        : 'Noite astronômica';
+                    document.getElementById('valGolden').textContent = 'Sem luz direta';
+                }
+
+                // KPI 4: Extremos da Latitude
+                document.getElementById('lblZonaLat').textContent = getZonaLatitude(estado.lat);
+                const maxH = (ext.maxMin / 60).toFixed(1).replace('.', ',');
+                const minH = (ext.minMin / 60).toFixed(1).replace('.', ',');
+                document.getElementById('valAmplitude').textContent = `${minH}h a ${maxH}h`;
+                document.getElementById('valDiaLongo').textContent = `Máx: ${formatDuracao(ext.maxMin).replace(' ', '')}`;
+                document.getElementById('valDiaCurto').textContent = `Mín: ${formatDuracao(ext.minMin).replace(' ', '')}`;
+
+                // Gráficos & Barra 24h
+                renderBarra24h(res);
+                renderCurvaAnual();
+                renderArcoSolar(res);
+                renderComparativoLatitudes();
+                atualizarMapaTerminador();
+                atualizarCompartilhamento(res, dataPt);
+            }
+
+            function minDoDiaLocal(dateObj, offsetMin) {
+                if (!dateObj || isNaN(dateObj.getTime())) return null;
+                const shifted = new Date(dateObj.getTime() + offsetMin * 60000);
+                return shifted.getUTCHours() * 60 + shifted.getUTCMinutes();
+            }
+
+            function renderBarra24h(res) {
+                const barra = document.getElementById('barra24h');
+                const { times, offsetMin } = res;
+
+                if (times.alwaysUp) {
+                    barra.innerHTML = `<div class="w-full h-full bg-[#F5F2EB] flex items-center justify-center font-mono text-[10px] font-bold text-[#C8102E]">SOL ACIMA DO HORIZONTE 24H</div>`;
+                    return;
+                }
+                if (times.alwaysDown && !times.dawn) {
+                    barra.innerHTML = `<div class="w-full h-full bg-[#0A192F] flex items-center justify-center font-mono text-[10px] font-bold text-[#A8C3A6]">NOITE POLAR CONTÍNUA (0H DE LUZ CIVIL)</div>`;
+                    return;
+                }
+
+                // Amostragem de 96 blocos de 15 min no dia local para precisão absoluta mesmo perto dos polos
+                const parts = res.parts;
+                const blocos = [];
+                for (let m = 0; m < 1440; m += 15) {
+                    const instant = new Date(Date.UTC(parts.year, parts.month - 1, parts.day, 0, m + 7, 0) - offsetMin * 60000);
+                    const altDeg = window.SunCalc.getPosition(instant, estado.lat, estado.lng).altitude * 180 / Math.PI;
+                    let cor = '#0A192F'; // Noite
+                    if (altDeg >= -0.833) cor = '#F5F2EB'; // Dia
+                    else if (altDeg >= -6) cor = '#A8C3A6'; // Crepúsculo Civil
+                    else if (altDeg >= -12) cor = '#243B5E'; // Crepúsculo Náutico
+                    blocos.push(`<div style="width:${100 / 96}%;background:${cor};height:100%"></div>`);
+                }
+                barra.innerHTML = blocos.join('');
+            }
+
+            function renderCurvaAnual() {
+                const svg = document.getElementById('svgCurvaAnual');
+                const W = 420, H = 210;
+                const padL = 34, padR = 14, padT = 16, padB = 26;
+                const plotW = W - padL - padR;
+                const plotH = H - padT - padB;
+
+                const pontos = [];
+                for (let d = 1; d <= 365; d += 3) {
+                    const r = calcularDiaSolar(estado.lat, estado.lng, d, estado.tz);
+                    const x = padL + ((d - 1) / 364) * plotW;
+                    const y = padT + (1 - r.duracaoMin / 1440) * plotH;
+                    pontos.push({ d, x, y, h: r.duracaoMin / 60 });
+                }
+
+                const linePath = pontos.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+                const areaPath = `${linePath} L${(padL + plotW).toFixed(1)},${(padT + plotH).toFixed(1)} L${padL},${(padT + plotH).toFixed(1)} Z`;
+
+                const curRes = calcularDiaSolar(estado.lat, estado.lng, estado.doy, estado.tz);
+                const cx = padL + ((estado.doy - 1) / 364) * plotW;
+                const cy = padT + (1 - curRes.duracaoMin / 1440) * plotH;
+
+                const y12 = padT + 0.5 * plotH;
+                const y6 = padT + 0.75 * plotH;
+                const y18 = padT + 0.25 * plotH;
+
+                const meses = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+                const xLabels = meses.map((m, i) => {
+                    const x = padL + ((i + 0.5) / 12) * plotW;
+                    return `<text x="${x.toFixed(1)}" y="${H - 7}" fill="#53647C" font-family="'JetBrains Mono', monospace" font-size="9" text-anchor="middle">${m}</text>`;
+                }).join('');
+
+                svg.innerHTML = `
+                    <line x1="${padL}" y1="${padT}" x2="${padL + plotW}" y2="${padT}" stroke="#0A192F" stroke-opacity="0.12" stroke-dasharray="3 3"/>
+                    <line x1="${padL}" y1="${y18}" x2="${padL + plotW}" y2="${y18}" stroke="#0A192F" stroke-opacity="0.08"/>
+                    <line x1="${padL}" y1="${y12}" x2="${padL + plotW}" y2="${y12}" stroke="#C8102E" stroke-opacity="0.35" stroke-dasharray="4 3"/>
+                    <line x1="${padL}" y1="${y6}" x2="${padL + plotW}" y2="${y6}" stroke="#0A192F" stroke-opacity="0.08"/>
+                    <line x1="${padL}" y1="${padT + plotH}" x2="${padL + plotW}" y2="${padT + plotH}" stroke="#0A192F" stroke-opacity="0.22"/>
+
+                    <text x="${padL - 6}" y="${padT + 3}" fill="#53647C" font-family="'JetBrains Mono', monospace" font-size="9" text-anchor="end">24h</text>
+                    <text x="${padL - 6}" y="${y18 + 3}" fill="#53647C" font-family="'JetBrains Mono', monospace" font-size="9" text-anchor="end">18h</text>
+                    <text x="${padL - 6}" y="${y12 + 3}" fill="#C8102E" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" text-anchor="end">12h</text>
+                    <text x="${padL - 6}" y="${y6 + 3}" fill="#53647C" font-family="'JetBrains Mono', monospace" font-size="9" text-anchor="end">6h</text>
+                    <text x="${padL - 6}" y="${padT + plotH + 3}" fill="#53647C" font-family="'JetBrains Mono', monospace" font-size="9" text-anchor="end">0h</text>
+
+                    <path d="${areaPath}" fill="#A8C3A6" fill-opacity="0.32"/>
+                    <path d="${linePath}" fill="none" stroke="#0A192F" stroke-width="2.4" stroke-linejoin="round"/>
+
+                    <line x1="${cx.toFixed(1)}" y1="${padT}" x2="${cx.toFixed(1)}" y2="${padT + plotH}" stroke="#C8102E" stroke-width="1.5" stroke-dasharray="3 3"/>
+                    <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5" fill="#C8102E" stroke="#FFFFFF" stroke-width="2"/>
+                    ${xLabels}
+                `;
+            }
+
+            function renderArcoSolar(res) {
+                const svg = document.getElementById('svgArcoSolar');
+                const W = 420, H = 130;
+                const padL = 34, padR = 14, padT = 14, padB = 22;
+                const plotW = W - padL - padR;
+                const plotH = H - padT - padB;
+                const { parts, offsetMin } = res;
+
+                // Mapeia altitude solar de -90° a +90°
+                const yHorizon = padT + plotH * 0.5;
+                const mapY = (deg) => yHorizon - (deg / 90) * (plotH * 0.48);
+
+                const pts = [];
+                let maxAlt = -90, maxX = padL, maxY = yHorizon;
+                for (let m = 0; m <= 1440; m += 20) {
+                    const instant = new Date(Date.UTC(parts.year, parts.month - 1, parts.day, 0, m, 0) - offsetMin * 60000);
+                    const altDeg = window.SunCalc.getPosition(instant, estado.lat, estado.lng).altitude * 180 / Math.PI;
+                    const x = padL + (m / 1440) * plotW;
+                    const y = mapY(altDeg);
+                    pts.push({ x, y, altDeg });
+                    if (altDeg > maxAlt) { maxAlt = altDeg; maxX = x; maxY = y; }
+                }
+
+                const dPath = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+
+                svg.innerHTML = `
+                    <rect x="${padL}" y="${yHorizon}" width="${plotW}" height="${padT + plotH - yHorizon}" fill="#0A192F" fill-opacity="0.08"/>
+                    <line x1="${padL}" y1="${yHorizon}" x2="${padL + plotW}" y2="${yHorizon}" stroke="#0A192F" stroke-width="1.5" stroke-opacity="0.45"/>
+                    <text x="${padL - 6}" y="${padT + 6}" fill="#53647C" font-family="'JetBrains Mono', monospace" font-size="8" text-anchor="end">+90°</text>
+                    <text x="${padL - 6}" y="${yHorizon + 3}" fill="#0A192F" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="700" text-anchor="end">0°</text>
+                    <text x="${padL - 6}" y="${padT + plotH}" fill="#53647C" font-family="'JetBrains Mono', monospace" font-size="8" text-anchor="end">-90°</text>
+
+                    <path d="${dPath}" fill="none" stroke="#C8102E" stroke-width="2.2" stroke-linejoin="round"/>
+                    <circle cx="${maxX.toFixed(1)}" cy="${maxY.toFixed(1)}" r="4.5" fill="#C8102E" stroke="#FFFFFF" stroke-width="1.5"/>
+
+                    <text x="${padL}" y="${H - 5}" fill="#53647C" font-family="'JetBrains Mono', monospace" font-size="8.5">00h</text>
+                    <text x="${padL + plotW * 0.25}" y="${H - 5}" fill="#53647C" font-family="'JetBrains Mono', monospace" font-size="8.5" text-anchor="middle">06h</text>
+                    <text x="${padL + plotW * 0.5}" y="${H - 5}" fill="#53647C" font-family="'JetBrains Mono', monospace" font-size="8.5" text-anchor="middle">12h</text>
+                    <text x="${padL + plotW * 0.75}" y="${H - 5}" fill="#53647C" font-family="'JetBrains Mono', monospace" font-size="8.5" text-anchor="middle">18h</text>
+                    <text x="${padL + plotW}" y="${H - 5}" fill="#53647C" font-family="'JetBrains Mono', monospace" font-size="8.5" text-anchor="end">24h</text>
+                `;
+            }
+
+            function renderComparativoLatitudes() {
+                const refPontos = [
+                    { nome: 'Macapá (Equador)', iso2: 'br', lat: 0.0349, lng: -51.0694, tz: 'America/Belem' },
+                    { nome: 'Brasília', iso2: 'br', lat: -15.7939, lng: -47.8828, tz: 'America/Sao_Paulo' },
+                    { nome: 'Ushuaia', iso2: 'ar', lat: -54.8019, lng: -68.3030, tz: 'America/Argentina/Ushuaia' },
+                    { nome: 'Longyearbyen', iso2: 'no', lat: 78.2232, lng: 15.6267, tz: 'Arctic/Longyearbyen' }
+                ];
+
+                const grid = document.getElementById('gridComparativo');
+                grid.innerHTML = refPontos.map(pt => {
+                    const r = calcularDiaSolar(pt.lat, pt.lng, estado.doy, pt.tz);
+                    const pctW = Math.round((r.duracaoMin / 1440) * 100);
+                    const status = r.times.alwaysUp
+                        ? 'Sol 24h'
+                        : r.times.alwaysDown
+                            ? 'Noite Polar'
+                            : `${formatHoraOffset(r.times.sunrise, r.offsetMin)}–${formatHoraOffset(r.times.sunset, r.offsetMin)}`;
+
+                    return `
+                        <button type="button" data-lat="${pt.lat}" data-lng="${pt.lng}" data-nome="${pt.nome}" data-iso="${pt.iso2}" data-tz="${pt.tz}"
+                                class="cmp-card text-left p-3.5 rounded-xl bg-[#F5F2EB]/65 hover:bg-[#F5F2EB] border border-[#0A192F]/12 transition group">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <div class="flex items-center gap-2 min-w-0">
+                                    <img src="/assets/flags/${pt.iso2}.svg" alt="" class="w-5 h-3.5 object-cover rounded-[2px] border border-[#0A192F]/15 shrink-0">
+                                    <span class="font-heading font-bold text-xs text-[#0A192F] group-hover:text-[#C8102E] truncate transition">${pt.nome}</span>
+                                </div>
+                                <span class="font-mono text-[10px] text-[#53647C] shrink-0">${pt.lat >= 0 ? pt.lat.toFixed(1) + '°N' : Math.abs(pt.lat).toFixed(1) + '°S'}</span>
+                            </div>
+                            <div class="font-display font-black text-lg text-[#0A192F]">${formatDuracao(r.duracaoMin)}</div>
+                            <div class="w-full h-1.5 bg-[#0A192F]/12 rounded-full overflow-hidden my-2">
+                                <div class="h-full bg-[#C8102E] rounded-full" style="width:${pctW}%"></div>
+                            </div>
+                            <div class="font-mono text-[10px] text-[#53647C]">${status}</div>
+                        </button>
+                    `;
+                }).join('');
+
+                grid.querySelectorAll('.cmp-card').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        selecionarLocal({
+                            nome: btn.dataset.nome,
+                            iso2: btn.dataset.iso,
+                            lat: parseFloat(btn.dataset.lat),
+                            lng: parseFloat(btn.dataset.lng),
+                            tz: btn.dataset.tz,
+                            presetId: ''
+                        });
+                    });
+                });
+            }
+
+            // =========================================================================
+            // MAPA MUNDIAL D3.JS & TERMINADOR SOLAR
+            // =========================================================================
+            function mapearFeatures(features) {
+                isoByFeature.clear();
+                const usados = new Set();
+                const fCyprus = features.find(f => String(f.id) === '196');
+                if (fCyprus) { isoByFeature.set(fCyprus, 'cy'); usados.add(fCyprus); }
+                const fKosovo = features.find(f => f.properties && f.properties.name === 'Kosovo');
+                if (fKosovo) { isoByFeature.set(fKosovo, 'xk'); usados.add(fKosovo); }
+
+                CEREBRO.forEach(p => {
+                    if ([...isoByFeature.values()].includes(p.iso2)) return;
+                    let match = features.find(ft => !usados.has(ft) && d3.geoContains(ft, [p.lng, p.lat]));
+                    if (!match) {
+                        let best = null, bestD = Infinity;
+                        features.forEach(ft => {
+                            if (usados.has(ft)) return;
+                            const c = d3.geoCentroid(ft);
+                            const d = Math.hypot(c[0] - p.lng, c[1] - p.lat);
+                            if (d < bestD) { bestD = d; best = ft; }
+                        });
+                        if (bestD < 4.5) match = best;
+                    }
+                    if (match) {
+                        isoByFeature.set(match, p.iso2);
+                        usados.add(match);
+                    }
+                });
+            }
+
+            function atualizarMapaTerminador() {
+                const hh = Math.floor(estado.utcMinutes / 60);
+                const mm = estado.utcMinutes % 60;
+                document.getElementById('lblHoraUtcMapa').textContent = `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')} UTC`;
+                document.getElementById('sliderUtcMapa').value = estado.utcMinutes;
+
+                if (!mapInitialized || !projecao || !pathGen) return;
+
+                const parts = doyToDateParts(estado.doy);
+                const utcDate = new Date(Date.UTC(parts.year, parts.month - 1, parts.day, hh, mm, 0));
+                const sub = calcularPontoSubsolar(utcDate);
+                const antiLng = sub.lng >= 0 ? sub.lng - 180 : sub.lng + 180;
+                const nightCircle = d3.geoCircle().center([antiLng, -sub.lat]).radius(90)();
+
+                gNight.selectAll('path')
+                    .data([nightCircle])
+                    .join('path')
+                    .attr('d', pathGen)
+                    .attr('fill', '#0A192F')
+                    .attr('fill-opacity', 0.28)
+                    .attr('stroke', '#C8102E')
+                    .attr('stroke-width', 1.4)
+                    .attr('stroke-opacity', 0.75);
+
+                // Ponto subsolar (Sol a pino a 90°)
+                const pSub = projecao([sub.lng, sub.lat]);
+                gSubsolar.selectAll('*').remove();
+                if (pSub) {
+                    gSubsolar.append('circle').attr('cx', pSub[0]).attr('cy', pSub[1]).attr('r', 7).attr('fill', '#F5F2EB').attr('stroke', '#C8102E').attr('stroke-width', 2);
+                    gSubsolar.append('circle').attr('cx', pSub[0]).attr('cy', pSub[1]).attr('r', 3).attr('fill', '#C8102E');
+                }
+
+                // Pino da coordenada selecionada
+                const pSel = projecao([estado.lng, estado.lat]);
+                gMarker.selectAll('*').remove();
+                if (pSel) {
+                    gMarker.append('circle').attr('cx', pSel[0]).attr('cy', pSel[1]).attr('r', 10).attr('fill', 'none').attr('stroke', '#C8102E').attr('stroke-width', 1.5).attr('stroke-opacity', 0.6);
+                    gMarker.append('circle').attr('cx', pSel[0]).attr('cy', pSel[1]).attr('r', 4.5).attr('fill', '#C8102E').attr('stroke', '#FFFFFF').attr('stroke-width', 1.8);
+                }
+            }
+
+            function inicializarMapa(world) {
+                const features = topojson.feature(world, world.objects.countries).features;
+                mapearFeatures(features);
+
+                const svgEl = document.getElementById('svgMapa');
+                const w = svgEl.clientWidth || 620;
+                const h = svgEl.clientHeight || 360;
+
+                svgMapa = d3.select('#svgMapa').attr('viewBox', `0 0 ${w} ${h}`);
+                svgMapa.selectAll('*').remove();
+
+                projecao = d3.geoNaturalEarth1().fitExtent([[8, 8], [w - 8, h - 8]], {
+                    type: 'FeatureCollection',
+                    features
+                });
+                pathGen = d3.geoPath().projection(projecao);
+
+                // Fundo oceânico + países
+                const gBase = svgMapa.append('g');
+                const tooltip = document.getElementById('mapTooltip');
+
+                gBase.selectAll('path.country-poly')
+                    .data(features)
+                    .enter()
+                    .append('path')
+                    .attr('class', 'country-poly')
+                    .attr('d', pathGen)
+                    .on('mouseenter', function(event, d) {
+                        const iso = isoByFeature.get(d);
+                        const p = iso ? paisByIso.get(iso) : null;
+                        if (p) {
+                            document.getElementById('ttFlag').src = `/assets/flags/${p.iso2}.svg`;
+                            document.getElementById('ttFlag').classList.remove('hidden');
+                            document.getElementById('ttNome').textContent = p.nome;
+                            document.getElementById('ttInfo').textContent = `${p.capital} · ${formatCoord(p.lat, p.lng)}`;
+                            tooltip.classList.remove('hidden');
+                        }
+                    })
+                    .on('mouseleave', () => tooltip.classList.add('hidden'));
+
+                // Paralelos de referência (Equador e Círculos Polares ±66.56°)
+                const paralelos = [
+                    { lat: 66.56, cor: '#C8102E', op: 0.45, dash: '4 4' },
+                    { lat: 0, cor: '#0A192F', op: 0.25, dash: '2 4' },
+                    { lat: -66.56, cor: '#C8102E', op: 0.45, dash: '4 4' }
+                ];
+                const gGrid = svgMapa.append('g').attr('pointer-events', 'none');
+                paralelos.forEach(pl => {
+                    const coords = d3.range(-180, 181, 4).map(lon => [lon, pl.lat]);
+                    gGrid.append('path')
+                        .datum({ type: 'LineString', coordinates: coords })
+                        .attr('d', pathGen)
+                        .attr('fill', 'none')
+                        .attr('stroke', pl.cor)
+                        .attr('stroke-width', 1)
+                        .attr('stroke-opacity', pl.op)
+                        .attr('stroke-dasharray', pl.dash);
+                });
+
+                gNight = svgMapa.append('g').attr('pointer-events', 'none');
+                gSubsolar = svgMapa.append('g').attr('pointer-events', 'none');
+                gMarker = svgMapa.append('g').attr('pointer-events', 'none');
+
+                // Clique em qualquer coordenada do mapa
+                svgMapa.on('click', function(event) {
+                    const [mx, my] = d3.pointer(event);
+                    const inv = projecao.invert([mx, my]);
+                    if (!inv || isNaN(inv[0]) || isNaN(inv[1])) return;
+                    const [lng, lat] = inv;
+                    if (lat < -85 || lat > 85) return;
+
+                    // Tenta identificar país sob o clique
+                    let hitIso = '';
+                    let hitNome = `Ponto (${formatCoord(lat, lng)})`;
+                    let hitTz = null;
+                    for (const ft of features) {
+                        if (d3.geoContains(ft, [lng, lat])) {
+                            const iso = isoByFeature.get(ft);
+                            const p = iso ? paisByIso.get(iso) : null;
+                            if (p) {
+                                hitIso = p.iso2;
+                                hitNome = `${p.nome} (${Math.abs(lat).toFixed(1)}°${lat >= 0 ? 'N' : 'S'})`;
+                                hitTz = fusoByIso.get(p.iso2) || null;
+                            }
+                            break;
+                        }
+                    }
+
+                    selecionarLocal({
+                        nome: hitNome,
+                        iso2: hitIso,
+                        lat,
+                        lng,
+                        tz: hitTz,
+                        presetId: ''
+                    });
+                });
+
+                mapInitialized = true;
+                atualizarMapaTerminador();
+            }
+
+            async function carregarMapa() {
+                try {
+                    let res = await fetch('/data/maps/countries-110m.json');
+                    if (!res.ok) res = await fetch('https://unpkg.com/world-atlas@2.0.2/countries-110m.json');
+                    const world = await res.json();
+                    document.getElementById('loadingMap').style.display = 'none';
+                    inicializarMapa(world);
+                } catch {
+                    document.getElementById('loadingMap').innerHTML = '<span class="text-xs font-mono text-[#C8102E]">Não foi possível carregar o atlas vetorial.</span>';
+                }
+            }
+
+            // =========================================================================
+            // SELEÇÃO, BUSCA, ANIMAÇÃO E COMPARTILHAMENTO
+            // =========================================================================
+            function selecionarLocal({ nome, iso2, lat, lng, tz, presetId }) {
+                estado.nome = nome;
+                estado.iso2 = iso2 || '';
+                estado.lat = lat;
+                estado.lng = lng;
+                estado.tz = tz || null;
+                estado.presetAtivo = presetId || '';
+                atualizarBotoesPreset();
+                atualizarTudo();
+            }
+
+            function atualizarBotoesPreset() {
+                document.querySelectorAll('.preset-btn').forEach(btn => {
+                    const ativo = btn.dataset.preset === estado.presetAtivo;
+                    btn.className = ativo
+                        ? 'preset-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-[#0A192F] text-white text-xs font-semibold transition'
+                        : 'preset-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-semibold transition';
+                });
+            }
+
+            function renderDropdownBusca(filtro = '') {
+                const lista = document.getElementById('listaLocal');
+                const q = norm(filtro);
+                const matches = LOCAIS_BUSCA.filter(item =>
+                    !q || norm(item.nome).includes(q) || norm(item.sub).includes(q)
+                ).slice(0, 40);
+
+                if (!matches.length) {
+                    lista.innerHTML = `<div class="p-3 text-xs font-mono text-[#53647C] text-center">Nenhum local encontrado.</div>`;
+                    return;
+                }
+
+                lista.innerHTML = matches.map(item => `
+                    <button type="button" data-id="${item.id}" class="opt-local w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg hover:bg-[#F5F2EB] text-left transition">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            ${item.iso2 && item.iso2 !== 'aq'
+                                ? `<img src="/assets/flags/${item.iso2}.svg" alt="" class="w-5 h-3.5 object-cover rounded-[2px] border border-[#0A192F]/15 shrink-0">`
+                                : `<i class="ph-bold ph-map-pin text-[#C8102E] shrink-0"></i>`}
+                            <div class="min-w-0">
+                                <div class="font-heading font-semibold text-xs text-[#0A192F] truncate">${item.nome}</div>
+                                <div class="font-mono text-[10px] text-[#53647C] truncate">${item.sub}</div>
+                            </div>
+                        </div>
+                        <span class="font-mono text-[10px] text-[#53647C] shrink-0">${item.lat.toFixed(1)}°</span>
+                    </button>
+                `).join('');
+
+                lista.querySelectorAll('.opt-local').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const found = LOCAIS_BUSCA.find(x => x.id === btn.dataset.id);
+                        if (found) {
+                            selecionarLocal({
+                                nome: found.nome,
+                                iso2: found.iso2,
+                                lat: found.lat,
+                                lng: found.lng,
+                                tz: found.tz,
+                                presetId: PRESETS[found.id] ? found.id : ''
+                            });
+                            document.getElementById('inputLocal').value = '';
+                            lista.classList.add('hidden');
+                        }
+                    });
+                });
+            }
+
+            function atualizarCompartilhamento(res, dataPt) {
+                const params = new URLSearchParams();
+                params.set('lat', estado.lat.toFixed(4));
+                params.set('lng', estado.lng.toFixed(4));
+                params.set('nome', estado.nome);
+                params.set('doy', String(estado.doy));
+                if (estado.iso2) params.set('iso', estado.iso2);
+                if (estado.tz) params.set('tz', estado.tz);
+
+                const url = `${window.location.origin}/ferramentas/luz-solar/?${params.toString()}`;
+                window.history.replaceState({}, '', `?${params.toString()}`);
+
+                const regimeTexto = res.times.alwaysUp
+                    ? 'Sol da Meia-Noite (24h de luz)'
+                    : res.times.alwaysDown
+                        ? 'Noite Polar (0h de sol direto)'
+                        : `Nascer ${formatHoraOffset(res.times.sunrise, res.offsetMin)} · Pôr ${formatHoraOffset(res.times.sunset, res.offsetMin)}`;
+
+                const msg = `${estado.nome} em ${dataPt}: ${formatDuracao(res.duracaoMin)} de luz solar (${regimeTexto}). Calcule em qualquer ponto do globo: ${url}`;
+                document.getElementById('btnShareWhatsApp').href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+                document.getElementById('btnCopiarResumo').dataset.resumo = msg;
+            }
+
+            // =========================================================================
+            // EVENTOS
+            // =========================================================================
+            document.querySelectorAll('.preset-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const p = PRESETS[btn.dataset.preset];
+                    if (p) {
+                        selecionarLocal({
+                            nome: p.nome,
+                            iso2: p.iso2,
+                            lat: p.lat,
+                            lng: p.lng,
+                            tz: p.tz,
+                            presetId: p.id
+                        });
+                    }
+                });
+            });
+
+            document.getElementById('btnMinhaLocalizacao').addEventListener('click', () => {
+                if (!navigator.geolocation) return;
+                const btn = document.getElementById('btnMinhaLocalizacao');
+                btn.querySelector('span').textContent = 'Localizando...';
+                navigator.geolocation.getCurrentPosition(
+                    (pos) => {
+                        const tzLocal = Intl.DateTimeFormat().resolvedOptions().timeZone || null;
+                        btn.querySelector('span').textContent = 'Minha posição';
+                        selecionarLocal({
+                            nome: 'Minha Localização Atual',
+                            iso2: '',
+                            lat: pos.coords.latitude,
+                            lng: pos.coords.longitude,
+                            tz: tzLocal,
+                            presetId: ''
+                        });
+                    },
+                    () => {
+                        btn.querySelector('span').textContent = 'Minha posição';
+                    },
+                    { timeout: 6000 }
+                );
+            });
+
+            const inputLocal = document.getElementById('inputLocal');
+            const listaLocal = document.getElementById('listaLocal');
+
+            inputLocal.addEventListener('focus', () => {
+                renderDropdownBusca(inputLocal.value);
+                listaLocal.classList.remove('hidden');
+            });
+            inputLocal.addEventListener('input', () => {
+                renderDropdownBusca(inputLocal.value);
+                listaLocal.classList.remove('hidden');
+            });
+            document.getElementById('toggleListaLocal').addEventListener('click', () => {
+                if (listaLocal.classList.contains('hidden')) {
+                    renderDropdownBusca(inputLocal.value);
+                    listaLocal.classList.remove('hidden');
+                    inputLocal.focus();
+                } else {
+                    listaLocal.classList.add('hidden');
+                }
+            });
+            document.addEventListener('click', (e) => {
+                if (!document.getElementById('wrapBuscaLocal').contains(e.target)) {
+                    listaLocal.classList.add('hidden');
+                }
+            });
+
+            document.getElementById('inputData').addEventListener('change', (e) => {
+                if (!e.target.value) return;
+                const [y, m, d] = e.target.value.split('-').map(Number);
+                if (y && m && d) {
+                    const dt = new Date(y, m - 1, d);
+                    estado.doy = dateToDoy(dt);
+                    atualizarTudo();
+                }
+            });
+
+            document.getElementById('sliderDiaAno').addEventListener('input', (e) => {
+                estado.doy = parseInt(e.target.value, 10) || 1;
+                atualizarTudo();
+            });
+
+            document.querySelectorAll('.doy-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    estado.doy = btn.dataset.doy === 'hoje' ? diaAnoHoje : parseInt(btn.dataset.doy, 10);
+                    atualizarTudo();
+                });
+            });
+
+            document.getElementById('btnPlayAno').addEventListener('click', () => {
+                estado.animando = !estado.animando;
+                const icon = document.getElementById('iconPlayAno');
+                const txt = document.getElementById('txtPlayAno');
+                if (estado.animando) {
+                    icon.className = 'ph-bold ph-pause text-sm';
+                    txt.textContent = 'Pausar';
+                    animTimer = setInterval(() => {
+                        estado.doy = estado.doy >= 365 ? 1 : estado.doy + 3;
+                        atualizarTudo();
+                    }, 90);
+                } else {
+                    icon.className = 'ph-bold ph-play text-sm';
+                    txt.textContent = 'Animar ano';
+                    clearInterval(animTimer);
+                }
+            });
+
+            document.getElementById('sliderUtcMapa').addEventListener('input', (e) => {
+                estado.utcMinutes = parseInt(e.target.value, 10) || 0;
+                atualizarMapaTerminador();
+            });
+
+            document.getElementById('btnAgoraUtc').addEventListener('click', () => {
+                const now = new Date();
+                estado.utcMinutes = Math.round((now.getUTCHours() * 60 + now.getUTCMinutes()) / 15) * 15;
+                if (estado.utcMinutes >= 1440) estado.utcMinutes = 1425;
+                atualizarMapaTerminador();
+            });
+
+            document.getElementById('btnCopiarResumo').addEventListener('click', async () => {
+                const btn = document.getElementById('btnCopiarResumo');
+                const txt = document.getElementById('txtCopiarResumo');
+                try {
+                    await navigator.clipboard.writeText(btn.dataset.resumo || '');
+                    txt.textContent = 'Copiado!';
+                    setTimeout(() => { txt.textContent = 'Copiar resumo'; }, 1800);
+                } catch {}
+            });
+
+            function carregarDeUrl() {
+                const params = new URLSearchParams(window.location.search);
+                const latP = parseFloat(params.get('lat'));
+                const lngP = parseFloat(params.get('lng'));
+                const nomeP = params.get('nome');
+                const doyP = parseInt(params.get('doy'), 10);
+                const isoP = params.get('iso');
+                const tzP = params.get('tz');
+
+                if (!isNaN(latP) && !isNaN(lngP)) {
+                    estado.lat = Math.max(-85, Math.min(85, latP));
+                    estado.lng = Math.max(-180, Math.min(180, lngP));
+                    estado.nome = nomeP || formatCoord(estado.lat, estado.lng);
+                    estado.iso2 = isoP || '';
+                    estado.tz = tzP || null;
+                    estado.presetAtivo = '';
+                }
+                if (!isNaN(doyP) && doyP >= 1 && doyP <= 365) {
+                    estado.doy = doyP;
+                }
+            }
+
+            window.addEventListener('DOMContentLoaded', () => {
+                const now = new Date();
+                estado.utcMinutes = Math.round((now.getUTCHours() * 60 + now.getUTCMinutes()) / 15) * 15;
+                if (estado.utcMinutes >= 1440) estado.utcMinutes = 1425;
+                carregarDeUrl();
+                atualizarBotoesPreset();
+                atualizarTudo();
+                carregarMapa();
+            });
+        })();
+    </script>
+</body>
+</html>

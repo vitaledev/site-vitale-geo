@@ -146,5 +146,12 @@ const toolsDB = [
         icon: "ph-bold ph-buildings",
         cover: "/assets/img/ferramentas/simulador-blocos.svg",
         link: "/ferramentas/simulador-blocos/"
+    },
+    {
+        titulo: "Calculadora de Luz Solar & Noite Polar",
+        desc: "Calcule nascer e pôr do sol, duração do dia, crepúsculo, golden hour, Sol da Meia-Noite e Noite Polar em qualquer ponto do globo.",
+        icon: "ph-bold ph-sun",
+        cover: "/assets/img/ferramentas/luz-solar.svg",
+        link: "/ferramentas/luz-solar/"
     }
 ];

@@ -242,5 +242,16 @@ export const toolsDB: ToolItem[] = [
     categoria: "Geopolítica & Blocos",
     badge: "SIMULADOR",
     tags: ["blocos economicos", "superpotencias", "brics", "otan", "mercosul", "uniao europeia", "pib", "populacao", "geopolitica", "ranking"]
+  },
+  {
+    id: "luz-solar",
+    titulo: "Calculadora de Luz Solar & Noite Polar",
+    desc: "Calcule nascer e pôr do sol, duração do dia, crepúsculo, golden hour, Sol da Meia-Noite e Noite Polar em qualquer ponto do globo.",
+    icon: "ph-bold ph-sun",
+    cover: "/assets/img/ferramentas/luz-solar.svg",
+    link: "/ferramentas/luz-solar/",
+    categoria: "Ciência & Clima",
+    badge: "LUZ SOLAR",
+    tags: ["luz solar", "noite polar", "sol da meia noite", "nascer do sol", "por do sol", "crepusculo", "golden hour", "solsticio", "equinocio", "terminador"]
   }
 ];

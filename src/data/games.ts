@@ -12,6 +12,17 @@ export interface GameItem {
 
 export const gamesDB: GameItem[] = [
   {
+    id: "mar-ou-encravado",
+    titulo: "Mar ou Encravado?",
+    desc: "Descubra se cada nação tem saída para o mar aberto ou é totalmente encravada, revelando corredores marítimos e lagos fechados no mapa.",
+    icon: "ph-fill ph-anchor",
+    cover: "/assets/img/jogos/mar-ou-encravado.svg",
+    link: "/jogos/mar-ou-encravado/",
+    categoria: "Fronteiras & Território",
+    badge: "DESAFIO DIÁRIO",
+    tags: ["mar ou encravado", "sem litoral", "duplamente encravado", "corredor maritimo", "mar caspio", "fronteiras", "diario", "sobrevivencia", "blitz"]
+  },
+  {
     id: "ordem-cartografica",
     titulo: "Ordem Cartográfica",
     desc: "Ordene 4 países por extensão territorial, população, latitude norte-sul, longitude oeste-leste ou número de fronteiras no mapa interativo.",

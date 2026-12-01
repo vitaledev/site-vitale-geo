@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <pattern id="grid-me" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#0A192F" stroke-width="1" stroke-opacity="0.06"/>
+    </pattern>
+  </defs>
+
+  <!-- Fundo Bege Cartográfico Oficial -->
+  <rect width="800" height="500" fill="#F5F2EB"/>
+  <rect width="800" height="500" fill="url(#grid-me)"/>
+
+  <!-- Curvas Topográficas Contínuas de Canto (Verde Sálvia) -->
+  <g fill="none" stroke="#A8C3A6" stroke-width="1.5" opacity="0.48">
+    <circle cx="0" cy="0" r="145"/>
+    <circle cx="0" cy="0" r="205"/>
+    <circle cx="800" cy="500" r="150"/>
+    <circle cx="800" cy="500" r="215"/>
+  </g>
+
+  <!-- Moldura Externa -->
+  <rect x="24" y="24" width="752" height="452" rx="16" fill="none" stroke="#0A192F" stroke-width="2" stroke-opacity="0.18"/>
+
+  <!-- Cabeçalho Minimalista da Arte -->
+  <text x="400" y="66" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#53647C" text-anchor="middle" letter-spacing="3">ACESSO OCEÂNICO • 198 NAÇÕES</text>
+  <text x="400" y="102" font-family="Orbitron, sans-serif" font-size="26" font-weight="900" fill="#0A192F" text-anchor="middle" letter-spacing="1.4">MAR OU <tspan fill="#C8102E">ENCRAVADO?</tspan></text>
+
+  <!-- Prancha Central Editorial -->
+  <g transform="translate(80, 126)">
+    <rect x="0" y="0" width="640" height="274" rx="18" fill="#FFFFFF" stroke="#0A192F" stroke-width="2" stroke-opacity="0.18"/>
+
+    <!-- Eixo Divisor Central -->
+    <line x1="320" y1="20" x2="320" y2="254" stroke="#0A192F" stroke-opacity="0.14" stroke-width="1.5" stroke-dasharray="5 5"/>
+
+    <!-- LADO ESQUERDO: SAÍDA PARA O MAR -->
+    <g transform="translate(24, 24)">
+      <rect x="0" y="0" width="272" height="226" rx="14" fill="#FAF8F5" stroke="#0A192F" stroke-width="1.5" stroke-opacity="0.16"/>
+
+      <!-- Badge Superior -->
+      <rect x="46" y="16" width="180" height="24" rx="12" fill="#A8C3A6" fill-opacity="0.38" stroke="#0A192F" stroke-width="1" stroke-opacity="0.25"/>
+      <text x="136" y="32" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#0A192F" text-anchor="middle" letter-spacing="1">SAÍDA PARA O MAR</text>
+
+      <!-- Ilustração Cartográfica: Corredor Costeiro tocando Ondas -->
+      <g transform="translate(36, 54)">
+        <!-- Oceano Estilizado -->
+        <rect x="115" y="10" width="85" height="92" rx="10" fill="#A8C3A6" fill-opacity="0.28" stroke="#0A192F" stroke-width="1" stroke-opacity="0.15"/>
+        <!-- Linhas de Onda -->
+        <path d="M 126 36 Q 140 29 154 36 T 182 36" fill="none" stroke="#0A192F" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+        <path d="M 126 56 Q 140 49 154 56 T 182 56" fill="none" stroke="#0A192F" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+        <path d="M 126 76 Q 140 69 154 76 T 182 76" fill="none" stroke="#0A192F" stroke-width="2" stroke-linecap="round" opacity="0.35"/>
+
+        <!-- Território com Corredor Estreito -->
+        <path d="M 12 16 L 96 12 L 106 42 L 122 48 L 122 64 L 98 70 L 88 98 L 16 94 Z" fill="#A8C3A6" stroke="#0A192F" stroke-width="2.2" stroke-linejoin="round"/>
+        <!-- Ponto de Porto/Acesso -->
+        <circle cx="121" cy="56" r="5" fill="#0A192F"/>
+      </g>
+
+      <!-- Dados de Exemplo -->
+      <text x="136" y="180" font-family="Montserrat, sans-serif" font-size="14" font-weight="800" fill="#0A192F" text-anchor="middle">CORREDOR OCEÂNICO</text>
+      <text x="136" y="200" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#53647C" text-anchor="middle">Bósnia 20 km · RD Congo 37 km</text>
+    </g>
+
+    <!-- LADO DIREITO: ENCRAVADO (SEM LITORAL) -->
+    <g transform="translate(344, 24)">
+      <rect x="0" y="0" width="272" height="226" rx="14" fill="#FFF5F6" stroke="#C8102E" stroke-width="1.8" stroke-opacity="0.45"/>
+
+      <!-- Badge Superior -->
+      <rect x="46" y="16" width="180" height="24" rx="12" fill="#C8102E"/>
+      <text x="136" y="32" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="1">ENCRAVADO (SEM MAR)</text>
+
+      <!-- Ilustração Cartográfica: Polígono Cercado por Vizinhos -->
+      <g transform="translate(46, 54)">
+        <!-- Anel externo de vizinhos -->
+        <path d="M 22 14 L 158 10 L 172 56 L 150 98 L 32 102 L 10 58 Z" fill="#FFFFFF" stroke="#0A192F" stroke-width="1.8" stroke-dasharray="4 3" stroke-opacity="0.55"/>
+        <!-- Linhas de fronteira internas -->
+        <line x1="90" y1="12" x2="90" y2="34" stroke="#0A192F" stroke-width="1.4" stroke-opacity="0.35"/>
+        <line x1="16" y1="56" x2="54" y2="56" stroke="#0A192F" stroke-width="1.4" stroke-opacity="0.35"/>
+        <line x1="126" y1="56" x2="168" y2="56" stroke="#0A192F" stroke-width="1.4" stroke-opacity="0.35"/>
+        <line x1="90" y1="80" x2="90" y2="100" stroke="#0A192F" stroke-width="1.4" stroke-opacity="0.35"/>
+        <!-- País Alvo Encravado -->
+        <polygon points="56,36 122,32 132,58 114,82 54,78 46,56" fill="#C8102E" fill-opacity="0.18" stroke="#C8102E" stroke-width="2.4" stroke-linejoin="round"/>
+        <circle cx="89" cy="57" r="5" fill="#C8102E"/>
+      </g>
+
+      <!-- Dados de Exemplo -->
+      <text x="136" y="180" font-family="Montserrat, sans-serif" font-size="14" font-weight="800" fill="#0A192F" text-anchor="middle">CERCO TERRESTRE</text>
+      <text x="136" y="200" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#C8102E" text-anchor="middle">45 países · 2 duplamente encravados</text>
+    </g>
+
+    <!-- Medalhão Central VS -->
+    <circle cx="320" cy="137" r="20" fill="#0A192F" stroke="#F5F2EB" stroke-width="3"/>
+    <text x="320" y="142" font-family="Orbitron, sans-serif" font-size="12" font-weight="900" fill="#F5F2EB" text-anchor="middle">OU</text>
+  </g>
+
+  <!-- Barra Inferior -->
+  <rect x="135" y="422" width="530" height="34" rx="17" fill="#0A192F"/>
+  <text x="400" y="443" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#F5F2EB" text-anchor="middle" letter-spacing="1.2">COSTEIRO OU SEM LITORAL • DIÁRIO • SOBREVIVÊNCIA • BLITZ</text>
+</svg>

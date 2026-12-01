@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" fill="none">
+  <!-- Fundo Bege Cartográfico -->
+  <rect width="1200" height="700" fill="#F5F2EB"/>
+
+  <!-- Curvas Topográficas Contínuas em Verde Sálvia -->
+  <path d="M-40 565C170 505 330 615 540 535s285-105 445-25 180 65 255 15v195H-40V565Z" fill="#A8C3A6" opacity="0.24"/>
+  <path d="M-40 135C180 85 370 185 590 115s285-55 435 25 150 45 215 10" stroke="#A8C3A6" stroke-width="2" opacity="0.55"/>
+  <path d="M-40 170C190 120 380 220 600 150s285-55 435 25 150 45 215 10" stroke="#A8C3A6" stroke-width="1.5" opacity="0.35"/>
+
+  <!-- Grade de Meridianos e Paralelos Cartográficos -->
+  <g stroke="#0A192F" stroke-width="1.5" opacity="0.10">
+    <path d="M0 110h1200M0 210h1200M0 310h1200M0 410h1200M0 510h1200M0 610h1200"/>
+    <path d="M120 0v700M240 0v700M360 0v700M480 0v700M600 0v700M720 0v700M840 0v700M960 0v700M1080 0v700"/>
+  </g>
+
+  <!-- Telemetria Superior -->
+  <text x="80" y="135" fill="#53647C" font-family="'JetBrains Mono', monospace" font-size="20" font-weight="700" letter-spacing="4">VITALEGEO · ASTRONOMIA &amp; LATITUDES</text>
+
+  <!-- Tipografia Monumental à Esquerda -->
+  <text x="72" y="336" fill="#0A192F" font-family="'Orbitron', Arial, sans-serif" font-size="132" font-weight="900" letter-spacing="-4">24<tspan fill="#C8102E">H</tspan></text>
+  <text x="80" y="405" fill="#0A192F" font-family="'Montserrat', Arial, sans-serif" font-size="36" font-weight="800" letter-spacing="0.5">LUZ SOLAR &amp; NOITE POLAR</text>
+  <text x="80" y="446" fill="#53647C" font-family="'Montserrat', Arial, sans-serif" font-size="22" font-weight="600">Nascer, pôr do sol e duração do dia no globo</text>
+
+  <!-- Diagrama Astronômico do Terminador & Inclinação Axial 23.5° à Direita -->
+  <g transform="translate(885, 345)">
+    <!-- Órbita e Anéis Exteriores -->
+    <circle cx="0" cy="0" r="224" stroke="#0A192F" stroke-width="1.5" stroke-dasharray="5 7" opacity="0.22"/>
+    <circle cx="0" cy="0" r="186" fill="#FFFFFF" fill-opacity="0.78" stroke="#0A192F" stroke-width="3"/>
+
+    <!-- Raios Solares Vindos da Esquerda -->
+    <g stroke="#C8102E" stroke-width="2.5" stroke-linecap="round" opacity="0.72">
+      <line x1="-220" y1="-90" x2="-150" y2="-90"/>
+      <line x1="-232" y1="0" x2="-156" y2="0"/>
+      <line x1="-220" y1="90" x2="-150" y2="90"/>
+      <polygon points="-148,-90 -160,-95 -160,-85" fill="#C8102E" stroke="none"/>
+      <polygon points="-152,0 -164,-5 -164,5" fill="#C8102E" stroke="none"/>
+      <polygon points="-148,90 -160,85 -160,95" fill="#C8102E" stroke="none"/>
+    </g>
+
+    <!-- Globo Terrestre com Hemisfério Noturno (Terminador Vertical) -->
+    <defs>
+      <clipPath id="globeClip">
+        <circle cx="0" cy="0" r="134"/>
+      </clipPath>
+    </defs>
+
+    <circle cx="0" cy="0" r="134" fill="#F5F2EB" stroke="#0A192F" stroke-width="3"/>
+
+    <g clip-path="url(#globeClip)">
+      <!-- Sombra Noturna à Direita (Terminador) -->
+      <rect x="0" y="-140" width="140" height="280" fill="#0A192F" fill-opacity="0.88"/>
+
+      <!-- Continentes Estilizados / Faixa Sálvia -->
+      <path d="M-95 -40 C-60 -70 -10 -50 15 -10 C30 15 -20 65 -65 55 C-95 48 -115 -10 -95 -40 Z" fill="#A8C3A6" opacity="0.55"/>
+
+      <!-- Retícula Axial Inclinada em 23.5° -->
+      <g transform="rotate(23.5)">
+        <!-- Eixo Polar -->
+        <line x1="0" y1="-150" x2="0" y2="150" stroke="#C8102E" stroke-width="2" stroke-dasharray="5 4"/>
+        <!-- Equador -->
+        <line x1="-140" y1="0" x2="140" y2="0" stroke="#0A192F" stroke-width="1.5" opacity="0.45"/>
+        <!-- Círculo Polar Ártico (66.5° N) totalmente iluminado no Solstício -->
+        <line x1="-120" y1="-108" x2="120" y2="-108" stroke="#C8102E" stroke-width="3"/>
+        <!-- Círculo Polar Antártico (66.5° S) -->
+        <line x1="-120" y1="108" x2="120" y2="108" stroke="#A8C3A6" stroke-width="2.5"/>
+        <!-- Meridianos -->
+        <ellipse cx="0" cy="0" rx="56" ry="134" stroke="#0A192F" stroke-width="1.2" opacity="0.28"/>
+        <ellipse cx="0" cy="0" rx="102" ry="134" stroke="#0A192F" stroke-width="1.2" opacity="0.22"/>
+      </g>
+    </g>
+
+    <!-- Linha do Terminador Solar -->
+    <line x1="0" y1="-146" x2="0" y2="146" stroke="#C8102E" stroke-width="2.5"/>
+    <circle cx="0" cy="0" r="134" stroke="#0A192F" stroke-width="3"/>
+
+    <!-- Rótulos Dia / Noite -->
+    <text x="-72" y="-154" fill="#0A192F" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700" text-anchor="middle">DIA</text>
+    <text x="72" y="-154" fill="#53647C" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700" text-anchor="middle">NOITE</text>
+
+    <!-- Pílula de Telemetria Inferior -->
+    <g transform="translate(-142, 146)">
+      <rect x="0" y="0" width="284" height="46" rx="10" fill="#0A192F"/>
+      <text x="142" y="29" fill="#F5F2EB" font-family="'JetBrains Mono', monospace" font-size="15" font-weight="700" text-anchor="middle">SOL DA MEIA-NOITE · 23.5°</text>
+    </g>
+  </g>
+
+  <!-- Bússola Minimalista Superior Direita -->
+  <g transform="translate(1105, 85)">
+    <circle cx="0" cy="0" r="26" stroke="#0A192F" stroke-width="1.5" opacity="0.35"/>
+    <polygon points="0,-20 5,0 0,20 -5,0" fill="#0A192F"/>
+    <polygon points="0,-20 5,0 -5,0" fill="#C8102E"/>
+    <text x="0" y="-26" fill="#C8102E" font-family="'Orbitron', sans-serif" font-size="11" font-weight="800" text-anchor="middle">N</text>
+  </g>
+
+  <!-- Rodapé Editorial -->
+  <text x="80" y="625" fill="#53647C" font-family="'JetBrains Mono', monospace" font-size="20" font-weight="600" letter-spacing="3">FOTOPERÍODO · CREPÚSCULO · TERMINADOR SOLAR</text>
+</svg>

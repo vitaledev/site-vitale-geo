@@ -1,6 +1,14 @@
 // BANCO DE DADOS DE JOGOS — VITALEGEO ARCADE
 const gamesDB = [
     {
+        titulo: "Mar ou Encravado?",
+        desc: "Descubra se cada nação tem saída para o mar aberto ou é totalmente encravada, revelando corredores marítimos e lagos fechados no mapa.",
+        icon: "ph-fill ph-anchor",
+        cover: "/assets/img/jogos/mar-ou-encravado.svg",
+        link: "/jogos/mar-ou-encravado/",
+        badge: "DESAFIO DIÁRIO"
+    },
+    {
         titulo: "Ordem Cartográfica",
         desc: "Ordene 4 países por extensão territorial, população, latitude norte-sul, longitude oeste-leste ou número de fronteiras no mapa interativo.",
         icon: "ph-fill ph-list-numbers",
