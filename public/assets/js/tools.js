@@ -153,5 +153,12 @@ const toolsDB = [
         icon: "ph-bold ph-sun",
         cover: "/assets/img/ferramentas/luz-solar.svg",
         link: "/ferramentas/luz-solar/"
+    },
+    {
+        titulo: "O Índice Big Mac Descomplicado",
+        desc: "Compare quantos Big Macs, cafés ou litros de gasolina o seu salário compra em 40 países e veja horas no salário mínimo e câmbio PPP.",
+        icon: "ph-bold ph-scales",
+        cover: "/assets/img/ferramentas/indice-big-mac.svg",
+        link: "/ferramentas/indice-big-mac/"
     }
 ];

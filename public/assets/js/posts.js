@@ -3,6 +3,406 @@
 
 const blogPosts = [
     {
+        titulo: "Como Protetorados Coloniais, Ceuta e a Marcha Verde Desenharam o Mapa do Marrocos?",
+        categoria: "História",
+        data: "01 Dez 2026 - 07:30",
+        img: "/assets/img/blog/historia-do-marrocos-tratado-fez-saara-ceuta-fronteiras.jpg",
+        link: "historia-do-marrocos-tratado-fez-saara-ceuta-fronteiras/",
+        resumo: "Do Tratado de Fez de 1912 à Marcha Verde de 1975 e ao Muro de 2.700 km no Saara Ocidental: entenda a formação territorial e as fronteiras do Marrocos."
+    },
+    {
+        titulo: "Como o Porto de Tânger-Med e o Estreito de Gibraltar Transformaram o Marrocos em Chave do Atlântico?",
+        categoria: "Geopolítica",
+        data: "01 Dez 2026 - 09:15",
+        img: "/assets/img/blog/geopolitica-do-marrocos-estreito-gibraltar-tanger-med-atlantico.jpg",
+        link: "geopolitica-do-marrocos-estreito-gibraltar-tanger-med-atlantico/",
+        resumo: "Com 11,1 milhões de TEUs em Tânger-Med, 50 bilhões de toneladas de fosfato e posição a 14 km da Europa, entenda a geopolítica estratégica do Marrocos."
+    },
+    {
+        titulo: "Como Um Arquipélago Sem Petróleo Domina Materiais de Semicondutores e Busca Terras Raras Abissais?",
+        categoria: "Geoeconomia",
+        data: "01 Dez 2026 - 11:00",
+        img: "/assets/img/blog/geoeconomia-do-japao-terras-raras-semicondutores-dependencia-naval.jpg",
+        link: "geoeconomia-do-japao-terras-raras-semicondutores-dependencia-naval/",
+        resumo: "Com 99% do petróleo importado, o Japão controla insumos críticos de litografia e explora 16 milhões de toneladas de terras raras em Minami-Torishima."
+    },
+    {
+        titulo: "Por Que o Estreito de Balabac Entre as Filipinas e Bornéu Virou Rota Vital Para Submarinos?",
+        categoria: "Geopolítica",
+        data: "01 Dez 2026 - 12:45",
+        img: "/assets/img/blog/estreito-de-balabac-mar-do-sul-da-china-filipinas-malasia-rotas.jpg",
+        link: "estreito-de-balabac-mar-do-sul-da-china-filipinas-malasia-rotas/",
+        resumo: "Com 50 km entre Palawan e Sabah, o Estreito de Balabac liga o Mar do Sul da China ao Mar de Sulu e recebe pista militar de 3 km para vigiar submarinos."
+    },
+    {
+        titulo: "Por Que o Estreito de Kara É o Gargalo de Gelo Que Controla Toda a Rota Polar da Rússia?",
+        categoria: "Geopolítica",
+        data: "01 Dez 2026 - 14:30",
+        img: "/assets/img/blog/estreito-de-kara-mar-de-barents-rota-mar-do-norte-russia-artico.jpg",
+        link: "estreito-de-kara-mar-de-barents-rota-mar-do-norte-russia-artico/",
+        resumo: "Com 56 km entre Nova Zembla e a Ilha Vaygach, o Estreito de Kara separa o Mar de Barents do Mar de Kara e controla os comboios de GNL da Rota Polar russa."
+    },
+    {
+        titulo: "Por Que a Fronteira Entre o Irã e a Turquia Quase Não Mudou Desde 1639?",
+        categoria: "Fronteiras",
+        data: "01 Dez 2026 - 16:15",
+        img: "/assets/img/blog/fronteira-ira-turquia-tratado-qasr-e-shirin-1639-monte-ararat.jpg",
+        link: "fronteira-ira-turquia-tratado-qasr-e-shirin-1639-monte-ararat/",
+        resumo: "Selada pelo Tratado de Qasr-e Shirin em 17 de maio de 1639 e ajustada no Pequeno Ararat em 1932, a fronteira de 534 km entre Irã e Turquia atravessou quatro séculos."
+    },
+    {
+        titulo: "Por Que a Fronteira Entre a África do Sul e a Namíbia Fica na Margem Seca do Rio e Não no Meio?",
+        categoria: "Fronteiras",
+        data: "01 Dez 2026 - 18:00",
+        img: "/assets/img/blog/rio-orange-fronteira-africa-do-sul-namibia-margem-norte-disputa.jpg",
+        link: "rio-orange-fronteira-africa-do-sul-namibia-margem-norte-disputa/",
+        resumo: "O Tratado de Heligolândia-Zanzibar de 1890 colocou a divisa África do Sul–Namíbia na margem norte do Rio Orange, criando disputa por água, ilhas e diamantes."
+    },
+    {
+        titulo: "Por Que Quase Nenhum Voo Comercial Sobrevoa o Platô do Tibete?",
+        categoria: "Curiosidades",
+        data: "01 Dez 2026 - 19:30",
+        img: "/assets/img/blog/rotas-aereas-plato-do-tibete-himalaia-espaco-aereo-curiosidade.jpg",
+        link: "rotas-aereas-plato-do-tibete-himalaia-espaco-aereo-curiosidade/",
+        resumo: "Com altitude média de 4.500 metros, máscaras com apenas 12 a 22 minutos de oxigênio e falta de pistas alternativas, o Tibete cria um vazio aéreo no mapa."
+    },
+    {
+        titulo: "Quais São os Dez Países com Mais Terras Aráveis do Mundo Segundo a FAO?",
+        categoria: "Rankings",
+        data: "01 Dez 2026 - 21:00",
+        img: "/assets/img/blog/ranking-paises-com-mais-terras-araveis-do-mundo-fao.jpg",
+        link: "ranking-paises-com-mais-terras-araveis-do-mundo-fao/",
+        resumo: "Liderados por Estados Unidos, Índia, Rússia, China e Brasil, conheça os dez países que concentram quase 60% de todas as terras aráveis do planeta."
+    },
+    {
+        titulo: "Quais São os Dez Países com as Maiores Reservas de Cobalto do Mundo Segundo o USGS?",
+        categoria: "Rankings",
+        data: "01 Dez 2026 - 22:30",
+        img: "/assets/img/blog/ranking-maiores-reservas-de-cobalto-do-mundo-usgs.jpg",
+        link: "ranking-maiores-reservas-de-cobalto-do-mundo-usgs/",
+        resumo: "Com 6 milhões de toneladas só na República Democrática do Congo (50% do planeta), conheça os dez países que concentram as reservas globais de cobalto."
+    },
+    {
+        titulo: "Como a Batalha de Adwa e a Independência da Eritreia Moldaram o Mapa Sem Mar da Etiópia?",
+        categoria: "História",
+        data: "29 Nov 2026 - 07:30",
+        img: "/assets/img/blog/historia-da-etiopia-imperio-adwa-eritrea-fronteiras.png",
+        link: "historia-da-etiopia-imperio-adwa-eritrea-fronteiras/",
+        resumo: "De 1.104.300 km² no Planalto Abissínio à perda definitiva do Mar Vermelho em 1993: entenda o Tratado de Wuchale, Adwa, Ogaden e a sentença de Badme."
+    },
+    {
+        titulo: "Por Que a Planície Europeia e Dois Mares Definem a Geopolítica da Alemanha?",
+        categoria: "Geopolítica",
+        data: "29 Nov 2026 - 09:15",
+        img: "/assets/img/blog/geopolitica-da-alemanha-planicie-europeia-baltico-corredores.png",
+        link: "geopolitica-da-alemanha-planicie-europeia-baltico-corredores/",
+        resumo: "Sem barreiras nos 357.592 km² da Planície Norte-Europeia, com 9 vizinhos terrestres, o Canal Reno–Meno–Danúbio e terminais em Wilhelmshaven, entenda a Alemanha."
+    },
+    {
+        titulo: "Como o Gás do Saara e os Gasodutos Submarinos Transformaram a Argélia em Pilar Energético da Europa?",
+        categoria: "Geoeconomia",
+        data: "29 Nov 2026 - 11:00",
+        img: "/assets/img/blog/geoeconomia-da-argelia-gasodutos-mediterraneo-saara-energia.png",
+        link: "geoeconomia-da-argelia-gasodutos-mediterraneo-saara-energia/",
+        resumo: "Maior país da África com 2.381.741 km², a Argélia bombeia gás de Hassi R'Mel pelos dutos TransMed e Medgaz e ergue a ferrovia do ferro em Gara Djebilet."
+    },
+    {
+        titulo: "Por Que o Estreito da Flórida Entre Cuba e Miami É a Porta de Saída do Petróleo do Golfo?",
+        categoria: "Geopolítica",
+        data: "29 Nov 2026 - 12:45",
+        img: "/assets/img/blog/estreito-da-florida-eua-cuba-corrente-golfo-rotas-petroleo.jpg",
+        link: "estreito-da-florida-eua-cuba-corrente-golfo-rotas-petroleo/",
+        resumo: "Com 150 km entre Key West e Havana e 1.800 m de profundidade, o Estreito da Flórida escoa petróleo do Golfo, gera a Corrente do Golfo e divide EUA e Cuba."
+    },
+    {
+        titulo: "Como Quinze Eclusas Fazem Navios Oceânicos Subir Cento e Oitenta Metros até o Coração da América do Norte?",
+        categoria: "Geopolítica",
+        data: "29 Nov 2026 - 14:30",
+        img: "/assets/img/blog/via-maritima-sao-lourenco-grandes-lagos-eua-canada-eclusas.png",
+        link: "via-maritima-sao-lourenco-grandes-lagos-eua-canada-eclusas/",
+        resumo: "Aberta em 1959 com 15 eclusas entre Montreal e os Grandes Lagos, a Via Marítima do São Lourenço eleva navios a 183 m no coração da América do Norte."
+    },
+    {
+        titulo: "Por Que a França Possui Um Corredor Marítimo em Forma de Buraco de Fechadura Dentro das Águas do Canadá?",
+        categoria: "Fronteiras",
+        data: "29 Nov 2026 - 16:15",
+        img: "/assets/img/blog/saint-pierre-e-miquelon-corredor-maritimo-franca-canada-atlantico.png",
+        link: "saint-pierre-e-miquelon-corredor-maritimo-franca-canada-atlantico/",
+        resumo: "A 25 km de Terra Nova, Saint-Pierre e Miquelon ganhou em 1992 um corredor marítimo de 10,5 por 188 milhas náuticas dentro das águas do Canadá."
+    },
+    {
+        titulo: "Por Que a Polônia Cortou Uma Península Ao Meio Para Evitar Pedir Permissão Naval à Rússia?",
+        categoria: "Fronteiras",
+        data: "29 Nov 2026 - 18:00",
+        img: "/assets/img/blog/canal-do-vistula-polonia-mar-baltico-kaliningrado-rotas.jpg",
+        link: "canal-do-vistula-polonia-mar-baltico-kaliningrado-rotas/",
+        resumo: "Aberto em 17 de setembro de 2022, o Canal do Vístula de 1,54 km rompeu o bloqueio russo no Estreito de Baltiysk e ligou Elbląg ao Báltico."
+    },
+    {
+        titulo: "Por Que Apenas Quatro Por Cento da Superfície da Terra Tem Terra Firme Nos Dois Lados Opostos do Planeta?",
+        categoria: "Curiosidades",
+        data: "29 Nov 2026 - 19:30",
+        img: "/assets/img/blog/antipodas-da-terra-por-que-quase-todo-planeta-tem-oceano-oposto.png",
+        link: "antipodas-da-terra-por-que-quase-todo-planeta-tem-oceano-oposto/",
+        resumo: "Embora 29% da Terra seja continente, apenas 4,4% da superfície possui terra dos dois lados opostos — entenda o Hemisfério Aquático e as antípodas."
+    },
+    {
+        titulo: "Quais São os Dez Países com Mais Patrimônios Mundiais da UNESCO no Planeta?",
+        categoria: "Rankings",
+        data: "29 Nov 2026 - 21:00",
+        img: "/assets/img/blog/ranking-paises-mais-patrimonios-mundiais-unesco.png",
+        link: "ranking-paises-mais-patrimonios-mundiais-unesco/",
+        resumo: "Liderados por Itália (62), China (61), França (56), Alemanha (55) e Espanha (50), conheça os dez países com mais sítios da UNESCO no planeta."
+    },
+    {
+        titulo: "Quais São os Dez Países com as Maiores Reservas de Prata do Mundo Segundo o USGS?",
+        categoria: "Rankings",
+        data: "29 Nov 2026 - 22:30",
+        img: "/assets/img/blog/ranking-maiores-reservas-de-prata-do-mundo-usgs.jpg",
+        link: "ranking-maiores-reservas-de-prata-do-mundo-usgs/",
+        resumo: "Liderados por Peru (110 mil t), Rússia (92 mil t), Austrália (91 mil t) e China (67 mil t), veja o mapa das 610 mil toneladas de reservas de prata."
+    },
+    {
+        titulo: "Como Guerras e Tratados Com Cinco Vizinhos Fizeram a Bolívia Perder Metade do Seu Território?",
+        categoria: "História",
+        data: "28 Nov 2026 - 07:30",
+        img: "/assets/img/blog/historia-da-bolivia-perda-litoral-acre-chaco-fronteiras.png",
+        link: "historia-da-bolivia-perda-litoral-acre-chaco-fronteiras/",
+        resumo: "De 2.363.769 km² na independência de 1825 aos atuais 1.098.581 km²: entenda os tratados com Chile, Brasil, Paraguai, Peru e Argentina que redesenharam a Bolívia."
+    },
+    {
+        titulo: "Como Dez Fronteiras Terrestres e a Amazônia Azul Moldam a Geopolítica do Brasil?",
+        categoria: "Geopolítica",
+        data: "28 Nov 2026 - 09:15",
+        img: "/assets/img/blog/geopolitica-do-brasil-atlantico-sul-amazonia-azul-corredores.jpg",
+        link: "geopolitica-do-brasil-atlantico-sul-amazonia-azul-corredores/",
+        resumo: "Com 16.886 km de divisas terrestres, dez vizinhos, 5,7 milhões de km² na Amazônia Azul e rotas do pré-sal ao Pacífico, entenda a posição estratégica do Brasil."
+    },
+    {
+        titulo: "Como a Bacia do Mississippi e o Xisto Permiano Transformaram os Estados Unidos em Superpotência Energética?",
+        categoria: "Geoeconomia",
+        data: "28 Nov 2026 - 11:00",
+        img: "/assets/img/blog/geoeconomia-dos-estados-unidos-bacia-permiana-mississippi-gnl.png",
+        link: "geoeconomia-dos-estados-unidos-bacia-permiana-mississippi-gnl/",
+        resumo: "Produzindo quase 13,8 milhões de barris/dia com foco na Bacia Permiana, liderando o GNL global e escoando grãos pelo Rio Mississippi, entenda a geoeconomia dos EUA."
+    },
+    {
+        titulo: "Como Um Canal Soviético de Cem Quilômetros Tirou o Mar Cáspio do Isolamento Oceânico?",
+        categoria: "Geopolítica",
+        data: "28 Nov 2026 - 12:45",
+        img: "/assets/img/blog/canal-volga-don-mar-caspio-mar-negro-russia-rotas.jpg",
+        link: "canal-volga-don-mar-caspio-mar-negro-russia-rotas/",
+        resumo: "Com 101 km de extensão e 13 eclusas entre Volgogrado e Kalach-na-Donu, o Canal Volga–Don liga o Mar Cáspio ao Mar Negro e virou rota vital entre Rússia e Irã."
+    },
+    {
+        titulo: "Por Que a Passagem dos Ventos Entre Cuba e Haiti É a Estrada Naval do Canal do Panamá?",
+        categoria: "Geopolítica",
+        data: "28 Nov 2026 - 14:30",
+        img: "/assets/img/blog/passagem-dos-ventos-cuba-haiti-caribe-canal-panama-rotas.png",
+        link: "passagem-dos-ventos-cuba-haiti-caribe-canal-panama-rotas/",
+        resumo: "Com 80 km de largura e 1.700 metros de profundidade entre Cuba e Haiti, a Passagem dos Ventos liga a Costa Leste dos EUA ao Canal do Panamá sob vigília de Guantánamo."
+    },
+    {
+        titulo: "Por Que o Degelo das Geleiras Está Movendo a Fronteira Entre a Suíça e a Itália nos Alpes?",
+        categoria: "Fronteiras",
+        data: "28 Nov 2026 - 16:15",
+        img: "/assets/img/blog/fronteira-movel-alpes-suica-italia-degelo-geleiras.jpg",
+        link: "fronteira-movel-alpes-suica-italia-degelo-geleiras/",
+        resumo: "Definida pelo divisor de águas de gelo no Matterhorn, a fronteira em Plateau Rosa e no Refúgio Carrel precisou ser redesenhada após o recuo acelerado da Geleira Theodul."
+    },
+    {
+        titulo: "Como Um Rochedo Desabitado de Vinte e Cinco Metros No Atlântico Norte Coloca Quatro Países em Disputa?",
+        categoria: "Fronteiras",
+        data: "28 Nov 2026 - 18:00",
+        img: "/assets/img/blog/rochedo-de-rockall-atlantico-norte-reino-unido-irlanda-zee.jpg",
+        link: "rochedo-de-rockall-atlantico-norte-reino-unido-irlanda-zee/",
+        resumo: "Situado a 300 km da Escócia, o rochedo de Rockall gerou disputa entre Reino Unido, Irlanda, Islândia e Dinamarca pelo direito sobre reservas e pesca no Atlântico Norte."
+    },
+    {
+        titulo: "Por Que o Alasca É ao Mesmo Tempo o Ponto Mais a Oeste e Mais a Leste dos Estados Unidos?",
+        categoria: "Curiosidades",
+        data: "28 Nov 2026 - 19:30",
+        img: "/assets/img/blog/meridiano-180-ilhas-aleutas-alasca-extremo-leste-oeste-eua.jpg",
+        link: "meridiano-180-ilhas-aleutas-alasca-extremo-leste-oeste-eua/",
+        resumo: "Ao cruzar o Meridiano 180° nas Ilhas Aleutas, a Ilha Semisopochnoi fica a 179°46' Leste — tornando o Alasca simultaneamente o ponto mais ocidental e oriental dos EUA."
+    },
+    {
+        titulo: "Quais São os Dez Países Mais Altos do Mundo em Altitude Média Segundo a Cartografia Global?",
+        categoria: "Rankings",
+        data: "28 Nov 2026 - 21:00",
+        img: "/assets/img/blog/ranking-paises-mais-altos-do-mundo-altitude-media.jpg",
+        link: "ranking-paises-mais-altos-do-mundo-altitude-media/",
+        resumo: "Liderados por Butão (3.280 m), Nepal (3.265 m), Tajiquistão (3.190 m) e Quirguistão (2.990 m), conheça os dez países mais elevados da Terra e como a altitude molda sua logística."
+    },
+    {
+        titulo: "Quais São os Dez Países com as Maiores Reservas de Carvão Mineral do Mundo?",
+        categoria: "Rankings",
+        data: "28 Nov 2026 - 22:30",
+        img: "/assets/img/blog/ranking-maiores-reservas-de-carvao-do-mundo-energia-eia.jpg",
+        link: "ranking-maiores-reservas-de-carvao-do-mundo-energia-eia/",
+        resumo: "Liderados por Estados Unidos (~249 bi t), Rússia (~162 bi t), Austrália (~150 bi t), China (~143 bi t) e Índia (~111 bi t), veja o mapa das reservas globais de carvão."
+    },
+    {
+        titulo: "Como Tratados no Pacífico, na Amazônia e nos Andes Desenharam as Fronteiras do Peru?",
+        categoria: "História",
+        data: "26 Nov 2026 - 07:30",
+        img: "/assets/img/blog/historia-do-peru-tratado-lima-protocolo-rio-fronteiras.png",
+        link: "historia-do-peru-tratado-lima-protocolo-rio-fronteiras/",
+        resumo: "Do Tratado de Ancón de 1883 ao Ato Presidencial de Brasília de 1998: entenda como guerras no Pacífico e cinco acordos amazônicos fixaram os 1.285.216 km² do Peru."
+    },
+    {
+        titulo: "Por Que a Península Italiana Divide o Mediterrâneo e Controla as Rotas Entre Europa, Suez e África?",
+        categoria: "Geopolítica",
+        data: "26 Nov 2026 - 09:15",
+        img: "/assets/img/blog/geopolitica-da-italia-mediterraneo-central-otan-rotas-africa.jpg",
+        link: "geopolitica-da-italia-mediterraneo-central-otan-rotas-africa/",
+        resumo: "Com 145 km no Estreito da Sicília, bases da OTAN em Nápoles e Sigonella, gasodutos africanos e os portos de Trieste e Gênova, a Itália comanda o centro do Mediterrâneo."
+    },
+    {
+        titulo: "Como Semicondutores em Penang e Plataformas no Mar do Sul Sustentam a Economia da Malásia?",
+        categoria: "Geoeconomia",
+        data: "26 Nov 2026 - 11:00",
+        img: "/assets/img/blog/geoeconomia-da-malasia-semicondutores-estreito-malaca-petroleo.jpg",
+        link: "geoeconomia-da-malasia-semicondutores-estreito-malaca-petroleo/",
+        resumo: "Respondendo por 13% da embalagem e testes globais de chips em Penang, reservas offshore da Petronas e megaportos no Estreito de Malaca, a Malásia virou elo vital da Ásia."
+    },
+    {
+        titulo: "Por Que Setenta e Dois Quilômetros de Mar no Estreito de Otranto Trancam Todo o Mar Adriático?",
+        categoria: "Geopolítica",
+        data: "26 Nov 2026 - 12:45",
+        img: "/assets/img/blog/estreito-de-otranto-mar-adriatico-italia-albania-otan-rotas.png",
+        link: "estreito-de-otranto-mar-adriatico-italia-albania-otan-rotas/",
+        resumo: "Separando a Itália da Albânia por apenas 72 km, o Estreito de Otranto abriga o gasoduto submarino TAP, vigia os portos da Europa Central e transforma o Adriático em área fechada da OTAN."
+    },
+    {
+        titulo: "Por Que o Canal de Yucatán é a Porta Obrigatória do Petróleo e dos Furacões no Golfo do México?",
+        categoria: "Geopolítica",
+        data: "26 Nov 2026 - 14:30",
+        img: "/assets/img/blog/canal-de-yucatan-mexico-cuba-golfo-mexico-petroleo-rotas.png",
+        link: "canal-de-yucatan-mexico-cuba-golfo-mexico-petroleo-rotas/",
+        resumo: "Com 217 km entre o México e Cuba e até 2.779 m de profundidade, o Canal de Yucatán injeta a corrente quente que alimenta a Corrente do Golfo e guia navios rumo ao Panamá."
+    },
+    {
+        titulo: "Por Que Um Tratado Colonial de 1890 Deu ao Malawi o Controle da Água Até a Margem da Tanzânia?",
+        categoria: "Fronteiras",
+        data: "26 Nov 2026 - 16:15",
+        img: "/assets/img/blog/lago-malawi-niassa-fronteira-tratado-1890-malawi-tanzania.jpg",
+        link: "lago-malawi-niassa-fronteira-tratado-1890-malawi-tanzania/",
+        resumo: "Assinado em 1º de julho de 1890, o Tratado de Heligoland–Zanzibar colocou a fronteira na margem leste do Lago Malawi, gerando uma disputa histórica com a Tanzânia por petróleo e pesca."
+    },
+    {
+        titulo: "Como Uma Ilha Grega a Dois Quilômetros da Turquia Reivindica Um Quarto do Mediterrâneo Oriental?",
+        categoria: "Fronteiras",
+        data: "26 Nov 2026 - 18:00",
+        img: "/assets/img/blog/ilha-de-kastellorizo-mar-egeu-grecia-turquia-zona-economica.jpg",
+        link: "ilha-de-kastellorizo-mar-egeu-grecia-turquia-zona-economica/",
+        resumo: "A apenas 2 km da costa turca de Kaş e a 570 km da Grécia continental, a pequena ilha de Kastellorizo (Meis) está no centro da maior disputa de fronteira marítima do Mediterrâneo Oriental."
+    },
+    {
+        titulo: "Por Que o Meridiano Zero Real Fica a Cento e Dois Metros da Linha Turística de Greenwich?",
+        categoria: "Curiosidades",
+        data: "26 Nov 2026 - 19:30",
+        img: "/assets/img/blog/meridiano-de-greenwich-deslocamento-102-metros-gps-wgs84.jpg",
+        link: "meridiano-de-greenwich-deslocamento-102-metros-gps-wgs84/",
+        resumo: "Quem coloca um pé em cada hemisfério no pátio do Observatório de Greenwich nota no GPS um erro de 5,3 segundos de arco: entenda como a gravidade deslocou o marco de 1884 em 102 metros."
+    },
+    {
+        titulo: "Quais São os Dez Países com as Maiores Reservas de Níquel do Mundo Que Movem Baterias Elétricas?",
+        categoria: "Rankings",
+        data: "26 Nov 2026 - 21:00",
+        img: "/assets/img/blog/ranking-maiores-reservas-de-niquel-do-mundo-baterias-usgs.jpg",
+        link: "ranking-maiores-reservas-de-niquel-do-mundo-baterias-usgs/",
+        resumo: "Segundo o USGS, a Indonésia detém 62 milhões de toneladas de níquel — quase metade do planeta — seguida por Austrália, Brasil (3º lugar com 16 milhões de t), Rússia e Nova Caledônia."
+    },
+    {
+        titulo: "Quais São os Dez Países com Mais Idiomas Falados no Mundo Segundo o Ethnologue?",
+        categoria: "Rankings",
+        data: "26 Nov 2026 - 22:30",
+        img: "/assets/img/blog/ranking-paises-com-mais-idiomas-do-mundo-diversidade-linguistica.png",
+        link: "ranking-paises-com-mais-idiomas-do-mundo-diversidade-linguistica/",
+        resumo: "Com cerca de 841 idiomas vivos em 462 mil km², a Papua-Nova Guiné lidera a diversidade linguística global, seguida por Indonésia, Nigéria, Índia e Brasil em 10º lugar com ~240 línguas."
+    },
+    {
+        titulo: "Como Um Tratado de 1824 Entre Londres e Haia Desenhou o Maior Arquipélago do Mundo?",
+        categoria: "História",
+        data: "24 Nov 2026 - 07:30",
+        img: "/assets/img/blog/historia-da-indonesia-tratado-anglo-holandes-1824-fronteiras.png",
+        link: "historia-da-indonesia-tratado-anglo-holandes-1824-fronteiras/",
+        resumo: "Do Tratado Anglo-Holandês de 1824 ao Acordo de Nova York de 1962: como potências coloniais e guerras moldaram as 17.508 ilhas e os 1.904.569 km² da Indonésia."
+    },
+    {
+        titulo: "Como o Maior País Sem Saída Para o Mar Se Equilibra Entre Rússia, China e o Mar Cáspio?",
+        categoria: "Geopolítica",
+        data: "24 Nov 2026 - 09:15",
+        img: "/assets/img/blog/geopolitica-do-cazaquistao-russia-china-mar-caspio-corredor-meio.jpg",
+        link: "geopolitica-do-cazaquistao-russia-china-mar-caspio-corredor-meio/",
+        resumo: "Com 2.724.900 km², 7.644 km de divisa russa e o Porto de Aktau, o Cazaquistão usa o Corredor do Meio e a Convenção do Cáspio de 2018 para ganhar autonomia."
+    },
+    {
+        titulo: "Por Que o Maior Produtor de Petróleo da África Importava Combustível Até Construir Uma Megarrefinaria em Lagos?",
+        categoria: "Geoeconomia",
+        data: "24 Nov 2026 - 11:00",
+        img: "/assets/img/blog/geoeconomia-da-nigeria-petroleo-delta-niger-refinaria-dangote.jpg",
+        link: "geoeconomia-da-nigeria-petroleo-delta-niger-refinaria-dangote/",
+        resumo: "Com 37 bilhões de barris em reservas e 210 Tcf de gás, a Nigéria rompeu décadas de importação com os 650 mil barris/dia da Refinaria Dangote e o Porto de Lekki."
+    },
+    {
+        titulo: "Por Que o Japão Reduziu Seu Mar Territorial Para Três Milhas em Um Estreito Usado Pela Frota Russa?",
+        categoria: "Geopolítica",
+        data: "24 Nov 2026 - 12:45",
+        img: "/assets/img/blog/estreito-de-la-perouse-soya-japao-russia-sacalina-pacifico.jpg",
+        link: "estreito-de-la-perouse-soya-japao-russia-sacalina-pacifico/",
+        resumo: "Com 42 km entre Hokkaido e Sacalina, o Estreito de La Pérouse (Soya) tem mar territorial japonês reduzido a 3 milhas náuticas para liberar o trânsito entre o Mar do Japão e o Pacífico."
+    },
+    {
+        titulo: "Por Que Submarinos e Superpetroleiros Trocam Malaca Por Um Canal Profundo Diante da Nova Capital da Indonésia?",
+        categoria: "Geopolítica",
+        data: "24 Nov 2026 - 14:30",
+        img: "/assets/img/blog/estreito-de-makassar-borneu-sulawesi-rotas-submarinas-nusantara.png",
+        link: "estreito-de-makassar-borneu-sulawesi-rotas-submarinas-nusantara/",
+        resumo: "Com até 2.500 metros de profundidade e rota oficial ALKI II, o Estreito de Makassar absorve navios gigantes e fica exatamente diante da nova capital Nusantara."
+    },
+    {
+        titulo: "Como Um Rio de Duzentos Quilômetros e Uma Costa de Cinquenta e Oito Quilômetros Decidiram Uma Guerra Entre Irã e Iraque?",
+        categoria: "Fronteiras",
+        data: "24 Nov 2026 - 16:15",
+        img: "/assets/img/blog/shatt-al-arab-fronteira-fluvial-ira-iraque-acordo-argel-1975.jpg",
+        link: "shatt-al-arab-fronteira-fluvial-ira-iraque-acordo-argel-1975/",
+        resumo: "Do Tratado de Erzurum de 1847 ao Acordo de Argel de 1975 pelo talvegue do Shatt al-Arab: entenda por que a única saída marítima do Iraque detonou uma guerra de oito anos."
+    },
+    {
+        titulo: "Como Um Meridiano Riscado em 1881 Cortou a Terra do Fogo Ao Meio e Isolou Uma Província Por Terra?",
+        categoria: "Fronteiras",
+        data: "24 Nov 2026 - 18:00",
+        img: "/assets/img/blog/terra-do-fogo-fronteira-meridiano-68-chile-argentina-exclave.jpg",
+        link: "terra-do-fogo-fronteira-meridiano-68-chile-argentina-exclave/",
+        resumo: "Traçada em 23 de julho de 1881 do Cabo Espírito Santo ao Canal de Beagle, a linha reta dividiu a Ilha Grande da Terra do Fogo e obrigou argentinos a cruzar o Chile e o Estreito de Magalhães."
+    },
+    {
+        titulo: "Por Que o Nepal Vive Quinze Minutos à Frente da Índia em Um Fuso Horário Ancorado em Uma Montanha?",
+        categoria: "Curiosidades",
+        data: "24 Nov 2026 - 19:30",
+        img: "/assets/img/blog/fuso-horario-do-nepal-utc-545-gaurishankar-anomalia.png",
+        link: "fuso-horario-do-nepal-utc-545-gaurishankar-anomalia/",
+        resumo: "Adotado em 1º de janeiro de 1986 e calculado sobre o meridiano do Monte Gaurishankar (86°15'E), o horário UTC+5:45 coloca o Nepal 15 minutos à frente da Índia o ano todo."
+    },
+    {
+        titulo: "Quais São os Dez Países com as Maiores Reservas de Bauxita do Mundo que Controlam o Alumínio Global?",
+        categoria: "Rankings",
+        data: "24 Nov 2026 - 21:00",
+        img: "/assets/img/blog/ranking-maiores-reservas-de-bauxita-do-mundo-aluminio-usgs.jpg",
+        link: "ranking-maiores-reservas-de-bauxita-do-mundo-aluminio-usgs/",
+        resumo: "Segundo o USGS, a Guiné concentra 7,4 bilhões de toneladas de bauxita — quase um quarto do planeta — seguida por Austrália, Vietnã, Indonésia, Jamaica e Brasil."
+    },
+    {
+        titulo: "Quais São os Dez Países com as Populações Mais Envelhecidas do Mundo Segundo a ONU?",
+        categoria: "Rankings",
+        data: "24 Nov 2026 - 22:30",
+        img: "/assets/img/blog/ranking-paises-mais-envelhecidos-do-mundo-onu.png",
+        link: "ranking-paises-mais-envelhecidos-do-mundo-onu/",
+        resumo: "De acordo com o World Population Prospects da ONU, Mônaco, Japão, San Marino, Itália, Portugal, Grécia, Espanha e Coreia do Sul lideram o envelhecimento demográfico global."
+    },
+    {
         titulo: "Como o Antigo Sião Cedeu Metade do Território Para Sobreviver Sem Nunca Ser Colonizado?",
         categoria: "História",
         data: "23 Nov 2026 - 07:30",

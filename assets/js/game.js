@@ -1,6 +1,14 @@
 // BANCO DE DADOS DE JOGOS — VITALEGEO ARCADE
 const gamesDB = [
     {
+        titulo: "Rei ou República?",
+        desc: "Descubra quais das 43 monarquias sobreviventes ainda mantêm rei, sultão ou emir no século XXI e quais nações já são repúblicas.",
+        icon: "ph-fill ph-crown",
+        cover: "/assets/img/jogos/rei-ou-republica.svg",
+        link: "/jogos/rei-ou-republica/",
+        badge: "DESAFIO DIÁRIO"
+    },
+    {
         titulo: "Mar ou Encravado?",
         desc: "Descubra se cada nação tem saída para o mar aberto ou é totalmente encravada, revelando corredores marítimos e lagos fechados no mapa.",
         icon: "ph-fill ph-anchor",

@@ -12,6 +12,17 @@ export interface GameItem {
 
 export const gamesDB: GameItem[] = [
   {
+    id: "rei-ou-republica",
+    titulo: "Rei ou República?",
+    desc: "Descubra quais das 43 monarquias sobreviventes ainda mantêm rei, sultão ou emir no século XXI e quais nações já são repúblicas.",
+    icon: "ph-fill ph-crown",
+    cover: "/assets/img/jogos/rei-ou-republica.svg",
+    link: "/jogos/rei-ou-republica/",
+    categoria: "Quiz & Geopolítica",
+    badge: "DESAFIO DIÁRIO",
+    tags: ["rei ou republica", "monarquias", "43 monarquias", "commonwealth", "geopolitica", "diario", "sobrevivencia", "blitz"]
+  },
+  {
     id: "mar-ou-encravado",
     titulo: "Mar ou Encravado?",
     desc: "Descubra se cada nação tem saída para o mar aberto ou é totalmente encravada, revelando corredores marítimos e lagos fechados no mapa.",

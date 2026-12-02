@@ -94,6 +94,16 @@ export const videosLongos: VideoItem[] = [
 
 export const videosShorts: VideoItem[] = [
   {
+    "titulo": "Qual país perde mais habitantes no mundo?",
+    "id": "5XTSr-DCPCo",
+    "link": "https://www.youtube.com/watch?v=5XTSr-DCPCo"
+  },
+  {
+    "titulo": "Qual o país com mais florestas no mundo?",
+    "id": "sR2r2jHdnYA",
+    "link": "https://www.youtube.com/watch?v=sR2r2jHdnYA"
+  },
+  {
     "titulo": "O corredor de Suvalki e o perigo no Báltico",
     "id": "AetL-liJ_tE",
     "link": "https://www.youtube.com/watch?v=AetL-liJ_tE"

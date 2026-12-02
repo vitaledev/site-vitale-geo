@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth bg-[#F5F2EB]">
+<head>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="canonical" href="https://www.vitalegeo.com.br/ferramentas/indice-big-mac/">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O Índice Big Mac Descomplicado (Poder de Compra Real) | VitaleGeo</title>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="alternate" type="application/rss+xml" title="VitaleGeo | Feed RSS" href="https://www.vitalegeo.com.br/rss.xml">
+    <meta name="description" content="Descubra quantos Big Macs, cafés ou litros de gasolina o seu salário compra em 40 países, compare horas de trabalho no salário mínimo e veja o câmbio implícito pela Paridade do Poder de Compra (PPP).">
+    <meta name="keywords" content="indice big mac, poder de compra, paridade poder de compra, ppp, salario minimo mundo, custo de vida paises, cambio implicito, economia geopolitica, vitalegeo">
+
+    <!-- Open Graph / Redes Sociais -->
+    <meta property="og:title" content="O Índice Big Mac Descomplicado (Poder de Compra Real) | VitaleGeo">
+    <meta property="og:description" content="Compare quanto o seu salário realmente compra em 40 países e quantas horas um trabalhador local precisa trabalhar para comprar um Big Mac.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.vitalegeo.com.br/ferramentas/indice-big-mac/">
+    <meta property="og:image" content="https://www.vitalegeo.com.br/assets/img/ferramentas/indice-big-mac.svg">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="O Índice Big Mac Descomplicado | VitaleGeo">
+    <meta name="twitter:description" content="Simule o poder de compra real do seu salário, câmbio implícito PPP e horas de trabalho em 40 países no mapa.">
+    <meta name="twitter:image" content="https://www.vitalegeo.com.br/assets/img/ferramentas/indice-big-mac.svg">
+
+    <!-- Google AdSense Oficial VitaleGeo -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6879770260785828" crossorigin="anonymous"></script>
+
+    <!-- Tailwind CSS & Estilos VitaleGeo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/assets/css/style.css">
+
+    <!-- Tipografia Oficial VitaleGeo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- D3.js v7 & TopoJSON -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://unpkg.com/topojson-client@3"></script>
+
+    <!-- Cérebro Geográfico Local -->
+    <script src="/assets/js/cerebro-geo.js"></script>
+
+    <!-- Schema.org Estruturado -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "O Índice Big Mac Descomplicado",
+      "url": "https://www.vitalegeo.com.br/ferramentas/indice-big-mac/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "pt-BR",
+      "description": "Calculadora interativa de Paridade do Poder de Compra (PPP) baseada no Índice Big Mac que compara salários, horas de trabalho e preços de itens cotidianos em 40 países.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "VitaleGeo"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      }
+    }
+    </script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'system-ui', 'sans-serif'],
+                        heading: ['Montserrat', 'system-ui', 'sans-serif'],
+                        display: ['Orbitron', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    },
+                    colors: {
+                        geoBg: '#F5F2EB',
+                        geoCard: '#FFFFFF',
+                        geoNavy: '#0A192F',
+                        geoSage: '#A8C3A6',
+                        geoRed: '#C8102E',
+                        geoSlate: '#53647C'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .dropdown-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .dropdown-scroll::-webkit-scrollbar-thumb {
+            background: rgba(10, 25, 47, 0.25);
+            border-radius: 9999px;
+        }
+        .country-poly {
+            stroke: #0A192F;
+            stroke-width: 0.55;
+            stroke-opacity: 0.45;
+            transition: fill 0.18s cubic-bezier(0.16, 1, 0.3, 1), stroke-width 0.15s ease;
+        }
+        .country-poly.interactive {
+            cursor: pointer;
+        }
+        .country-poly.interactive:hover {
+            stroke-opacity: 1;
+            stroke-width: 1.25;
+        }
+        .country-poly.selected-dest {
+            stroke: #0A192F;
+            stroke-width: 1.8;
+            stroke-opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-[#F5F2EB] text-[#0A192F] font-sans antialiased selection:bg-[#C8102E] selection:text-white min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+    <!-- Navegação Flutuante em Pílula -->
+    <nav class="floating-pill-nav">
+        <div class="px-4 sm:px-6 h-16 flex justify-between items-center w-full">
+            <a href="/" class="flex items-center gap-2.5 group" aria-label="VitaleGeo Início">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center text-[#0A192F] group-hover:text-[#C8102E] group-hover:scale-105 transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" class="w-full h-full" fill="none">
+                        <path stroke="currentColor" stroke-width="15" stroke-linecap="butt" stroke-linejoin="miter" d="M 193 63 A 92 92 0 1 0 220 128 L 154 128" />
+                        <rect x="123" y="14" width="10" height="20" rx="2" fill="currentColor"/>
+                        <rect x="123" y="222" width="10" height="20" rx="2" fill="currentColor"/>
+                        <rect x="14" y="123" width="20" height="10" rx="2" fill="currentColor"/>
+                        <ellipse cx="128" cy="128" rx="48" ry="92" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5" opacity="0.4"/>
+                        <line x1="128" y1="36" x2="128" y2="220" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 5" opacity="0.35"/>
+                        <line x1="36" y1="128" x2="136" y2="128" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5" opacity="0.4"/>
+                        <path fill="currentColor" d="M 74 76 L 94 76 L 118 156 L 142 76 L 162 76 L 128 180 C 124 190 112 190 108 180 Z"/>
+                    </svg>
+                </div>
+                <span class="text-base sm:text-lg font-['Orbitron',sans-serif] font-black tracking-wider leading-none text-[#0A192F] group-hover:text-[#C8102E] transition">
+                    VITALEGEO
+                </span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-1 text-xs font-medium text-[#53647C] bg-white/75 p-1 rounded-full border border-[#0A192F]/10 shadow-sm">
+                <a href="/" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Início</a>
+                <a href="/blog" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Posts</a>
+                <a href="/ferramentas" class="px-3 py-1 rounded-full text-[#0A192F] bg-white font-semibold shadow-xs">Ferramentas</a>
+                <a href="/jogos" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Jogos</a>
+                <a href="/videos" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Vídeos</a>
+            </div>
+
+            <a href="/ferramentas" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0A192F] hover:text-[#C8102E] transition px-3 min-h-[44px] sm:min-h-[36px] rounded-full bg-white border border-[#0A192F]/10 shadow-sm">
+                <i class="ph-bold ph-arrow-left"></i>
+                <span class="hidden sm:inline">Ferramentas</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Grade Desktop 3 Colunas com AdSense Lateral Não Intrusivo -->
+    <div class="w-full max-w-[1700px] mx-auto flex justify-center gap-6 px-4 pt-28 sm:pt-32 pb-12">
+
+        <!-- Skyscraper AdSense Lateral Esquerdo (Desktop xl:) -->
+        <aside class="hidden xl:flex flex-col w-[160px] 2xl:w-[200px] shrink-0 sticky top-24 h-[600px] items-center justify-center bg-white/50 rounded-xl border border-[#0A192F]/10 overflow-hidden text-center text-xs text-[#53647C]">
+            <ins class="adsbygoogle"
+                 style="display:inline-block;width:160px;height:600px"
+                 data-ad-client="ca-pub-6879770260785828"
+                 data-ad-slot="5140105675"></ins>
+            <script>
+                 try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+            </script>
+        </aside>
+
+        <!-- Área Principal da Ferramenta -->
+        <main class="max-w-5xl flex-1 w-full min-w-0">
+
+            <!-- Cabeçalho Enxuto com Popover Explicativo -->
+            <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 pb-4 border-b border-[#0A192F]/12">
+                <div>
+                    <span class="text-[11px] font-mono font-semibold uppercase tracking-[0.15em] text-[#C8102E] block mb-1">
+                        Economia &amp; Paridade do Poder de Compra
+                    </span>
+                    <h1 class="text-2xl sm:text-3xl font-heading font-extrabold text-[#0A192F] tracking-tight">
+                        O Índice Big Mac Descomplicado
+                    </h1>
+                    <p class="text-xs sm:text-sm text-[#53647C] mt-1 max-w-2xl">
+                        Compare quantos Big Macs, cafés ou litros de gasolina o seu salário compra em 40 países e veja quantas horas o salário mínimo local trabalha pelo mesmo item.
+                    </p>
+                </div>
+
+                <div class="hover-info-container self-start sm:self-end shrink-0">
+                    <button type="button" id="btnInfoPopover" class="hover-info-trigger min-h-[44px] sm:min-h-[38px]" aria-label="Metodologia econômica">
+                        <i class="ph-bold ph-info text-[#C8102E]"></i>
+                        <span>Como funciona?</span>
+                    </button>
+                    <div class="hover-info-popover">
+                        <h4 class="font-heading font-bold text-[#0A192F] text-xs uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <i class="ph-fill ph-scales text-[#C8102E]"></i> Paridade do Poder de Compra (PPP)
+                        </h4>
+                        <p class="mb-2 text-[#1F334E]">
+                            Criado pela revista <em>The Economist</em> em 1986, o índice usa um produto padronizado presente no mundo todo para testar se uma moeda está barata ou cara frente ao dólar.
+                        </p>
+                        <ul class="space-y-1.5 text-[11px] text-[#53647C] border-t border-[#0A192F]/10 pt-2">
+                            <li><strong>Câmbio Implícito (PPP):</strong> Preço local dividido pelo preço nos EUA (US$ 5,69).</li>
+                            <li><strong>Desvio Cambial:</strong> Diferença percentual entre a cotação PPP e a cotação oficial de mercado.</li>
+                            <li><strong>Horas de Trabalho:</strong> Preço do item dividido pelo ganho por hora considerando 176h mensais (22 dias de 8h).</li>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Painel de Controles (Acima da Dobra) -->
+            <section class="bg-white p-4 sm:p-5 rounded-2xl border border-[#0A192F]/12 shadow-sm mb-5" aria-label="Configuração de salário e países">
+
+                <!-- Presets Rápidos de Renda + Item da Cesta -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-[#0A192F]/10">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#53647C] mr-1 flex items-center gap-1">
+                            <i class="ph-bold ph-wallet text-[#C8102E]"></i> Salários:
+                        </span>
+                        <button type="button" data-sal-preset="min-br" class="sal-preset-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                            Mínimo R$ 1.518
+                        </button>
+                        <button type="button" data-sal-preset="med-br" class="sal-preset-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-[#0A192F] text-white text-xs font-mono font-bold transition">
+                            R$ 3.500
+                        </button>
+                        <button type="button" data-sal-preset="mid-br" class="sal-preset-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                            R$ 8.000
+                        </button>
+                        <button type="button" data-sal-preset="high-br" class="sal-preset-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                            R$ 15.000
+                        </button>
+                        <button type="button" data-sal-preset="usd-4k" class="sal-preset-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                            US$ 4.000
+                        </button>
+                    </div>
+
+                    <!-- Seletor de Item da Cesta -->
+                    <div class="inline-flex bg-[#F5F2EB] p-1 rounded-xl border border-[#0A192F]/12">
+                        <button type="button" data-item="bigmac" class="item-btn min-h-[36px] px-3 py-1 rounded-lg bg-[#0A192F] text-white text-xs font-heading font-bold inline-flex items-center gap-1.5 transition">
+                            <i class="ph-bold ph-hamburger"></i>
+                            <span>Big Mac</span>
+                        </button>
+                        <button type="button" data-item="cafe" class="item-btn min-h-[36px] px-3 py-1 rounded-lg text-[#53647C] hover:text-[#0A192F] text-xs font-heading font-bold inline-flex items-center gap-1.5 transition">
+                            <i class="ph-bold ph-coffee"></i>
+                            <span>Café</span>
+                        </button>
+                        <button type="button" data-item="gasolina" class="item-btn min-h-[36px] px-3 py-1 rounded-lg text-[#53647C] hover:text-[#0A192F] text-xs font-heading font-bold inline-flex items-center gap-1.5 transition">
+                            <i class="ph-bold ph-gas-pump"></i>
+                            <span>Gasolina</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Inputs Principais: Salário + Moeda + País Base + País Comparado -->
+                <div class="grid grid-cols-1 md:grid-cols-[1.1fr_1fr_auto_1fr] gap-3 items-end">
+                    <div>
+                        <label for="inputSalario" class="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#0A192F] mb-1.5">
+                            Seu Salário Mensal
+                        </label>
+                        <div class="flex gap-2">
+                            <select id="selectMoeda" aria-label="Moeda do salário"
+                                    class="min-h-[44px] px-2.5 py-2 bg-[#F5F2EB]/75 border border-[#0A192F]/15 rounded-xl text-xs font-mono font-bold text-[#0A192F] focus:outline-none focus:ring-2 focus:ring-[#0A192F]/30">
+                                <option value="BRL" selected>BRL (R$)</option>
+                                <option value="USD">USD ($)</option>
+                                <option value="EUR">EUR (€)</option>
+                                <option value="GBP">GBP (£)</option>
+                                <option value="CHF">CHF (Fr.)</option>
+                                <option value="CAD">CAD ($)</option>
+                                <option value="AUD">AUD ($)</option>
+                                <option value="JPY">JPY (¥)</option>
+                                <option value="ARS">ARS ($)</option>
+                            </select>
+                            <input id="inputSalario" type="number" min="1" step="50" value="3500"
+                                   class="w-full min-h-[44px] px-3 py-2 bg-[#F5F2EB]/60 border border-[#0A192F]/15 rounded-xl text-sm font-mono font-bold text-[#0A192F] focus:outline-none focus:ring-2 focus:ring-[#0A192F]/30 focus:border-[#0A192F] transition">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="selectOrigem" class="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#0A192F] mb-1.5">
+                            País de Referência
+                        </label>
+                        <select id="selectOrigem"
+                                class="w-full min-h-[44px] px-3 py-2 bg-[#F5F2EB]/60 border border-[#0A192F]/15 rounded-xl text-sm font-semibold text-[#0A192F] focus:outline-none focus:ring-2 focus:ring-[#0A192F]/30 transition"></select>
+                    </div>
+
+                    <button type="button" id="btnInverter" aria-label="Inverter países"
+                            class="min-h-[44px] w-full md:w-11 px-3 rounded-xl bg-[#F5F2EB] hover:bg-[#0A192F] text-[#0A192F] hover:text-white border border-[#0A192F]/15 flex items-center justify-center gap-1.5 transition">
+                        <i class="ph-bold ph-arrows-left-right text-base"></i>
+                        <span class="md:hidden text-xs font-semibold">Inverter países</span>
+                    </button>
+
+                    <div>
+                        <label for="selectDestino" class="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#C8102E] mb-1.5">
+                            País Comparado (Foco)
+                        </label>
+                        <select id="selectDestino"
+                                class="w-full min-h-[44px] px-3 py-2 bg-[#F5F2EB]/60 border border-[#C8102E]/35 rounded-xl text-sm font-semibold text-[#0A192F] focus:outline-none focus:ring-2 focus:ring-[#C8102E]/30 transition"></select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Painel de Resultados (4 KPIs + Barra Comparativa) -->
+            <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm p-4 sm:p-6 mb-5" aria-label="Resultados de poder de compra">
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-[#0A192F]/10">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <img id="imgFlagDest" src="/assets/flags/ch.svg" alt="" class="w-10 h-7 object-cover rounded border border-[#0A192F]/15 shrink-0">
+                        <div class="min-w-0">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span id="badgePppStatus" class="px-2 py-0.5 rounded bg-[#C8102E] text-white font-mono text-[10px] font-bold uppercase tracking-wider">MOEDA +41.8% ACIMA DO DÓLAR</span>
+                                <span id="lblMoedaInfo" class="font-mono text-[11px] text-[#53647C]">CHF · 1 USD = 0.88 CHF</span>
+                            </div>
+                            <h2 id="tituloComparacao" class="font-heading font-extrabold text-xl sm:text-2xl text-[#0A192F] mt-0.5 truncate">
+                                Suíça vs. Brasil
+                            </h2>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <a id="btnShareWhatsApp" href="#" target="_blank" rel="noopener noreferrer"
+                           class="min-h-[44px] sm:min-h-[38px] px-3.5 py-2 rounded-xl bg-[#0A192F] hover:bg-[#C8102E] text-white font-heading font-bold text-xs inline-flex items-center gap-1.5 transition shadow-sm">
+                            <i class="ph-bold ph-whatsapp-logo text-base"></i>
+                            <span>Compartilhar</span>
+                        </a>
+                        <button type="button" id="btnCopiarResumo"
+                                class="min-h-[44px] sm:min-h-[38px] px-3 py-2 rounded-xl bg-[#F5F2EB] hover:bg-[#0A192F] text-[#0A192F] hover:text-white border border-[#0A192F]/15 font-mono font-bold text-xs inline-flex items-center gap-1.5 transition">
+                            <i class="ph-bold ph-copy"></i>
+                            <span id="txtCopiarResumo">Copiar resumo</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Grade dos 4 KPIs Principais -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
+                    <!-- KPI 1: Capacidade de Compra -->
+                    <div class="bg-[#0A192F] text-white rounded-xl p-4 flex flex-col justify-between">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono text-[10px] uppercase tracking-widest text-[#A8C3A6]">Seu Salário Compra</span>
+                            <span id="badgeDiffPoder" class="font-mono font-bold text-[10px] text-[#C8102E] bg-white px-2 py-0.5 rounded">-46%</span>
+                        </div>
+                        <div id="valQtdDestino" class="font-display font-black text-2xl sm:text-[26px] tracking-tight text-white mt-2">75 Big Macs</div>
+                        <div class="flex items-center justify-between text-[11px] font-mono text-slate-300 mt-2 pt-2 border-t border-white/10">
+                            <span id="valQtdOrigem">Brasil: 140 un.</span>
+                            <span>/mês</span>
+                        </div>
+                    </div>
+
+                    <!-- KPI 2: Horas no Salário Mínimo Local -->
+                    <div class="bg-[#F5F2EB] rounded-xl p-4 border border-[#0A192F]/12 flex flex-col justify-between">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono text-[10px] uppercase tracking-widest text-[#53647C]">Mínimo Local Trabalha</span>
+                            <i class="ph-bold ph-clock text-[#C8102E]"></i>
+                        </div>
+                        <div id="valHorasMinDest" class="font-display font-black text-xl sm:text-[22px] tracking-tight text-[#0A192F] mt-2">19 min</div>
+                        <div class="flex items-center justify-between text-[11px] font-mono text-[#53647C] mt-2 pt-2 border-t border-[#0A192F]/10">
+                            <span id="valHorasMinOrig">Brasil: 2h 53min</span>
+                            <span id="valSeuTempo">Você: 2h 20min</span>
+                        </div>
+                    </div>
+
+                    <!-- KPI 3: Câmbio Implícito (PPP) -->
+                    <div class="bg-[#F5F2EB] rounded-xl p-4 border border-[#0A192F]/12 flex flex-col justify-between">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono text-[10px] uppercase tracking-widest text-[#53647C]">Câmbio Implícito PPP</span>
+                            <span id="badgePppCur" class="font-mono font-bold text-[10px] text-[#0A192F] bg-white px-2 py-0.5 rounded border border-[#0A192F]/10">CHF</span>
+                        </div>
+                        <div id="valPppRate" class="font-display font-black text-xl sm:text-[22px] tracking-tight text-[#0A192F] mt-2">1.25 CHF</div>
+                        <div class="flex items-center justify-between text-[11px] font-mono text-[#53647C] mt-2 pt-2 border-t border-[#0A192F]/10">
+                            <span id="valMercadoRate">Mercado: 0.88</span>
+                            <span id="valDesvioPpp">+41.8%</span>
+                        </div>
+                    </div>
+
+                    <!-- KPI 4: Preço na Prateleira -->
+                    <div class="bg-[#F5F2EB] rounded-xl p-4 border border-[#0A192F]/12 flex flex-col justify-between">
+                        <div class="flex items-center justify-between gap-2">
+                            <span id="lblKpiItem" class="font-mono text-[10px] uppercase tracking-widest text-[#53647C]">Preço do Big Mac</span>
+                            <i class="ph-bold ph-tag text-[#0A192F]"></i>
+                        </div>
+                        <div id="valPrecoLocal" class="font-display font-black text-xl sm:text-[22px] tracking-tight text-[#0A192F] mt-2">CHF 7.10</div>
+                        <div class="flex items-center justify-between text-[11px] font-mono text-[#53647C] mt-2 pt-2 border-t border-[#0A192F]/10">
+                            <span id="valPrecoUsd">US$ 8.07</span>
+                            <span id="valPrecoBrl">R$ 46,39</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Barra Visual de Poder de Compra & Nota Econômica -->
+                <div class="bg-[#F5F2EB]/65 rounded-xl p-3.5 border border-[#0A192F]/10">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[#53647C] mb-2">
+                        <span id="lblNotaEconomica" class="text-[#0A192F] font-semibold font-sans text-xs"></span>
+                        <span id="lblRelacaoSalMin" class="font-bold text-[#0A192F] shrink-0"></span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <div class="flex justify-between text-[10px] font-mono text-[#53647C] mb-1">
+                                <span id="lblBarOrig">Origem</span>
+                                <span id="valBarOrig" class="font-bold text-[#0A192F]">140</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-white rounded-full overflow-hidden border border-[#0A192F]/12">
+                                <div id="fillBarOrig" class="h-full bg-[#A8C3A6] transition-all duration-300" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-[10px] font-mono text-[#53647C] mb-1">
+                                <span id="lblBarDest">Destino</span>
+                                <span id="valBarDest" class="font-bold text-[#C8102E]">75</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-white rounded-full overflow-hidden border border-[#0A192F]/12">
+                                <div id="fillBarDest" class="h-full bg-[#C8102E] transition-all duration-300" style="width: 54%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mapa-Múndi Coroplético + Duelo de Cesta Completa -->
+            <div class="grid grid-cols-1 lg:grid-cols-[1.35fr_1fr] gap-5 mb-5">
+
+                <!-- Mapa Coroplético D3.js -->
+                <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm overflow-hidden flex flex-col" aria-label="Mapa mundial do Índice Big Mac">
+                    <div class="px-4 py-3 border-b border-[#0A192F]/10 flex flex-wrap items-center justify-between gap-2 bg-[#F5F2EB]/40">
+                        <div class="flex items-center gap-2">
+                            <i class="ph-bold ph-globe-hemisphere-west text-[#C8102E] text-lg"></i>
+                            <div>
+                                <h2 class="font-heading font-bold text-sm text-[#0A192F]">Atlas do Poder de Compra</h2>
+                                <p class="text-[11px] font-mono text-[#53647C]">Toque em qualquer país colorido para comparar</p>
+                            </div>
+                        </div>
+
+                        <div class="inline-flex bg-white p-0.5 rounded-lg border border-[#0A192F]/12">
+                            <button type="button" data-map-mode="ppp" class="map-mode-btn min-h-[32px] px-2.5 py-1 rounded-md bg-[#0A192F] text-white font-mono text-[10px] font-bold transition">Desvio PPP</button>
+                            <button type="button" data-map-mode="hours" class="map-mode-btn min-h-[32px] px-2.5 py-1 rounded-md text-[#53647C] hover:text-[#0A192F] font-mono text-[10px] font-bold transition">Horas Mínimo</button>
+                        </div>
+                    </div>
+
+                    <div class="relative w-full h-[320px] sm:h-[370px] bg-[#F5F2EB]">
+                        <div id="loadingMap" class="absolute inset-0 flex flex-col items-center justify-center z-10 text-[#53647C] bg-[#F5F2EB]/90">
+                            <i class="ph-bold ph-spinner animate-spin text-2xl text-[#C8102E] mb-2"></i>
+                            <span class="text-xs font-mono">Carregando atlas vetorial...</span>
+                        </div>
+                        <svg id="svgMapa" class="w-full h-full block"></svg>
+
+                        <div id="mapTooltip" class="hidden pointer-events-none absolute top-3 left-3 z-20 bg-white/95 backdrop-blur-sm border border-[#0A192F]/15 rounded-xl px-3 py-2 shadow-md">
+                            <div class="flex items-center gap-2">
+                                <img id="ttFlag" src="" alt="" class="w-5 h-3.5 object-cover rounded-[2px] border border-[#0A192F]/15 hidden">
+                                <span id="ttNome" class="font-heading font-bold text-xs text-[#0A192F]"></span>
+                            </div>
+                            <span id="ttInfo" class="font-mono text-[10px] text-[#53647C] block mt-0.5"></span>
+                        </div>
+                    </div>
+
+                    <!-- Legenda Cartográfica -->
+                    <div id="mapLegend" class="px-4 py-2.5 border-t border-[#0A192F]/10 bg-[#F5F2EB]/40 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-[#53647C]"></div>
+                </section>
+
+                <!-- Duelo da Cesta Completa + Casos Extremos -->
+                <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm p-4 sm:p-5 flex flex-col justify-between" aria-label="Comparativo completo da cesta">
+                    <div>
+                        <div class="pb-3 mb-3 border-b border-[#0A192F]/10 flex items-center justify-between gap-2">
+                            <div>
+                                <h2 class="font-heading font-bold text-sm sm:text-base text-[#0A192F] flex items-center gap-2">
+                                    <i class="ph-bold ph-shopping-bag-open text-[#C8102E]"></i>
+                                    <span>Cesta Real do Seu Salário</span>
+                                </h2>
+                                <p class="text-[11px] font-mono text-[#53647C] mt-0.5">Poder de compra mensal nos 3 itens cotidianos</p>
+                            </div>
+                        </div>
+
+                        <div id="dueloCesta" class="space-y-3 mb-5"></div>
+                    </div>
+
+                    <div>
+                        <span class="block text-[10px] font-mono font-bold uppercase tracking-wider text-[#53647C] mb-2">
+                            Contrastes Rápidos no Globo
+                        </span>
+                        <div class="flex flex-wrap gap-1.5" id="destaquesGrid">
+                            <button type="button" data-dest="ch" class="dest-quick-btn min-h-[34px] px-2.5 py-1 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white border border-[#0A192F]/12 text-xs font-semibold transition">Suíça (+42%)</button>
+                            <button type="button" data-dest="us" class="dest-quick-btn min-h-[34px] px-2.5 py-1 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white border border-[#0A192F]/12 text-xs font-semibold transition">EUA (Base)</button>
+                            <button type="button" data-dest="no" class="dest-quick-btn min-h-[34px] px-2.5 py-1 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white border border-[#0A192F]/12 text-xs font-semibold transition">Noruega</button>
+                            <button type="button" data-dest="ar" class="dest-quick-btn min-h-[34px] px-2.5 py-1 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white border border-[#0A192F]/12 text-xs font-semibold transition">Argentina</button>
+                            <button type="button" data-dest="jp" class="dest-quick-btn min-h-[34px] px-2.5 py-1 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white border border-[#0A192F]/12 text-xs font-semibold transition">Japão</button>
+                            <button type="button" data-dest="pt" class="dest-quick-btn min-h-[34px] px-2.5 py-1 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white border border-[#0A192F]/12 text-xs font-semibold transition">Portugal</button>
+                            <button type="button" data-dest="in" class="dest-quick-btn min-h-[34px] px-2.5 py-1 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white border border-[#0A192F]/12 text-xs font-semibold transition">Índia</button>
+                            <button type="button" data-dest="tw" class="dest-quick-btn min-h-[34px] px-2.5 py-1 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white border border-[#0A192F]/12 text-xs font-semibold transition">Taiwan</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Ranking Global das 40 Economias -->
+            <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm p-4 sm:p-5 mb-6" aria-label="Ranking global do Índice Big Mac">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-[#0A192F]/10">
+                    <div>
+                        <h2 class="font-heading font-bold text-sm sm:text-base text-[#0A192F] flex items-center gap-2">
+                            <i class="ph-bold ph-chart-bar text-[#C8102E]"></i>
+                            <span>Ranking de Poder de Compra em 40 Países</span>
+                        </h2>
+                        <p class="text-[11px] font-mono text-[#53647C] mt-0.5">Toque em qualquer país da lista para destacá-lo no comparador</p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="filtroContinente" aria-label="Filtrar por região"
+                                class="min-h-[38px] px-3 py-1.5 bg-[#F5F2EB] border border-[#0A192F]/15 rounded-xl text-xs font-semibold text-[#0A192F] focus:outline-none">
+                            <option value="all">Todas as Regiões</option>
+                            <option value="Américas">Américas</option>
+                            <option value="Europa">Europa</option>
+                            <option value="Ásia & Oceania">Ásia &amp; Oceania</option>
+                            <option value="África & Oriente Médio">África &amp; Oriente Médio</option>
+                        </select>
+
+                        <select id="ordenacaoRanking" aria-label="Ordenar ranking"
+                                class="min-h-[38px] px-3 py-1.5 bg-[#F5F2EB] border border-[#0A192F]/15 rounded-xl text-xs font-semibold text-[#0A192F] focus:outline-none">
+                            <option value="poder-desc">Mais Unidades p/ Seu Salário</option>
+                            <option value="ppp-desc">Mais Caro (Sobrevalorizado)</option>
+                            <option value="ppp-asc">Mais Barato (Subvalorizado)</option>
+                            <option value="horas-asc">Menos Horas no Salário Mínimo</option>
+                            <option value="horas-desc">Mais Horas no Salário Mínimo</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-[640px]">
+                        <thead>
+                            <tr class="border-b border-[#0A192F]/12 text-[10px] font-mono uppercase tracking-wider text-[#53647C]">
+                                <th class="py-2.5 pr-3">#</th>
+                                <th class="py-2.5 px-2">País</th>
+                                <th class="py-2.5 px-2 text-right">Preço Local / USD</th>
+                                <th class="py-2.5 px-2 text-right">Desvio PPP</th>
+                                <th class="py-2.5 px-2 text-right">Sal. Mínimo (1 un.)</th>
+                                <th class="py-2.5 pl-3 text-right">Seu Salário Compra</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbodyRanking" class="divide-y divide-[#0A192F]/8 text-xs"></tbody>
+                    </table>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-[#0A192F]/10 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-[#53647C]">
+                    <span>Fonte metodológica: Paridade do Poder de Compra (PPP) · Índice Big Mac (The Economist) &amp; referências salariais OCDE/OIT 2025–2026</span>
+                    <span>Base 176h/mês (22 dias × 8h)</span>
+                </div>
+            </section>
+
+            <!-- Banner AdSense Inferior Responsivo -->
+            <div class="w-full my-6 text-center min-h-[120px] sm:min-h-[250px] bg-white/50 rounded-xl border border-[#0A192F]/10 flex items-center justify-center overflow-hidden">
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-client="ca-pub-6879770260785828"
+                     data-ad-slot="5140105675"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"></ins>
+                <script>
+                     try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+                </script>
+            </div>
+
+            <!-- Box Discreto de Retenção -->
+            <div class="p-5 rounded-2xl bg-[#0A192F] text-white flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                    <h4 class="font-heading font-bold text-sm text-white">E se blocos econômicos somassem seu PIB e população?</h4>
+                    <p class="text-xs text-slate-300 mt-1">Simule BRICS+, União Europeia, Mercosul ou crie sua própria superpotência no ranking global.</p>
+                </div>
+                <a href="/ferramentas/simulador-blocos/" class="min-h-[44px] px-4 py-2 rounded-xl bg-[#C8102E] hover:bg-[#A00D24] text-white font-heading font-bold text-xs inline-flex items-center gap-2 transition shadow-sm shrink-0">
+                    <i class="ph-bold ph-buildings"></i>
+                    <span>Abrir Simulador de Blocos</span>
+                </a>
+            </div>
+
+        </main>
+
+        <!-- Skyscraper AdSense Lateral Direito (Desktop xl:) -->
+        <aside class="hidden xl:flex flex-col w-[160px] 2xl:w-[200px] shrink-0 sticky top-24 h-[600px] items-center justify-center bg-white/50 rounded-xl border border-[#0A192F]/10 overflow-hidden text-center text-xs text-[#53647C]">
+            <ins class="adsbygoogle"
+                 style="display:inline-block;width:160px;height:600px"
+                 data-ad-client="ca-pub-6879770260785828"
+                 data-ad-slot="5140105675"></ins>
+            <script>
+                 try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+            </script>
+        </aside>
+
+    </div>
+
+    <!-- Rodapé VitaleGeo -->
+    <footer class="border-t border-[#0A192F]/10 bg-white py-8 px-6 text-center text-xs text-[#53647C]">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <span class="font-mono">© 2026 VitaleGeo — Observatório &amp; Cartografia Independente</span>
+            <div class="flex items-center gap-4">
+                <a href="/sobre" class="hover:text-[#0A192F] transition">Sobre</a>
+                <a href="/politica" class="hover:text-[#0A192F] transition">Privacidade</a>
+                <a href="/ferramentas" class="hover:text-[#0A192F] transition">Ferramentas</a>
+                <a href="/jogos" class="hover:text-[#0A192F] transition">Jogos</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            const CEREBRO = (window.CerebroGeo && window.CerebroGeo.paises) ? window.CerebroGeo.paises : [];
+            const paisByIso = new Map(CEREBRO.map(p => [p.iso2, p]));
+
+            // Câmbio de referência para entrada do salário (unidades por 1 USD)
+            const MOEDAS_SALARIO = {
+                BRL: { sim: 'R$', rate: 5.75, dec: 2 },
+                USD: { sim: 'US$', rate: 1.00, dec: 2 },
+                EUR: { sim: '€', rate: 0.92, dec: 2 },
+                GBP: { sim: '£', rate: 0.78, dec: 2 },
+                CHF: { sim: 'CHF', rate: 0.88, dec: 2 },
+                CAD: { sim: 'CA$', rate: 1.39, dec: 2 },
+                AUD: { sim: 'A$', rate: 1.52, dec: 2 },
+                JPY: { sim: '¥', rate: 152.0, dec: 0 },
+                ARS: { sim: 'ARS', rate: 1050.0, dec: 0 }
+            };
+
+            const US_BIG_MAC_USD = 5.69;
+
+            // Base de 40 economias do Índice Big Mac + Cesta cotidiana (café expresso, gasolina 1L, salário mínimo mensal USD)
+            const ECONOMIAS = [
+                { iso2: 'ch', nome: 'Suíça', regiao: 'Europa', moeda: 'CHF', sim: 'CHF ', taxaUsd: 0.88, precoLocal: 7.10, dec: 2, cafeUsd: 5.20, gasUsd: 2.05, salMinUsd: 4545, nota: 'Franco suíço historicamente forte mantém o Big Mac mais caro do planeta, mas salários locais compensam em minutos.' },
+                { iso2: 'uy', nome: 'Uruguai', regiao: 'Américas', moeda: 'UYU', sim: '$U ', taxaUsd: 42.5, precoLocal: 295, dec: 0, cafeUsd: 3.60, gasUsd: 1.85, salMinUsd: 556, nota: 'Um dos custos alimentares mais altos da América Latina em dólar, puxado por tributação interna e moeda valorizada.' },
+                { iso2: 'no', nome: 'Noruega', regiao: 'Europa', moeda: 'NOK', sim: 'kr ', taxaUsd: 10.9, precoLocal: 75, dec: 0, cafeUsd: 4.80, gasUsd: 2.15, salMinUsd: 3450, nota: 'Custos trabalhistas e impostos elevados encarecem o lanche em dólar, ainda que o poder aquisitivo interno seja altíssimo.' },
+                { iso2: 'ar', nome: 'Argentina', regiao: 'Américas', moeda: 'ARS', sim: 'ARS ', taxaUsd: 1050, precoLocal: 7200, dec: 0, cafeUsd: 3.10, gasUsd: 1.15, salMinUsd: 290, nota: 'Oscilações cambiais e inflação acumulada em pesos tornam o preço em dólar oficial elevado frente à renda mínima local.' },
+                { iso2: 'dk', nome: 'Dinamarca', regiao: 'Europa', moeda: 'DKK', sim: 'kr ', taxaUsd: 6.86, precoLocal: 43, dec: 0, cafeUsd: 5.10, gasUsd: 2.08, salMinUsd: 3100, nota: 'Acordos coletivos garantem piso salarial elevado no setor de serviços, reduzindo a distância em horas de trabalho.' },
+                { iso2: 'gb', nome: 'Reino Unido', regiao: 'Europa', moeda: 'GBP', sim: '£', taxaUsd: 0.78, precoLocal: 4.49, dec: 2, cafeUsd: 4.10, gasUsd: 1.82, salMinUsd: 2560, nota: 'A libra esterlina negocia ligeiramente acima da paridade Big Mac em relação ao dólar americano.' },
+                { iso2: 'se', nome: 'Suécia', regiao: 'Europa', moeda: 'SEK', sim: 'kr ', taxaUsd: 10.6, precoLocal: 61, dec: 0, cafeUsd: 4.30, gasUsd: 1.78, salMinUsd: 2700, nota: 'A coroa sueca opera próxima ao equilíbrio de poder de compra frente aos Estados Unidos.' },
+                { iso2: 'us', nome: 'Estados Unidos', regiao: 'Américas', moeda: 'USD', sim: 'US$ ', taxaUsd: 1.00, precoLocal: 5.69, dec: 2, cafeUsd: 4.25, gasUsd: 0.92, salMinUsd: 1850, nota: 'País-âncora do índice: todos os demais desvios cambiais são medidos em comparação direta com os US$ 5,69 médios americanos.' },
+                { iso2: 'fr', nome: 'França', regiao: 'Europa', moeda: 'EUR', sim: '€', taxaUsd: 0.92, precoLocal: 5.60, dec: 2, cafeUsd: 3.40, gasUsd: 1.98, salMinUsd: 1920, nota: 'Dentro da Zona do Euro, o preço francês reflete alta carga tributária sobre serviços urbanos.' },
+                { iso2: 'de', nome: 'Alemanha', regiao: 'Europa', moeda: 'EUR', sim: '€', taxaUsd: 0.92, precoLocal: 5.55, dec: 2, cafeUsd: 3.50, gasUsd: 1.92, salMinUsd: 2230, nota: 'Maior economia da Zona do Euro mantém preços quase alinhados à paridade com o dólar americano.' },
+                { iso2: 'it', nome: 'Itália', regiao: 'Europa', moeda: 'EUR', sim: '€', taxaUsd: 0.92, precoLocal: 5.40, dec: 2, cafeUsd: 1.65, gasUsd: 1.96, salMinUsd: 1620, nota: 'Curiosidade da cesta: o café expresso no balcão italiano custa menos da metade da média dos EUA e norte da Europa.' },
+                { iso2: 'es', nome: 'Espanha', regiao: 'Europa', moeda: 'EUR', sim: '€', taxaUsd: 0.92, precoLocal: 5.15, dec: 2, cafeUsd: 2.10, gasUsd: 1.74, salMinUsd: 1440, nota: 'Preços na Zona do Euro ibérica ficam ligeiramente abaixo do núcleo franco-alemão.' },
+                { iso2: 'pt', nome: 'Portugal', regiao: 'Europa', moeda: 'EUR', sim: '€', taxaUsd: 0.92, precoLocal: 4.95, dec: 2, cafeUsd: 1.25, gasUsd: 1.86, salMinUsd: 955, nota: 'Um dos cafés mais baratos da Europa Ocidental, mas o salário mínimo em euro exige mais horas de trabalho que na Alemanha.' },
+                { iso2: 'ca', nome: 'Canadá', regiao: 'Américas', moeda: 'CAD', sim: 'CA$ ', taxaUsd: 1.39, precoLocal: 7.45, dec: 2, cafeUsd: 3.45, gasUsd: 1.18, salMinUsd: 2150, nota: 'Dólar canadense levemente subvalorizado frente ao vizinho do sul, apesar da forte integração comercial.' },
+                { iso2: 'au', nome: 'Austrália', regiao: 'Ásia & Oceania', moeda: 'AUD', sim: 'A$ ', taxaUsd: 1.52, precoLocal: 7.90, dec: 2, cafeUsd: 3.50, gasUsd: 1.32, salMinUsd: 2630, nota: 'Possui um dos maiores salários mínimos nominais do mundo, reduzindo o tempo de trabalho por lanche.' },
+                { iso2: 'nz', nome: 'Nova Zelândia', regiao: 'Ásia & Oceania', moeda: 'NZD', sim: 'NZ$ ', taxaUsd: 1.67, precoLocal: 8.40, dec: 2, cafeUsd: 3.40, gasUsd: 1.65, salMinUsd: 2290, nota: 'Economia insular com custo logístico moderado compensado por salário mínimo elevado.' },
+                { iso2: 'il', nome: 'Israel', regiao: 'África & Oriente Médio', moeda: 'ILS', sim: '₪', taxaUsd: 3.72, precoLocal: 21.0, dec: 1, cafeUsd: 3.90, gasUsd: 1.98, salMinUsd: 1580, nota: 'Shekel valorizado mantém o custo urbano em Tel Aviv próximo ao padrão europeu ocidental.' },
+                { iso2: 'ae', nome: 'Emirados Árabes', regiao: 'África & Oriente Médio', moeda: 'AED', sim: 'AED ', taxaUsd: 3.67, precoLocal: 19.0, dec: 0, cafeUsd: 4.60, gasUsd: 0.76, salMinUsd: 1400, nota: 'Combustível subsidiado barato contrasta com preços de alimentação urbana indexados ao dólar.' },
+                { iso2: 'sa', nome: 'Arábia Saudita', regiao: 'África & Oriente Médio', moeda: 'SAR', sim: 'SAR ', taxaUsd: 3.75, precoLocal: 19.0, dec: 0, cafeUsd: 3.80, gasUsd: 0.62, salMinUsd: 1066, nota: 'Uma das gasolinas mais baratas entre as grandes economias globais, com riyal atrelado ao dólar.' },
+                { iso2: 'sg', nome: 'Cingapura', regiao: 'Ásia & Oceania', moeda: 'SGD', sim: 'S$ ', taxaUsd: 1.34, precoLocal: 6.75, dec: 2, cafeUsd: 3.90, gasUsd: 2.12, salMinUsd: 2100, nota: 'Cidade-estado de altíssima renda onde impostos sobre veículos tornam a gasolina cara, mas a alimentação permanece competitiva.' },
+                { iso2: 'cl', nome: 'Chile', regiao: 'Américas', moeda: 'CLP', sim: 'CLP ', taxaUsd: 960, precoLocal: 4650, dec: 0, cafeUsd: 2.75, gasUsd: 1.36, salMinUsd: 520, nota: 'Economia aberta sul-americana com preços próximos à média latino-americana em dólar.' },
+                { iso2: 'mx', nome: 'México', regiao: 'Américas', moeda: 'MXN', sim: 'MX$ ', taxaUsd: 20.1, precoLocal: 89, dec: 0, cafeUsd: 2.65, gasUsd: 1.24, salMinUsd: 375, nota: 'Forte entrada de remessas e nearshoring elevaram o peso mexicano nos últimos anos.' },
+                { iso2: 'br', nome: 'Brasil', regiao: 'Américas', moeda: 'BRL', sim: 'R$ ', taxaUsd: 5.75, precoLocal: 24.90, dec: 2, cafeUsd: 1.65, gasUsd: 1.08, salMinUsd: 264, nota: 'Real subvalorizado em cerca de 24% frente ao dólar pela paridade PPP; no salário mínimo local, exige quase 3h de trabalho.' },
+                { iso2: 'co', nome: 'Colômbia', regiao: 'Américas', moeda: 'COP', sim: 'COP ', taxaUsd: 4320, precoLocal: 18500, dec: 0, cafeUsd: 1.50, gasUsd: 0.94, salMinUsd: 301, nota: 'Custo alimentar baixo em dólar favorece o poder de compra de quem recebe em moedas fortes.' },
+                { iso2: 'pe', nome: 'Peru', regiao: 'Américas', moeda: 'PEN', sim: 'S/ ', taxaUsd: 3.76, precoLocal: 15.9, dec: 1, cafeUsd: 2.10, gasUsd: 1.18, salMinUsd: 273, nota: 'O sol peruano exibe uma das menores volatilidades cambiais da América do Sul.' },
+                { iso2: 'cz', nome: 'República Tcheca', regiao: 'Europa', moeda: 'CZK', sim: 'Kč ', taxaUsd: 23.4, precoLocal: 99, dec: 0, cafeUsd: 2.60, gasUsd: 1.62, salMinUsd: 805, nota: 'Fora da Zona do Euro, Praga preserva preços mais moderados que Berlim ou Viena.' },
+                { iso2: 'pl', nome: 'Polônia', regiao: 'Europa', moeda: 'PLN', sim: 'zł ', taxaUsd: 4.02, precoLocal: 17.9, dec: 1, cafeUsd: 2.85, gasUsd: 1.58, salMinUsd: 1070, nota: 'Crescimento rápido elevou o salário mínimo polonês, melhorando o poder de compra local.' },
+                { iso2: 'hu', nome: 'Hungria', regiao: 'Europa', moeda: 'HUF', sim: 'Ft ', taxaUsd: 378, precoLocal: 1580, dec: 0, cafeUsd: 2.15, gasUsd: 1.64, salMinUsd: 705, nota: 'Florim húngaro segue descontado em relação à média da União Europeia.' },
+                { iso2: 'tr', nome: 'Turquia', regiao: 'África & Oriente Médio', moeda: 'TRY', sim: '₺', taxaUsd: 34.5, precoLocal: 145, dec: 0, cafeUsd: 2.40, gasUsd: 1.28, salMinUsd: 493, nota: 'Forte desvalorização da lira turca gera ajustes frequentes de cardápio.' },
+                { iso2: 'kr', nome: 'Coreia do Sul', regiao: 'Ásia & Oceania', moeda: 'KRW', sim: '₩', taxaUsd: 1390, precoLocal: 5500, dec: 0, cafeUsd: 3.45, gasUsd: 1.22, salMinUsd: 1480, nota: 'Won subvalorizado frente ao dólar, mas o salário mínimo coreano permite boa aquisição de bens locais.' },
+                { iso2: 'cn', nome: 'China', regiao: 'Ásia & Oceania', moeda: 'CNY', sim: '¥', taxaUsd: 7.22, precoLocal: 25.5, dec: 1, cafeUsd: 3.20, gasUsd: 1.12, salMinUsd: 360, nota: 'Yuan mantido competitivo sustenta preços internos baixos em dólar para alimentação padronizada.' },
+                { iso2: 'th', nome: 'Tailândia', regiao: 'Ásia & Oceania', moeda: 'THB', sim: '฿', taxaUsd: 34.4, precoLocal: 120, dec: 0, cafeUsd: 1.85, gasUsd: 1.15, salMinUsd: 295, nota: 'Baht relativamente estável no Sudeste Asiático com forte turismo internacional.' },
+                { iso2: 'jp', nome: 'Japão', regiao: 'Ásia & Oceania', moeda: 'JPY', sim: '¥', taxaUsd: 152, precoLocal: 480, dec: 0, cafeUsd: 2.60, gasUsd: 1.16, salMinUsd: 1180, nota: 'Iene historicamente enfraquecido tornou o Japão um dos países desenvolvidos mais baratos do mundo em dólar.' },
+                { iso2: 'ph', nome: 'Filipinas', regiao: 'Ásia & Oceania', moeda: 'PHP', sim: '₱', taxaUsd: 58.6, precoLocal: 175, dec: 0, cafeUsd: 2.10, gasUsd: 1.04, salMinUsd: 265, nota: 'Custos operacionais baixos mantêm o peso filipino abaixo da paridade.' },
+                { iso2: 'za', nome: 'África do Sul', regiao: 'África & Oriente Médio', moeda: 'ZAR', sim: 'R ', taxaUsd: 18.0, precoLocal: 52, dec: 0, cafeUsd: 1.95, gasUsd: 1.25, salMinUsd: 255, nota: 'Rand sul-africano aparece recorrentemente entre as moedas mais subvalorizadas do índice.' },
+                { iso2: 'in', nome: 'Índia', regiao: 'Ásia & Oceania', moeda: 'INR', sim: '₹', taxaUsd: 84.4, precoLocal: 215, dec: 0, cafeUsd: 1.55, gasUsd: 1.18, salMinUsd: 145, nota: 'Na Índia usa-se a referência equivalente Maharaja Mac (frango); custos locais baixos garantem rúpia muito subvalorizada.' },
+                { iso2: 'id', nome: 'Indonésia', regiao: 'Ásia & Oceania', moeda: 'IDR', sim: 'Rp ', taxaUsd: 15850, precoLocal: 41000, dec: 0, cafeUsd: 1.80, gasUsd: 0.85, salMinUsd: 195, nota: 'Subsídios energéticos e mão de obra local tornam o arquipélago muito acessível em dólar.' },
+                { iso2: 'eg', nome: 'Egito', regiao: 'África & Oriente Médio', moeda: 'EGP', sim: 'E£ ', taxaUsd: 49.5, precoLocal: 125, dec: 0, cafeUsd: 1.40, gasUsd: 0.32, salMinUsd: 121, nota: 'Libra egípcia desvalorizada e combustíveis subsidiados colocam o Egito na ponta mais barata em USD.' },
+                { iso2: 'vn', nome: 'Vietnã', regiao: 'Ásia & Oceania', moeda: 'VND', sim: '₫', taxaUsd: 25350, precoLocal: 63000, dec: 0, cafeUsd: 1.35, gasUsd: 0.88, salMinUsd: 195, nota: 'Café vietnamita e serviços locais têm um dos melhores custos-benefícios da Ásia.' },
+                { iso2: 'tw', nome: 'Taiwan', regiao: 'Ásia & Oceania', moeda: 'TWD', sim: 'NT$ ', taxaUsd: 32.4, precoLocal: 75, dec: 0, cafeUsd: 2.30, gasUsd: 0.94, salMinUsd: 880, nota: 'Forte economia industrial mantém preços domésticos contidos com dólar taiwanês subvalorizado.' }
+            ];
+
+            // Enriquecer cada economia com cálculos PPP e coordenadas do CerebroGeo
+            const DADOS = ECONOMIAS.map(e => {
+                const c = paisByIso.get(e.iso2);
+                const bigMacUsd = e.precoLocal / e.taxaUsd;
+                const pppRate = e.precoLocal / US_BIG_MAC_USD;
+                const desvioPpp = ((bigMacUsd - US_BIG_MAC_USD) / US_BIG_MAC_USD) * 100;
+                return {
+                    ...e,
+                    lat: c ? c.lat : (e.iso2 === 'tw' ? 23.6978 : 0),
+                    lng: c ? c.lng : (e.iso2 === 'tw' ? 120.9605 : 0),
+                    capital: c ? c.capital : 'Taipé',
+                    bigMacUsd,
+                    pppRate,
+                    desvioPpp
+                };
+            });
+
+            const ecoByIso = new Map(DADOS.map(d => [d.iso2, d]));
+
+            // Estado reativo
+            const estado = {
+                salario: 3500,
+                moeda: 'BRL',
+                origem: 'br',
+                destino: 'ch',
+                item: 'bigmac',
+                mapMode: 'ppp',
+                regiao: 'all',
+                ordenacao: 'poder-desc'
+            };
+
+            // =========================================================================
+            // UTILITÁRIOS DE CÁLCULO & FORMATAÇÃO
+            // =========================================================================
+            function getSalarioUsd() {
+                const info = MOEDAS_SALARIO[estado.moeda] || MOEDAS_SALARIO.BRL;
+                const val = Math.max(1, Number(estado.salario) || 0);
+                return val / info.rate;
+            }
+
+            function getItemPriceUsd(eco, item) {
+                if (item === 'cafe') return eco.cafeUsd;
+                if (item === 'gasolina') return eco.gasUsd;
+                return eco.bigMacUsd;
+            }
+
+            function getItemLabel(item, plural = false) {
+                if (item === 'cafe') return plural ? 'cafés' : 'Café Expresso';
+                if (item === 'gasolina') return plural ? 'litros' : 'Gasolina (1L)';
+                return plural ? 'Big Macs' : 'Big Mac';
+            }
+
+            function fmtQtd(n) {
+                if (n >= 1000) return Math.round(n).toLocaleString('pt-BR');
+                if (n >= 10) return Math.round(n).toLocaleString('pt-BR');
+                return n.toFixed(1).replace('.', ',');
+            }
+
+            function fmtHoras(horas) {
+                if (!isFinite(horas) || horas <= 0) return '—';
+                const totalMin = Math.round(horas * 60);
+                if (totalMin < 60) return `${totalMin} min`;
+                const h = Math.floor(totalMin / 60);
+                const m = totalMin % 60;
+                return m === 0 ? `${h}h` : `${h}h ${String(m).padStart(2, '0')}min`;
+            }
+
+            function fmtLocalMoney(val, sim, dec) {
+                return `${sim}${val.toLocaleString('pt-BR', { minimumFractionDigits: dec, maximumFractionDigits: dec })}`;
+            }
+
+            function fmtUserMoney(usdVal) {
+                const info = MOEDAS_SALARIO[estado.moeda] || MOEDAS_SALARIO.BRL;
+                const converted = usdVal * info.rate;
+                return `${info.sim} ${converted.toLocaleString('pt-BR', { minimumFractionDigits: info.dec, maximumFractionDigits: info.dec })}`;
+            }
+
+            function fmtSignPct(val) {
+                const s = val >= 0 ? '+' : '';
+                return `${s}${val.toFixed(1)}%`;
+            }
+
+            function corMapaPpp(desvio) {
+                if (desvio >= 20) return '#C8102E';
+                if (desvio >= 5) return '#DE6B7D';
+                if (desvio > -10) return '#EDE8DF';
+                if (desvio > -35) return '#A8C3A6';
+                return '#6E946C';
+            }
+
+            function corMapaHoras(horas) {
+                if (horas <= 0.6) return '#A8C3A6';
+                if (horas <= 1.5) return '#D3DEC8';
+                if (horas <= 3.0) return '#EDE8DF';
+                if (horas <= 5.0) return '#DE6B7D';
+                return '#C8102E';
+            }
+
+            // =========================================================================
+            // RENDERIZAÇÃO DOS CONTROLES, KPIs, CESTA E RANKING
+            // =========================================================================
+            function popularSelects() {
+                const ordenados = [...DADOS].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+                const opts = ordenados.map(d => `<option value="${d.iso2}">${d.nome} (${d.moeda})</option>`).join('');
+                document.getElementById('selectOrigem').innerHTML = opts;
+                document.getElementById('selectDestino').innerHTML = opts;
+                document.getElementById('selectOrigem').value = estado.origem;
+                document.getElementById('selectDestino').value = estado.destino;
+            }
+
+            function atualizarTudo() {
+                const orig = ecoByIso.get(estado.origem) || DADOS[0];
+                const dest = ecoByIso.get(estado.destino) || DADOS[0];
+                const salUsd = getSalarioUsd();
+
+                const precoOrigUsd = getItemPriceUsd(orig, estado.item);
+                const precoDestUsd = getItemPriceUsd(dest, estado.item);
+
+                const qtdOrig = salUsd / precoOrigUsd;
+                const qtdDest = salUsd / precoDestUsd;
+                const diffPoderPct = ((qtdDest - qtdOrig) / qtdOrig) * 100;
+
+                const horasMinOrig = precoOrigUsd / (orig.salMinUsd / 176);
+                const horasMinDest = precoDestUsd / (dest.salMinUsd / 176);
+                const horasSeu = precoDestUsd / (salUsd / 176);
+
+                // Sincronizar inputs
+                document.getElementById('selectOrigem').value = orig.iso2;
+                document.getElementById('selectDestino').value = dest.iso2;
+                document.getElementById('selectMoeda').value = estado.moeda;
+
+                // Header de resultado
+                const flagEl = document.getElementById('imgFlagDest');
+                flagEl.src = `/assets/flags/${dest.iso2}.svg`;
+                flagEl.alt = `Bandeira ${dest.nome}`;
+
+                const badge = document.getElementById('badgePppStatus');
+                if (dest.iso2 === 'us') {
+                    badge.textContent = 'MOEDA-ÂNCORA DO ÍNDICE (BASE 0%)';
+                    badge.className = 'px-2 py-0.5 rounded bg-[#0A192F] text-white font-mono text-[10px] font-bold uppercase tracking-wider';
+                } else if (dest.desvioPpp >= 0) {
+                    badge.textContent = `SOBREVALORIZADA ${fmtSignPct(dest.desvioPpp)} VS. USD`;
+                    badge.className = 'px-2 py-0.5 rounded bg-[#C8102E] text-white font-mono text-[10px] font-bold uppercase tracking-wider';
+                } else {
+                    badge.textContent = `SUBVALORIZADA ${fmtSignPct(dest.desvioPpp)} VS. USD`;
+                    badge.className = 'px-2 py-0.5 rounded bg-[#A8C3A6] text-[#0A192F] font-mono text-[10px] font-bold uppercase tracking-wider';
+                }
+
+                document.getElementById('lblMoedaInfo').textContent = `${dest.moeda} · 1 USD = ${dest.taxaUsd.toLocaleString('pt-BR')} ${dest.moeda}`;
+                document.getElementById('tituloComparacao').textContent = `${dest.nome} vs. ${orig.nome}`;
+
+                // KPI 1: Quantidade comprada
+                const itemPlural = getItemLabel(estado.item, true);
+                document.getElementById('valQtdDestino').textContent = `${fmtQtd(qtdDest)} ${itemPlural}`;
+                document.getElementById('valQtdOrigem').textContent = `${orig.nome}: ${fmtQtd(qtdOrig)} un.`;
+                const badgeDiff = document.getElementById('badgeDiffPoder');
+                badgeDiff.textContent = fmtSignPct(diffPoderPct);
+                badgeDiff.className = diffPoderPct >= 0
+                    ? 'font-mono font-bold text-[10px] text-[#0A192F] bg-[#A8C3A6] px-2 py-0.5 rounded'
+                    : 'font-mono font-bold text-[10px] text-[#C8102E] bg-white px-2 py-0.5 rounded';
+
+                // KPI 2: Horas de trabalho no salário mínimo
+                document.getElementById('valHorasMinDest').textContent = fmtHoras(horasMinDest);
+                document.getElementById('valHorasMinOrig').textContent = `${orig.nome}: ${fmtHoras(horasMinOrig)}`;
+                document.getElementById('valSeuTempo').textContent = `Você: ${fmtHoras(horasSeu)}`;
+
+                // KPI 3: Câmbio implícito PPP
+                document.getElementById('badgePppCur').textContent = dest.moeda;
+                const decRate = dest.taxaUsd >= 100 ? 0 : 2;
+                document.getElementById('valPppRate').textContent = `${dest.pppRate.toLocaleString('pt-BR', { minimumFractionDigits: decRate, maximumFractionDigits: decRate })} ${dest.moeda}`;
+                document.getElementById('valMercadoRate').textContent = `Mercado: ${dest.taxaUsd.toLocaleString('pt-BR', { minimumFractionDigits: decRate, maximumFractionDigits: decRate })}`;
+                document.getElementById('valDesvioPpp').textContent = fmtSignPct(dest.desvioPpp);
+
+                // KPI 4: Preço na prateleira
+                document.getElementById('lblKpiItem').textContent = `Preço: ${getItemLabel(estado.item)}`;
+                const precoItemLocal = precoDestUsd * dest.taxaUsd;
+                const itemDec = dest.dec;
+                document.getElementById('valPrecoLocal').textContent = fmtLocalMoney(precoItemLocal, dest.sim, itemDec);
+                document.getElementById('valPrecoUsd').textContent = `US$ ${precoDestUsd.toFixed(2).replace('.', ',')}`;
+                document.getElementById('valPrecoBrl').textContent = fmtUserMoney(precoDestUsd);
+
+                // Barra Comparativa & Nota
+                document.getElementById('lblNotaEconomica').textContent = dest.nota;
+                const razaoHoras = horasMinOrig / horasMinDest;
+                document.getElementById('lblRelacaoSalMin').textContent = razaoHoras >= 1.05
+                    ? `Mínimo em ${dest.nome} trabalha ${razaoHoras.toFixed(1)}x menos`
+                    : razaoHoras <= 0.95
+                        ? `Mínimo em ${orig.nome} trabalha ${(1 / razaoHoras).toFixed(1)}x menos`
+                        : 'Esforço salarial equivalente';
+
+                const maxQtd = Math.max(qtdOrig, qtdDest, 1);
+                document.getElementById('lblBarOrig').textContent = `${orig.nome} (${fmtQtd(qtdOrig)} ${itemPlural})`;
+                document.getElementById('valBarOrig').textContent = `${fmtQtd(qtdOrig)}`;
+                document.getElementById('fillBarOrig').style.width = `${Math.max(4, Math.round((qtdOrig / maxQtd) * 100))}%`;
+
+                document.getElementById('lblBarDest').textContent = `${dest.nome} (${fmtQtd(qtdDest)} ${itemPlural})`;
+                document.getElementById('valBarDest').textContent = `${fmtQtd(qtdDest)}`;
+                document.getElementById('fillBarDest').style.width = `${Math.max(4, Math.round((qtdDest / maxQtd) * 100))}%`;
+
+                // Botões de item ativos
+                document.querySelectorAll('.item-btn').forEach(btn => {
+                    const ativo = btn.dataset.item === estado.item;
+                    btn.className = ativo
+                        ? 'item-btn min-h-[36px] px-3 py-1 rounded-lg bg-[#0A192F] text-white text-xs font-heading font-bold inline-flex items-center gap-1.5 transition'
+                        : 'item-btn min-h-[36px] px-3 py-1 rounded-lg text-[#53647C] hover:text-[#0A192F] text-xs font-heading font-bold inline-flex items-center gap-1.5 transition';
+                });
+
+                // Destaques rápidos
+                document.querySelectorAll('.dest-quick-btn').forEach(btn => {
+                    const ativo = btn.dataset.dest === estado.destino;
+                    btn.className = ativo
+                        ? 'dest-quick-btn min-h-[34px] px-2.5 py-1 rounded-lg bg-[#0A192F] text-white text-xs font-semibold transition'
+                        : 'dest-quick-btn min-h-[34px] px-2.5 py-1 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white border border-[#0A192F]/12 text-xs font-semibold transition';
+                });
+
+                renderDueloCesta(orig, dest, salUsd);
+                renderRanking();
+                atualizarCoresMapa();
+                atualizarCompartilhamento(orig, dest, qtdOrig, qtdDest, horasMinOrig, horasMinDest);
+            }
+
+            function renderDueloCesta(orig, dest, salUsd) {
+                const itens = [
+                    { key: 'bigmac', label: 'Big Mac', icon: 'ph-hamburger', unit: 'un.' },
+                    { key: 'cafe', label: 'Café Expresso', icon: 'ph-coffee', unit: 'xíc.' },
+                    { key: 'gasolina', label: 'Gasolina (1 Litro)', icon: 'ph-gas-pump', unit: 'L' }
+                ];
+
+                document.getElementById('dueloCesta').innerHTML = itens.map(it => {
+                    const pOrig = getItemPriceUsd(orig, it.key);
+                    const pDest = getItemPriceUsd(dest, it.key);
+                    const qOrig = salUsd / pOrig;
+                    const qDest = salUsd / pDest;
+                    const maxQ = Math.max(qOrig, qDest, 1);
+                    const wOrig = Math.max(6, Math.round((qOrig / maxQ) * 100));
+                    const wDest = Math.max(6, Math.round((qDest / maxQ) * 100));
+                    const ativo = estado.item === it.key;
+
+                    return `
+                        <div class="p-3 rounded-xl ${ativo ? 'bg-[#F5F2EB] border border-[#0A192F]/25' : 'bg-[#F5F2EB]/55 border border-[#0A192F]/10'} transition">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-heading font-bold text-xs text-[#0A192F] flex items-center gap-1.5">
+                                    <i class="ph-bold ${it.icon} text-[#C8102E]"></i>
+                                    <span>${it.label}</span>
+                                </span>
+                                <span class="font-mono text-[10px] text-[#53647C]">
+                                    US$ ${pOrig.toFixed(2)} vs. US$ ${pDest.toFixed(2)}
+                                </span>
+                            </div>
+                            <div class="space-y-1.5">
+                                <div class="flex items-center gap-2">
+                                    <img src="/assets/flags/${orig.iso2}.svg" alt="" class="w-4 h-3 object-cover rounded-[2px] border border-[#0A192F]/15 shrink-0">
+                                    <div class="flex-1 h-2 bg-white rounded-full overflow-hidden border border-[#0A192F]/10">
+                                        <div class="h-full bg-[#A8C3A6]" style="width:${wOrig}%"></div>
+                                    </div>
+                                    <span class="font-mono text-[11px] font-bold text-[#0A192F] w-16 text-right shrink-0">${fmtQtd(qOrig)} ${it.unit}</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <img src="/assets/flags/${dest.iso2}.svg" alt="" class="w-4 h-3 object-cover rounded-[2px] border border-[#0A192F]/15 shrink-0">
+                                    <div class="flex-1 h-2 bg-white rounded-full overflow-hidden border border-[#0A192F]/10">
+                                        <div class="h-full bg-[#C8102E]" style="width:${wDest}%"></div>
+                                    </div>
+                                    <span class="font-mono text-[11px] font-bold text-[#C8102E] w-16 text-right shrink-0">${fmtQtd(qDest)} ${it.unit}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            function renderRanking() {
+                const salUsd = getSalarioUsd();
+                let lista = DADOS.filter(d => estado.regiao === 'all' || d.regiao === estado.regiao).map(d => {
+                    const priceUsd = getItemPriceUsd(d, estado.item);
+                    const qtd = salUsd / priceUsd;
+                    const horasMin = priceUsd / (d.salMinUsd / 176);
+                    return { ...d, priceUsd, qtd, horasMin };
+                });
+
+                switch (estado.ordenacao) {
+                    case 'ppp-desc':
+                        lista.sort((a, b) => b.desvioPpp - a.desvioPpp);
+                        break;
+                    case 'ppp-asc':
+                        lista.sort((a, b) => a.desvioPpp - b.desvioPpp);
+                        break;
+                    case 'horas-asc':
+                        lista.sort((a, b) => a.horasMin - b.horasMin);
+                        break;
+                    case 'horas-desc':
+                        lista.sort((a, b) => b.horasMin - a.horasMin);
+                        break;
+                    default:
+                        lista.sort((a, b) => b.qtd - a.qtd);
+                }
+
+                const maxQtd = Math.max(...lista.map(x => x.qtd), 1);
+
+                const tbody = document.getElementById('tbodyRanking');
+                tbody.innerHTML = lista.map((d, idx) => {
+                    const isDest = d.iso2 === estado.destino;
+                    const isOrig = d.iso2 === estado.origem;
+                    const rowCls = isDest
+                        ? 'bg-[#C8102E]/8 font-semibold'
+                        : isOrig
+                            ? 'bg-[#A8C3A6]/18'
+                            : 'hover:bg-[#F5F2EB]/70';
+
+                    const precoItemLocal = d.priceUsd * d.taxaUsd;
+                    const pctBar = Math.max(4, Math.round((d.qtd / maxQtd) * 100));
+                    const badgeCls = d.desvioPpp >= 0
+                        ? 'text-[#C8102E] bg-[#C8102E]/10'
+                        : 'text-[#0A192F] bg-[#A8C3A6]/35';
+
+                    return `
+                        <tr data-iso="${d.iso2}" class="rank-row cursor-pointer transition ${rowCls}">
+                            <td class="py-2.5 pr-3 font-mono text-[11px] text-[#53647C]">${idx + 1}</td>
+                            <td class="py-2.5 px-2">
+                                <div class="flex items-center gap-2.5">
+                                    <img src="/assets/flags/${d.iso2}.svg" alt="" class="w-5 h-3.5 object-cover rounded-[2px] border border-[#0A192F]/15 shrink-0">
+                                    <div>
+                                        <span class="font-heading font-bold text-[#0A192F]">${d.nome}</span>
+                                        ${isDest ? '<span class="ml-1.5 text-[9px] font-mono font-bold uppercase px-1.5 py-0.5 rounded bg-[#C8102E] text-white">Foco</span>' : ''}
+                                        ${isOrig ? '<span class="ml-1.5 text-[9px] font-mono font-bold uppercase px-1.5 py-0.5 rounded bg-[#0A192F] text-white">Base</span>' : ''}
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="py-2.5 px-2 text-right font-mono text-[#0A192F]">
+                                <span>${fmtLocalMoney(precoItemLocal, d.sim, d.dec)}</span>
+                                <span class="text-[#53647C] text-[10px] block">US$ ${d.priceUsd.toFixed(2)}</span>
+                            </td>
+                            <td class="py-2.5 px-2 text-right">
+                                <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded ${badgeCls}">${fmtSignPct(d.desvioPpp)}</span>
+                            </td>
+                            <td class="py-2.5 px-2 text-right font-mono text-[#0A192F]">${fmtHoras(d.horasMin)}</td>
+                            <td class="py-2.5 pl-3 text-right">
+                                <div class="inline-flex items-center gap-2 justify-end">
+                                    <div class="w-16 h-1.5 bg-[#0A192F]/10 rounded-full overflow-hidden hidden sm:block">
+                                        <div class="h-full ${isDest ? 'bg-[#C8102E]' : 'bg-[#0A192F]'}" style="width:${pctBar}%"></div>
+                                    </div>
+                                    <span class="font-mono font-bold text-[#0A192F]">${fmtQtd(d.qtd)}</span>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+
+                tbody.querySelectorAll('.rank-row').forEach(tr => {
+                    tr.addEventListener('click', () => {
+                        estado.destino = tr.dataset.iso;
+                        atualizarTudo();
+                    });
+                });
+            }
+
+            // =========================================================================
+            // MAPA COROPLÉTICO D3.JS
+            // =========================================================================
+            let svgMapa = null;
+            let countryPaths = null;
+            let isoByFeature = new Map();
+
+            function mapearFeatures(features) {
+                isoByFeature.clear();
+                const usados = new Set();
+                const fCyprus = features.find(f => String(f.id) === '196');
+                if (fCyprus) { isoByFeature.set(fCyprus, 'cy'); usados.add(fCyprus); }
+                const fTaiwan = features.find(f => String(f.id) === '158');
+                if (fTaiwan) { isoByFeature.set(fTaiwan, 'tw'); usados.add(fTaiwan); }
+
+                CEREBRO.forEach(p => {
+                    if ([...isoByFeature.values()].includes(p.iso2)) return;
+                    let match = features.find(ft => !usados.has(ft) && d3.geoContains(ft, [p.lng, p.lat]));
+                    if (!match) {
+                        let best = null, bestD = Infinity;
+                        features.forEach(ft => {
+                            if (usados.has(ft)) return;
+                            const c = d3.geoCentroid(ft);
+                            const dist = Math.hypot(c[0] - p.lng, c[1] - p.lat);
+                            if (dist < bestD) { bestD = dist; best = ft; }
+                        });
+                        if (bestD < 4.5) match = best;
+                    }
+                    if (match) {
+                        isoByFeature.set(match, p.iso2);
+                        usados.add(match);
+                    }
+                });
+            }
+
+            function atualizarLegendaMapa() {
+                const el = document.getElementById('mapLegend');
+                if (estado.mapMode === 'hours') {
+                    el.innerHTML = `
+                        <span class="font-bold text-[#0A192F]">Tempo no Salário Mínimo:</span>
+                        <div class="flex flex-wrap items-center gap-3">
+                            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-[#A8C3A6] border border-[#0A192F]/30 inline-block"></span> &le; 35 min</span>
+                            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-[#EDE8DF] border border-[#0A192F]/30 inline-block"></span> 1,5h–3h</span>
+                            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-[#C8102E] border border-[#0A192F]/30 inline-block"></span> &gt; 5h</span>
+                            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-white border border-[#0A192F]/25 inline-block"></span> Sem dado</span>
+                        </div>
+                    `;
+                } else {
+                    el.innerHTML = `
+                        <span class="font-bold text-[#0A192F]">Desvio PPP vs. Dólar:</span>
+                        <div class="flex flex-wrap items-center gap-3">
+                            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-[#6E946C] border border-[#0A192F]/30 inline-block"></span> Muito barata (&lt;-35%)</span>
+                            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-[#A8C3A6] border border-[#0A192F]/30 inline-block"></span> Subvalorizada</span>
+                            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-[#EDE8DF] border border-[#0A192F]/30 inline-block"></span> Paridade</span>
+                            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-[#C8102E] border border-[#0A192F]/30 inline-block"></span> Sobrevalorizada</span>
+                        </div>
+                    `;
+                }
+            }
+
+            function atualizarCoresMapa() {
+                atualizarLegendaMapa();
+                if (!countryPaths) return;
+
+                countryPaths
+                    .attr('fill', d => {
+                        const iso = isoByFeature.get(d);
+                        const eco = iso ? ecoByIso.get(iso) : null;
+                        if (!eco) return '#FFFFFF';
+                        if (estado.mapMode === 'hours') {
+                            const p = getItemPriceUsd(eco, estado.item);
+                            return corMapaHoras(p / (eco.salMinUsd / 176));
+                        }
+                        return corMapaPpp(eco.desvioPpp);
+                    })
+                    .classed('selected-dest', d => isoByFeature.get(d) === estado.destino);
+            }
+
+            function inicializarMapa(world) {
+                const features = topojson.feature(world, world.objects.countries).features.filter(f => String(f.id) !== '010');
+                mapearFeatures(features);
+
+                const svgEl = document.getElementById('svgMapa');
+                const w = svgEl.clientWidth || 620;
+                const h = svgEl.clientHeight || 360;
+
+                svgMapa = d3.select('#svgMapa').attr('viewBox', `0 0 ${w} ${h}`);
+                svgMapa.selectAll('*').remove();
+
+                const projecao = d3.geoNaturalEarth1().fitExtent([[8, 8], [w - 8, h - 8]], {
+                    type: 'FeatureCollection',
+                    features
+                });
+                const pathGen = d3.geoPath().projection(projecao);
+                const tooltip = document.getElementById('mapTooltip');
+
+                countryPaths = svgMapa.append('g')
+                    .selectAll('path.country-poly')
+                    .data(features)
+                    .enter()
+                    .append('path')
+                    .attr('class', d => {
+                        const iso = isoByFeature.get(d);
+                        return ecoByIso.has(iso) ? 'country-poly interactive' : 'country-poly';
+                    })
+                    .attr('d', pathGen)
+                    .on('mouseenter', function(event, d) {
+                        const iso = isoByFeature.get(d);
+                        const eco = iso ? ecoByIso.get(iso) : null;
+                        const c = iso ? paisByIso.get(iso) : null;
+                        if (eco) {
+                            const p = getItemPriceUsd(eco, estado.item);
+                            const horas = p / (eco.salMinUsd / 176);
+                            document.getElementById('ttFlag').src = `/assets/flags/${eco.iso2}.svg`;
+                            document.getElementById('ttFlag').classList.remove('hidden');
+                            document.getElementById('ttNome').textContent = eco.nome;
+                            document.getElementById('ttInfo').textContent = `US$ ${p.toFixed(2)} · PPP ${fmtSignPct(eco.desvioPpp)} · Mínimo: ${fmtHoras(horas)}`;
+                            tooltip.classList.remove('hidden');
+                        } else if (c) {
+                            document.getElementById('ttFlag').src = `/assets/flags/${c.iso2}.svg`;
+                            document.getElementById('ttFlag').classList.remove('hidden');
+                            document.getElementById('ttNome').textContent = c.nome;
+                            document.getElementById('ttInfo').textContent = 'Fora da amostra do Índice Big Mac';
+                            tooltip.classList.remove('hidden');
+                        }
+                    })
+                    .on('mouseleave', () => tooltip.classList.add('hidden'))
+                    .on('click', function(event, d) {
+                        const iso = isoByFeature.get(d);
+                        if (ecoByIso.has(iso)) {
+                            estado.destino = iso;
+                            atualizarTudo();
+                        }
+                    });
+
+                atualizarCoresMapa();
+            }
+
+            async function carregarMapa() {
+                try {
+                    let res = await fetch('/data/maps/countries-110m.json');
+                    if (!res.ok) res = await fetch('https://unpkg.com/world-atlas@2.0.2/countries-110m.json');
+                    const world = await res.json();
+                    document.getElementById('loadingMap').style.display = 'none';
+                    inicializarMapa(world);
+                } catch {
+                    document.getElementById('loadingMap').innerHTML = '<span class="text-xs font-mono text-[#C8102E]">Não foi possível carregar o atlas vetorial.</span>';
+                }
+            }
+
+            // =========================================================================
+            // COMPARTILHAMENTO VIRAL WHATSAPP & URL
+            // =========================================================================
+            function atualizarCompartilhamento(orig, dest, qtdOrig, qtdDest, horasOrig, horasDest) {
+                const url = new URL(window.location.href);
+                url.searchParams.set('sal', String(estado.salario));
+                url.searchParams.set('cur', estado.moeda);
+                url.searchParams.set('orig', orig.iso2);
+                url.searchParams.set('dest', dest.iso2);
+                url.searchParams.set('item', estado.item);
+
+                const itemNome = getItemLabel(estado.item, true);
+                const infoCur = MOEDAS_SALARIO[estado.moeda] || MOEDAS_SALARIO.BRL;
+                const salFormatado = `${infoCur.sim} ${Number(estado.salario).toLocaleString('pt-BR')}`;
+
+                const msg = `Com ${salFormatado}/mês em ${orig.nome} você compra ${fmtQtd(qtdOrig)} ${itemNome} — mas em ${dest.nome} compra ${fmtQtd(qtdDest)}. No salário mínimo local, trabalha-se ${fmtHoras(horasOrig)} em ${orig.nome} vs. ${fmtHoras(horasDest)} em ${dest.nome} por 1 unidade. Simule o seu salário no VitaleGeo: ${url.toString()}`;
+
+                document.getElementById('btnShareWhatsApp').href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+                document.getElementById('btnCopiarResumo').dataset.resumo = msg;
+            }
+
+            // =========================================================================
+            // EVENTOS
+            // =========================================================================
+            const SAL_PRESETS = {
+                'min-br': { salario: 1518, moeda: 'BRL' },
+                'med-br': { salario: 3500, moeda: 'BRL' },
+                'mid-br': { salario: 8000, moeda: 'BRL' },
+                'high-br': { salario: 15000, moeda: 'BRL' },
+                'usd-4k': { salario: 4000, moeda: 'USD' }
+            };
+
+            function atualizarBotoesSalPreset(activeId) {
+                document.querySelectorAll('.sal-preset-btn').forEach(btn => {
+                    const ativo = btn.dataset.salPreset === activeId;
+                    btn.className = ativo
+                        ? 'sal-preset-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-[#0A192F] text-white text-xs font-mono font-bold transition'
+                        : 'sal-preset-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition';
+                });
+            }
+
+            document.querySelectorAll('.sal-preset-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const p = SAL_PRESETS[btn.dataset.salPreset];
+                    if (p) {
+                        estado.salario = p.salario;
+                        estado.moeda = p.moeda;
+                        document.getElementById('inputSalario').value = p.salario;
+                        atualizarBotoesSalPreset(btn.dataset.salPreset);
+                        atualizarTudo();
+                    }
+                });
+            });
+
+            document.querySelectorAll('.item-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    estado.item = btn.dataset.item;
+                    atualizarTudo();
+                });
+            });
+
+            document.querySelectorAll('.map-mode-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    estado.mapMode = btn.dataset.mapMode;
+                    document.querySelectorAll('.map-mode-btn').forEach(b => {
+                        const ativo = b.dataset.mapMode === estado.mapMode;
+                        b.className = ativo
+                            ? 'map-mode-btn min-h-[32px] px-2.5 py-1 rounded-md bg-[#0A192F] text-white font-mono text-[10px] font-bold transition'
+                            : 'map-mode-btn min-h-[32px] px-2.5 py-1 rounded-md text-[#53647C] hover:text-[#0A192F] font-mono text-[10px] font-bold transition';
+                    });
+                    atualizarCoresMapa();
+                });
+            });
+
+            document.querySelectorAll('.dest-quick-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    estado.destino = btn.dataset.dest;
+                    atualizarTudo();
+                });
+            });
+
+            document.getElementById('inputSalario').addEventListener('input', (e) => {
+                const v = parseFloat(e.target.value);
+                if (!isNaN(v) && v > 0) {
+                    estado.salario = v;
+                    atualizarBotoesSalPreset('');
+                    atualizarTudo();
+                }
+            });
+
+            document.getElementById('selectMoeda').addEventListener('change', (e) => {
+                estado.moeda = e.target.value;
+                atualizarBotoesSalPreset('');
+                atualizarTudo();
+            });
+
+            document.getElementById('selectOrigem').addEventListener('change', (e) => {
+                estado.origem = e.target.value;
+                atualizarTudo();
+            });
+
+            document.getElementById('selectDestino').addEventListener('change', (e) => {
+                estado.destino = e.target.value;
+                atualizarTudo();
+            });
+
+            document.getElementById('btnInverter').addEventListener('click', () => {
+                const tmp = estado.origem;
+                estado.origem = estado.destino;
+                estado.destino = tmp;
+                atualizarTudo();
+            });
+
+            document.getElementById('filtroContinente').addEventListener('change', (e) => {
+                estado.regiao = e.target.value;
+                renderRanking();
+            });
+
+            document.getElementById('ordenacaoRanking').addEventListener('change', (e) => {
+                estado.ordenacao = e.target.value;
+                renderRanking();
+            });
+
+            document.getElementById('btnCopiarResumo').addEventListener('click', async () => {
+                const btn = document.getElementById('btnCopiarResumo');
+                const txt = document.getElementById('txtCopiarResumo');
+                try {
+                    await navigator.clipboard.writeText(btn.dataset.resumo || '');
+                    txt.textContent = 'Copiado!';
+                    setTimeout(() => { txt.textContent = 'Copiar resumo'; }, 1800);
+                } catch {}
+            });
+
+            function carregarDeUrl() {
+                const params = new URLSearchParams(window.location.search);
+                const salP = parseFloat(params.get('sal'));
+                const curP = params.get('cur');
+                const origP = params.get('orig');
+                const destP = params.get('dest');
+                const itemP = params.get('item');
+
+                if (!isNaN(salP) && salP > 0) {
+                    estado.salario = salP;
+                    document.getElementById('inputSalario').value = salP;
+                    atualizarBotoesSalPreset('');
+                }
+                if (curP && MOEDAS_SALARIO[curP]) estado.moeda = curP;
+                if (origP && ecoByIso.has(origP)) estado.origem = origP;
+                if (destP && ecoByIso.has(destP)) estado.destino = destP;
+                if (itemP && ['bigmac', 'cafe', 'gasolina'].includes(itemP)) estado.item = itemP;
+            }
+
+            window.addEventListener('DOMContentLoaded', () => {
+                popularSelects();
+                carregarDeUrl();
+                atualizarTudo();
+                carregarMapa();
+            });
+        })();
+    </script>
+</body>
+</html>

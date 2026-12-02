@@ -3,6 +3,86 @@
 
 const blogPosts = [
     {
+        titulo: "Como Protetorados Coloniais, Ceuta e a Marcha Verde Desenharam o Mapa do Marrocos?",
+        categoria: "História",
+        data: "01 Dez 2026 - 07:30",
+        img: "/assets/img/blog/historia-do-marrocos-tratado-fez-saara-ceuta-fronteiras.jpg",
+        link: "historia-do-marrocos-tratado-fez-saara-ceuta-fronteiras/",
+        resumo: "Do Tratado de Fez de 1912 à Marcha Verde de 1975 e ao Muro de 2.700 km no Saara Ocidental: entenda a formação territorial e as fronteiras do Marrocos."
+    },
+    {
+        titulo: "Como o Porto de Tânger-Med e o Estreito de Gibraltar Transformaram o Marrocos em Chave do Atlântico?",
+        categoria: "Geopolítica",
+        data: "01 Dez 2026 - 09:15",
+        img: "/assets/img/blog/geopolitica-do-marrocos-estreito-gibraltar-tanger-med-atlantico.jpg",
+        link: "geopolitica-do-marrocos-estreito-gibraltar-tanger-med-atlantico/",
+        resumo: "Com 11,1 milhões de TEUs em Tânger-Med, 50 bilhões de toneladas de fosfato e posição a 14 km da Europa, entenda a geopolítica estratégica do Marrocos."
+    },
+    {
+        titulo: "Como Um Arquipélago Sem Petróleo Domina Materiais de Semicondutores e Busca Terras Raras Abissais?",
+        categoria: "Geoeconomia",
+        data: "01 Dez 2026 - 11:00",
+        img: "/assets/img/blog/geoeconomia-do-japao-terras-raras-semicondutores-dependencia-naval.jpg",
+        link: "geoeconomia-do-japao-terras-raras-semicondutores-dependencia-naval/",
+        resumo: "Com 99% do petróleo importado, o Japão controla insumos críticos de litografia e explora 16 milhões de toneladas de terras raras em Minami-Torishima."
+    },
+    {
+        titulo: "Por Que o Estreito de Balabac Entre as Filipinas e Bornéu Virou Rota Vital Para Submarinos?",
+        categoria: "Geopolítica",
+        data: "01 Dez 2026 - 12:45",
+        img: "/assets/img/blog/estreito-de-balabac-mar-do-sul-da-china-filipinas-malasia-rotas.jpg",
+        link: "estreito-de-balabac-mar-do-sul-da-china-filipinas-malasia-rotas/",
+        resumo: "Com 50 km entre Palawan e Sabah, o Estreito de Balabac liga o Mar do Sul da China ao Mar de Sulu e recebe pista militar de 3 km para vigiar submarinos."
+    },
+    {
+        titulo: "Por Que o Estreito de Kara É o Gargalo de Gelo Que Controla Toda a Rota Polar da Rússia?",
+        categoria: "Geopolítica",
+        data: "01 Dez 2026 - 14:30",
+        img: "/assets/img/blog/estreito-de-kara-mar-de-barents-rota-mar-do-norte-russia-artico.jpg",
+        link: "estreito-de-kara-mar-de-barents-rota-mar-do-norte-russia-artico/",
+        resumo: "Com 56 km entre Nova Zembla e a Ilha Vaygach, o Estreito de Kara separa o Mar de Barents do Mar de Kara e controla os comboios de GNL da Rota Polar russa."
+    },
+    {
+        titulo: "Por Que a Fronteira Entre o Irã e a Turquia Quase Não Mudou Desde 1639?",
+        categoria: "Fronteiras",
+        data: "01 Dez 2026 - 16:15",
+        img: "/assets/img/blog/fronteira-ira-turquia-tratado-qasr-e-shirin-1639-monte-ararat.jpg",
+        link: "fronteira-ira-turquia-tratado-qasr-e-shirin-1639-monte-ararat/",
+        resumo: "Selada pelo Tratado de Qasr-e Shirin em 17 de maio de 1639 e ajustada no Pequeno Ararat em 1932, a fronteira de 534 km entre Irã e Turquia atravessou quatro séculos."
+    },
+    {
+        titulo: "Por Que a Fronteira Entre a África do Sul e a Namíbia Fica na Margem Seca do Rio e Não no Meio?",
+        categoria: "Fronteiras",
+        data: "01 Dez 2026 - 18:00",
+        img: "/assets/img/blog/rio-orange-fronteira-africa-do-sul-namibia-margem-norte-disputa.jpg",
+        link: "rio-orange-fronteira-africa-do-sul-namibia-margem-norte-disputa/",
+        resumo: "O Tratado de Heligolândia-Zanzibar de 1890 colocou a divisa África do Sul–Namíbia na margem norte do Rio Orange, criando disputa por água, ilhas e diamantes."
+    },
+    {
+        titulo: "Por Que Quase Nenhum Voo Comercial Sobrevoa o Platô do Tibete?",
+        categoria: "Curiosidades",
+        data: "01 Dez 2026 - 19:30",
+        img: "/assets/img/blog/rotas-aereas-plato-do-tibete-himalaia-espaco-aereo-curiosidade.jpg",
+        link: "rotas-aereas-plato-do-tibete-himalaia-espaco-aereo-curiosidade/",
+        resumo: "Com altitude média de 4.500 metros, máscaras com apenas 12 a 22 minutos de oxigênio e falta de pistas alternativas, o Tibete cria um vazio aéreo no mapa."
+    },
+    {
+        titulo: "Quais São os Dez Países com Mais Terras Aráveis do Mundo Segundo a FAO?",
+        categoria: "Rankings",
+        data: "01 Dez 2026 - 21:00",
+        img: "/assets/img/blog/ranking-paises-com-mais-terras-araveis-do-mundo-fao.jpg",
+        link: "ranking-paises-com-mais-terras-araveis-do-mundo-fao/",
+        resumo: "Liderados por Estados Unidos, Índia, Rússia, China e Brasil, conheça os dez países que concentram quase 60% de todas as terras aráveis do planeta."
+    },
+    {
+        titulo: "Quais São os Dez Países com as Maiores Reservas de Cobalto do Mundo Segundo o USGS?",
+        categoria: "Rankings",
+        data: "01 Dez 2026 - 22:30",
+        img: "/assets/img/blog/ranking-maiores-reservas-de-cobalto-do-mundo-usgs.jpg",
+        link: "ranking-maiores-reservas-de-cobalto-do-mundo-usgs/",
+        resumo: "Com 6 milhões de toneladas só na República Democrática do Congo (50% do planeta), conheça os dez países que concentram as reservas globais de cobalto."
+    },
+    {
         titulo: "Como a Batalha de Adwa e a Independência da Eritreia Moldaram o Mapa Sem Mar da Etiópia?",
         categoria: "História",
         data: "29 Nov 2026 - 07:30",

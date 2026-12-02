@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="bg-[#F5F2EB]">
+<head>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="canonical" href="https://www.vitalegeo.com.br/jogos/rei-ou-republica/">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Rei ou República? | Arcade VitaleGeo</title>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="alternate" type="application/rss+xml" title="VitaleGeo | Feed RSS" href="https://www.vitalegeo.com.br/rss.xml">
+    <meta name="description" content="Este país ainda tem rei, sultão, emir ou imperador no século XXI ou é uma república? Teste seus conhecimentos geopolíticos entre 197 nações no mapa interativo.">
+    <meta name="keywords" content="rei ou republica, monarquias do mundo, 43 monarquias, paises com rei, jogo de geografia, geopolitica, vitalegeo arcade">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Rei ou República? | VitaleGeo">
+    <meta property="og:description" content="Canadá, Tailândia, Barbados ou Nepal: você sabe quais países ainda são monarquias e quais viraram repúblicas? Teste sua intuição no mapa!">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.vitalegeo.com.br/jogos/rei-ou-republica/">
+    <meta property="og:image" content="https://www.vitalegeo.com.br/assets/img/jogos/rei-ou-republica.svg">
+
+    <!-- Google AdSense Oficial VitaleGeo -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6879770260785828" crossorigin="anonymous"></script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/assets/css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://unpkg.com/topojson-client@3"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
+
+    <!-- Banco de Dados Geográfico Mestre (CerebroGeo - 198 Nações) -->
+    <script src="/assets/js/cerebro-geo.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'system-ui', 'sans-serif'],
+                        heading: ['Montserrat', 'system-ui', 'sans-serif'],
+                        display: ['Orbitron', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    },
+                    colors: {
+                        geoBg: '#F5F2EB',
+                        geoCard: '#FFFFFF',
+                        geoNavy: '#0A192F',
+                        geoNavyDark: '#112236',
+                        geoSage: '#A8C3A6',
+                        geoRed: '#C8102E',
+                        geoSlate: '#53647C'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .choice-card {
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, background-color 0.2s ease;
+        }
+        .choice-card:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px -8px rgba(10, 25, 47, 0.16);
+        }
+        .choice-card:active:not(:disabled) {
+            transform: scale(0.985);
+        }
+        .country-poly {
+            fill: #FFFFFF;
+            stroke: #0A192F;
+            stroke-width: 0.65;
+            stroke-opacity: 0.32;
+            transition: fill 0.25s cubic-bezier(0.16, 1, 0.3, 1), stroke-opacity 0.25s ease;
+        }
+        .country-neighbor {
+            fill: #FAF8F5;
+            stroke: #0A192F;
+            stroke-width: 0.75;
+            stroke-opacity: 0.45;
+        }
+        .country-target-monarchy {
+            fill: #C8102E !important;
+            fill-opacity: 0.85;
+            stroke: #0A192F !important;
+            stroke-width: 1.4 !important;
+            stroke-opacity: 1 !important;
+        }
+        .country-target-republic {
+            fill: #A8C3A6 !important;
+            fill-opacity: 0.9;
+            stroke: #0A192F !important;
+            stroke-width: 1.4 !important;
+            stroke-opacity: 1 !important;
+        }
+        @keyframes screen-shake {
+            0%, 100% { transform: translate(0, 0); }
+            20% { transform: translate(-6px, 3px); }
+            40% { transform: translate(6px, -3px); }
+            60% { transform: translate(-4px, -2px); }
+            80% { transform: translate(4px, 2px); }
+        }
+        .shake-damage {
+            animation: screen-shake 0.38s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+        }
+        @keyframes panel-reveal {
+            0% { opacity: 0; transform: translateY(6px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .panel-enter {
+            animation: panel-reveal 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, ::before, ::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-[#F5F2EB] text-[#1F334E] select-none min-h-screen flex flex-col justify-between overflow-x-hidden font-sans antialiased selection:bg-[#C8102E] selection:text-white">
+
+    <!-- Navegação Flutuante em Pílula -->
+    <nav class="floating-pill-nav">
+        <div class="px-6 h-16 flex justify-between items-center w-full">
+            <a href="/" class="flex items-center gap-2.5 group" aria-label="VitaleGeo Início">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center text-[#0A192F] group-hover:text-[#C8102E] group-hover:scale-105 transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" class="w-full h-full" fill="none">
+                        <path stroke="currentColor" stroke-width="15" stroke-linecap="butt" stroke-linejoin="miter" d="M 193 63 A 92 92 0 1 0 220 128 L 154 128" />
+                        <rect x="123" y="14" width="10" height="20" rx="2" fill="currentColor"/>
+                        <rect x="123" y="222" width="10" height="20" rx="2" fill="currentColor"/>
+                        <rect x="14" y="123" width="20" height="10" rx="2" fill="currentColor"/>
+                        <ellipse cx="128" cy="128" rx="48" ry="92" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5" opacity="0.4"/>
+                        <line x1="128" y1="36" x2="128" y2="220" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 5" opacity="0.35"/>
+                        <line x1="36" y1="128" x2="136" y2="128" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5" opacity="0.4"/>
+                        <path fill="currentColor" d="M 74 76 L 94 76 L 118 156 L 142 76 L 162 76 L 128 180 C 124 190 112 190 108 180 Z"/>
+                    </svg>
+                </div>
+                <span class="text-base sm:text-lg font-['Orbitron',sans-serif] font-black tracking-wider leading-none text-[#0A192F] group-hover:text-[#C8102E] transition">
+                    VITALEGEO
+                </span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-1 text-xs font-medium text-[#53647C] bg-white/70 p-1 rounded-full border border-[#0A192F]/10 shadow-xs">
+                <a href="/" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Início</a>
+                <a href="/blog" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Posts</a>
+                <a href="/ferramentas" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Ferramentas</a>
+                <a href="/jogos" class="px-3 py-1 rounded-full text-[#0A192F] bg-white font-semibold shadow-xs">Jogos</a>
+                <a href="/videos" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Vídeos</a>
+            </div>
+
+            <!-- Controles do Jogo no Header -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <button type="button" onclick="alternarSom()" id="btn-sound" class="p-1.5 sm:p-2 rounded-full bg-white hover:bg-[#FAF8F5] text-[#0A192F] border border-[#0A192F]/10 text-sm transition shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E]" title="Alternar Som" aria-label="Alternar Som">
+                    <i class="ph-bold ph-speaker-high" id="sound-icon"></i>
+                </button>
+                <button type="button" onclick="alternarTelaCheia()" class="p-1.5 sm:p-2 rounded-full bg-white hover:bg-[#FAF8F5] text-[#0A192F] border border-[#0A192F]/10 text-sm transition hidden sm:inline-flex shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E]" title="Tela Cheia" aria-label="Tela Cheia">
+                    <i class="ph-bold ph-arrows-out-simple"></i>
+                </button>
+                <a href="/jogos" class="inline-flex items-center gap-1 text-xs font-semibold text-[#53647C] hover:text-[#0A192F] transition px-2.5 py-1.5 rounded-full bg-white border border-[#0A192F]/10 shadow-xs">
+                    <i class="ph-bold ph-arrow-left"></i>
+                    <span class="hidden sm:inline">Jogos</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- WRAPPER 3 COLUNAS DESKTOP -->
+    <div class="w-full max-w-[1700px] mx-auto px-2 sm:px-4 pt-24 sm:pt-28 pb-12 flex items-start justify-center gap-4 flex-1">
+
+        <!-- ANÚNCIO LATERAL ESQUERDO -->
+        <aside class="hidden xl:flex flex-col items-center justify-start w-[160px] 2xl:w-[200px] shrink-0 sticky top-24 min-h-[600px] bg-white border border-[#0A192F]/10 rounded-2xl p-2 text-center text-xs font-mono text-[#53647C] shadow-xs">
+            <span class="text-[9px] uppercase tracking-widest text-[#53647C] block mb-2 font-medium">PUBLICIDADE</span>
+            <div class="w-full flex-1 flex items-center justify-center">
+                <ins class="adsbygoogle"
+                     style="display:inline-block;width:160px;height:600px"
+                     data-ad-client="ca-pub-6879770260785828"
+                     data-ad-slot="5140105675"></ins>
+                <script>
+                    try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+                </script>
+            </div>
+        </aside>
+
+        <!-- PALCO CENTRAL -->
+        <main class="w-full max-w-3xl px-1 sm:px-2 flex-1 flex flex-col justify-center" id="game-stage-container">
+
+            <!-- CARD DO PALCO ATIVO -->
+            <div id="stage-active" class="editorial-card p-4 sm:p-6 w-full flex flex-col justify-between relative shadow-sm overflow-hidden">
+
+                <!-- Barra de Status Superior -->
+                <div class="w-full flex flex-wrap items-center justify-between gap-2 text-xs font-mono pb-3 border-b border-[#0A192F]/10">
+                    <!-- Modos de Jogo -->
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <button type="button" onclick="mudarModoJogo('diario')" id="mode-btn-diario" class="px-3 py-1.5 rounded-full text-xs font-mono font-bold transition bg-[#C8102E] text-white shadow-xs inline-flex items-center gap-1.5">
+                            <i class="ph-bold ph-calendar-check"></i>
+                            <span>Diário</span>
+                        </button>
+                        <button type="button" onclick="mudarModoJogo('sobrevivencia')" id="mode-btn-sob" class="px-3 py-1.5 rounded-full text-xs font-mono font-medium transition bg-[#FAF8F5] text-[#53647C] hover:bg-white border border-[#0A192F]/10 inline-flex items-center gap-1.5">
+                            <i class="ph-bold ph-heart"></i>
+                            <span>Sobrevivência</span>
+                        </button>
+                        <button type="button" onclick="mudarModoJogo('blitz')" id="mode-btn-blitz" class="px-3 py-1.5 rounded-full text-xs font-mono font-medium transition bg-[#FAF8F5] text-[#53647C] hover:bg-white border border-[#0A192F]/10 inline-flex items-center gap-1.5">
+                            <i class="ph-bold ph-timer"></i>
+                            <span>Blitz 60s</span>
+                        </button>
+                    </div>
+
+                    <!-- Vidas / Timer, Streak, Recorde e Regras -->
+                    <div class="flex items-center gap-3">
+                        <div id="status-lives" class="flex items-center gap-1" title="Vidas restantes">
+                            <span id="vidas-container" class="flex gap-1 text-sm text-[#C8102E]">
+                                <i class="ph-fill ph-heart"></i>
+                                <i class="ph-fill ph-heart"></i>
+                                <i class="ph-fill ph-heart"></i>
+                            </span>
+                        </div>
+                        <div id="status-timer" class="hidden items-center gap-1 font-bold text-[#C8102E]">
+                            <i class="ph-bold ph-timer text-sm"></i>
+                            <span id="timer-val">60s</span>
+                        </div>
+
+                        <div class="flex items-center gap-2 pl-2 border-l border-[#0A192F]/10">
+                            <span class="text-[#53647C]">Streak:</span>
+                            <span id="score-val" class="font-bold text-[#0A192F] text-sm">0</span>
+                            <span class="text-slate-300 hidden sm:inline">|</span>
+                            <span class="text-emerald-700 font-bold hidden sm:inline" id="record-display">Rec: 0</span>
+                        </div>
+
+                        <!-- Hover Popover de Regras -->
+                        <div class="hover-info-container">
+                            <button type="button" class="hover-info-trigger" aria-label="Regras de Rei ou República">
+                                <i class="ph-bold ph-info text-[#C8102E]"></i>
+                                <span>Regras</span>
+                            </button>
+                            <div class="hover-info-popover">
+                                <h4 class="font-heading font-bold text-[#0A192F] text-xs uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                                    <i class="ph-fill ph-crown text-[#C8102E]"></i> Rei ou República?
+                                </h4>
+                                <ul class="space-y-1.5 text-[11px] text-[#53647C] border-t border-[#0A192F]/10 pt-2 text-left">
+                                    <li>• <strong>Monarquia:</strong> 43 países soberanos ainda mantêm rei, rainha, sultão, emir, grão-duque, príncipe ou imperador (incluindo reinos da Commonwealth como Canadá e Austrália).</li>
+                                    <li>• <strong>República:</strong> Países sem monarca como chefe de Estado (como Barbados desde 2021, Nepal desde 2008 e Grécia desde 1974).</li>
+                                    <li>• <strong>Pista (Tecla H):</strong> Revela a incidência de monarquias na sub-região e um dado geográfico auxiliar.</li>
+                                    <li>• <strong>Atalhos:</strong> Tecla <strong>1</strong> ou <strong>M</strong> para Monarquia; <strong>2</strong> ou <strong>R</strong> para República.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CABEÇALHO DO PAÍS ALVO -->
+                <div class="pt-3 pb-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                        <div class="flex items-center gap-2">
+                            <span id="mode-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0A192F]/5 border border-[#0A192F]/10 text-[#0A192F] text-[11px] font-mono font-bold uppercase tracking-wider">
+                                <i class="ph-bold ph-crown text-[#C8102E]"></i>
+                                <span id="mode-badge-label">DESAFIO DIÁRIO</span>
+                            </span>
+                            <span id="round-progress-badge" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#A8C3A6]/25 border border-[#0A192F]/10 text-[#0A192F] text-[11px] font-mono font-bold">
+                                RODADA 1/10
+                            </span>
+                            <span id="daily-streak-pill" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-[#0A192F]/10 text-[#53647C] text-[11px] font-mono font-bold" title="Sequência de dias no desafio">
+                                <i class="ph-fill ph-flame text-[#C8102E]"></i>
+                                <span id="daily-streak-val">0d</span>
+                            </span>
+                        </div>
+
+                        <button type="button" onclick="revelarPista()" id="btn-hint" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white hover:bg-[#0A192F] text-[#0A192F] hover:text-white border border-[#0A192F]/15 text-[11px] font-mono font-bold transition shadow-xs" title="Revelar pista constitucional regional (Tecla H)">
+                            <i class="ph-bold ph-compass text-[#C8102E]"></i>
+                            <span>Pista (H)</span>
+                        </button>
+                    </div>
+
+                    <!-- CARTÃO PRINCIPAL DO PAÍS + SILHUETA ISOLADA / MAPA REGIONAL -->
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch">
+                        <!-- Coluna Esquerda: Identidade do País -->
+                        <div class="md:col-span-6 bg-[#FAF8F5] border border-[#0A192F]/12 rounded-2xl p-4 flex flex-col justify-between relative overflow-hidden">
+                            <div>
+                                <span class="text-[10px] font-mono uppercase tracking-[0.18em] text-[#53647C] block mb-2 font-bold">
+                                    Alvo Constitucional
+                                </span>
+                                <div class="flex items-center gap-3.5">
+                                    <div id="country-flag-box" class="w-16 h-11 rounded-lg overflow-hidden border border-[#0A192F]/15 bg-white shrink-0 shadow-xs flex items-center justify-center">
+                                        <i class="ph-bold ph-flag text-[#53647C]"></i>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <h1 id="country-name" class="font-display font-black text-xl sm:text-2xl text-[#0A192F] tracking-tight leading-tight break-words">
+                                            Carregando...
+                                        </h1>
+                                        <p id="country-region" class="text-xs text-[#53647C] font-medium mt-0.5">
+                                            Continente · Sub-região
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-4 pt-3 border-t border-[#0A192F]/10 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+                                <span class="text-[#53647C] inline-flex items-center gap-1.5">
+                                    <i class="ph-bold ph-buildings text-[#C8102E]"></i>
+                                    <span>Capital: <strong id="country-capital" class="text-[#0A192F]">---</strong></span>
+                                </span>
+                                <span id="country-hint-pill" class="hidden px-2.5 py-0.5 rounded-full bg-[#A8C3A6]/30 border border-[#0A192F]/15 text-[#0A192F] font-bold">
+                                    ---
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Coluna Direita: Silhueta Isolada (Antes) -> Mapa Regional Real (Depois) -->
+                        <div id="map-box" class="md:col-span-6 relative min-h-[175px] sm:min-h-[195px] rounded-2xl bg-[#FAF8F5] border border-[#0A192F]/12 overflow-hidden flex items-center justify-center">
+                            <!-- Curva topográfica sutil de canto (Verde Sálvia) -->
+                            <svg class="absolute -left-8 -bottom-8 w-32 h-32 text-[#A8C3A6] opacity-25 pointer-events-none" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+                                <circle cx="20" cy="140" r="55" stroke="currentColor" stroke-width="1.5"/>
+                                <circle cx="20" cy="140" r="85" stroke="currentColor" stroke-width="1.5"/>
+                                <circle cx="20" cy="140" r="115" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+
+                            <svg id="svg-mapa" class="w-full h-full block" role="img" aria-label="Visualização cartográfica do país"></svg>
+
+                            <div id="map-loading" class="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[#FAF8F5]/95 text-xs font-mono text-[#53647C] z-10">
+                                <i class="ph-bold ph-globe-hemisphere-west text-2xl text-[#0A192F]"></i>
+                                <span>Carregando projeção cartográfica...</span>
+                            </div>
+
+                            <div class="absolute top-2 left-2.5 z-20 flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/92 border border-[#0A192F]/12 text-[10px] font-mono text-[#53647C] shadow-xs pointer-events-none">
+                                <i id="map-badge-icon" class="ph-bold ph-polygon text-[#C8102E]"></i>
+                                <span id="map-status-label">Silhueta soberana isolada</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PERGUNTA CENTRAL E BOTÕES DE DECISÃO -->
+                <div class="mt-2">
+                    <p class="text-center text-xs font-mono uppercase tracking-[0.16em] text-[#53647C] font-bold mb-2.5">
+                        Qual é a forma de governo vigente neste país?
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button type="button" onclick="escolherResposta('monarquia')" id="btn-monarquia" class="choice-card bg-white hover:bg-[#FAF8F5] border-2 border-[#0A192F]/15 rounded-2xl p-4 sm:p-5 flex items-center justify-between text-left group shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E]">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-11 h-11 rounded-xl bg-red-50 border border-[#C8102E]/20 flex items-center justify-center text-[#C8102E] group-hover:bg-red-100/70 transition shrink-0">
+                                    <i class="ph-bold ph-crown text-xl"></i>
+                                </div>
+                                <div>
+                                    <span class="font-heading font-extrabold text-base sm:text-lg text-[#0A192F] block leading-tight">
+                                        Monarquia
+                                    </span>
+                                    <span class="text-[11px] text-[#53647C] font-medium">
+                                        Rei, rainha, sultão, emir, príncipe ou imperador
+                                    </span>
+                                </div>
+                            </div>
+                            <span class="w-7 h-7 rounded-full bg-[#FAF8F5] border border-[#0A192F]/10 flex items-center justify-center text-xs font-mono text-[#53647C] font-bold shrink-0">1</span>
+                        </button>
+
+                        <button type="button" onclick="escolherResposta('republica')" id="btn-republica" class="choice-card bg-white hover:bg-[#FAF8F5] border-2 border-[#0A192F]/15 rounded-2xl p-4 sm:p-5 flex items-center justify-between text-left group shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E]">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-11 h-11 rounded-xl bg-[#A8C3A6]/30 border border-[#0A192F]/15 flex items-center justify-center text-[#0A192F] group-hover:bg-[#A8C3A6]/50 transition shrink-0">
+                                    <i class="ph-bold ph-bank text-xl"></i>
+                                </div>
+                                <div>
+                                    <span class="font-heading font-extrabold text-base sm:text-lg text-[#0A192F] block leading-tight">
+                                        República
+                                    </span>
+                                    <span class="text-[11px] text-[#53647C] font-medium">
+                                        Chefe de Estado sem título monárquico
+                                    </span>
+                                </div>
+                            </div>
+                            <span class="w-7 h-7 rounded-full bg-[#FAF8F5] border border-[#0A192F]/10 flex items-center justify-center text-xs font-mono text-[#53647C] font-bold shrink-0">2</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PAINEL DE REVELAÇÃO -->
+                <div id="reveal-panel" class="hidden mt-3.5 p-3.5 sm:p-4 rounded-xl bg-[#FAF8F5] border border-[#0A192F]/12 flex-col gap-2.5 panel-enter">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <i id="reveal-icon" class="ph-fill ph-check-circle text-emerald-700 text-xl"></i>
+                            <span id="reveal-title" class="font-heading font-bold text-sm text-[#0A192F]"></span>
+                        </div>
+                        <span id="reveal-class-pill" class="px-2.5 py-0.5 rounded-full bg-[#0A192F] text-[#F5F2EB] text-[10px] font-mono font-bold uppercase tracking-wider"></span>
+                    </div>
+
+                    <div id="reveal-official-row" class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-lg bg-white border border-[#0A192F]/10 text-[11px] font-mono">
+                        <span class="text-[#53647C]">Nome oficial: <strong id="reveal-official-name" class="text-[#0A192F]"></strong></span>
+                        <span id="reveal-monarch-title" class="text-[#C8102E] font-bold"></span>
+                    </div>
+
+                    <p id="reveal-fact" class="text-xs text-[#1F334E] leading-relaxed font-sans bg-white rounded-xl p-3 border border-[#0A192F]/10"></p>
+
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-mono text-[#53647C] hidden sm:inline">Atalho: Enter para avançar</span>
+                        <button type="button" onclick="proximaRodada()" id="btn-next-round" class="ml-auto px-5 py-2.5 rounded-xl bg-[#0A192F] hover:bg-[#112236] text-white font-heading font-bold text-xs flex items-center gap-1.5 transition shadow-xs">
+                            <span id="btn-next-label">Próximo País</span>
+                            <i class="ph-bold ph-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- TELA DE FIM DE JOGO / SCORECARD -->
+            <div id="stage-gameover" class="hidden editorial-card p-6 sm:p-8 w-full flex-col items-center text-center relative shadow-lg">
+                <div class="w-16 h-16 rounded-2xl bg-[#A8C3A6]/30 border border-[#0A192F]/15 flex items-center justify-center text-[#0A192F] text-3xl mb-4">
+                    <i class="ph-fill ph-trophy"></i>
+                </div>
+
+                <h2 id="gameover-title" class="text-2xl sm:text-3xl font-heading font-black text-[#0A192F] mb-1">
+                    Expedição Concluída
+                </h2>
+                <p id="gameover-subtitle" class="text-sm text-[#53647C] mb-5 max-w-md">
+                    Seu domínio sobre as 43 monarquias sobreviventes e repúblicas do século XXI foi registrado.
+                </p>
+
+                <!-- Quadro de Estatísticas -->
+                <div class="grid grid-cols-3 gap-2.5 sm:gap-3 w-full max-w-md mb-5">
+                    <div class="bg-[#FAF8F5] border border-[#0A192F]/10 rounded-xl p-3">
+                        <span class="text-[10px] font-mono uppercase tracking-wider text-[#53647C] block mb-1 font-medium">Acertos</span>
+                        <span id="final-score" class="font-display font-black text-xl sm:text-2xl text-[#0A192F]">0</span>
+                    </div>
+                    <div class="bg-[#FAF8F5] border border-[#0A192F]/10 rounded-xl p-3">
+                        <span class="text-[10px] font-mono uppercase tracking-wider text-[#53647C] block mb-1 font-medium">Precisão</span>
+                        <span id="final-accuracy" class="font-display font-black text-xl sm:text-2xl text-[#C8102E]">0%</span>
+                    </div>
+                    <div class="bg-[#FAF8F5] border border-[#0A192F]/10 rounded-xl p-3">
+                        <span class="text-[10px] font-mono uppercase tracking-wider text-[#53647C] block mb-1 font-medium">Recorde</span>
+                        <span id="final-record" class="font-display font-black text-xl sm:text-2xl text-emerald-700">0</span>
+                    </div>
+                </div>
+
+                <!-- Resumo Visual Diário (Quadrados Vetoriais) -->
+                <div id="daily-summary-grid" class="hidden items-center justify-center gap-1.5 mb-4"></div>
+
+                <!-- Título Honorífico -->
+                <div class="mb-6 px-4 py-2 rounded-xl bg-[#0A192F]/5 border border-[#0A192F]/15 text-[#0A192F] font-mono text-xs font-bold inline-flex items-center gap-2">
+                    <i class="ph-bold ph-crown text-[#C8102E]"></i>
+                    <span id="honorific-title">Analista Constitucional</span>
+                </div>
+
+                <!-- Ações -->
+                <div class="flex flex-wrap items-center justify-center gap-3 w-full max-w-md">
+                    <button type="button" onclick="compartilharResultado()" class="flex-1 min-w-[180px] bg-[#25D366] hover:bg-[#20ba59] text-white font-heading font-bold text-sm py-3.5 px-5 rounded-xl flex items-center justify-center gap-2 transition shadow-xs">
+                        <i class="ph-bold ph-whatsapp-logo"></i>
+                        <span>Desafiar no WhatsApp</span>
+                    </button>
+                    <button type="button" onclick="jogarNovamentePosFim()" class="flex-1 min-w-[180px] bg-[#C8102E] hover:bg-[#a60d26] text-white font-heading font-bold text-sm py-3.5 px-5 rounded-xl transition flex items-center justify-center gap-2 shadow-sm">
+                        <i class="ph-bold ph-arrow-counter-clockwise"></i>
+                        <span id="btn-play-again-label">Jogar Novamente</span>
+                    </button>
+                </div>
+
+                <!-- Ponte de Ecossistema VitaleGeo -->
+                <div class="mt-6 pt-4 border-t border-[#0A192F]/10 w-full flex flex-wrap items-center justify-center gap-4 text-xs font-mono text-[#53647C]">
+                    <a href="/jogos/" class="hover:text-[#0A192F] transition inline-flex items-center gap-1">
+                        <i class="ph-bold ph-game-controller text-[#C8102E]"></i> Outros Jogos
+                    </a>
+                    <a href="/blog/" class="hover:text-[#0A192F] transition inline-flex items-center gap-1">
+                        <i class="ph-bold ph-newspaper text-[#C8102E]"></i> Posts
+                    </a>
+                    <a href="https://www.youtube.com/@vitalegeo" target="_blank" rel="noopener noreferrer" class="hover:text-[#0A192F] transition inline-flex items-center gap-1">
+                        <i class="ph-bold ph-youtube-logo text-[#C8102E]"></i> YouTube
+                    </a>
+                </div>
+            </div>
+
+            <!-- PUBLICIDADE INFERIOR (ESPAÇO RESERVADO ANTI-CLS) -->
+            <section class="editorial-card p-3 text-center min-h-[100px] sm:min-h-[120px] flex flex-col justify-center items-center mt-3">
+                <span class="text-[9px] uppercase tracking-widest text-[#53647C] block mb-1 font-mono font-medium">PUBLICIDADE</span>
+                <div class="w-full min-h-[90px] flex items-center justify-center">
+                    <ins class="adsbygoogle"
+                         style="display:block"
+                         data-ad-client="ca-pub-6879770260785828"
+                         data-ad-slot="5140105675"
+                         data-ad-format="auto"
+                         data-full-width-responsive="true"></ins>
+                    <script>
+                        try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+                    </script>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- ANÚNCIO LATERAL DIREITO -->
+        <aside class="hidden xl:flex flex-col items-center justify-start w-[160px] 2xl:w-[200px] shrink-0 sticky top-24 min-h-[600px] bg-white border border-[#0A192F]/10 rounded-2xl p-2 text-center text-xs font-mono text-[#53647C] shadow-xs">
+            <span class="text-[9px] uppercase tracking-widest text-[#53647C] block mb-2 font-medium">PUBLICIDADE</span>
+            <div class="w-full flex-1 flex items-center justify-center">
+                <ins class="adsbygoogle"
+                     style="display:inline-block;width:160px;height:600px"
+                     data-ad-client="ca-pub-6879770260785828"
+                     data-ad-slot="5140105675"></ins>
+                <script>
+                    try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+                </script>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- Rodapé Oficial VitaleGeo em Azul Marinho -->
+    <footer class="site-footer">
+        <div class="max-w-5xl mx-auto">
+            <div class="site-footer__social">
+                <a href="https://github.com/vitaledev" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="ph-fill ph-github-logo"></i></a>
+                <a href="https://www.youtube.com/@vitalegeo" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="ph-fill ph-youtube-logo"></i></a>
+            </div>
+            <p class="site-footer__brand">VitaleGeo</p>
+            <p class="text-[#CBD5E1] text-xs">Observatório independente de geopolítica, cartografia e dados territoriais.</p>
+            <div class="site-footer__links">
+                <a href="/sobre/">Sobre</a>
+                <span>·</span>
+                <a href="/politica/">Privacidade</a>
+                <span>·</span>
+                <a href="/ferramentas/">Ferramentas</a>
+                <span>·</span>
+                <a href="/jogos/">Jogos</a>
+                <span>·</span>
+                <a href="/blog/">Posts</a>
+            </div>
+            <p class="text-[11px] text-[#53647C] mt-6">&copy; 2026 VitaleGeo. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- MOTOR DO JOGO REI OU REPÚBLICA -->
+    <script>
+        // --- 1. BASE DE DADOS CONSTITUCIONAL (CEREBROGEO + 43 MONARQUIAS SOBERANAS) ---
+        const PAISES_BRUTOS = (window.CerebroGeo && window.CerebroGeo.paises) ? window.CerebroGeo.paises : [];
+        // Excluir Afeganistão do sorteio binário por ter regime de facto sem classificação monárquica clássica reconhecida
+        const PAISES = PAISES_BRUTOS.filter(p => p.iso2.toLowerCase() !== 'af');
+        const paisByIso = new Map(PAISES.map(p => [p.iso2.toLowerCase(), p]));
+
+        // As 43 monarquias soberanas vigentes do planeta
+        const MONARQUIAS_INFO = {
+            // Américas (9 Reinos da Commonwealth)
+            ca: { tag: 'MONARQUIA CONSTITUCIONAL', titulo: 'Rei do Canadá (Commonwealth)', nota: 'Pegadinha clássica! O Canadá é uma monarquia constitucional parlamentarista: o chefe de Estado é o Rei Charles III, representado localmente pelo Governador-Geral.' },
+            bz: { tag: 'MONARQUIA CONSTITUCIONAL', titulo: 'Rei de Belize (Commonwealth)', nota: 'Único reino da Commonwealth situado na América Central continental; mantém a Coroa britânica como chefe de Estado simbólico desde a independência em 1981.' },
+            jm: { tag: 'MONARQUIA CONSTITUCIONAL', titulo: 'Rei da Jamaica (Commonwealth)', nota: 'Apesar de debates ativos sobre transição republicana, a Jamaica permanece formalmente um reino constitucional sob o monarca britânico.' },
+            bs: { tag: 'MONARQUIA CONSTITUCIONAL', titulo: 'Rei das Bahamas (Commonwealth)', nota: 'As Bahamas são uma monarquia constitucional parlamentar desde 1973, mantendo o monarca da Commonwealth como chefe de Estado.' },
+            lc: { tag: 'MONARQUIA CONSTITUCIONAL', titulo: 'Rei de Santa Lúcia (Commonwealth)', nota: 'Independente desde 1979, Santa Lúcia integra os 15 reinos da Commonwealth que compartilham o mesmo monarca constitucional.' },
+            vc: { tag: 'MONARQUIA CONSTITUCIONAL', titulo: 'Rei de São Vicente e Granadinas', nota: 'Reino insular do Caribe oriental que manteve o sistema parlamentar de Westminster com o monarca britânico como chefe de Estado.' },
+            gd: { tag: 'MONARQUIA CONSTITUCIONAL', titulo: 'Rei de Granada (Commonwealth)', nota: 'Granada preserva a monarquia constitucional parlamentar dentro da Comunidade das Nações desde 1974.' },
+            ag: { tag: 'MONARQUIA CONSTITUCIONAL', titulo: 'Rei de Antígua e Barbuda', nota: 'Nação caribenha independente desde 1981 sob regime de monarquia constitucional parlamentarista.' },
+            kn: { tag: 'MONARQUIA CONSTITUCIONAL', titulo: 'Rei de São Cristóvão e Névis', nota: 'Menor país soberano das Américas, São Cristóvão e Névis é uma federação monárquica constitucional da Commonwealth.' },
+
+            // Europa (12 Monarquias Soberanas)
+            gb: { tag: 'MONARQUIA CONSTITUCIONAL', titulo: 'Rei do Reino Unido', nota: 'Monarquia parlamentar de constituição não codificada cuja linhagem remonta aos reinos medievais da Inglaterra e da Escócia.' },
+            es: { tag: 'MONARQUIA CONSTITUCIONAL', titulo: 'Rei da Espanha', nota: 'Após a ditadura franquista, a Constituição de 1978 consolidou a Espanha como monarquia parlamentar sob a Casa de Bourbon.' },
+            be: { tag: 'MONARQUIA CONSTITUCIONAL', titulo: 'Rei dos Belgas', nota: 'Curiosidade constitucional: o título oficial não é "Rei da Bélgica", mas "Rei dos Belgas", simbolizando um pacto popular federativo desde 1831.' },
+            nl: { tag: 'MONARQUIA CONSTITUCIONAL', titulo: 'Rei dos Países Baixos', nota: 'Governado constitucionalmente pela Casa de Orange-Nassau desde 1815, embora tenha sido uma famosa república mercantil nos séculos XVII e XVIII.' },
+            lu: { tag: 'GRÃO-DUCADO CONSTITUCIONAL', titulo: 'Grão-Duque de Luxemburgo', nota: 'O único grão-ducado soberano ainda existente no planeta, estabelecido no Congresso de Viena em 1815.' },
+            mc: { tag: 'PRINCIPADO CONSTITUCIONAL', titulo: 'Príncipe Soberano de Mônaco', nota: 'Governado pela dinastia Grimaldi há mais de sete séculos, Mônaco é uma monarquia constitucional onde o Príncipe preserva poder executivo relevante.' },
+            ad: { tag: 'COPRINCIPADO PARLAMENTAR', titulo: 'Copríncipes da França e Urgell', nota: 'Anomalia única no mundo: Andorra é uma diarquia onde os dois chefes de Estado são o Presidente eleito da França e o Bispo católico de Urgell (Espanha).' },
+            li: { tag: 'PRINCIPADO CONSTITUCIONAL', titulo: 'Príncipe de Liechtenstein', nota: 'Diferente da maioria das coroas europeias, o Príncipe de Liechtenstein mantém amplos poderes de veto legislativo e dissolução do parlamento.' },
+            va: { tag: 'MONARQUIA TEOCRÁTICA ELETIVA', titulo: 'Sumo Pontífice (Papa)', nota: 'O Vaticano é uma monarquia absoluta eletiva e teocrática: o Papa concentra os poderes executivo, legislativo e judiciário após ser eleito no Conclave.' },
+            no: { tag: 'MONARQUIA CONSTITUCIONAL', titulo: 'Rei da Noruega', nota: 'Ao se separar da Suécia em 1905, os noruegueses decidiram por referendo popular manter a monarquia, convidando um príncipe dinamarquês ao trono.' },
+            se: { tag: 'MONARQUIA CONSTITUCIONAL', titulo: 'Rei da Suécia', nota: 'A Suécia é uma das monarquias contínuas mais antigas do mundo; desde 1974 o monarca possui função estritamente cerimonial.' },
+            dk: { tag: 'MONARQUIA CONSTITUCIONAL', titulo: 'Rei da Dinamarca', nota: 'Casa real fundada no século X por Gorm, o Velho; a soberania da coroa dinamarquesa abrange também a Groenlândia e as Ilhas Faroé.' },
+
+            // Ásia e Oriente Médio (13 Monarquias Soberanas)
+            jp: { tag: 'MONARQUIA CONSTITUCIONAL', titulo: 'Imperador do Japão', nota: 'O Japão abriga a única monarquia do mundo cujo chefe de Estado ostenta o título de Imperador (Tennō), simbolizando a unidade nacional na Constituição de 1947.' },
+            th: { tag: 'MONARQUIA CONSTITUCIONAL', titulo: 'Rei da Tailândia', nota: 'Único país do Sudeste Asiático nunca colonizado pelo Ocidente; mantém a dinastia Chakri no trono desde 1782.' },
+            my: { tag: 'MONARQUIA ELETIVA ROTATIVA', titulo: 'Yang di-Pertuan Agong (Rei)', nota: 'Sistema único: nove sultões hereditários de estados malaios elegem entre si, em rodízio a cada 5 anos, o Rei federal da Malásia.' },
+            kh: { tag: 'MONARQUIA CONSTITUCIONAL ELETIVA', titulo: 'Rei do Camboja', nota: 'Restaurada em 1993 após décadas de guerra civil e regime republicano; o novo monarca é escolhido por um Conselho Real do Trono.' },
+            bt: { tag: 'MONARQUIA CONSTITUCIONAL', titulo: 'Druk Gyalpo (Rei Dragão)', nota: 'O Butão transitou voluntariamente de monarquia absoluta para monarquia constitucional parlamentar em 2008 por iniciativa do próprio rei.' },
+            bn: { tag: 'MONARQUIA ABSOLUTA (SULTANATO)', titulo: 'Sultão de Brunei', nota: 'Sultanato absolutista no norte da ilha de Bornéu governado pela dinastia Bolkiah há mais de 600 anos.' },
+            sa: { tag: 'MONARQUIA ABSOLUTA', titulo: 'Rei da Arábia Saudita', nota: 'Fundada em 1932 pela Casa de Saud, governa sob lei básica monárquica absolutista sem parlamento eleito.' },
+            jo: { tag: 'MONARQUIA CONSTITUCIONAL', titulo: 'Rei da Jordânia', nota: 'Governada pela dinastia Hachemita desde a formação do emirado em 1921, com amplas prerrogativas executivas e militares ao monarca.' },
+            ae: { tag: 'MONARQUIA FEDERATIVA', titulo: 'Federação de 7 Emirados', nota: 'Os Emirados Árabes Unidos formam uma monarquia federal eletiva composta por sete emirados hereditários; o Emir de Abu Dhabi atua como Presidente.' },
+            qa: { tag: 'MONARQUIA SEMI-CONSTITUCIONAL', titulo: 'Emir do Catar', nota: 'Emirado soberano na Península Arábica governado pela família Al Thani desde meados do século XIX.' },
+            kw: { tag: 'MONARQUIA CONSTITUCIONAL', titulo: 'Emir do Kuwait', nota: 'Emirado constitucional do Golfo Pérsico com parlamento eleito (Assembleia Nacional) e chefia de Estado hereditária da família Al-Sabah.' },
+            om: { tag: 'MONARQUIA ABSOLUTA (SULTANATO)', titulo: 'Sultão de Omã', nota: 'O Sultanato de Omã é a dinastia reinante contínua mais antiga do mundo árabe (Casa de Al Said, desde 1744).' },
+            bh: { tag: 'MONARQUIA CONSTITUCIONAL', titulo: 'Rei do Bahrein', nota: 'Elevado de emirado a reino em 2002, o arquipélago do Golfo Pérsico é governado pela dinastia Al Khalifa.' },
+
+            // África (3 Monarquias Soberanas)
+            ma: { tag: 'MONARQUIA CONSTITUCIONAL', titulo: 'Rei de Marrocos', nota: 'Governado pela dinastia alauíta desde 1666; é uma das apenas três monarquias restantes em todo o continente africano.' },
+            ls: { tag: 'MONARQUIA CONSTITUCIONAL', titulo: 'Rei do Lesoto', nota: 'Enclave montanhoso dentro da África do Sul que preserva uma monarquia constitucional parlamentar desde a independência em 1966.' },
+            sz: { tag: 'MONARQUIA ABSOLUTA', titulo: 'Ngwenyama (Rei de Essuatíni)', nota: 'Antiga Suazilândia; é a última monarquia absoluta remanescente no continente africano.' },
+
+            // Oceania (6 Monarquias Soberanas)
+            au: { tag: 'MONARQUIA CONSTITUCIONAL', titulo: 'Rei da Austrália (Commonwealth)', nota: 'Pegadinha frequente! Apesar do forte debate republicano (referendo de 1999), a Austrália continua sendo uma monarquia constitucional sob o Rei Charles III.' },
+            nz: { tag: 'MONARQUIA CONSTITUCIONAL', titulo: 'Rei da Nova Zelândia', nota: 'Reino parlamentarista da Commonwealth no Pacífico Sul com o monarca representado por um Governador-Geral.' },
+            pg: { tag: 'MONARQUIA CONSTITUCIONAL', titulo: 'Rei da Papua-Nova Guiné', nota: 'Independente da administração australiana em 1975, manteve a Coroa da Commonwealth na sua Constituição.' },
+            sb: { tag: 'MONARQUIA CONSTITUCIONAL', titulo: 'Rei das Ilhas Salomão', nota: 'Arquipélago da Melanésia que integra os reinos constitucionais da Commonwealth desde 1978.' },
+            tv: { tag: 'MONARQUIA CONSTITUCIONAL', titulo: 'Rei de Tuvalu (Commonwealth)', nota: 'Microestado polinésio que mantém a monarquia constitucional parlamentar como forma de Estado.' },
+            to: { tag: 'MONARQUIA CONSTITUCIONAL', titulo: 'Rei de Tonga (Casa Tupou)', nota: 'Única monarquia polinésia nativa soberana que nunca foi formalmente colonizada por uma potência europeia.' }
+        };
+
+        // Pegadinhas republicanas: países que costumam confundir os jogadores
+        const NOTAS_REPUBLICAS = {
+            bb: { tag: 'REPÚBLICA DESDE 2021', nota: 'Grande pegadinha! Barbados rompeu formalmente com a Coroa britânica em 30 de novembro de 2021 e tornou-se uma república parlamentarista.' },
+            np: { tag: 'REPÚBLICA DESDE 2008', nota: 'Após 240 anos de reinado da dinastia Shah, o Nepal aboliu a monarquia em maio de 2008 e proclamou uma república federal.' },
+            gr: { tag: 'REPÚBLICA DESDE 1974', nota: 'A Grécia abriu mão da monarquia em um referendo democrático de 1974 após o fim da junta militar, consolidando a Terceira República Helênica.' },
+            pt: { tag: 'REPÚBLICA DESDE 1910', nota: 'Portugal encerrou oito séculos de monarquia com a Revolução de 5 de Outubro de 1910, instaurando a República Portuguesa.' },
+            br: { tag: 'REPÚBLICA DESDE 1889', nota: 'Após o período imperial (1822–1889), o Brasil tornou-se uma república federativa presidencialista em 15 de novembro de 1889.' },
+            sm: { tag: 'REPÚBLICA DESDE 301 D.C.', nota: 'Apesar de ser um microestado medieval italiano, San Marino nunca foi um principado: é a república constitucional contínua mais antiga do mundo.' },
+            fr: { tag: 'REPÚBLICA SEMIPRESIDENCIAL', nota: 'Apesar de o Presidente francês exercer também a função de Copríncipe de Andorra, a França em si é uma república desde a queda de Napoleão III em 1870.' },
+            fi: { tag: 'REPÚBLICA PARLAMENTARISTA', nota: 'Diferente de Noruega, Suécia e Dinamarca, a Finlândia optou pela forma republicana em 1919 logo após sua independência.' },
+            is: { tag: 'REPÚBLICA DESDE 1944', nota: 'Ligada à coroa dinamarquesa até 1944, a Islândia votou pela independência plena e tornou-se uma república durante a Segunda Guerra Mundial.' },
+            ie: { tag: 'REPÚBLICA PARLAMENTARISTA', nota: 'A República da Irlanda cortou os últimos laços constitucionais com a Coroa britânica em 1949, enquanto a vizinha Irlanda do Norte permanece no Reino Unido.' },
+            ch: { tag: 'REPÚBLICA FEDERAL DIRETORIAL', nota: 'A Confederação Suíça tem uma tradição republicana ininterrupta desde a Idade Média e é governada coletivamente por um Conselho Federal de 7 membros.' },
+            at: { tag: 'REPÚBLICA DESDE 1918', nota: 'Berço histórico do Império Austro-Húngaro, a Áustria tornou-se república federal logo após a Primeira Guerra Mundial.' },
+            mu: { tag: 'REPÚBLICA DESDE 1992', nota: 'Maurício foi um reino da Commonwealth até 1992, quando adotou uma constituição republicana parlamentarista.' },
+            tt: { tag: 'REPÚBLICA DESDE 1976', nota: 'Diferente de vizinhos como Jamaica e Bahamas, Trinidad e Tobago tornou-se república parlamentar em 1976.' },
+            dm: { tag: 'REPÚBLICA DESDE 1978', nota: 'Ao conquistar a independência do Reino Unido em 1978, a Dominica adotou imediatamente o regime republicano, pulando a etapa de reino da Commonwealth.' },
+            gy: { tag: 'REPÚBLICA DESDE 1970', nota: 'Único país da América do Sul na Commonwealth que escolheu tornar-se república pouco após a independência.' },
+            ws: { tag: 'REPÚBLICA PARLAMENTARISTA', nota: 'Pegadinha da Oceania! O chefe de Estado de Samoa (O le Ao o le Malo) é eleito pelo parlamento para mandatos de 5 anos desde a consolidação constitucional moderna.' },
+            fj: { tag: 'REPÚBLICA DESDE 1987', nota: 'Fiji deixou de ser um reino da Commonwealth em 1987 após golpes de Estado que proclamaram a república.' },
+            vu: { tag: 'REPÚBLICA DESDE 1980', nota: 'Vanuatu é uma república parlamentarista na Melanésia desde sua independência da administração franco-britânica.' },
+            tr: { tag: 'REPÚBLICA DESDE 1923', nota: 'Sede do antigo Império Otomano por seis séculos, a Turquia tornou-se república laica em 1923 sob liderança de Mustafa Kemal Atatürk.' },
+            ir: { tag: 'REPÚBLICA ISLÂMICA (1979)', nota: 'A Revolução de 1979 derrubou a dinastia Pahlavi e substituiu a monarquia iraniana por uma república islâmica teocrática.' },
+            eg: { tag: 'REPÚBLICA DESDE 1953', nota: 'Terra dos antigos faraós e do Reino do Egito até 1952, o país tornou-se república após a revolução dos Oficiais Livres.' },
+            et: { tag: 'REPÚBLICA DESDE 1975', nota: 'A milenar monarquia imperial da Etiópia (de Haile Selassie) foi abolida em 1975; hoje o país é uma república federal parlamentar.' },
+            in: { tag: 'REPÚBLICA DESDE 1950', nota: 'Embora integre a Commonwealth, a Índia é a república parlamentarista mais populosa do mundo desde a Constituição de 1950.' },
+            sg: { tag: 'REPÚBLICA PARLAMENTARISTA', nota: 'Cidade-estado do Sudeste Asiático governada como república parlamentar com presidente eleito e primeiro-ministro.' },
+            mt: { tag: 'REPÚBLICA DESDE 1974', nota: 'Malta tornou-se república parlamentar em 1974, dez anos após a independência do Reino Unido.' },
+            ru: { tag: 'REPÚBLICA SEMIPRESIDENCIAL', nota: 'Após a queda do czarismo em 1917 e o colapso da URSS em 1991, a Federação Russa é constitucionalmente uma república.' },
+            cn: { tag: 'REPÚBLICA POPULAR', nota: 'A milenar monarquia imperial chinesa terminou em 1912; desde 1949 o país é constituído como república socialista de partido único.' }
+        };
+
+        const ISOS_CURADOS = Array.from(new Set([
+            ...Object.keys(MONARQUIAS_INFO),
+            ...Object.keys(NOTAS_REPUBLICAS)
+        ])).filter(iso => paisByIso.has(iso));
+
+        // Contagem de monarquias por continente para pistas sem spoiler
+        const MONARQUIAS_POR_CONTINENTE = {};
+        PAISES.forEach(p => {
+            if (MONARQUIAS_INFO[p.iso2.toLowerCase()]) {
+                MONARQUIAS_POR_CONTINENTE[p.continente] = (MONARQUIAS_POR_CONTINENTE[p.continente] || 0) + 1;
+            }
+        });
+
+        // --- 2. PRNG DETERMINÍSTICO (DESAFIO DIÁRIO) ---
+        function getHojeISO() {
+            const d = new Date();
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
+        }
+
+        function hashString(str) {
+            let h = 2166136261 >>> 0;
+            for (let i = 0; i < str.length; i++) {
+                h ^= str.charCodeAt(i);
+                h = Math.imul(h, 16777619);
+            }
+            return h >>> 0;
+        }
+
+        function mulberry32(a) {
+            return function() {
+                let t = a += 0x6D2B79F5;
+                t = Math.imul(t ^ (t >>> 15), t | 1);
+                t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+                return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+            };
+        }
+
+        function shuffleWithRng(arr, rng) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(rng() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        // --- 3. ÁUDIO SINTETIZADO (WEB AUDIO API) ---
+        let audioCtx = null;
+        let somAtivo = true;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (AudioCtx) audioCtx = new AudioCtx();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => {});
+            }
+        }
+
+        function playSound(tipo) {
+            if (!somAtivo) return;
+            initAudio();
+            if (!audioCtx) return;
+
+            const t = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            if (tipo === 'acerto') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, t);
+                osc.frequency.exponentialRampToValueAtTime(783.99, t + 0.12);
+                gain.gain.setValueAtTime(0.18, t);
+                gain.gain.exponentialRampToValueAtTime(0.005, t + 0.25);
+                osc.start(t);
+                osc.stop(t + 0.25);
+            } else if (tipo === 'combo') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, t);
+                osc.frequency.setValueAtTime(659.25, t + 0.08);
+                osc.frequency.setValueAtTime(783.99, t + 0.16);
+                osc.frequency.setValueAtTime(1046.50, t + 0.24);
+                gain.gain.setValueAtTime(0.22, t);
+                gain.gain.exponentialRampToValueAtTime(0.005, t + 0.48);
+                osc.start(t);
+                osc.stop(t + 0.48);
+            } else if (tipo === 'erro') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(280, t);
+                osc.frequency.exponentialRampToValueAtTime(130, t + 0.22);
+                gain.gain.setValueAtTime(0.22, t);
+                gain.gain.exponentialRampToValueAtTime(0.005, t + 0.24);
+                osc.start(t);
+                osc.stop(t + 0.24);
+            } else if (tipo === 'dica') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(440, t);
+                osc.frequency.exponentialRampToValueAtTime(587.33, t + 0.12);
+                gain.gain.setValueAtTime(0.12, t);
+                gain.gain.exponentialRampToValueAtTime(0.005, t + 0.22);
+                osc.start(t);
+                osc.stop(t + 0.22);
+            }
+        }
+
+        function alternarSom() {
+            somAtivo = !somAtivo;
+            const icon = document.getElementById('sound-icon');
+            if (somAtivo) {
+                icon.className = 'ph-bold ph-speaker-high';
+                playSound('acerto');
+            } else {
+                icon.className = 'ph-bold ph-speaker-slash text-slate-400';
+            }
+            try { localStorage.setItem('vg_som_rei_ou_republica', somAtivo ? '1' : '0'); } catch (e) {}
+        }
+
+        function alternarTelaCheia() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {});
+            } else if (document.exitFullscreen) {
+                document.exitFullscreen();
+            }
+        }
+
+        // --- 4. MOTOR CARTOGRÁFICO D3 + TOPOJSON ---
+        let svgMapa, gMapa, gPaises, gPins, projecao, pathGen;
+        let featuresMundo = [];
+        let featureByIso = new Map();
+        let isoByFeature = new Map();
+        let mapaPronto = false;
+
+        const MICROESTADOS_PINS = new Set([
+            'mc', 'ad', 'sm', 'va', 'li', 'sg', 'mt', 'bh', 'mv', 'sc', 'kn', 'ag', 'dm', 'lc', 'vc', 'gd', 'bb', 'ws', 'to', 'fm', 'pw', 'mh', 'ki', 'tv', 'nr'
+        ]);
+
+        function mapearFeaturesParaPaises(features) {
+            featureByIso.clear();
+            isoByFeature.clear();
+            const usados = new Set();
+
+            const fCyprus = features.find(f => String(f.id) === '196');
+            if (fCyprus) { featureByIso.set('cy', fCyprus); isoByFeature.set(fCyprus, 'cy'); usados.add(fCyprus); }
+            const fKosovo = features.find(f => f.properties && f.properties.name === 'Kosovo');
+            if (fKosovo) { featureByIso.set('xk', fKosovo); isoByFeature.set(fKosovo, 'xk'); usados.add(fKosovo); }
+
+            PAISES.forEach(p => {
+                const iso = p.iso2.toLowerCase();
+                if (MICROESTADOS_PINS.has(iso) || featureByIso.has(iso)) return;
+                let match = features.find(ft => !usados.has(ft) && d3.geoContains(ft, [p.lng, p.lat]));
+                if (!match) {
+                    let best = null, bestD = Infinity;
+                    features.forEach(ft => {
+                        if (usados.has(ft)) return;
+                        const c = d3.geoCentroid(ft);
+                        const d = Math.hypot(c[0] - p.lng, c[1] - p.lat);
+                        if (d < bestD) { bestD = d; best = ft; }
+                    });
+                    if (bestD < 4.5) match = best;
+                }
+                if (match) {
+                    featureByIso.set(iso, match);
+                    isoByFeature.set(match, iso);
+                    usados.add(match);
+                }
+            });
+        }
+
+        function carregarWorldAtlas() {
+            return fetch('/data/maps/countries-110m.json')
+                .then(r => {
+                    if (!r.ok) throw new Error('Local map error');
+                    return r.json();
+                })
+                .catch(() => fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(r => {
+                    if (!r.ok) throw new Error('CDN map error');
+                    return r.json();
+                }));
+        }
+
+        function inicializarMapa() {
+            const mapLoading = document.getElementById('map-loading');
+            if (typeof d3 === 'undefined' || typeof topojson === 'undefined') {
+                mapLoading.innerHTML = '<i class="ph-bold ph-compass text-2xl text-[#0A192F]"></i><span>Modo Offline — Responda observando o país ao lado.</span>';
+                return;
+            }
+
+            carregarWorldAtlas()
+                .then(world => {
+                    featuresMundo = topojson.feature(world, world.objects.countries).features
+                        .filter(f => !(f.properties && f.properties.name === 'Antarctica'));
+                    mapearFeaturesParaPaises(featuresMundo);
+
+                    const svgEl = document.getElementById('svg-mapa');
+                    const w = svgEl.clientWidth || 340;
+                    const h = svgEl.clientHeight || 195;
+                    svgMapa = d3.select('#svg-mapa').attr('viewBox', `0 0 ${w} ${h}`);
+
+                    mapLoading.classList.add('hidden');
+                    mapaPronto = true;
+                    renderizarMapaEstado('silhueta');
+                })
+                .catch(() => {
+                    mapLoading.innerHTML = '<i class="ph-bold ph-compass text-2xl text-[#0A192F]"></i><span>Mapa indisponível — Jogue normalmente pelos cartões.</span>';
+                });
+        }
+
+        function renderizarMapaEstado(estado) {
+            if (!mapaPronto || !paisAtual || !svgMapa) return;
+
+            const svgEl = document.getElementById('svg-mapa');
+            const w = svgEl.clientWidth || 340;
+            const h = svgEl.clientHeight || 195;
+            svgMapa.attr('viewBox', `0 0 ${w} ${h}`);
+            svgMapa.selectAll('*').remove();
+
+            const isoAlvo = paisAtual.iso2.toLowerCase();
+            const featAlvo = featureByIso.get(isoAlvo);
+            const ehMonarquia = Boolean(MONARQUIAS_INFO[isoAlvo]);
+            const mapBox = document.getElementById('map-box');
+            const statusLabel = document.getElementById('map-status-label');
+            const badgeIcon = document.getElementById('map-badge-icon');
+
+            if (estado === 'silhueta') {
+                mapBox.style.backgroundColor = '#FAF8F5';
+                badgeIcon.className = 'ph-bold ph-polygon text-[#C8102E]';
+
+                if (featAlvo) {
+                    const projSilhueta = d3.geoMercator().fitExtent([[34, 34], [w - 34, h - 22]], featAlvo);
+                    const pathSil = d3.geoPath().projection(projSilhueta);
+
+                    const gSil = svgMapa.append('g');
+                    gSil.append('line').attr('x1', w / 2).attr('y1', 0).attr('x2', w / 2).attr('y2', h)
+                        .attr('stroke', '#0A192F').attr('stroke-opacity', 0.08).attr('stroke-dasharray', '4 4');
+                    gSil.append('line').attr('x1', 0).attr('y1', h / 2).attr('x2', w).attr('y2', h / 2)
+                        .attr('stroke', '#0A192F').attr('stroke-opacity', 0.08).attr('stroke-dasharray', '4 4');
+
+                    gSil.append('path')
+                        .datum(featAlvo)
+                        .attr('d', pathSil)
+                        .attr('fill', '#0A192F')
+                        .attr('fill-opacity', 0.9)
+                        .attr('stroke', '#C8102E')
+                        .attr('stroke-width', 1.4);
+
+                    statusLabel.innerText = 'Silhueta soberana isolada';
+                } else {
+                    const gMicro = svgMapa.append('g').attr('transform', `translate(${w / 2}, ${h / 2})`);
+                    gMicro.append('circle').attr('r', 46).attr('fill', 'none').attr('stroke', '#A8C3A6').attr('stroke-width', 1.5).attr('stroke-dasharray', '4 4');
+                    gMicro.append('circle').attr('r', 26).attr('fill', '#0A192F').attr('fill-opacity', 0.06).attr('stroke', '#0A192F').attr('stroke-width', 1.2);
+                    gMicro.append('line').attr('x1', -58).attr('y1', 0).attr('x2', 58).attr('y2', 0).attr('stroke', '#0A192F').attr('stroke-opacity', 0.25);
+                    gMicro.append('line').attr('x1', 0).attr('y1', -58).attr('x2', 0).attr('y2', 58).attr('stroke', '#0A192F').attr('stroke-opacity', 0.25);
+                    gMicro.append('circle').attr('r', 6).attr('fill', '#C8102E').attr('stroke', '#F5F2EB').attr('stroke-width', 2);
+
+                    statusLabel.innerText = 'Microestado em mira geodésica';
+                }
+                return;
+            }
+
+            // ESTADO REVEAL: Mapa Regional
+            mapBox.style.backgroundColor = '#DCE8F0';
+            badgeIcon.className = ehMonarquia ? 'ph-bold ph-crown text-[#C8102E]' : 'ph-bold ph-bank text-[#0A192F]';
+
+            const spanLng = featAlvo ? Math.max(18, Math.min(48, Math.sqrt(paisAtual.area_km2 || 50000) * 0.04)) : 14;
+            const spanLat = spanLng * 0.58;
+            const boxFeature = {
+                type: 'Feature',
+                geometry: {
+                    type: 'Polygon',
+                    coordinates: [[
+                        [paisAtual.lng - spanLng, Math.max(-80, paisAtual.lat - spanLat)],
+                        [paisAtual.lng + spanLng, Math.max(-80, paisAtual.lat - spanLat)],
+                        [paisAtual.lng + spanLng, Math.min(82, paisAtual.lat + spanLat)],
+                        [paisAtual.lng - spanLng, Math.min(82, paisAtual.lat + spanLat)],
+                        [paisAtual.lng - spanLng, Math.max(-80, paisAtual.lat - spanLat)]
+                    ]]
+                }
+            };
+
+            projecao = d3.geoMercator().fitExtent([[12, 24], [w - 12, h - 10]], featAlvo ? {
+                type: 'FeatureCollection',
+                features: [boxFeature, featAlvo]
+            } : boxFeature);
+            pathGen = d3.geoPath().projection(projecao);
+
+            gMapa = svgMapa.append('g');
+            const graticule = d3.geoGraticule().step([10, 10]);
+            gMapa.append('path')
+                .datum(graticule)
+                .attr('d', pathGen)
+                .attr('fill', 'none')
+                .attr('stroke', '#0A192F')
+                .attr('stroke-width', 0.45)
+                .attr('stroke-opacity', 0.14)
+                .attr('stroke-dasharray', '3 3');
+
+            const vizinhosSet = new Set(Array.isArray(paisAtual.fronteiras) ? paisAtual.fronteiras : []);
+
+            gPaises = gMapa.append('g');
+            gPaises.selectAll('path')
+                .data(featuresMundo)
+                .enter()
+                .append('path')
+                .attr('d', pathGen)
+                .attr('class', d => {
+                    const iso = isoByFeature.get(d);
+                    if (iso === isoAlvo) {
+                        return ehMonarquia ? 'country-poly country-target-monarchy' : 'country-poly country-target-republic';
+                    }
+                    if (vizinhosSet.has(iso)) return 'country-poly country-neighbor';
+                    return 'country-poly';
+                });
+
+            const xy = projecao([paisAtual.lng, paisAtual.lat]);
+            if (xy) {
+                gPins = gMapa.append('g').attr('transform', `translate(${xy[0]}, ${xy[1]})`);
+                gPins.append('circle')
+                    .attr('r', 12)
+                    .attr('fill', ehMonarquia ? '#C8102E' : '#0A192F')
+                    .attr('fill-opacity', 0.16);
+                gPins.append('circle')
+                    .attr('r', 5.5)
+                    .attr('fill', ehMonarquia ? '#C8102E' : '#0A192F')
+                    .attr('stroke', '#F5F2EB')
+                    .attr('stroke-width', 1.8);
+            }
+
+            statusLabel.innerText = ehMonarquia
+                ? 'Posição regional: Monarquia vigente'
+                : 'Posição regional: República vigente';
+        }
+
+        // --- 5. ESTADO DO JOGO E GERADOR DE RODADAS ---
+        let modoJogo = 'diario'; // 'diario' | 'sobrevivencia' | 'blitz'
+        let filaDiaria = [];
+        let indiceDiario = 0;
+        let paisAtual = null;
+        let filaLivre = [];
+        let indiceLivre = 0;
+        let dicaUsada = false;
+
+        let pontuacaoAtual = 0;
+        let tentativasTotais = 0;
+        let acertosTotais = 0;
+        let melhorRecorde = 0;
+        let streakDiaria = 0;
+        let vidas = 3;
+        let tempoRestante = 60;
+        let timerInterval = null;
+        let gameOverTimer = null;
+        let rodadaAtiva = false;
+        let historicoDiario = [];
+
+        try {
+            const rec = localStorage.getItem('vg_recorde_rei_ou_republica');
+            if (rec) melhorRecorde = parseInt(rec, 10) || 0;
+            const somSalvo = localStorage.getItem('vg_som_rei_ou_republica');
+            if (somSalvo === '0') somAtivo = false;
+            const st = localStorage.getItem('vg_streak_rei_ou_republica');
+            if (st) streakDiaria = parseInt(st, 10) || 0;
+        } catch (e) {}
+
+        function atualizarDisplayRecorde() {
+            document.getElementById('record-display').innerText = `Rec: ${melhorRecorde}`;
+            document.getElementById('final-record').innerText = melhorRecorde;
+            document.getElementById('daily-streak-val').innerText = `${streakDiaria}d`;
+        }
+
+        function renderizarVidas() {
+            const container = document.getElementById('vidas-container');
+            let html = '';
+            for (let i = 0; i < 3; i++) {
+                html += i < vidas
+                    ? '<i class="ph-fill ph-heart text-[#C8102E]"></i>'
+                    : '<i class="ph-bold ph-heart text-slate-300"></i>';
+            }
+            container.innerHTML = html;
+        }
+
+        function mudarModoJogo(novoModo) {
+            modoJogo = novoModo;
+            const btns = {
+                diario: document.getElementById('mode-btn-diario'),
+                sobrevivencia: document.getElementById('mode-btn-sob'),
+                blitz: document.getElementById('mode-btn-blitz')
+            };
+            Object.keys(btns).forEach(k => {
+                btns[k].className = k === modoJogo
+                    ? 'px-3 py-1.5 rounded-full text-xs font-mono font-bold transition bg-[#C8102E] text-white shadow-xs inline-flex items-center gap-1.5'
+                    : 'px-3 py-1.5 rounded-full text-xs font-mono font-medium transition bg-[#FAF8F5] text-[#53647C] hover:bg-white border border-[#0A192F]/10 inline-flex items-center gap-1.5';
+            });
+
+            const statusLives = document.getElementById('status-lives');
+            const statusTimer = document.getElementById('status-timer');
+            if (modoJogo === 'blitz') {
+                statusLives.classList.add('hidden');
+                statusTimer.classList.remove('hidden');
+                statusTimer.classList.add('flex');
+            } else {
+                statusLives.classList.remove('hidden');
+                statusTimer.classList.add('hidden');
+                statusTimer.classList.remove('flex');
+                if (timerInterval) clearInterval(timerInterval);
+            }
+            reiniciarJogo();
+        }
+
+        function gerarFilaDiaria() {
+            const rng = mulberry32(hashString('vitalegeo-rei-ou-republica-' + getHojeISO()));
+            const monarquiasPool = shuffleWithRng(Object.keys(MONARQUIAS_INFO).map(iso => paisByIso.get(iso)).filter(Boolean), rng);
+            const republicasPegadinha = shuffleWithRng(Object.keys(NOTAS_REPUBLICAS).map(iso => paisByIso.get(iso)).filter(Boolean), rng);
+
+            const escolhidasMon = monarquiasPool.slice(0, 5);
+            const escolhidasRep = republicasPegadinha.slice(0, 3);
+            const usados = new Set([...escolhidasMon, ...escolhidasRep].map(p => p.iso2.toLowerCase()));
+            const restantes = shuffleWithRng(PAISES.filter(p => !usados.has(p.iso2.toLowerCase())), rng).slice(0, 2);
+
+            return shuffleWithRng([...escolhidasMon, ...escolhidasRep, ...restantes], rng);
+        }
+
+        function gerarFilaLivre() {
+            const curados = shuffleWithRng(ISOS_CURADOS.map(iso => paisByIso.get(iso)).filter(Boolean), Math.random);
+            const usados = new Set(curados.map(p => p.iso2.toLowerCase()));
+            const outros = shuffleWithRng(PAISES.filter(p => !usados.has(p.iso2.toLowerCase())), Math.random);
+
+            const fila = [];
+            const blocoInicial = shuffleWithRng([...curados.slice(0, 14), ...outros.slice(0, 6)], Math.random);
+            fila.push(...blocoInicial);
+            fila.push(...shuffleWithRng([...curados.slice(14), ...outros.slice(6)], Math.random));
+            return fila;
+        }
+
+        // --- 6. RENDERIZAÇÃO E FLUXO DA RODADA ---
+        function carregarRodada() {
+            rodadaAtiva = true;
+            dicaUsada = false;
+
+            if (modoJogo === 'diario') {
+                if (indiceDiario >= filaDiaria.length) {
+                    finalizarJogo();
+                    return;
+                }
+                paisAtual = filaDiaria[indiceDiario];
+                document.getElementById('mode-badge-label').innerText = 'DESAFIO DIÁRIO';
+                document.getElementById('round-progress-badge').innerText = `RODADA ${indiceDiario + 1}/${filaDiaria.length}`;
+            } else {
+                if (indiceLivre >= filaLivre.length) {
+                    filaLivre = gerarFilaLivre();
+                    indiceLivre = 0;
+                }
+                paisAtual = filaLivre[indiceLivre];
+                indiceLivre++;
+                document.getElementById('mode-badge-label').innerText = modoJogo === 'blitz' ? 'BLITZ 60S' : 'SOBREVIVÊNCIA';
+                document.getElementById('round-progress-badge').innerText = `SEQUÊNCIA #${tentativasTotais + 1}`;
+            }
+
+            // Reset UI
+            document.getElementById('reveal-panel').classList.add('hidden');
+            document.getElementById('reveal-panel').classList.remove('flex');
+            document.getElementById('country-hint-pill').classList.add('hidden');
+
+            const btnHint = document.getElementById('btn-hint');
+            btnHint.disabled = false;
+            btnHint.classList.remove('opacity-45', 'cursor-not-allowed');
+
+            const btnMon = document.getElementById('btn-monarquia');
+            const btnRep = document.getElementById('btn-republica');
+            btnMon.disabled = false;
+            btnRep.disabled = false;
+            btnMon.className = 'choice-card bg-white hover:bg-[#FAF8F5] border-2 border-[#0A192F]/15 rounded-2xl p-4 sm:p-5 flex items-center justify-between text-left group shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E]';
+            btnRep.className = 'choice-card bg-white hover:bg-[#FAF8F5] border-2 border-[#0A192F]/15 rounded-2xl p-4 sm:p-5 flex items-center justify-between text-left group shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E]';
+
+            // Preencher dados do país alvo sem vazar nome_oficial
+            document.getElementById('country-name').innerText = paisAtual.nome;
+            document.getElementById('country-region').innerText = `${paisAtual.continente} · ${paisAtual.subregiao}`;
+            document.getElementById('country-capital').innerText = paisAtual.capital;
+            document.getElementById('country-flag-box').innerHTML = `
+                <img src="https://flagcdn.com/w160/${paisAtual.iso2.toLowerCase()}.png"
+                     alt="Bandeira de ${paisAtual.nome}"
+                     class="w-full h-full object-cover"
+                     onerror="this.outerHTML='<i class=\\'ph-bold ph-flag text-[#53647C]\\'></i>'">`;
+
+            renderizarMapaEstado('silhueta');
+        }
+
+        function revelarPista() {
+            if (!rodadaAtiva || dicaUsada || !paisAtual) return;
+            dicaUsada = true;
+            playSound('dica');
+
+            const qtdMonContinente = MONARQUIAS_POR_CONTINENTE[paisAtual.continente] || 0;
+            const hintPill = document.getElementById('country-hint-pill');
+            const textoCont = qtdMonContinente === 1
+                ? `1 monarquia em ${paisAtual.continente}`
+                : `${qtdMonContinente} monarquias em ${paisAtual.continente}`;
+            hintPill.innerText = textoCont;
+            hintPill.classList.remove('hidden');
+
+            const btnHint = document.getElementById('btn-hint');
+            btnHint.disabled = true;
+            btnHint.classList.add('opacity-45', 'cursor-not-allowed');
+        }
+
+        function escolherResposta(escolha) {
+            if (!rodadaAtiva || !paisAtual) return;
+            rodadaAtiva = false;
+            tentativasTotais += 1;
+
+            const iso = paisAtual.iso2.toLowerCase();
+            const infoMon = MONARQUIAS_INFO[iso];
+            const ehMonarquia = Boolean(infoMon);
+            const gabarito = ehMonarquia ? 'monarquia' : 'republica';
+            const acertou = (escolha === gabarito);
+
+            const btnMon = document.getElementById('btn-monarquia');
+            const btnRep = document.getElementById('btn-republica');
+            btnMon.disabled = true;
+            btnRep.disabled = true;
+
+            if (gabarito === 'monarquia') {
+                btnMon.className = 'choice-card bg-emerald-50 border-2 border-emerald-600 rounded-2xl p-4 sm:p-5 flex items-center justify-between text-left shadow-sm';
+                btnRep.className = acertou
+                    ? 'choice-card bg-[#FAF8F5] border-2 border-[#0A192F]/10 opacity-55 rounded-2xl p-4 sm:p-5 flex items-center justify-between text-left'
+                    : 'choice-card bg-red-50 border-2 border-[#C8102E] rounded-2xl p-4 sm:p-5 flex items-center justify-between text-left';
+            } else {
+                btnRep.className = 'choice-card bg-emerald-50 border-2 border-emerald-600 rounded-2xl p-4 sm:p-5 flex items-center justify-between text-left shadow-sm';
+                btnMon.className = acertou
+                    ? 'choice-card bg-[#FAF8F5] border-2 border-[#0A192F]/10 opacity-55 rounded-2xl p-4 sm:p-5 flex items-center justify-between text-left'
+                    : 'choice-card bg-red-50 border-2 border-[#C8102E] rounded-2xl p-4 sm:p-5 flex items-center justify-between text-left';
+            }
+
+            if (modoJogo === 'diario') {
+                historicoDiario.push(acertou);
+            }
+
+            // Atualizar mapa para contexto regional real
+            renderizarMapaEstado('reveal');
+
+            // Montar painel de explicação
+            const panel = document.getElementById('reveal-panel');
+            const icon = document.getElementById('reveal-icon');
+            const title = document.getElementById('reveal-title');
+            const classPill = document.getElementById('reveal-class-pill');
+            const officialEl = document.getElementById('reveal-official-name');
+            const monarchTitleEl = document.getElementById('reveal-monarch-title');
+            const factEl = document.getElementById('reveal-fact');
+            const nextLabel = document.getElementById('btn-next-label');
+
+            if (acertou) {
+                acertosTotais += 1;
+                pontuacaoAtual += 1;
+                document.getElementById('score-val').innerText = pontuacaoAtual;
+
+                if (pontuacaoAtual > melhorRecorde) {
+                    melhorRecorde = pontuacaoAtual;
+                    try { localStorage.setItem('vg_recorde_rei_ou_republica', melhorRecorde.toString()); } catch (e) {}
+                    atualizarDisplayRecorde();
+                }
+
+                icon.className = 'ph-fill ph-check-circle text-emerald-700 text-xl';
+                title.innerText = ehMonarquia
+                    ? `Correto! ${paisAtual.nome} é uma monarquia.`
+                    : `Correto! ${paisAtual.nome} é uma república.`;
+                title.className = 'font-heading font-bold text-sm text-emerald-800';
+
+                if (pontuacaoAtual % 5 === 0) {
+                    playSound('combo');
+                    if (typeof confetti === 'function') {
+                        confetti({ particleCount: 55, spread: 62, origin: { y: 0.62 } });
+                    }
+                } else {
+                    playSound('acerto');
+                }
+            } else {
+                playSound('erro');
+                const stage = document.getElementById('stage-active');
+                stage.classList.add('shake-damage');
+                setTimeout(() => stage.classList.remove('shake-damage'), 400);
+
+                icon.className = 'ph-fill ph-x-circle text-[#C8102E] text-xl';
+                title.innerText = ehMonarquia
+                    ? `Na trave! ${paisAtual.nome} ainda mantém monarquia.`
+                    : `Na trave! ${paisAtual.nome} é uma república.`;
+                title.className = 'font-heading font-bold text-sm text-[#C8102E]';
+
+                if (modoJogo === 'sobrevivencia') {
+                    pontuacaoAtual = 0;
+                    document.getElementById('score-val').innerText = '0';
+                    vidas -= 1;
+                    renderizarVidas();
+                } else if (modoJogo === 'blitz') {
+                    tempoRestante = Math.max(0, tempoRestante - 3);
+                    document.getElementById('timer-val').innerText = `${tempoRestante}s`;
+                }
+            }
+
+            officialEl.innerText = paisAtual.nome_oficial || paisAtual.nome;
+
+            if (infoMon) {
+                classPill.innerText = infoMon.tag;
+                monarchTitleEl.innerText = infoMon.titulo;
+                factEl.innerText = infoMon.nota;
+            } else {
+                const curadaRep = NOTAS_REPUBLICAS[iso];
+                if (curadaRep) {
+                    classPill.innerText = curadaRep.tag;
+                    monarchTitleEl.innerText = 'Chefe de Estado Republicano';
+                    factEl.innerText = curadaRep.nota;
+                } else {
+                    classPill.innerText = 'REPÚBLICA SOBERANA';
+                    monarchTitleEl.innerText = 'Sem coroa hereditária';
+                    factEl.innerText = paisAtual.fato || `${paisAtual.nome} é constituído sob forma republicana de governo.`;
+                }
+            }
+
+            if (modoJogo === 'diario') {
+                nextLabel.innerText = indiceDiario + 1 >= filaDiaria.length ? 'Ver Resultado Final' : 'Próximo País';
+            } else if (modoJogo === 'sobrevivencia' && vidas <= 0) {
+                nextLabel.innerText = 'Ver Resultado Final';
+            } else {
+                nextLabel.innerText = 'Próximo País';
+            }
+
+            panel.classList.remove('hidden');
+            panel.classList.add('flex');
+
+            if (modoJogo === 'sobrevivencia' && vidas <= 0) {
+                gameOverTimer = setTimeout(finalizarJogo, 1500);
+            } else if (modoJogo === 'blitz' && tempoRestante <= 0) {
+                gameOverTimer = setTimeout(finalizarJogo, 600);
+            }
+        }
+
+        function proximaRodada() {
+            if (gameOverTimer) {
+                clearTimeout(gameOverTimer);
+                gameOverTimer = null;
+            }
+            if (modoJogo === 'sobrevivencia' && vidas <= 0) {
+                finalizarJogo();
+                return;
+            }
+            if (modoJogo === 'diario') {
+                indiceDiario++;
+            }
+            carregarRodada();
+        }
+
+        // Atalhos de teclado
+        window.addEventListener('keydown', (e) => {
+            if (document.getElementById('stage-active').classList.contains('hidden')) return;
+            const k = e.key.toLowerCase();
+            if (rodadaAtiva) {
+                if (k === '1' || k === 'm') {
+                    e.preventDefault();
+                    escolherResposta('monarquia');
+                } else if (k === '2' || k === 'r') {
+                    e.preventDefault();
+                    escolherResposta('republica');
+                } else if (k === 'h') {
+                    e.preventDefault();
+                    revelarPista();
+                }
+            } else if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                proximaRodada();
+            }
+        });
+
+        // --- 7. TIMER BLITZ, STREAK DIÁRIA E FIM DE JOGO ---
+        function iniciarTimerBlitz() {
+            tempoRestante = 60;
+            document.getElementById('timer-val').innerText = `${tempoRestante}s`;
+            if (timerInterval) clearInterval(timerInterval);
+
+            timerInterval = setInterval(() => {
+                tempoRestante -= 1;
+                document.getElementById('timer-val').innerText = `${tempoRestante}s`;
+                if (tempoRestante <= 0) {
+                    clearInterval(timerInterval);
+                    finalizarJogo();
+                }
+            }, 1000);
+        }
+
+        function registrarConclusaoDiaria() {
+            const hoje = getHojeISO();
+            try {
+                const ultimoDia = localStorage.getItem('vg_diario_rei_ou_republica_data');
+                if (ultimoDia !== hoje) {
+                    const ontem = new Date();
+                    ontem.setDate(ontem.getDate() - 1);
+                    const ontemISO = `${ontem.getFullYear()}-${String(ontem.getMonth() + 1).padStart(2, '0')}-${String(ontem.getDate()).padStart(2, '0')}`;
+                    streakDiaria = (ultimoDia === ontemISO) ? streakDiaria + 1 : 1;
+                    localStorage.setItem('vg_diario_rei_ou_republica_data', hoje);
+                    localStorage.setItem('vg_streak_rei_ou_republica', streakDiaria.toString());
+                    localStorage.setItem('vg_diario_rei_ou_republica', JSON.stringify({
+                        data: hoje,
+                        acertos: acertosTotais,
+                        historico: historicoDiario
+                    }));
+                    atualizarDisplayRecorde();
+                }
+            } catch (e) {}
+        }
+
+        function finalizarJogo() {
+            rodadaAtiva = false;
+            if (timerInterval) clearInterval(timerInterval);
+            if (gameOverTimer) { clearTimeout(gameOverTimer); gameOverTimer = null; }
+
+            if (modoJogo === 'diario' && historicoDiario.length === filaDiaria.length) {
+                registrarConclusaoDiaria();
+            }
+
+            document.getElementById('stage-active').classList.add('hidden');
+            const overStage = document.getElementById('stage-gameover');
+            overStage.classList.remove('hidden');
+            overStage.classList.add('flex');
+
+            const precisao = tentativasTotais > 0 ? Math.round((acertosTotais / tentativasTotais) * 100) : 0;
+            document.getElementById('final-score').innerText = acertosTotais;
+            document.getElementById('final-accuracy').innerText = `${precisao}%`;
+            document.getElementById('final-record').innerText = melhorRecorde;
+
+            const gridEl = document.getElementById('daily-summary-grid');
+            if (modoJogo === 'diario' && historicoDiario.length > 0) {
+                gridEl.innerHTML = historicoDiario.map(ok =>
+                    `<span class="w-4 h-4 rounded-sm ${ok ? 'bg-emerald-600' : 'bg-[#C8102E]'} inline-block" title="${ok ? 'Acerto' : 'Erro'}"></span>`
+                ).join('');
+                gridEl.classList.remove('hidden');
+                gridEl.classList.add('flex');
+            } else {
+                gridEl.classList.add('hidden');
+                gridEl.classList.remove('flex');
+            }
+
+            const titleEl = document.getElementById('gameover-title');
+            const subEl = document.getElementById('gameover-subtitle');
+            const btnAgainLabel = document.getElementById('btn-play-again-label');
+
+            if (modoJogo === 'diario') {
+                titleEl.innerText = `Desafio Diário • ${acertosTotais}/${filaDiaria.length}`;
+                subEl.innerText = 'Os mesmos 10 países são sorteados hoje para todos os jogadores.';
+                btnAgainLabel.innerText = 'Jogar Sobrevivência';
+            } else {
+                titleEl.innerText = 'Expedição Concluída';
+                subEl.innerText = 'Seu domínio sobre as 43 monarquias sobreviventes e repúblicas mundiais foi registrado.';
+                btnAgainLabel.innerText = 'Jogar Novamente';
+            }
+
+            const honorific = document.getElementById('honorific-title');
+            if ((modoJogo === 'diario' && acertosTotais >= 9) || acertosTotais >= 20) {
+                honorific.innerText = 'Chanceler das Coroas (Rank S)';
+                if (typeof confetti === 'function') confetti({ particleCount: 90, spread: 75, origin: { y: 0.5 } });
+            } else if ((modoJogo === 'diario' && acertosTotais >= 7) || acertosTotais >= 12) {
+                honorific.innerText = 'Diplomata Constitucional (Rank A)';
+            } else if (acertosTotais >= 5) {
+                honorific.innerText = 'Observador Político (Rank B)';
+            } else {
+                honorific.innerText = 'Aprendiz de Soberania (Rank C)';
+            }
+        }
+
+        function jogarNovamentePosFim() {
+            if (modoJogo === 'diario') {
+                mudarModoJogo('sobrevivencia');
+                return;
+            }
+            reiniciarJogo();
+        }
+
+        function reiniciarJogo() {
+            if (gameOverTimer) { clearTimeout(gameOverTimer); gameOverTimer = null; }
+            if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+
+            pontuacaoAtual = 0;
+            tentativasTotais = 0;
+            acertosTotais = 0;
+            vidas = 3;
+            indiceDiario = 0;
+            historicoDiario = [];
+
+            document.getElementById('score-val').innerText = '0';
+            renderizarVidas();
+            atualizarDisplayRecorde();
+
+            document.getElementById('stage-gameover').classList.add('hidden');
+            document.getElementById('stage-gameover').classList.remove('flex');
+            document.getElementById('stage-active').classList.remove('hidden');
+
+            if (modoJogo === 'diario') {
+                filaDiaria = gerarFilaDiaria();
+            } else {
+                filaLivre = gerarFilaLivre();
+                indiceLivre = 0;
+                if (modoJogo === 'blitz') iniciarTimerBlitz();
+            }
+
+            carregarRodada();
+        }
+
+        function compartilharResultado() {
+            const precisao = tentativasTotais > 0 ? Math.round((acertosTotais / tentativasTotais) * 100) : 0;
+            let texto = '';
+            if (modoJogo === 'diario') {
+                const grade = historicoDiario.map(ok => ok ? '🟩' : '🟥').join('');
+                texto = `Rei ou República? — VitaleGeo (${getHojeISO()})\n${grade} (${acertosTotais}/${filaDiaria.length})\nVocê sabe quais das 43 monarquias ainda sobrevivem hoje?\nJogue grátis: https://www.vitalegeo.com.br/jogos/rei-ou-republica/`;
+            } else {
+                const labelModo = modoJogo === 'blitz' ? 'Blitz 60s' : 'Sobrevivência';
+                texto = `Rei ou República? — VitaleGeo\nFiz ${acertosTotais} acertos (${precisao}% de precisão) no modo ${labelModo}!\nJogue grátis: https://www.vitalegeo.com.br/jogos/rei-ou-republica/`;
+            }
+            window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(texto)}`, '_blank', 'noopener,noreferrer');
+        }
+
+        // --- 8. INICIALIZAÇÃO ---
+        window.addEventListener('DOMContentLoaded', () => {
+            if (!somAtivo) {
+                document.getElementById('sound-icon').className = 'ph-bold ph-speaker-slash text-slate-400';
+            }
+            atualizarDisplayRecorde();
+            renderizarVidas();
+            filaDiaria = gerarFilaDiaria();
+            carregarRodada();
+            inicializarMapa();
+        });
+    </script>
+</body>
+</html>

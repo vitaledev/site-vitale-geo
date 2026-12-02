@@ -253,5 +253,16 @@ export const toolsDB: ToolItem[] = [
     categoria: "Ciência & Clima",
     badge: "LUZ SOLAR",
     tags: ["luz solar", "noite polar", "sol da meia noite", "nascer do sol", "por do sol", "crepusculo", "golden hour", "solsticio", "equinocio", "terminador"]
+  },
+  {
+    id: "indice-big-mac",
+    titulo: "O Índice Big Mac Descomplicado",
+    desc: "Compare quantos Big Macs, cafés ou litros de gasolina o seu salário compra em 40 países e veja horas no salário mínimo e câmbio PPP.",
+    icon: "ph-bold ph-scales",
+    cover: "/assets/img/ferramentas/indice-big-mac.svg",
+    link: "/ferramentas/indice-big-mac/",
+    categoria: "Geopolítica & Economia",
+    badge: "PODER DE COMPRA",
+    tags: ["indice big mac", "poder de compra", "ppp", "paridade de compra", "cambio", "salario minimo", "custo de vida", "suica", "dolar", "economia"]
   }
 ];
