@@ -1,6 +1,14 @@
 // BANCO DE DADOS DE JOGOS — VITALEGEO ARCADE
 const gamesDB = [
     {
+        titulo: "Mão Inglesa ou Direita?",
+        desc: "Descubra em qual lado da pista cada país dirige no mapa interativo, das fronteiras sul-americanas às viradas históricas de trânsito.",
+        icon: "ph-fill ph-arrows-left-right",
+        cover: "/assets/img/jogos/mao-inglesa.svg",
+        link: "/jogos/mao-inglesa/",
+        badge: "DESAFIO DIÁRIO"
+    },
+    {
         titulo: "Rei ou República?",
         desc: "Descubra quais das 43 monarquias sobreviventes ainda mantêm rei, sultão ou emir no século XXI e quais nações já são repúblicas.",
         icon: "ph-fill ph-crown",

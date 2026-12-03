@@ -3,6 +3,86 @@
 
 const blogPosts = [
     {
+        titulo: "Como Valáquia, Moldávia e o Tratado de Trianon Desenharam o Mapa da Romênia?",
+        categoria: "História",
+        data: "02 Dez 2026 - 07:30",
+        img: "/assets/img/blog/historia-da-romenia-valaquia-moldavia-transilvania-trianon-fronteiras.png",
+        link: "historia-da-romenia-valaquia-moldavia-transilvania-trianon-fronteiras/",
+        resumo: "Da união de Valáquia e Moldávia em 1859 ao salto para 295.049 km² no Tratado de Trianon de 1920 e às perdas de 1940: entenda como surgiu o mapa atual da Romênia."
+    },
+    {
+        titulo: "Por Que Milhares de Ilhas e o Porto de Alexandroupoli Transformaram a Grécia em Pivô da OTAN?",
+        categoria: "Geopolítica",
+        data: "02 Dez 2026 - 09:15",
+        img: "/assets/img/blog/geopolitica-da-grecia-mar-egeu-alexandroupoli-mediterraneo-rotas.png",
+        link: "geopolitica-da-grecia-mar-egeu-alexandroupoli-mediterraneo-rotas/",
+        resumo: "Com 13.676 km de costa, 227 ilhas habitadas no Egeu e terminal de GNL de 5,5 bilhões de m³ em Alexandroupoli, entenda a geopolítica estratégica da Grécia."
+    },
+    {
+        titulo: "Como o Minério de Kiruna e Terras Raras do Ártico Transformaram a Suécia em Cofre Industrial da Europa?",
+        categoria: "Geoeconomia",
+        data: "02 Dez 2026 - 11:00",
+        img: "/assets/img/blog/geoeconomia-da-suecia-kiruna-ferro-terras-raras-baltico.jpg",
+        link: "geoeconomia-da-suecia-kiruna-ferro-terras-raras-baltico/",
+        resumo: "Com 2,2 milhões de toneladas de óxidos de terras raras em Per Geijer, a maior mina subterrânea de ferro da Europa em Kiruna e portos no Báltico, entenda a geoeconomia da Suécia."
+    },
+    {
+        titulo: "Por Que o Estreito de Qiongzhou É o Gargalo Que Separa a Ilha dos Submarinos Nucleares da China do Continente?",
+        categoria: "Geopolítica",
+        data: "02 Dez 2026 - 12:45",
+        img: "/assets/img/blog/estreito-de-qiongzhou-china-ilha-hainan-base-submarinos-yulin.jpg",
+        link: "estreito-de-qiongzhou-china-ilha-hainan-base-submarinos-yulin/",
+        resumo: "Com média de 30 km de largura e 120 m de profundidade, o Estreito de Qiongzhou isola a Ilha de Hainan — sede da base de submarinos nucleares de Yulin e de balsas ferroviárias."
+    },
+    {
+        titulo: "Por Que a Passagem de Drake É a Rota Que Substitui o Canal do Panamá Quando Gigantes Navais Cruzam Oceanos?",
+        categoria: "Geopolítica",
+        data: "02 Dez 2026 - 14:30",
+        img: "/assets/img/blog/passagem-de-drake-cabo-horn-antartida-rotas-atlantico-pacifico.png",
+        link: "passagem-de-drake-cabo-horn-antartida-rotas-atlantico-pacifico/",
+        resumo: "Com 800 km entre o Cabo Horn e a Antártida e profundidades de 4.800 m, a Passagem de Drake conecta Atlântico e Pacífico para porta-aviões e navios fora do padrão Panamax."
+    },
+    {
+        titulo: "Por Que Um Traço Verde de Lápis Dividiu a Ilha de Chipre e Deixou Uma Capital Partida ao Meio?",
+        categoria: "Fronteiras",
+        data: "02 Dez 2026 - 16:15",
+        img: "/assets/img/blog/linha-verde-chipre-nicosia-zona-tampao-onu-fronteira.png",
+        link: "linha-verde-chipre-nicosia-zona-tampao-onu-fronteira/",
+        resumo: "Riscada com lápis verde em 1963 e ampliada por 180 km após 1974, a Linha Verde da ONU corta Nicósia, isola o aeroporto abandonado e transforma Varosha em zona fantasma."
+    },
+    {
+        titulo: "Por Que a Fronteira Entre a Costa Rica e a Nicarágua Segue a Margem Seca do Rio San Juan e Não o Meio das Águas?",
+        categoria: "Fronteiras",
+        data: "02 Dez 2026 - 18:00",
+        img: "/assets/img/blog/rio-san-juan-fronteira-costa-rica-nicaragua-margem-tratado-canas-jerez.png",
+        link: "rio-san-juan-fronteira-costa-rica-nicaragua-margem-tratado-canas-jerez/",
+        resumo: "Pelo Tratado Cañas–Jerez de 1858, toda a água do Rio San Juan pertence à Nicarágua, enquanto a margem sul marca a fronteira da Costa Rica — caso julgado pela CIJ em 2015."
+    },
+    {
+        titulo: "Por Que o Polo Norte Magnético Está Correndo do Canadá para a Sibéria e Obrigando Aeroportos a Repintar Suas Pistas?",
+        categoria: "Curiosidades",
+        data: "02 Dez 2026 - 19:30",
+        img: "/assets/img/blog/polo-norte-magnetico-migracao-canada-siberia-navegacao.png",
+        link: "polo-norte-magnetico-migracao-canada-siberia-navegacao/",
+        resumo: "Após acelerar até 50–60 km por ano rumo à Sibéria e desacelerar para 35 km/ano no modelo WMM2025, a deriva do Polo Norte Magnético altera bússolas, rotas árticas e pistas de aeroportos."
+    },
+    {
+        titulo: "Quais São os Dez Países com as Maiores Reservas de Grafite Natural do Mundo Segundo o USGS?",
+        categoria: "Rankings",
+        data: "02 Dez 2026 - 21:00",
+        img: "/assets/img/blog/ranking-maiores-reservas-de-grafite-do-mundo-usgs.jpg",
+        link: "ranking-maiores-reservas-de-grafite-do-mundo-usgs/",
+        resumo: "Com 100 milhões de toneladas na China e 74 milhões no Brasil, conheça os dez países que concentram as reservas mundiais de grafite natural para baterias segundo o USGS."
+    },
+    {
+        titulo: "Quais São os Dez Países com as Maiores Reservas de Potássio do Mundo Segundo o USGS?",
+        categoria: "Rankings",
+        data: "02 Dez 2026 - 22:30",
+        img: "/assets/img/blog/ranking-maiores-reservas-de-potassio-do-mundo-usgs.jpg",
+        link: "ranking-maiores-reservas-de-potassio-do-mundo-usgs/",
+        resumo: "Com 2 bilhões de toneladas na Rússia, 1,1 bilhão no Canadá e 1 bilhão no Laos, conheça os dez países que concentram o potássio vital para os fertilizantes globais."
+    },
+    {
         titulo: "Como Protetorados Coloniais, Ceuta e a Marcha Verde Desenharam o Mapa do Marrocos?",
         categoria: "História",
         data: "01 Dez 2026 - 07:30",

@@ -264,5 +264,16 @@ export const toolsDB: ToolItem[] = [
     categoria: "Geopolítica & Economia",
     badge: "PODER DE COMPRA",
     tags: ["indice big mac", "poder de compra", "ppp", "paridade de compra", "cambio", "salario minimo", "custo de vida", "suica", "dolar", "economia"]
+  },
+  {
+    id: "densometro-mundial",
+    titulo: "Densômetro Mundial (E Se Todos Vivessem Aqui?)",
+    desc: "Descubra qual território abrigaria toda a humanidade na mesma densidade populacional de Paris, São Paulo, Mônaco, Brasil ou de qualquer país.",
+    icon: "ph-bold ph-users-three",
+    cover: "/assets/img/ferramentas/densometro-mundial.svg",
+    link: "/ferramentas/densometro-mundial/",
+    categoria: "Projeções & Território",
+    badge: "DEMOGRAFIA",
+    tags: ["densometro mundial", "densidade demografica", "populacao mundial", "8 bilhoes", "equal earth", "area equivalente", "brasil", "paris", "monaco"]
   }
 ];

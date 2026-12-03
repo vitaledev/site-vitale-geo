@@ -160,5 +160,12 @@ const toolsDB = [
         icon: "ph-bold ph-scales",
         cover: "/assets/img/ferramentas/indice-big-mac.svg",
         link: "/ferramentas/indice-big-mac/"
+    },
+    {
+        titulo: "Densômetro Mundial (E Se Todos Vivessem Aqui?)",
+        desc: "Descubra qual território abrigaria toda a humanidade na mesma densidade populacional de Paris, São Paulo, Mônaco, Brasil ou de qualquer país.",
+        icon: "ph-bold ph-users-three",
+        cover: "/assets/img/ferramentas/densometro-mundial.svg",
+        link: "/ferramentas/densometro-mundial/"
     }
 ];

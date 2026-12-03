@@ -12,6 +12,17 @@ export interface GameItem {
 
 export const gamesDB: GameItem[] = [
   {
+    id: "mao-inglesa",
+    titulo: "Mão Inglesa ou Direita?",
+    desc: "Descubra em qual lado da pista cada país dirige no mapa interativo, das fronteiras sul-americanas às viradas históricas de trânsito.",
+    icon: "ph-fill ph-arrows-left-right",
+    cover: "/assets/img/jogos/mao-inglesa.svg",
+    link: "/jogos/mao-inglesa/",
+    categoria: "Fronteiras & Território",
+    badge: "DESAFIO DIÁRIO",
+    tags: ["mao inglesa", "lado de transito", "esquerda ou direita", "direcao", "fronteiras", "geopolitica", "diario", "sobrevivencia", "blitz"]
+  },
+  {
     id: "rei-ou-republica",
     titulo: "Rei ou República?",
     desc: "Descubra quais das 43 monarquias sobreviventes ainda mantêm rei, sultão ou emir no século XXI e quais nações já são repúblicas.",

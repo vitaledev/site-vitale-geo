@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth bg-[#F5F2EB]">
+<head>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="canonical" href="https://www.vitalegeo.com.br/ferramentas/densometro-mundial/">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Densômetro Mundial (E Se Todos Vivessem Aqui?) | VitaleGeo</title>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="alternate" type="application/rss+xml" title="VitaleGeo | Feed RSS" href="https://www.vitalegeo.com.br/rss.xml">
+    <meta name="description" content="Descubra em qual território caberia toda a humanidade se todos os 8,2 bilhões de habitantes vivessem com a densidade demográfica de Paris, Tóquio, São Paulo, Mônaco, Brasil ou de qualquer um dos 198 países.">
+    <meta name="keywords" content="densometro mundial, densidade demografica mundial, onde caberia a humanidade, populacao mundial 8 bilhoes, densidade populacional paises, geografia humana, projecao equal earth, vitalegeo">
+
+    <!-- Open Graph / Redes Sociais -->
+    <meta property="og:title" content="Densômetro Mundial (E Se Todos Vivessem Aqui?) | VitaleGeo">
+    <meta property="og:description" content="Se todos os 8,2 bilhões de humanos vivessem na densidade de Paris, Tóquio ou São Paulo, que território ocuparíamos? Simule no mapa de área equivalente.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.vitalegeo.com.br/ferramentas/densometro-mundial/">
+    <meta property="og:image" content="https://www.vitalegeo.com.br/assets/img/ferramentas/densometro-mundial.svg">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Densômetro Mundial (E Se Todos Vivessem Aqui?) | VitaleGeo">
+    <meta name="twitter:description" content="Simule onde caberia toda a humanidade com a densidade demográfica de 198 países, 27 estados brasileiros e grandes metrópoles.">
+    <meta name="twitter:image" content="https://www.vitalegeo.com.br/assets/img/ferramentas/densometro-mundial.svg">
+
+    <!-- Google AdSense Oficial VitaleGeo -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6879770260785828" crossorigin="anonymous"></script>
+
+    <!-- Tailwind CSS & Estilos VitaleGeo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/assets/css/style.css">
+
+    <!-- Tipografia Oficial VitaleGeo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- D3.js v7 & TopoJSON -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://unpkg.com/topojson-client@3"></script>
+
+    <!-- Cérebro Geográfico Local -->
+    <script src="/assets/js/cerebro-geo.js"></script>
+
+    <!-- Schema.org Estruturado -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Densômetro Mundial (E Se Todos Vivessem Aqui?)",
+      "url": "https://www.vitalegeo.com.br/ferramentas/densometro-mundial/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "pt-BR",
+      "description": "Simulador demográfico que calcula a área territorial necessária para abrigar toda a população mundial sob a densidade populacional de 198 países, 27 estados brasileiros e metrópoles globais em mapa de área equivalente.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "VitaleGeo"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      }
+    }
+    </script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'system-ui', 'sans-serif'],
+                        heading: ['Montserrat', 'system-ui', 'sans-serif'],
+                        display: ['Orbitron', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    },
+                    colors: {
+                        geoBg: '#F5F2EB',
+                        geoCard: '#FFFFFF',
+                        geoNavy: '#0A192F',
+                        geoSage: '#A8C3A6',
+                        geoRed: '#C8102E',
+                        geoSlate: '#53647C'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .dropdown-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .dropdown-scroll::-webkit-scrollbar-thumb {
+            background: rgba(10, 25, 47, 0.25);
+            border-radius: 9999px;
+        }
+        .country-poly {
+            fill: #FFFFFF;
+            stroke: #0A192F;
+            stroke-width: 0.5;
+            stroke-opacity: 0.42;
+            cursor: pointer;
+            transition: fill 0.18s cubic-bezier(0.16, 1, 0.3, 1), stroke-width 0.15s ease;
+        }
+        .country-poly:hover {
+            fill: #EDE8DF;
+            stroke-opacity: 0.95;
+            stroke-width: 1.1;
+        }
+        .country-poly.selected-ref {
+            fill: #0A192F !important;
+            stroke: #0A192F !important;
+            stroke-width: 1.4 !important;
+            stroke-opacity: 1 !important;
+        }
+        .footprint-circle {
+            fill: rgba(200, 16, 46, 0.20);
+            stroke: #C8102E;
+            stroke-width: 2;
+            stroke-dasharray: 5 3;
+            pointer-events: none;
+        }
+        .graticule-line {
+            fill: none;
+            stroke: #0A192F;
+            stroke-width: 0.45;
+            stroke-opacity: 0.14;
+            pointer-events: none;
+        }
+        .sphere-outline {
+            fill: #FAF8F3;
+            stroke: #0A192F;
+            stroke-width: 1.25;
+            stroke-opacity: 0.35;
+        }
+        input[type="range"].geo-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 6px;
+            border-radius: 9999px;
+            background: rgba(10, 25, 47, 0.14);
+            outline: none;
+        }
+        input[type="range"].geo-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 9999px;
+            background: #C8102E;
+            border: 2px solid #FFFFFF;
+            box-shadow: 0 2px 6px rgba(10, 25, 47, 0.25);
+            cursor: pointer;
+        }
+        input[type="range"].geo-slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 9999px;
+            background: #C8102E;
+            border: 2px solid #FFFFFF;
+            box-shadow: 0 2px 6px rgba(10, 25, 47, 0.25);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="bg-[#F5F2EB] text-[#0A192F] font-sans antialiased selection:bg-[#C8102E] selection:text-white min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+    <!-- Navegação Flutuante em Pílula -->
+    <nav class="floating-pill-nav">
+        <div class="px-4 sm:px-6 h-16 flex justify-between items-center w-full">
+            <a href="/" class="flex items-center gap-2.5 group" aria-label="VitaleGeo Início">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center text-[#0A192F] group-hover:text-[#C8102E] group-hover:scale-105 transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" class="w-full h-full" fill="none">
+                        <path stroke="currentColor" stroke-width="15" stroke-linecap="butt" stroke-linejoin="miter" d="M 193 63 A 92 92 0 1 0 220 128 L 154 128" />
+                        <rect x="123" y="14" width="10" height="20" rx="2" fill="currentColor"/>
+                        <rect x="123" y="222" width="10" height="20" rx="2" fill="currentColor"/>
+                        <rect x="14" y="123" width="20" height="10" rx="2" fill="currentColor"/>
+                        <ellipse cx="128" cy="128" rx="48" ry="92" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5" opacity="0.4"/>
+                        <line x1="128" y1="36" x2="128" y2="220" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 5" opacity="0.35"/>
+                        <line x1="36" y1="128" x2="136" y2="128" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5" opacity="0.4"/>
+                        <path fill="currentColor" d="M 74 76 L 94 76 L 118 156 L 142 76 L 162 76 L 128 180 C 124 190 112 190 108 180 Z"/>
+                    </svg>
+                </div>
+                <span class="text-base sm:text-lg font-['Orbitron',sans-serif] font-black tracking-wider leading-none text-[#0A192F] group-hover:text-[#C8102E] transition">
+                    VITALEGEO
+                </span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-1 text-xs font-medium text-[#53647C] bg-white/75 p-1 rounded-full border border-[#0A192F]/10 shadow-sm">
+                <a href="/" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Início</a>
+                <a href="/blog" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Posts</a>
+                <a href="/ferramentas" class="px-3 py-1 rounded-full text-[#0A192F] bg-white font-semibold shadow-xs">Ferramentas</a>
+                <a href="/jogos" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Jogos</a>
+                <a href="/videos" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Vídeos</a>
+            </div>
+
+            <a href="/ferramentas" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0A192F] hover:text-[#C8102E] transition px-3 min-h-[44px] sm:min-h-[36px] rounded-full bg-white border border-[#0A192F]/10 shadow-sm">
+                <i class="ph-bold ph-arrow-left"></i>
+                <span class="hidden sm:inline">Ferramentas</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Grade Desktop 3 Colunas com AdSense Lateral Não Intrusivo -->
+    <div class="w-full max-w-[1700px] mx-auto flex justify-center gap-6 px-4 pt-28 sm:pt-32 pb-12">
+
+        <!-- Skyscraper AdSense Lateral Esquerdo (Desktop xl:) -->
+        <aside class="hidden xl:flex flex-col w-[160px] 2xl:w-[200px] shrink-0 sticky top-24 h-[600px] items-center justify-center bg-white/50 rounded-xl border border-[#0A192F]/10 overflow-hidden text-center text-xs text-[#53647C]">
+            <ins class="adsbygoogle"
+                 style="display:inline-block;width:160px;height:600px"
+                 data-ad-client="ca-pub-6879770260785828"
+                 data-ad-slot="5140105675"></ins>
+            <script>
+                 try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+            </script>
+        </aside>
+
+        <!-- Área Principal da Ferramenta -->
+        <main class="max-w-5xl flex-1 w-full min-w-0">
+
+            <!-- Cabeçalho Enxuto com Popover Explicativo -->
+            <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 pb-4 border-b border-[#0A192F]/12">
+                <div>
+                    <span class="text-[11px] font-mono font-semibold uppercase tracking-[0.15em] text-[#C8102E] block mb-1">
+                        Demografia &amp; Proporção Territorial
+                    </span>
+                    <h1 class="text-2xl sm:text-3xl font-heading font-extrabold text-[#0A192F] tracking-tight">
+                        Densômetro Mundial
+                    </h1>
+                    <p class="text-xs sm:text-sm text-[#53647C] mt-1 max-w-2xl">
+                        Escolha qualquer país, estado brasileiro ou grande metrópole e descubra qual território abrigaria toda a humanidade nessa mesma densidade populacional.
+                    </p>
+                </div>
+
+                <div class="hover-info-container self-start sm:self-end shrink-0">
+                    <button type="button" id="btnInfoPopover" class="hover-info-trigger min-h-[44px] sm:min-h-[38px]" aria-label="Metodologia demográfica">
+                        <i class="ph-bold ph-info text-[#C8102E]"></i>
+                        <span>Como funciona?</span>
+                    </button>
+                    <div class="hover-info-popover">
+                        <h4 class="font-heading font-bold text-[#0A192F] text-xs uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <i class="ph-fill ph-users-three text-[#C8102E]"></i> Cálculo de Área Equivalente
+                        </h4>
+                        <p class="mb-2 text-[#1F334E]">
+                            Dividimos a população mundial escolhida pela densidade demográfica (habitantes por km²) do território de referência para obter a área contínua exata necessária.
+                        </p>
+                        <ul class="space-y-1.5 text-[11px] text-[#53647C] border-t border-[#0A192F]/10 pt-2">
+                            <li><strong>Projeção Equal Earth:</strong> O mapa preserva rigorosamente a proporção real das áreas sem distorções polares de Mercator.</li>
+                            <li><strong>Terras Emersas:</strong> 148,94 milhões de km² (superfície sólida total do planeta).</li>
+                            <li><strong>Fontes:</strong> ONU (População), IBGE (Estados do Brasil) e CerebroGeo VitaleGeo.</li>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Painel de Controles (Acima da Dobra) -->
+            <section class="bg-white p-4 sm:p-5 rounded-2xl border border-[#0A192F]/12 shadow-sm mb-5" aria-label="Configuração de território e população">
+
+                <!-- Presets Virais + Seletor de Tipo -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-[#0A192F]/10">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#53647C] mr-1 flex items-center gap-1">
+                            <i class="ph-bold ph-sparkle text-[#C8102E]"></i> Contrastes:
+                        </span>
+                        <button type="button" data-preset="city-paris" class="preset-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-[#0A192F] text-white text-xs font-mono font-bold transition">
+                            Paris
+                        </button>
+                        <button type="button" data-preset="country-mc" class="preset-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                            Mônaco
+                        </button>
+                        <button type="button" data-preset="city-sp" class="preset-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                            São Paulo
+                        </button>
+                        <button type="button" data-preset="country-sg" class="preset-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                            Singapura
+                        </button>
+                        <button type="button" data-preset="country-br" class="preset-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                            Brasil
+                        </button>
+                        <button type="button" data-preset="country-us" class="preset-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                            EUA
+                        </button>
+                        <button type="button" data-preset="country-mn" class="preset-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                            Mongólia
+                        </button>
+                    </div>
+
+                    <!-- Abas de Origem da Referência -->
+                    <div class="inline-flex flex-wrap bg-[#F5F2EB] p-1 rounded-xl border border-[#0A192F]/12">
+                        <button type="button" data-scope="cidades" class="scope-btn min-h-[36px] px-2.5 py-1 rounded-lg bg-[#0A192F] text-white text-xs font-heading font-bold inline-flex items-center gap-1.5 transition">
+                            <i class="ph-bold ph-buildings"></i>
+                            <span>Metrópoles</span>
+                        </button>
+                        <button type="button" data-scope="paises" class="scope-btn min-h-[36px] px-2.5 py-1 rounded-lg text-[#53647C] hover:text-[#0A192F] text-xs font-heading font-bold inline-flex items-center gap-1.5 transition">
+                            <i class="ph-bold ph-globe-hemisphere-west"></i>
+                            <span>198 Países</span>
+                        </button>
+                        <button type="button" data-scope="estados" class="scope-btn min-h-[36px] px-2.5 py-1 rounded-lg text-[#53647C] hover:text-[#0A192F] text-xs font-heading font-bold inline-flex items-center gap-1.5 transition">
+                            <i class="ph-bold ph-map-trifold"></i>
+                            <span>Estados BR</span>
+                        </button>
+                        <button type="button" data-scope="manual" class="scope-btn min-h-[36px] px-2.5 py-1 rounded-lg text-[#53647C] hover:text-[#0A192F] text-xs font-heading font-bold inline-flex items-center gap-1.5 transition">
+                            <i class="ph-bold ph-sliders-horizontal"></i>
+                            <span>Manual</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Controles Principais: Seletor de Território + População Global -->
+                <div class="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-4 items-end">
+                    <div>
+                        <div id="boxSelectRef">
+                            <label for="selectReferencia" class="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#0A192F] mb-1.5">
+                                Território de Densidade Referência
+                            </label>
+                            <select id="selectReferencia"
+                                    class="w-full min-h-[44px] px-3 py-2 bg-[#F5F2EB]/65 border border-[#0A192F]/15 rounded-xl text-sm font-semibold text-[#0A192F] focus:outline-none focus:ring-2 focus:ring-[#0A192F]/30 transition"></select>
+                        </div>
+
+                        <div id="boxManualRef" class="hidden">
+                            <label for="inputDensidadeManual" class="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#C8102E] mb-1.5">
+                                Densidade Personalizada (habitantes / km²)
+                            </label>
+                            <div class="flex items-center gap-2">
+                                <input id="inputDensidadeManual" type="number" min="0.1" step="10" value="5000"
+                                       class="w-full min-h-[44px] px-3 py-2 bg-[#F5F2EB]/65 border border-[#C8102E]/35 rounded-xl text-sm font-mono font-bold text-[#0A192F] focus:outline-none focus:ring-2 focus:ring-[#C8102E]/30 transition">
+                                <span class="font-mono text-xs font-bold text-[#53647C] shrink-0">hab/km²</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#F5F2EB]/65 p-3 rounded-xl border border-[#0A192F]/10">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <label for="sliderPopMundial" class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0A192F]">
+                                População Mundial Simulada
+                            </label>
+                            <span id="lblPopMundial" class="font-display font-bold text-sm text-[#C8102E]">8,2 bilhões</span>
+                        </div>
+                        <input id="sliderPopMundial" type="range" min="1.0" max="12.0" step="0.1" value="8.2" class="geo-slider w-full mb-2">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <button type="button" data-pop="2.5" class="pop-era-btn px-2 py-0.5 rounded bg-white border border-[#0A192F]/12 text-[10px] font-mono font-bold text-[#53647C] hover:text-[#0A192F] transition">1950 · 2,5 bi</button>
+                            <button type="button" data-pop="6.1" class="pop-era-btn px-2 py-0.5 rounded bg-white border border-[#0A192F]/12 text-[10px] font-mono font-bold text-[#53647C] hover:text-[#0A192F] transition">2000 · 6,1 bi</button>
+                            <button type="button" data-pop="8.2" class="pop-era-btn px-2 py-0.5 rounded bg-[#0A192F] border border-[#0A192F] text-[10px] font-mono font-bold text-white transition">Atual · 8,2 bi</button>
+                            <button type="button" data-pop="10.3" class="pop-era-btn px-2 py-0.5 rounded bg-white border border-[#0A192F]/12 text-[10px] font-mono font-bold text-[#53647C] hover:text-[#0A192F] transition">2100 · 10,3 bi</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Painel de Resultados (4 KPIs + Barra de Ocupação da Terra) -->
+            <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm p-4 sm:p-6 mb-5" aria-label="Resultados de densidade e território necessário">
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-[#0A192F]/10">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <img id="imgFlagRef" src="/assets/flags/fr.svg" alt="" class="w-10 h-7 object-cover rounded border border-[#0A192F]/15 shrink-0">
+                        <div id="iconManualRef" class="hidden w-10 h-7 rounded bg-[#0A192F] text-white items-center justify-center shrink-0">
+                            <i class="ph-bold ph-sliders-horizontal text-base"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span id="badgeFitPlaneta" class="px-2 py-0.5 rounded bg-[#0A192F] text-white font-mono text-[10px] font-bold uppercase tracking-wider">0,27% DA TERRA</span>
+                                <span id="lblSubRef" class="font-mono text-[11px] text-[#53647C]">Metrópole · França</span>
+                            </div>
+                            <h2 id="tituloResultado" class="font-heading font-extrabold text-xl sm:text-2xl text-[#0A192F] mt-0.5 truncate">
+                                Se todos vivessem na densidade de Paris
+                            </h2>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <a id="btnShareWhatsApp" href="#" target="_blank" rel="noopener noreferrer"
+                           class="min-h-[44px] sm:min-h-[38px] px-3.5 py-2 rounded-xl bg-[#0A192F] hover:bg-[#C8102E] text-white font-heading font-bold text-xs inline-flex items-center gap-1.5 transition shadow-sm">
+                            <i class="ph-bold ph-whatsapp-logo text-base"></i>
+                            <span>Compartilhar</span>
+                        </a>
+                        <button type="button" id="btnCopiarResumo"
+                                class="min-h-[44px] sm:min-h-[38px] px-3 py-2 rounded-xl bg-[#F5F2EB] hover:bg-[#0A192F] text-[#0A192F] hover:text-white border border-[#0A192F]/15 font-mono font-bold text-xs inline-flex items-center gap-1.5 transition">
+                            <i class="ph-bold ph-copy"></i>
+                            <span id="txtCopiarResumo">Copiar resumo</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Grade dos 4 KPIs -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
+                    <!-- KPI 1: Área Necessária -->
+                    <div class="bg-[#0A192F] text-white rounded-xl p-4 flex flex-col justify-between">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono text-[10px] uppercase tracking-widest text-[#A8C3A6]">Área Necessária</span>
+                            <span id="badgePctTerra" class="font-mono font-bold text-[10px] text-[#C8102E] bg-white px-2 py-0.5 rounded">0,27%</span>
+                        </div>
+                        <div id="valAreaNecessaria" class="font-display font-black text-2xl sm:text-[26px] tracking-tight text-white mt-2">401.961 km²</div>
+                        <div class="flex items-center justify-between text-[11px] font-mono text-slate-300 mt-2 pt-2 border-t border-white/10">
+                            <span id="valPlanetasTerra">0,003 Terras</span>
+                            <span>emersas</span>
+                        </div>
+                    </div>
+
+                    <!-- KPI 2: Equivalente Real -->
+                    <div class="bg-[#F5F2EB] rounded-xl p-4 border border-[#0A192F]/12 flex flex-col justify-between">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono text-[10px] uppercase tracking-widest text-[#53647C]">Equivalente Real</span>
+                            <i class="ph-bold ph-map-pin text-[#C8102E]"></i>
+                        </div>
+                        <div id="valEquivPais" class="font-display font-black text-lg sm:text-xl tracking-tight text-[#0A192F] mt-2 leading-tight">~0,99× Paraguai</div>
+                        <div class="flex items-center justify-between text-[11px] font-mono text-[#53647C] mt-2 pt-2 border-t border-[#0A192F]/10">
+                            <span id="valEquivEstado">~0,71× Bahia</span>
+                            <span id="valEquivBrasil">0,05× Brasil</span>
+                        </div>
+                    </div>
+
+                    <!-- KPI 3: Densidade de Referência -->
+                    <div class="bg-[#F5F2EB] rounded-xl p-4 border border-[#0A192F]/12 flex flex-col justify-between">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono text-[10px] uppercase tracking-widest text-[#53647C]">Densidade Base</span>
+                            <i class="ph-bold ph-users-three text-[#0A192F]"></i>
+                        </div>
+                        <div id="valDensidade" class="font-display font-black text-xl sm:text-[22px] tracking-tight text-[#0A192F] mt-2">20.400 /km²</div>
+                        <div class="flex items-center justify-between text-[11px] font-mono text-[#53647C] mt-2 pt-2 border-t border-[#0A192F]/10">
+                            <span id="valPopBase">2,15M hab.</span>
+                            <span id="valAreaBase">105 km²</span>
+                        </div>
+                    </div>
+
+                    <!-- KPI 4: Espaço por Pessoa -->
+                    <div class="bg-[#F5F2EB] rounded-xl p-4 border border-[#0A192F]/12 flex flex-col justify-between">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono text-[10px] uppercase tracking-widest text-[#53647C]">Espaço Por Pessoa</span>
+                            <i class="ph-bold ph-bounding-box text-[#0A192F]"></i>
+                        </div>
+                        <div id="valEspacoPessoa" class="font-display font-black text-xl sm:text-[22px] tracking-tight text-[#0A192F] mt-2">49,0 m²</div>
+                        <div class="flex items-center justify-between text-[11px] font-mono text-[#53647C] mt-2 pt-2 border-t border-[#0A192F]/10">
+                            <span id="valLadoQuadrado">Quadrado 7×7 m</span>
+                            <span id="valMetforaEspaco">~1 apto</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Barra Visual de Ocupação das Terras Emersas -->
+                <div class="bg-[#F5F2EB]/65 rounded-xl p-3.5 border border-[#0A192F]/10">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-2">
+                        <span id="lblResumoVerbal" class="text-[#0A192F] font-semibold"></span>
+                        <span id="lblRazaoMundial" class="font-mono text-[11px] font-bold text-[#C8102E] shrink-0"></span>
+                    </div>
+                    <div class="w-full h-3 bg-white rounded-full overflow-hidden border border-[#0A192F]/15 relative">
+                        <div id="fillTerraBar" class="h-full bg-[#C8102E] transition-all duration-300" style="width: 1%"></div>
+                    </div>
+                    <div class="flex justify-between text-[10px] font-mono text-[#53647C] mt-1.5">
+                        <span>0% das terras emersas</span>
+                        <span>Marco Brasil (5,7%)</span>
+                        <span>100% do planeta (148,9M km²)</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mapa-Múndi Equal Earth + Comparador Territorial -->
+            <div class="grid grid-cols-1 lg:grid-cols-[1.35fr_1fr] gap-5 mb-5">
+
+                <!-- Mapa de Área Equivalente D3.js -->
+                <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm overflow-hidden flex flex-col" aria-label="Mapa de área equivalente da humanidade">
+                    <div class="px-4 py-3 border-b border-[#0A192F]/10 flex flex-wrap items-center justify-between gap-2 bg-[#F5F2EB]/40">
+                        <div class="flex items-center gap-2">
+                            <i class="ph-bold ph-globe-hemisphere-west text-[#C8102E] text-lg"></i>
+                            <div>
+                                <h2 class="font-heading font-bold text-sm text-[#0A192F]">Pegada Territorial no Globo (Equal Earth)</h2>
+                                <p class="text-[11px] font-mono text-[#53647C]">O círculo vermelho mostra a área real necessária para a humanidade</p>
+                            </div>
+                        </div>
+
+                        <div class="inline-flex bg-white p-0.5 rounded-lg border border-[#0A192F]/12">
+                            <button type="button" data-anchor="ref" class="anchor-btn min-h-[32px] px-2 py-1 rounded-md bg-[#0A192F] text-white font-mono text-[10px] font-bold transition">Local</button>
+                            <button type="button" data-anchor="br" class="anchor-btn min-h-[32px] px-2 py-1 rounded-md text-[#53647C] hover:text-[#0A192F] font-mono text-[10px] font-bold transition">Brasil</button>
+                            <button type="button" data-anchor="saara" class="anchor-btn min-h-[32px] px-2 py-1 rounded-md text-[#53647C] hover:text-[#0A192F] font-mono text-[10px] font-bold transition">Saara</button>
+                        </div>
+                    </div>
+
+                    <div class="relative w-full h-[320px] sm:h-[380px] bg-[#F5F2EB]">
+                        <div id="loadingMap" class="absolute inset-0 flex flex-col items-center justify-center z-10 text-[#53647C] bg-[#F5F2EB]/90">
+                            <i class="ph-bold ph-spinner animate-spin text-2xl text-[#C8102E] mb-2"></i>
+                            <span class="text-xs font-mono">Carregando projeção Equal Earth...</span>
+                        </div>
+                        <svg id="svgMapa" class="w-full h-full block"></svg>
+
+                        <!-- Aviso quando excede 1 planeta -->
+                        <div id="mapOverflowBadge" class="hidden pointer-events-none absolute bottom-3 left-3 right-3 z-20 bg-[#0A192F]/92 text-white rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs font-mono shadow-lg">
+                            <span id="txtMapOverflow" class="flex items-center gap-2">
+                                <i class="ph-bold ph-globe-stand text-[#C8102E] text-base"></i>
+                                <span>Excede toda a superfície terrestre sólida.</span>
+                            </span>
+                        </div>
+
+                        <div id="mapTooltip" class="hidden pointer-events-none absolute top-3 left-3 z-20 bg-white/95 backdrop-blur-sm border border-[#0A192F]/15 rounded-xl px-3 py-2 shadow-md">
+                            <div class="flex items-center gap-2">
+                                <img id="ttFlag" src="" alt="" class="w-5 h-3.5 object-cover rounded-[2px] border border-[#0A192F]/15 hidden">
+                                <span id="ttNome" class="font-heading font-bold text-xs text-[#0A192F]"></span>
+                            </div>
+                            <span id="ttInfo" class="font-mono text-[10px] text-[#53647C] block mt-0.5"></span>
+                        </div>
+                    </div>
+
+                    <div class="px-4 py-2.5 border-t border-[#0A192F]/10 bg-[#F5F2EB]/40 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-[#53647C]">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-[#C8102E]/25 border border-[#C8102E] inline-block"></span> Área para 8,2 bi</span>
+                            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-[#0A192F] inline-block"></span> País de referência</span>
+                        </div>
+                        <span>Toque em qualquer país no mapa</span>
+                    </div>
+                </section>
+
+                <!-- Comparador com Marcos Territoriais & Espaço Individual -->
+                <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm p-4 sm:p-5 flex flex-col justify-between" aria-label="Comparação com marcos territoriais">
+                    <div>
+                        <div class="pb-3 mb-3 border-b border-[#0A192F]/10">
+                            <h2 class="font-heading font-bold text-sm sm:text-base text-[#0A192F] flex items-center gap-2">
+                                <i class="ph-bold ph-squares-four text-[#C8102E]"></i>
+                                <span>Comparação com Territórios Reais</span>
+                            </h2>
+                            <p class="text-[11px] font-mono text-[#53647C] mt-0.5">Quantas vezes a área necessária equivale a cada marco</p>
+                        </div>
+
+                        <div id="listaMarcosTerritoriais" class="space-y-3 mb-5"></div>
+                    </div>
+
+                    <!-- Quadro de Micro-Espaço Individual -->
+                    <div class="bg-[#F5F2EB] rounded-xl p-3.5 border border-[#0A192F]/12">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0A192F]">Cota Individual de Solo</span>
+                            <span id="badgeCotaPessoa" class="font-mono text-[11px] font-bold text-[#C8102E]">49 m² / pessoa</span>
+                        </div>
+                        <p id="descCotaPessoa" class="text-xs text-[#1F334E] leading-relaxed"></p>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Ranking Global de Densidades -->
+            <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm p-4 sm:p-5 mb-6" aria-label="Ranking global de densidade demográfica">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-[#0A192F]/10">
+                    <div>
+                        <h2 class="font-heading font-bold text-sm sm:text-base text-[#0A192F] flex items-center gap-2">
+                            <i class="ph-bold ph-chart-bar text-[#C8102E]"></i>
+                            <span>Índice Comparativo Global</span>
+                        </h2>
+                        <p class="text-[11px] font-mono text-[#53647C] mt-0.5">Toque em qualquer linha para simular aquela densidade</p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input id="inputBuscaTabela" type="search" placeholder="Filtrar país ou cidade..."
+                               class="min-h-[38px] px-3 py-1.5 bg-[#F5F2EB] border border-[#0A192F]/15 rounded-xl text-xs font-medium text-[#0A192F] placeholder-[#53647C] focus:outline-none focus:border-[#C8102E] w-44 sm:w-48">
+
+                        <select id="filtroGrupoTabela" aria-label="Filtrar grupo"
+                                class="min-h-[38px] px-3 py-1.5 bg-[#F5F2EB] border border-[#0A192F]/15 rounded-xl text-xs font-semibold text-[#0A192F] focus:outline-none">
+                            <option value="all">Todos os Territórios</option>
+                            <option value="paises">Apenas Países (198)</option>
+                            <option value="estados">Estados do Brasil (27)</option>
+                            <option value="cidades">Metrópoles &amp; Marcos</option>
+                            <option value="América do Sul">América do Sul</option>
+                            <option value="Europa">Europa</option>
+                            <option value="Ásia">Ásia</option>
+                            <option value="África">África</option>
+                        </select>
+
+                        <select id="ordemTabela" aria-label="Ordenar tabela"
+                                class="min-h-[38px] px-3 py-1.5 bg-[#F5F2EB] border border-[#0A192F]/15 rounded-xl text-xs font-semibold text-[#0A192F] focus:outline-none">
+                            <option value="dens-desc">Maior Densidade (Menor Área)</option>
+                            <option value="dens-asc">Menor Densidade (Maior Área)</option>
+                            <option value="pop-desc">Maior População</option>
+                            <option value="area-desc">Maior Território</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto max-h-[440px] overflow-y-auto dropdown-scroll">
+                    <table class="w-full text-left border-collapse min-w-[640px]">
+                        <thead class="sticky top-0 bg-white z-10 shadow-[0_1px_0_rgba(10,25,47,0.12)]">
+                            <tr class="text-[10px] font-mono uppercase tracking-wider text-[#53647C]">
+                                <th class="py-2.5 pr-3">#</th>
+                                <th class="py-2.5 px-2">Território</th>
+                                <th class="py-2.5 px-2 text-right">Densidade</th>
+                                <th class="py-2.5 px-2 text-right">Área p/ Humanidade</th>
+                                <th class="py-2.5 px-2 text-right">Espaço / Pessoa</th>
+                                <th class="py-2.5 pl-3 text-right">Fração da Terra</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbodyRanking" class="divide-y divide-[#0A192F]/8 text-xs"></tbody>
+                    </table>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-[#0A192F]/10 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-[#53647C]">
+                    <span>Fontes: ONU World Population Prospects · IBGE Censo Demográfico · Base CerebroGeo VitaleGeo</span>
+                    <span>Terras emersas de referência: 148.940.000 km²</span>
+                </div>
+            </section>
+
+            <!-- Banner AdSense Inferior Responsivo -->
+            <div class="w-full my-6 text-center min-h-[120px] sm:min-h-[250px] bg-white/50 rounded-xl border border-[#0A192F]/10 flex items-center justify-center overflow-hidden">
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-client="ca-pub-6879770260785828"
+                     data-ad-slot="5140105675"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"></ins>
+                <script>
+                     try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+                </script>
+            </div>
+
+            <!-- Box Discreto de Retenção -->
+            <div class="p-5 rounded-2xl bg-[#0A192F] text-white flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                    <h4 class="font-heading font-bold text-sm text-white">Quantos países cabem dentro do Brasil?</h4>
+                    <p class="text-xs text-slate-300 mt-1">Compare diretamente as dimensões reais de territórios e estados com preenchimento visual em blocos.</p>
+                </div>
+                <a href="/ferramentas/quantos-cabem/" class="min-h-[44px] px-4 py-2 rounded-xl bg-[#C8102E] hover:bg-[#A00D24] text-white font-heading font-bold text-xs inline-flex items-center gap-2 transition shadow-sm shrink-0">
+                    <i class="ph-bold ph-squares-four"></i>
+                    <span>Abrir Quantos Cabem?</span>
+                </a>
+            </div>
+
+        </main>
+
+        <!-- Skyscraper AdSense Lateral Direito (Desktop xl:) -->
+        <aside class="hidden xl:flex flex-col w-[160px] 2xl:w-[200px] shrink-0 sticky top-24 h-[600px] items-center justify-center bg-white/50 rounded-xl border border-[#0A192F]/10 overflow-hidden text-center text-xs text-[#53647C]">
+            <ins class="adsbygoogle"
+                 style="display:inline-block;width:160px;height:600px"
+                 data-ad-client="ca-pub-6879770260785828"
+                 data-ad-slot="5140105675"></ins>
+            <script>
+                 try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+            </script>
+        </aside>
+
+    </div>
+
+    <!-- Rodapé VitaleGeo -->
+    <footer class="border-t border-[#0A192F]/10 bg-white py-8 px-6 text-center text-xs text-[#53647C]">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <span class="font-mono">© 2026 VitaleGeo — Observatório &amp; Cartografia Independente</span>
+            <div class="flex items-center gap-4">
+                <a href="/sobre" class="hover:text-[#0A192F] transition">Sobre</a>
+                <a href="/politica" class="hover:text-[#0A192F] transition">Privacidade</a>
+                <a href="/ferramentas" class="hover:text-[#0A192F] transition">Ferramentas</a>
+                <a href="/jogos" class="hover:text-[#0A192F] transition">Jogos</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            const CEREBRO = (window.CerebroGeo && window.CerebroGeo.paises) ? window.CerebroGeo.paises : [];
+            const AREA_TERRA_EMERSA_KM2 = 148940000;
+            const AREA_TERRA_TOTAL_KM2 = 510072000;
+            const RAIO_TERRA_KM = 6371;
+
+            // 27 Estados Brasileiros + DF (Área e População IBGE)
+            const ESTADOS_BR = [
+                { id: 'br-df', nome: 'Distrito Federal', uf: 'DF', area: 5761, pop: 2817381, lat: -15.79, lng: -47.88 },
+                { id: 'br-rj', nome: 'Rio de Janeiro (Estado)', uf: 'RJ', area: 43750, pop: 16055174, lat: -22.90, lng: -43.17 },
+                { id: 'br-sp', nome: 'São Paulo (Estado)', uf: 'SP', area: 248219, pop: 44411238, lat: -23.55, lng: -46.63 },
+                { id: 'br-al', nome: 'Alagoas', uf: 'AL', area: 27831, pop: 3127683, lat: -9.66, lng: -36.65 },
+                { id: 'br-se', nome: 'Sergipe', uf: 'SE', area: 21938, pop: 2210004, lat: -10.94, lng: -37.07 },
+                { id: 'br-pe', nome: 'Pernambuco', uf: 'PE', area: 98068, pop: 9058931, lat: -8.05, lng: -34.88 },
+                { id: 'br-es', nome: 'Espírito Santo', uf: 'ES', area: 46074, pop: 3833712, lat: -20.31, lng: -40.31 },
+                { id: 'br-sc', nome: 'Santa Catarina', uf: 'SC', area: 95731, pop: 7610361, lat: -27.59, lng: -48.54 },
+                { id: 'br-pb', nome: 'Paraíba', uf: 'PB', area: 56467, pop: 3974687, lat: -7.11, lng: -34.86 },
+                { id: 'br-rn', nome: 'Rio Grande do Norte', uf: 'RN', area: 52810, pop: 3302729, lat: -5.79, lng: -35.21 },
+                { id: 'br-ce', nome: 'Ceará', uf: 'CE', area: 148894, pop: 8794957, lat: -3.73, lng: -38.52 },
+                { id: 'br-pr', nome: 'Paraná', uf: 'PR', area: 199299, pop: 11444380, lat: -25.43, lng: -49.27 },
+                { id: 'br-rs', nome: 'Rio Grande do Sul', uf: 'RS', area: 281707, pop: 10882965, lat: -30.03, lng: -51.22 },
+                { id: 'br-mg', nome: 'Minas Gerais', uf: 'MG', area: 586514, pop: 20539989, lat: -19.92, lng: -43.93 },
+                { id: 'br-ba', nome: 'Bahia', uf: 'BA', area: 564760, pop: 14141626, lat: -12.97, lng: -38.50 },
+                { id: 'br-ma', nome: 'Maranhão', uf: 'MA', area: 329651, pop: 6776699, lat: -2.53, lng: -44.30 },
+                { id: 'br-go', nome: 'Goiás', uf: 'GO', area: 340243, pop: 7056495, lat: -16.68, lng: -49.25 },
+                { id: 'br-pi', nome: 'Piauí', uf: 'PI', area: 251756, pop: 3271199, lat: -5.09, lng: -42.80 },
+                { id: 'br-ms', nome: 'Mato Grosso do Sul', uf: 'MS', area: 357142, pop: 2757013, lat: -20.44, lng: -54.64 },
+                { id: 'br-ro', nome: 'Rondônia', uf: 'RO', area: 237754, pop: 1581196, lat: -8.76, lng: -63.90 },
+                { id: 'br-pa', nome: 'Pará', uf: 'PA', area: 1245871, pop: 8120131, lat: -1.45, lng: -48.50 },
+                { id: 'br-to', nome: 'Tocantins', uf: 'TO', area: 277424, pop: 1511460, lat: -10.18, lng: -48.33 },
+                { id: 'br-ac', nome: 'Acre', uf: 'AC', area: 164173, pop: 830018, lat: -9.97, lng: -67.81 },
+                { id: 'br-ap', nome: 'Amapá', uf: 'AP', area: 142471, pop: 733759, lat: 0.03, lng: -51.06 },
+                { id: 'br-mt', nome: 'Mato Grosso', uf: 'MT', area: 903208, pop: 3658649, lat: -15.60, lng: -56.09 },
+                { id: 'br-am', nome: 'Amazonas', uf: 'AM', area: 1559255, pop: 3941613, lat: -3.11, lng: -60.02 },
+                { id: 'br-rr', nome: 'Roraima', uf: 'RR', area: 223645, pop: 636707, lat: 2.82, lng: -60.67 }
+            ].map(st => ({
+                id: st.id,
+                tipo: 'estado',
+                grupo: 'Estados do Brasil',
+                sub: `Estado Brasileiro · ${st.uf}`,
+                nome: st.nome,
+                iso2: 'br',
+                area_km2: st.area,
+                populacao: st.pop,
+                densidade: st.pop / st.area,
+                lat: st.lat,
+                lng: st.lng
+            }));
+
+            // Metrópoles & Marcos Urbanos Emblemáticos
+            const CIDADES = [
+                { id: 'city-copacabana', nome: 'Copacabana (Rio de Janeiro)', pais: 'Brasil', iso2: 'br', area: 4.1, pop: 128000, lat: -22.97, lng: -43.18 },
+                { id: 'city-manhattan', nome: 'Manhattan (Nova York)', pais: 'Estados Unidos', iso2: 'us', area: 59.1, pop: 1660000, lat: 40.78, lng: -73.97 },
+                { id: 'city-daca', nome: 'Daca (Área Urbana)', pais: 'Bangladesh', iso2: 'bd', area: 306, pop: 10200000, lat: 23.81, lng: 90.41 },
+                { id: 'city-paris', nome: 'Paris', pais: 'França', iso2: 'fr', area: 105.4, pop: 2150000, lat: 48.85, lng: 2.35 },
+                { id: 'city-toquio', nome: 'Tóquio (23 Distritos)', pais: 'Japão', iso2: 'jp', area: 627.5, pop: 9850000, lat: 35.68, lng: 139.76 },
+                { id: 'city-ny', nome: 'Nova York (5 Distritos)', pais: 'Estados Unidos', iso2: 'us', area: 778.2, pop: 8478000, lat: 40.71, lng: -74.00 },
+                { id: 'city-seul', nome: 'Seul', pais: 'Coreia do Sul', iso2: 'kr', area: 605.2, pop: 9400000, lat: 37.56, lng: 126.97 },
+                { id: 'city-sp', nome: 'São Paulo (Cidade)', pais: 'Brasil', iso2: 'br', area: 1521.1, pop: 11451999, lat: -23.55, lng: -46.63 },
+                { id: 'city-cdmx', nome: 'Cidade do México', pais: 'México', iso2: 'mx', area: 1485, pop: 9209944, lat: 19.43, lng: -99.13 },
+                { id: 'city-londres', nome: 'Grande Londres', pais: 'Reino Unido', iso2: 'gb', area: 1572, pop: 8900000, lat: 51.50, lng: -0.12 },
+                { id: 'city-rio', nome: 'Rio de Janeiro (Cidade)', pais: 'Brasil', iso2: 'br', area: 1200.3, pop: 6211223, lat: -22.90, lng: -43.17 },
+                { id: 'city-madri', nome: 'Madri', pais: 'Espanha', iso2: 'es', area: 604.3, pop: 3332000, lat: 40.41, lng: -3.70 },
+                { id: 'city-berlim', nome: 'Berlim', pais: 'Alemanha', iso2: 'de', area: 891.7, pop: 3782000, lat: 52.52, lng: 13.40 },
+                { id: 'city-groenlandia', nome: 'Groenlândia', pais: 'Reino da Dinamarca', iso2: 'dk', area: 2166086, pop: 56600, lat: 71.70, lng: -42.60 }
+            ].map(c => ({
+                id: c.id,
+                tipo: 'cidade',
+                grupo: 'Metrópoles & Marcos',
+                sub: `Metrópole · ${c.pais}`,
+                nome: c.nome,
+                iso2: c.iso2,
+                area_km2: c.area,
+                populacao: c.pop,
+                densidade: c.pop / c.area,
+                lat: c.lat,
+                lng: c.lng
+            }));
+
+            const PAISES_DATA = CEREBRO
+                .filter(p => p.area_km2 > 0 && p.populacao > 0)
+                .map(p => ({
+                    id: `country-${p.iso2}`,
+                    tipo: 'pais',
+                    grupo: p.continente,
+                    sub: `${p.continente} · Capital: ${p.capital}`,
+                    nome: p.nome,
+                    iso2: p.iso2,
+                    area_km2: p.area_km2,
+                    populacao: p.populacao,
+                    densidade: p.populacao / p.area_km2,
+                    lat: p.lat,
+                    lng: p.lng
+                }));
+
+            const TODOS_TERRITORIOS = [...CIDADES, ...PAISES_DATA, ...ESTADOS_BR];
+            const itemById = new Map(TODOS_TERRITORIOS.map(t => [t.id, t]));
+            const paisByIso = new Map(PAISES_DATA.map(p => [p.iso2, p]));
+
+            const estado = {
+                scope: 'cidades', // cidades | paises | estados | manual
+                refId: 'city-paris',
+                densidadeManual: 5000,
+                popBi: 8.2,
+                mapAnchor: 'ref', // ref | br | saara
+                filtroTabela: 'all',
+                ordemTabela: 'dens-desc',
+                buscaTabela: ''
+            };
+
+            // =========================================================================
+            // FORMATAÇÃO NUMÉRICA LIMPA
+            // =========================================================================
+            function fmtInt(n) {
+                return Math.round(n).toLocaleString('pt-BR');
+            }
+
+            function fmtArea(km2) {
+                if (km2 >= 1e9) return `${(km2 / 1e9).toLocaleString('pt-BR', { maximumFractionDigits: 2 })} bi km²`;
+                if (km2 >= 1e6) return `${(km2 / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 2 })} mi km²`;
+                if (km2 >= 1000) return `${Math.round(km2).toLocaleString('pt-BR')} km²`;
+                if (km2 >= 10) return `${km2.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} km²`;
+                return `${km2.toLocaleString('pt-BR', { maximumFractionDigits: 2 })} km²`;
+            }
+
+            function fmtPop(pop) {
+                if (pop >= 1e9) return `${(pop / 1e9).toLocaleString('pt-BR', { maximumFractionDigits: 2 })} bi hab.`;
+                if (pop >= 1e6) return `${(pop / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 2 })}M hab.`;
+                if (pop >= 1e3) return `${(pop / 1e3).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} mil hab.`;
+                return `${Math.round(pop)} hab.`;
+            }
+
+            function fmtDensidade(d) {
+                if (d >= 100) return `${Math.round(d).toLocaleString('pt-BR')} hab/km²`;
+                if (d >= 1) return `${d.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} hab/km²`;
+                return `${d.toLocaleString('pt-BR', { maximumFractionDigits: 3 })} hab/km²`;
+            }
+
+            function fmtEspacoPessoa(m2) {
+                if (m2 >= 1e6) return `${(m2 / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 2 })} km²`;
+                if (m2 >= 10000) return `${(m2 / 10000).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} ha`;
+                if (m2 >= 100) return `${Math.round(m2).toLocaleString('pt-BR')} m²`;
+                return `${m2.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} m²`;
+            }
+
+            function getMetaforaEspaco(m2) {
+                if (m2 < 25) return 'menos que um quarto';
+                if (m2 < 75) return '~1 apto compacto';
+                if (m2 < 200) return '~1 casa média';
+                if (m2 < 1000) return '~1 terreno urbano';
+                if (m2 < 7140) return `${(m2 / 7140).toLocaleString('pt-BR', { maximumFractionDigits: 2 })} campo de futebol`;
+                const campos = m2 / 7140;
+                if (campos < 1000) return `${campos.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} campos de futebol`;
+                return `${Math.round(campos).toLocaleString('pt-BR')} campos de futebol`;
+            }
+
+            function getReferenciaAtual() {
+                if (estado.scope === 'manual') {
+                    const dens = Math.max(0.05, Number(estado.densidadeManual) || 5000);
+                    return {
+                        id: 'manual',
+                        tipo: 'manual',
+                        nome: `Densidade de ${fmtDensidade(dens)}`,
+                        sub: 'Simulação manual personalizada',
+                        iso2: null,
+                        area_km2: null,
+                        populacao: null,
+                        densidade: dens,
+                        lat: -14.23,
+                        lng: -51.92
+                    };
+                }
+                return itemById.get(estado.refId) || CIDADES[3];
+            }
+
+            function encontrarEquivalenteMaisProximo(areaAlvo, lista) {
+                let melhor = lista[0];
+                let melhorDist = Infinity;
+                lista.forEach(item => {
+                    const ratio = Math.abs(Math.log(areaAlvo / item.area_km2));
+                    if (ratio < melhorDist) {
+                        melhorDist = ratio;
+                        melhor = item;
+                    }
+                });
+                const fator = areaAlvo / melhor.area_km2;
+                return { item: melhor, fator };
+            }
+
+            // =========================================================================
+            // POPULAR SELECT DE REFERÊNCIA
+            // =========================================================================
+            function popularSelectReferencia() {
+                const select = document.getElementById('selectReferencia');
+                let lista = [];
+                if (estado.scope === 'cidades') lista = [...CIDADES].sort((a, b) => b.densidade - a.densidade);
+                else if (estado.scope === 'estados') lista = [...ESTADOS_BR].sort((a, b) => b.densidade - a.densidade);
+                else if (estado.scope === 'paises') lista = [...PAISES_DATA].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+
+                select.innerHTML = lista.map(item =>
+                    `<option value="${item.id}">${item.nome} (${fmtDensidade(item.densidade)})</option>`
+                ).join('');
+
+                if (lista.some(x => x.id === estado.refId)) {
+                    select.value = estado.refId;
+                } else if (lista.length > 0) {
+                    estado.refId = lista[0].id;
+                    select.value = estado.refId;
+                }
+            }
+
+            function atualizarControlesVisuais() {
+                const isManual = estado.scope === 'manual';
+                document.getElementById('boxSelectRef').classList.toggle('hidden', isManual);
+                document.getElementById('boxManualRef').classList.toggle('hidden', !isManual);
+
+                document.querySelectorAll('.scope-btn').forEach(btn => {
+                    const ativo = btn.dataset.scope === estado.scope;
+                    btn.className = ativo
+                        ? 'scope-btn min-h-[36px] px-2.5 py-1 rounded-lg bg-[#0A192F] text-white text-xs font-heading font-bold inline-flex items-center gap-1.5 transition'
+                        : 'scope-btn min-h-[36px] px-2.5 py-1 rounded-lg text-[#53647C] hover:text-[#0A192F] text-xs font-heading font-bold inline-flex items-center gap-1.5 transition';
+                });
+
+                document.querySelectorAll('.preset-btn').forEach(btn => {
+                    const ativo = estado.scope !== 'manual' && btn.dataset.preset === estado.refId;
+                    btn.className = ativo
+                        ? 'preset-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-[#0A192F] text-white text-xs font-mono font-bold transition'
+                        : 'preset-btn min-h-[38px] px-3 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition';
+                });
+
+                document.querySelectorAll('.pop-era-btn').forEach(btn => {
+                    const ativo = Math.abs(parseFloat(btn.dataset.pop) - estado.popBi) < 0.05;
+                    btn.className = ativo
+                        ? 'pop-era-btn px-2 py-0.5 rounded bg-[#0A192F] border border-[#0A192F] text-[10px] font-mono font-bold text-white transition'
+                        : 'pop-era-btn px-2 py-0.5 rounded bg-white border border-[#0A192F]/12 text-[10px] font-mono font-bold text-[#53647C] hover:text-[#0A192F] transition';
+                });
+
+                document.getElementById('lblPopMundial').textContent = `${estado.popBi.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} bilhões`;
+            }
+
+            // =========================================================================
+            // ATUALIZAÇÃO GERAL DOS CÁLCULOS E UI
+            // =========================================================================
+            function atualizarTudo() {
+                atualizarControlesVisuais();
+                const ref = getReferenciaAtual();
+                const popGlobal = estado.popBi * 1e9;
+                const areaNecessaria = popGlobal / ref.densidade;
+                const pctTerrasEmersas = (areaNecessaria / AREA_TERRA_EMERSA_KM2) * 100;
+                const qtdTerras = areaNecessaria / AREA_TERRA_EMERSA_KM2;
+                const m2PorPessoa = 1e6 / ref.densidade;
+                const ladoM = Math.sqrt(m2PorPessoa);
+
+                // Cabeçalho do resultado
+                const imgFlag = document.getElementById('imgFlagRef');
+                const iconManual = document.getElementById('iconManualRef');
+                if (ref.iso2) {
+                    imgFlag.src = `/assets/flags/${ref.iso2}.svg`;
+                    imgFlag.classList.remove('hidden');
+                    iconManual.classList.add('hidden');
+                    iconManual.classList.remove('flex');
+                } else {
+                    imgFlag.classList.add('hidden');
+                    iconManual.classList.remove('hidden');
+                    iconManual.classList.add('flex');
+                }
+
+                document.getElementById('lblSubRef').textContent = ref.sub;
+                document.getElementById('tituloResultado').textContent = ref.tipo === 'manual'
+                    ? `Humanidade a ${fmtDensidade(ref.densidade)}`
+                    : `Se todos vivessem na densidade de ${ref.nome}`;
+
+                const badgeFit = document.getElementById('badgeFitPlaneta');
+                if (qtdTerras > 1) {
+                    badgeFit.textContent = `EXCEDE 1 PLANETA (${qtdTerras.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}×)`;
+                    badgeFit.className = 'px-2 py-0.5 rounded bg-[#C8102E] text-white font-mono text-[10px] font-bold uppercase tracking-wider';
+                } else {
+                    badgeFit.textContent = `${pctTerrasEmersas.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}% DAS TERRAS EMERSAS`;
+                    badgeFit.className = 'px-2 py-0.5 rounded bg-[#0A192F] text-white font-mono text-[10px] font-bold uppercase tracking-wider';
+                }
+
+                // KPI 1: Área Necessária
+                document.getElementById('valAreaNecessaria').textContent = fmtArea(areaNecessaria);
+                document.getElementById('badgePctTerra').textContent = qtdTerras >= 1
+                    ? `${qtdTerras.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}× Terra`
+                    : `${pctTerrasEmersas.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}%`;
+                document.getElementById('valPlanetasTerra').textContent = qtdTerras >= 1
+                    ? `${qtdTerras.toLocaleString('pt-BR', { maximumFractionDigits: 2 })} planetas Terra`
+                    : `${(pctTerrasEmersas).toLocaleString('pt-BR', { maximumFractionDigits: 2 })}% das terras`;
+
+                // KPI 2: Equivalente real
+                const eqPais = encontrarEquivalenteMaisProximo(areaNecessaria, PAISES_DATA);
+                const eqEstado = encontrarEquivalenteMaisProximo(areaNecessaria, ESTADOS_BR);
+                const brArea = 8515767;
+                const fatorBr = areaNecessaria / brArea;
+
+                document.getElementById('valEquivPais').textContent = areaNecessaria > AREA_TERRA_EMERSA_KM2
+                    ? `${qtdTerras.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}× Terras Emersas`
+                    : `~${eqPais.fator.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}× ${eqPais.item.nome}`;
+                document.getElementById('valEquivEstado').textContent = areaNecessaria > brArea * 2
+                    ? `Maior que o Brasil`
+                    : `~${eqEstado.fator.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}× ${eqEstado.item.nome.replace(' (Estado)', '')}`;
+                document.getElementById('valEquivBrasil').textContent = `${fatorBr.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}× Brasil`;
+
+                // KPI 3: Densidade base
+                document.getElementById('valDensidade').textContent = ref.densidade >= 100
+                    ? `${fmtInt(ref.densidade)} /km²`
+                    : `${ref.densidade.toLocaleString('pt-BR', { maximumFractionDigits: 2 })} /km²`;
+                document.getElementById('valPopBase').textContent = ref.populacao ? fmtPop(ref.populacao) : 'Personalizada';
+                document.getElementById('valAreaBase').textContent = ref.area_km2 ? fmtArea(ref.area_km2) : 'Custom';
+
+                // KPI 4: Espaço por pessoa
+                document.getElementById('valEspacoPessoa').textContent = fmtEspacoPessoa(m2PorPessoa);
+                document.getElementById('valLadoQuadrado').textContent = ladoM >= 1000
+                    ? `Quadrado ${(ladoM / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} km`
+                    : `Quadrado ${ladoM.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}×${ladoM.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} m`;
+                document.getElementById('valMetforaEspaco').textContent = getMetaforaEspaco(m2PorPessoa);
+
+                // Barra e frase verbal
+                const pctClamp = Math.min(100, Math.max(0.8, pctTerrasEmersas));
+                document.getElementById('fillTerraBar').style.width = `${pctClamp}%`;
+                document.getElementById('lblRazaoMundial').textContent = qtdTerras > 1
+                    ? `Faltariam ${(qtdTerras - 1).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} planetas`
+                    : `${(100 - pctTerrasEmersas).toLocaleString('pt-BR', { maximumFractionDigits: 1 })}% do planeta ficaria vazio`;
+
+                if (qtdTerras > 1) {
+                    document.getElementById('lblResumoVerbal').textContent = `Nessa densidade esparsa, os ${estado.popBi.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} bilhões de humanos não caberiam na Terra atual — seriam necessários ${qtdTerras.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} planetas.`;
+                } else if (areaNecessaria <= brArea) {
+                    document.getElementById('lblResumoVerbal').textContent = `Todos os ${estado.popBi.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} bilhões de humanos caberiam dentro do Brasil, ocupando ${fmtArea(areaNecessaria)} (~${eqEstado.fator.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}× ${eqEstado.item.nome}).`;
+                } else {
+                    document.getElementById('lblResumoVerbal').textContent = `Toda a humanidade ocuparia ${fmtArea(areaNecessaria)}, área equivalente a cerca de ${eqPais.fator.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}× ${eqPais.item.nome}.`;
+                }
+
+                // Painel direito: Marcos territoriais + Cota individual
+                renderMarcosTerritoriais(areaNecessaria);
+                document.getElementById('badgeCotaPessoa').textContent = `${fmtEspacoPessoa(m2PorPessoa)} / pessoa`;
+                document.getElementById('descCotaPessoa').textContent =
+                    `Cada ser humano teria um lote exclusivo de ${fmtEspacoPessoa(m2PorPessoa)} (${getMetaforaEspaco(m2PorPessoa)}), equivalente a um quadrado de ${ladoM >= 1000 ? (ladoM / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 2 }) + ' km' : ladoM.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' metros'} de lado.`;
+
+                atualizarMapaPegada(ref, areaNecessaria);
+                renderTabela();
+                atualizarCompartilhamento(ref, areaNecessaria, m2PorPessoa, eqPais, eqEstado, qtdTerras);
+            }
+
+            function renderMarcosTerritoriais(areaNecessaria) {
+                const marcos = [
+                    { nome: 'Estado de São Paulo', area: 248219 },
+                    { nome: 'Bahia', area: 564760 },
+                    { nome: 'Brasil', area: 8515767 },
+                    { nome: 'Continente Asiático', area: 44579000 },
+                    { nome: 'Terras Emersas da Terra', area: AREA_TERRA_EMERSA_KM2 }
+                ];
+
+                document.getElementById('listaMarcosTerritoriais').innerHTML = marcos.map(m => {
+                    const ratio = areaNecessaria / m.area;
+                    const cabe = ratio <= 1;
+                    const pct = Math.min(100, Math.max(3, ratio * 100));
+                    const labelRatio = cabe
+                        ? `${(ratio * 100).toLocaleString('pt-BR', { maximumFractionDigits: 1 })}% do território`
+                        : `${ratio.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}× maior`;
+
+                    return `
+                        <div>
+                            <div class="flex items-center justify-between text-xs mb-1">
+                                <span class="font-heading font-bold text-[#0A192F]">${m.nome}</span>
+                                <span class="font-mono text-[11px] font-bold ${cabe ? 'text-[#0A192F]' : 'text-[#C8102E]'}">${labelRatio}</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-[#F5F2EB] rounded-full overflow-hidden border border-[#0A192F]/12">
+                                <div class="h-full transition-all duration-300 ${cabe ? 'bg-[#A8C3A6]' : 'bg-[#C8102E]'}" style="width: ${pct}%"></div>
+                            </div>
+                            <span class="block text-[10px] font-mono text-[#53647C] mt-0.5">Referência: ${fmtArea(m.area)}</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // =========================================================================
+            // TABELA COMPARATIVA GLOBAL
+            // =========================================================================
+            function renderTabela() {
+                const q = estado.buscaTabela.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+                const popGlobal = estado.popBi * 1e9;
+
+                let lista = TODOS_TERRITORIOS.filter(item => {
+                    if (estado.filtroTabela === 'paises' && item.tipo !== 'pais') return false;
+                    else if (estado.filtroTabela === 'estados' && item.tipo !== 'estado') return false;
+                    else if (estado.filtroTabela === 'cidades' && item.tipo !== 'cidade') return false;
+                    else if (!['all', 'paises', 'estados', 'cidades'].includes(estado.filtroTabela) && item.grupo !== estado.filtroTabela) return false;
+
+                    if (q) {
+                        const n = item.nome.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+                        return n.includes(q);
+                    }
+                    return true;
+                });
+
+                switch (estado.ordemTabela) {
+                    case 'dens-asc':
+                        lista.sort((a, b) => a.densidade - b.densidade);
+                        break;
+                    case 'pop-desc':
+                        lista.sort((a, b) => b.populacao - a.populacao);
+                        break;
+                    case 'area-desc':
+                        lista.sort((a, b) => b.area_km2 - a.area_km2);
+                        break;
+                    default:
+                        lista.sort((a, b) => b.densidade - a.densidade);
+                }
+
+                const tbody = document.getElementById('tbodyRanking');
+                tbody.innerHTML = lista.slice(0, 120).map((item, idx) => {
+                    const ativo = item.id === estado.refId && estado.scope !== 'manual';
+                    const areaHum = popGlobal / item.densidade;
+                    const espaco = 1e6 / item.densidade;
+                    const terras = areaHum / AREA_TERRA_EMERSA_KM2;
+                    const fracaoTxt = terras > 1
+                        ? `${terras.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}× Terra`
+                        : `${(terras * 100).toLocaleString('pt-BR', { maximumFractionDigits: 2 })}%`;
+
+                    return `
+                        <tr data-id="${item.id}" data-tipo="${item.tipo}" class="rank-row cursor-pointer transition ${ativo ? 'bg-[#C8102E]/8 font-semibold' : 'hover:bg-[#F5F2EB]/75'}">
+                            <td class="py-2.5 pr-3 font-mono text-[11px] text-[#53647C]">${idx + 1}</td>
+                            <td class="py-2.5 px-2">
+                                <div class="flex items-center gap-2.5">
+                                    <img src="/assets/flags/${item.iso2}.svg" alt="" class="w-5 h-3.5 object-cover rounded-[2px] border border-[#0A192F]/15 shrink-0">
+                                    <div>
+                                        <span class="font-heading font-bold text-[#0A192F]">${item.nome}</span>
+                                        <span class="block text-[10px] font-mono text-[#53647C]">${item.sub}</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="py-2.5 px-2 text-right font-mono font-bold text-[#0A192F]">${fmtDensidade(item.densidade)}</td>
+                            <td class="py-2.5 px-2 text-right font-mono text-[#0A192F]">${fmtArea(areaHum)}</td>
+                            <td class="py-2.5 px-2 text-right font-mono text-[#53647C]">${fmtEspacoPessoa(espaco)}</td>
+                            <td class="py-2.5 pl-3 text-right">
+                                <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded ${terras > 1 ? 'bg-[#C8102E]/12 text-[#C8102E]' : 'bg-[#A8C3A6]/35 text-[#0A192F]'}">${fracaoTxt}</span>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+
+                tbody.querySelectorAll('.rank-row').forEach(tr => {
+                    tr.addEventListener('click', () => {
+                        const tipo = tr.dataset.tipo;
+                        estado.scope = tipo === 'pais' ? 'paises' : tipo === 'estado' ? 'estados' : 'cidades';
+                        estado.refId = tr.dataset.id;
+                        popularSelectReferencia();
+                        atualizarTudo();
+                    });
+                });
+            }
+
+            // =========================================================================
+            // MAPA D3.JS EQUAL EARTH + CÍRCULO GEODÉSICO DE ÁREA EQUIVALENTE
+            // =========================================================================
+            let svgMapa = null;
+            let pathGen = null;
+            let countryPaths = null;
+            let footprintPath = null;
+            let isoByFeature = new Map();
+
+            function mapearFeatures(features) {
+                isoByFeature.clear();
+                const usados = new Set();
+                const fCyprus = features.find(f => String(f.id) === '196');
+                if (fCyprus) { isoByFeature.set(fCyprus, 'cy'); usados.add(fCyprus); }
+                const fTaiwan = features.find(f => String(f.id) === '158');
+                if (fTaiwan) { isoByFeature.set(fTaiwan, 'tw'); usados.add(fTaiwan); }
+
+                CEREBRO.forEach(p => {
+                    if ([...isoByFeature.values()].includes(p.iso2)) return;
+                    let match = features.find(ft => !usados.has(ft) && d3.geoContains(ft, [p.lng, p.lat]));
+                    if (!match) {
+                        let best = null, bestD = Infinity;
+                        features.forEach(ft => {
+                            if (usados.has(ft)) return;
+                            const c = d3.geoCentroid(ft);
+                            const dist = Math.hypot(c[0] - p.lng, c[1] - p.lat);
+                            if (dist < bestD) { bestD = dist; best = ft; }
+                        });
+                        if (bestD < 4.5) match = best;
+                    }
+                    if (match) {
+                        isoByFeature.set(match, p.iso2);
+                        usados.add(match);
+                    }
+                });
+            }
+
+            function calcularRaioAngularGraus(areaKm2) {
+                // Calota esférica: A = 2 * pi * R^2 * (1 - cos(theta))
+                const ratio = areaKm2 / (2 * Math.PI * RAIO_TERRA_KM * RAIO_TERRA_KM);
+                const cosTheta = Math.max(-1, Math.min(1, 1 - ratio));
+                const thetaRad = Math.acos(cosTheta);
+                return (thetaRad * 180) / Math.PI;
+            }
+
+            function atualizarMapaPegada(ref, areaNecessaria) {
+                if (!countryPaths || !footprintPath || !pathGen) return;
+
+                const refIso = ref.iso2 || null;
+                countryPaths.classed('selected-ref', d => refIso && isoByFeature.get(d) === refIso);
+
+                let center = [ref.lng || 0, ref.lat || 0];
+                if (estado.mapAnchor === 'br') center = [-51.92, -14.23];
+                else if (estado.mapAnchor === 'saara') center = [13.0, 23.0];
+
+                const overflowBadge = document.getElementById('mapOverflowBadge');
+                const txtOverflow = document.getElementById('txtMapOverflow');
+
+                if (areaNecessaria >= AREA_TERRA_TOTAL_KM2) {
+                    footprintPath.attr('d', null);
+                    const nTerras = (areaNecessaria / AREA_TERRA_EMERSA_KM2).toLocaleString('pt-BR', { maximumFractionDigits: 1 });
+                    txtOverflow.innerHTML = `<i class="ph-bold ph-globe-stand text-[#C8102E] text-base"></i><span>Área necessária (${fmtArea(areaNecessaria)}) supera o globo inteiro (${nTerras}× terras emersas).</span>`;
+                    overflowBadge.classList.remove('hidden');
+                } else {
+                    const deg = Math.max(0.8, calcularRaioAngularGraus(areaNecessaria));
+                    const circleGeo = d3.geoCircle().center(center).radius(deg)();
+                    footprintPath.attr('d', pathGen(circleGeo));
+
+                    if (areaNecessaria > AREA_TERRA_EMERSA_KM2) {
+                        const nTerras = (areaNecessaria / AREA_TERRA_EMERSA_KM2).toLocaleString('pt-BR', { maximumFractionDigits: 1 });
+                        txtOverflow.innerHTML = `<i class="ph-bold ph-warning-circle text-[#C8102E] text-base"></i><span>Excede todas as terras emersas da Terra (${nTerras}×).</span>`;
+                        overflowBadge.classList.remove('hidden');
+                    } else {
+                        overflowBadge.classList.add('hidden');
+                    }
+                }
+            }
+
+            function inicializarMapa(world) {
+                const features = topojson.feature(world, world.objects.countries).features.filter(f => String(f.id) !== '010');
+                mapearFeatures(features);
+
+                const svgEl = document.getElementById('svgMapa');
+                const w = svgEl.clientWidth || 620;
+                const h = svgEl.clientHeight || 370;
+
+                svgMapa = d3.select('#svgMapa').attr('viewBox', `0 0 ${w} ${h}`);
+                svgMapa.selectAll('*').remove();
+
+                const projecao = d3.geoEqualEarth().fitExtent([[10, 10], [w - 10, h - 10]], { type: 'Sphere' });
+                pathGen = d3.geoPath().projection(projecao);
+                const tooltip = document.getElementById('mapTooltip');
+
+                svgMapa.append('path')
+                    .datum({ type: 'Sphere' })
+                    .attr('class', 'sphere-outline')
+                    .attr('d', pathGen);
+
+                svgMapa.append('path')
+                    .datum(d3.geoGraticule10())
+                    .attr('class', 'graticule-line')
+                    .attr('d', pathGen);
+
+                countryPaths = svgMapa.append('g')
+                    .selectAll('path.country-poly')
+                    .data(features)
+                    .enter()
+                    .append('path')
+                    .attr('class', 'country-poly')
+                    .attr('d', pathGen)
+                    .on('mouseenter', function(event, d) {
+                        const iso = isoByFeature.get(d);
+                        const p = iso ? paisByIso.get(iso) : null;
+                        if (p) {
+                            const areaNec = (estado.popBi * 1e9) / p.densidade;
+                            document.getElementById('ttFlag').src = `/assets/flags/${p.iso2}.svg`;
+                            document.getElementById('ttFlag').classList.remove('hidden');
+                            document.getElementById('ttNome').textContent = p.nome;
+                            document.getElementById('ttInfo').textContent = `${fmtDensidade(p.densidade)} · Humanidade ocuparia ${fmtArea(areaNec)}`;
+                            tooltip.classList.remove('hidden');
+                        }
+                    })
+                    .on('mouseleave', () => tooltip.classList.add('hidden'))
+                    .on('click', function(event, d) {
+                        const iso = isoByFeature.get(d);
+                        if (iso && paisByIso.has(iso)) {
+                            estado.scope = 'paises';
+                            estado.refId = `country-${iso}`;
+                            popularSelectReferencia();
+                            atualizarTudo();
+                        }
+                    });
+
+                footprintPath = svgMapa.append('path').attr('class', 'footprint-circle');
+
+                const ref = getReferenciaAtual();
+                atualizarMapaPegada(ref, (estado.popBi * 1e9) / ref.densidade);
+            }
+
+            async function carregarMapa() {
+                try {
+                    let res = await fetch('/data/maps/countries-110m.json');
+                    if (!res.ok) res = await fetch('https://unpkg.com/world-atlas@2.0.2/countries-110m.json');
+                    const world = await res.json();
+                    document.getElementById('loadingMap').style.display = 'none';
+                    inicializarMapa(world);
+                } catch {
+                    document.getElementById('loadingMap').innerHTML = '<span class="text-xs font-mono text-[#C8102E]">Não foi possível carregar o atlas vetorial.</span>';
+                }
+            }
+
+            // =========================================================================
+            // COMPARTILHAMENTO VIRAL WHATSAPP & URL
+            // =========================================================================
+            function atualizarCompartilhamento(ref, areaNecessaria, m2PorPessoa, eqPais, eqEstado, qtdTerras) {
+                const url = new URL(window.location.href);
+                url.searchParams.set('ref', ref.id);
+                url.searchParams.set('pop', String(estado.popBi));
+                if (ref.tipo === 'manual') url.searchParams.set('dens', String(ref.densidade));
+                else url.searchParams.delete('dens');
+
+                const popTxt = `${estado.popBi.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} bilhões`;
+                const compTxt = qtdTerras > 1
+                    ? `seriam necessários ${qtdTerras.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} planetas Terra`
+                    : areaNecessaria <= 8515767
+                        ? `toda a humanidade caberia dentro do Brasil (~${eqEstado.fator.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}x ${eqEstado.item.nome})`
+                        : `seria equivalente a ~${eqPais.fator.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}x ${eqPais.item.nome}`;
+
+                const msg = `Se todos os ${popTxt} de humanos vivessem com a densidade de ${ref.nome} (${fmtDensidade(ref.densidade)}), ocuparíamos ${fmtArea(areaNecessaria)} — ${compTxt} (${fmtEspacoPessoa(m2PorPessoa)} por pessoa). Simule no VitaleGeo: ${url.toString()}`;
+
+                document.getElementById('btnShareWhatsApp').href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+                document.getElementById('btnCopiarResumo').dataset.resumo = msg;
+            }
+
+            // =========================================================================
+            // EVENTOS
+            // =========================================================================
+            document.querySelectorAll('.preset-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = btn.dataset.preset;
+                    const item = itemById.get(id);
+                    if (item) {
+                        estado.scope = item.tipo === 'pais' ? 'paises' : item.tipo === 'estado' ? 'estados' : 'cidades';
+                        estado.refId = id;
+                        popularSelectReferencia();
+                        atualizarTudo();
+                    }
+                });
+            });
+
+            document.querySelectorAll('.scope-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    estado.scope = btn.dataset.scope;
+                    if (estado.scope !== 'manual') popularSelectReferencia();
+                    atualizarTudo();
+                });
+            });
+
+            document.getElementById('selectReferencia').addEventListener('change', (e) => {
+                estado.refId = e.target.value;
+                atualizarTudo();
+            });
+
+            document.getElementById('inputDensidadeManual').addEventListener('input', (e) => {
+                const v = parseFloat(e.target.value);
+                if (!isNaN(v) && v > 0) {
+                    estado.densidadeManual = v;
+                    atualizarTudo();
+                }
+            });
+
+            document.getElementById('sliderPopMundial').addEventListener('input', (e) => {
+                estado.popBi = parseFloat(e.target.value);
+                atualizarTudo();
+            });
+
+            document.querySelectorAll('.pop-era-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    estado.popBi = parseFloat(btn.dataset.pop);
+                    document.getElementById('sliderPopMundial').value = estado.popBi;
+                    atualizarTudo();
+                });
+            });
+
+            document.querySelectorAll('.anchor-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    estado.mapAnchor = btn.dataset.anchor;
+                    document.querySelectorAll('.anchor-btn').forEach(b => {
+                        const ativo = b.dataset.anchor === estado.mapAnchor;
+                        b.className = ativo
+                            ? 'anchor-btn min-h-[32px] px-2 py-1 rounded-md bg-[#0A192F] text-white font-mono text-[10px] font-bold transition'
+                            : 'anchor-btn min-h-[32px] px-2 py-1 rounded-md text-[#53647C] hover:text-[#0A192F] font-mono text-[10px] font-bold transition';
+                    });
+                    const ref = getReferenciaAtual();
+                    atualizarMapaPegada(ref, (estado.popBi * 1e9) / ref.densidade);
+                });
+            });
+
+            document.getElementById('inputBuscaTabela').addEventListener('input', (e) => {
+                estado.buscaTabela = e.target.value;
+                renderTabela();
+            });
+
+            document.getElementById('filtroGrupoTabela').addEventListener('change', (e) => {
+                estado.filtroTabela = e.target.value;
+                renderTabela();
+            });
+
+            document.getElementById('ordemTabela').addEventListener('change', (e) => {
+                estado.ordemTabela = e.target.value;
+                renderTabela();
+            });
+
+            document.getElementById('btnCopiarResumo').addEventListener('click', async () => {
+                const btn = document.getElementById('btnCopiarResumo');
+                const txt = document.getElementById('txtCopiarResumo');
+                try {
+                    await navigator.clipboard.writeText(btn.dataset.resumo || '');
+                    txt.textContent = 'Copiado!';
+                    setTimeout(() => { txt.textContent = 'Copiar resumo'; }, 1800);
+                } catch {}
+            });
+
+            function carregarDeUrl() {
+                const params = new URLSearchParams(window.location.search);
+                const refP = params.get('ref');
+                const popP = parseFloat(params.get('pop'));
+                const densP = parseFloat(params.get('dens'));
+
+                if (!isNaN(popP) && popP >= 1 && popP <= 12) {
+                    estado.popBi = popP;
+                    document.getElementById('sliderPopMundial').value = popP;
+                }
+                if (refP === 'manual' && !isNaN(densP) && densP > 0) {
+                    estado.scope = 'manual';
+                    estado.densidadeManual = densP;
+                    document.getElementById('inputDensidadeManual').value = densP;
+                } else if (refP && itemById.has(refP)) {
+                    const item = itemById.get(refP);
+                    estado.scope = item.tipo === 'pais' ? 'paises' : item.tipo === 'estado' ? 'estados' : 'cidades';
+                    estado.refId = refP;
+                }
+            }
+
+            window.addEventListener('DOMContentLoaded', () => {
+                carregarDeUrl();
+                if (estado.scope !== 'manual') popularSelectReferencia();
+                atualizarTudo();
+                carregarMapa();
+            });
+        })();
+    </script>
+</body>
+</html>
