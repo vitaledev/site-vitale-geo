@@ -1,0 +1,1931 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="bg-[#F5F2EB]">
+<head>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="canonical" href="https://www.vitalegeo.com.br/jogos/simbolos-bandeiras/">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Símbolos das Bandeiras | Arcade VitaleGeo</title>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="alternate" type="application/rss+xml" title="VitaleGeo | Feed RSS" href="https://www.vitalegeo.com.br/rss.xml">
+    <meta name="description" content="Descubra qual país estampa um cedro, um fuzil AK-47, uma folha de bordo ou possui proporção quadrada 1:1. Desafios diários de vexilologia no mapa interativo.">
+    <meta name="keywords" content="simbolos das bandeiras, vexilologia, significado das bandeiras, cores raras bandeiras, bandeira nepal, jogo de bandeiras, vitalegeo arcade">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Símbolos das Bandeiras | VitaleGeo">
+    <meta property="og:description" content="Qual país exibe um templo milenar, um papagaio roxo ou evita vermelho, branco e azul na bandeira? Teste sua vexilologia no mapa!">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.vitalegeo.com.br/jogos/simbolos-bandeiras/">
+    <meta property="og:image" content="https://www.vitalegeo.com.br/assets/img/jogos/simbolos-bandeiras.svg">
+
+    <!-- Google AdSense Oficial VitaleGeo -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6879770260785828" crossorigin="anonymous"></script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/assets/css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://unpkg.com/topojson-client@3"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
+
+    <!-- Banco de Dados Geográfico Mestre (CerebroGeo - 198 Nações) -->
+    <script src="/assets/js/cerebro-geo.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'system-ui', 'sans-serif'],
+                        heading: ['Montserrat', 'system-ui', 'sans-serif'],
+                        display: ['Orbitron', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    },
+                    colors: {
+                        geoBg: '#F5F2EB',
+                        geoCard: '#FFFFFF',
+                        geoNavy: '#0A192F',
+                        geoNavyDark: '#112236',
+                        geoSage: '#A8C3A6',
+                        geoRed: '#C8102E',
+                        geoSlate: '#53647C'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .option-card {
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .option-card:hover:not(:disabled) {
+            transform: translateY(-2px);
+            border-color: #0A192F;
+            box-shadow: 0 10px 22px -8px rgba(10, 25, 47, 0.16);
+        }
+        .option-card:active:not(:disabled) {
+            transform: scale(0.985);
+        }
+        .country-poly {
+            fill: #FFFFFF;
+            stroke: #0A192F;
+            stroke-width: 0.55;
+            stroke-opacity: 0.28;
+            transition: fill 0.25s cubic-bezier(0.16, 1, 0.3, 1), stroke-opacity 0.25s ease;
+        }
+        .country-region-hint {
+            fill: #A8C3A6 !important;
+            fill-opacity: 0.45;
+            stroke: #0A192F !important;
+            stroke-opacity: 0.5 !important;
+        }
+        .country-neighbor {
+            fill: #FAF8F5;
+            stroke: #0A192F;
+            stroke-width: 0.75;
+            stroke-opacity: 0.45;
+        }
+        .country-target-hit {
+            fill: #A8C3A6 !important;
+            fill-opacity: 0.92;
+            stroke: #0A192F !important;
+            stroke-width: 1.4 !important;
+            stroke-opacity: 1 !important;
+        }
+        .country-target-miss {
+            fill: #C8102E !important;
+            fill-opacity: 0.85;
+            stroke: #0A192F !important;
+            stroke-width: 1.4 !important;
+            stroke-opacity: 1 !important;
+        }
+        .country-wrong-reveal {
+            fill: #0A192F !important;
+            fill-opacity: 0.3;
+            stroke: #0A192F !important;
+            stroke-width: 1 !important;
+        }
+        @keyframes screen-shake {
+            0%, 100% { transform: translate(0, 0); }
+            20% { transform: translate(-6px, 3px); }
+            40% { transform: translate(6px, -3px); }
+            60% { transform: translate(-4px, -2px); }
+            80% { transform: translate(4px, 2px); }
+        }
+        .shake-damage {
+            animation: screen-shake 0.38s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+        }
+        @keyframes panel-reveal {
+            0% { opacity: 0; transform: translateY(6px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .panel-enter {
+            animation: panel-reveal 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, ::before, ::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-[#F5F2EB] text-[#1F334E] select-none min-h-screen flex flex-col justify-between overflow-x-hidden font-sans antialiased selection:bg-[#C8102E] selection:text-white">
+
+    <!-- Navegação Flutuante em Pílula -->
+    <nav class="floating-pill-nav">
+        <div class="px-6 h-16 flex justify-between items-center w-full">
+            <a href="/" class="flex items-center gap-2.5 group" aria-label="VitaleGeo Início">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center text-[#0A192F] group-hover:text-[#C8102E] group-hover:scale-105 transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" class="w-full h-full" fill="none">
+                        <path stroke="currentColor" stroke-width="15" stroke-linecap="butt" stroke-linejoin="miter" d="M 193 63 A 92 92 0 1 0 220 128 L 154 128" />
+                        <rect x="123" y="14" width="10" height="20" rx="2" fill="currentColor"/>
+                        <rect x="123" y="222" width="10" height="20" rx="2" fill="currentColor"/>
+                        <rect x="14" y="123" width="20" height="10" rx="2" fill="currentColor"/>
+                        <ellipse cx="128" cy="128" rx="48" ry="92" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5" opacity="0.4"/>
+                        <line x1="128" y1="36" x2="128" y2="220" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 5" opacity="0.35"/>
+                        <line x1="36" y1="128" x2="136" y2="128" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5" opacity="0.4"/>
+                        <path fill="currentColor" d="M 74 76 L 94 76 L 118 156 L 142 76 L 162 76 L 128 180 C 124 190 112 190 108 180 Z"/>
+                    </svg>
+                </div>
+                <span class="text-base sm:text-lg font-['Orbitron',sans-serif] font-black tracking-wider leading-none text-[#0A192F] group-hover:text-[#C8102E] transition">
+                    VITALEGEO
+                </span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-1 text-xs font-medium text-[#53647C] bg-white/70 p-1 rounded-full border border-[#0A192F]/10 shadow-xs">
+                <a href="/" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Início</a>
+                <a href="/blog" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Posts</a>
+                <a href="/ferramentas" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Ferramentas</a>
+                <a href="/jogos" class="px-3 py-1 rounded-full text-[#0A192F] bg-white font-semibold shadow-xs">Jogos</a>
+                <a href="/videos" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Vídeos</a>
+            </div>
+
+            <!-- Controles do Jogo no Header -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <button type="button" onclick="alternarSom()" id="btn-sound" class="p-1.5 sm:p-2 rounded-full bg-white hover:bg-[#FAF8F5] text-[#0A192F] border border-[#0A192F]/10 text-sm transition shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E]" title="Alternar Som" aria-label="Alternar Som">
+                    <i class="ph-bold ph-speaker-high" id="sound-icon"></i>
+                </button>
+                <button type="button" onclick="alternarTelaCheia()" class="p-1.5 sm:p-2 rounded-full bg-white hover:bg-[#FAF8F5] text-[#0A192F] border border-[#0A192F]/10 text-sm transition hidden sm:inline-flex shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E]" title="Tela Cheia" aria-label="Tela Cheia">
+                    <i class="ph-bold ph-arrows-out-simple"></i>
+                </button>
+                <a href="/jogos" class="inline-flex items-center gap-1 text-xs font-semibold text-[#53647C] hover:text-[#0A192F] transition px-2.5 py-1.5 rounded-full bg-white border border-[#0A192F]/10 shadow-xs">
+                    <i class="ph-bold ph-arrow-left"></i>
+                    <span class="hidden sm:inline">Jogos</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- WRAPPER 3 COLUNAS DESKTOP -->
+    <div class="w-full max-w-[1700px] mx-auto px-2 sm:px-4 pt-24 sm:pt-28 pb-12 flex items-start justify-center gap-4 flex-1">
+
+        <!-- ANÚNCIO LATERAL ESQUERDO -->
+        <aside class="hidden xl:flex flex-col items-center justify-start w-[160px] 2xl:w-[200px] shrink-0 sticky top-24 min-h-[600px] bg-white border border-[#0A192F]/10 rounded-2xl p-2 text-center text-xs font-mono text-[#53647C] shadow-xs">
+            <span class="text-[9px] uppercase tracking-widest text-[#53647C] block mb-2 font-medium">PUBLICIDADE</span>
+            <div class="w-full flex-1 flex items-center justify-center">
+                <ins class="adsbygoogle"
+                     style="display:inline-block;width:160px;height:600px"
+                     data-ad-client="ca-pub-6879770260785828"
+                     data-ad-slot="5140105675"></ins>
+                <script>
+                    try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+                </script>
+            </div>
+        </aside>
+
+        <!-- PALCO CENTRAL -->
+        <main class="w-full max-w-3xl px-1 sm:px-2 flex-1 flex flex-col justify-center" id="game-stage-container">
+
+            <!-- CARD DO PALCO ATIVO -->
+            <div id="stage-active" class="editorial-card p-4 sm:p-6 w-full flex flex-col justify-between relative shadow-sm overflow-hidden">
+
+                <!-- Barra de Status Superior -->
+                <div class="w-full flex flex-wrap items-center justify-between gap-2 text-xs font-mono pb-3 border-b border-[#0A192F]/10">
+                    <!-- Modos de Jogo -->
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <button type="button" onclick="mudarModoJogo('diario')" id="mode-btn-diario" class="px-3 py-1.5 rounded-full text-xs font-mono font-bold transition bg-[#C8102E] text-white shadow-xs inline-flex items-center gap-1.5">
+                            <i class="ph-bold ph-calendar-check"></i>
+                            <span>Diário</span>
+                        </button>
+                        <button type="button" onclick="mudarModoJogo('sobrevivencia')" id="mode-btn-sob" class="px-3 py-1.5 rounded-full text-xs font-mono font-medium transition bg-[#FAF8F5] text-[#53647C] hover:bg-white border border-[#0A192F]/10 inline-flex items-center gap-1.5">
+                            <i class="ph-bold ph-heart"></i>
+                            <span>Sobrevivência</span>
+                        </button>
+                        <button type="button" onclick="mudarModoJogo('blitz')" id="mode-btn-blitz" class="px-3 py-1.5 rounded-full text-xs font-mono font-medium transition bg-[#FAF8F5] text-[#53647C] hover:bg-white border border-[#0A192F]/10 inline-flex items-center gap-1.5">
+                            <i class="ph-bold ph-timer"></i>
+                            <span>Blitz 60s</span>
+                        </button>
+                    </div>
+
+                    <!-- Vidas / Timer, Streak, Recorde e Regras -->
+                    <div class="flex items-center gap-3">
+                        <div id="status-lives" class="flex items-center gap-1" title="Vidas restantes">
+                            <span id="vidas-container" class="flex gap-1 text-sm text-[#C8102E]">
+                                <i class="ph-fill ph-heart"></i>
+                                <i class="ph-fill ph-heart"></i>
+                                <i class="ph-fill ph-heart"></i>
+                            </span>
+                        </div>
+                        <div id="status-timer" class="hidden items-center gap-1 font-bold text-[#C8102E]">
+                            <i class="ph-bold ph-timer text-sm"></i>
+                            <span id="timer-val">60s</span>
+                        </div>
+
+                        <div class="flex items-center gap-2 pl-2 border-l border-[#0A192F]/10">
+                            <span class="text-[#53647C]">Streak:</span>
+                            <span id="score-val" class="font-bold text-[#0A192F] text-sm">0</span>
+                            <span class="text-slate-300 hidden sm:inline">|</span>
+                            <span class="text-emerald-700 font-bold hidden sm:inline" id="record-display">Rec: 0</span>
+                        </div>
+
+                        <!-- Hover Popover de Regras -->
+                        <div class="hover-info-container">
+                            <button type="button" class="hover-info-trigger" aria-label="Regras de Símbolos das Bandeiras">
+                                <i class="ph-bold ph-info text-[#C8102E]"></i>
+                                <span>Regras</span>
+                            </button>
+                            <div class="hover-info-popover">
+                                <h4 class="font-heading font-bold text-[#0A192F] text-xs uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                                    <i class="ph-fill ph-flag-banner text-[#C8102E]"></i> Símbolos das Bandeiras
+                                </h4>
+                                <ul class="space-y-1.5 text-[11px] text-[#53647C] border-t border-[#0A192F]/10 pt-2 text-left">
+                                    <li>• <strong>Objetivo:</strong> Leia o enigma vexilológico (emblema, cor rara, proporção ou tradição) e identifique a qual país pertence a bandeira.</li>
+                                    <li>• <strong>Sem Cola Visual:</strong> As bandeiras ficam lacradas até sua escolha e são reveladas nos 4 cartões após o palpite.</li>
+                                    <li>• <strong>Pista (Tecla H):</strong> Destaca o continente no mapa em Verde Sálvia e revela uma dica de formato ou cor.</li>
+                                    <li>• <strong>Modos:</strong> Diário (10 desafios), Sobrevivência (3 vidas) e Blitz (60s com +2s por acerto e -3s por erro).</li>
+                                    <li>• <strong>Atalhos:</strong> Teclas <strong>1–4</strong> escolhem a alternativa e <strong>Enter</strong> avança.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CABEÇALHO DO ENIGMA VEXILOLÓGICO -->
+                <div class="pt-3 pb-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span id="theme-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0A192F]/5 border border-[#0A192F]/10 text-[#0A192F] text-[11px] font-mono font-bold uppercase tracking-wider">
+                                <i class="ph-bold ph-shield-star text-[#C8102E]"></i>
+                                <span id="theme-badge-label">VEXILOLOGIA</span>
+                            </span>
+                            <span id="round-progress-badge" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#A8C3A6]/25 border border-[#0A192F]/10 text-[#0A192F] text-[11px] font-mono font-bold">
+                                RODADA 1/10
+                            </span>
+                            <span id="daily-streak-pill" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-[#0A192F]/10 text-[#53647C] text-[11px] font-mono font-bold" title="Sequência de dias no desafio">
+                                <i class="ph-fill ph-flame text-[#C8102E]"></i>
+                                <span id="daily-streak-val">0d</span>
+                            </span>
+                        </div>
+
+                        <button type="button" onclick="revelarPista()" id="btn-hint" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white hover:bg-[#0A192F] text-[#0A192F] hover:text-white border border-[#0A192F]/15 text-[11px] font-mono font-bold transition shadow-xs" title="Revelar continente e dica visual (Tecla H)">
+                            <i class="ph-bold ph-compass text-[#C8102E]"></i>
+                            <span>Pista (H)</span>
+                        </button>
+                    </div>
+
+                    <!-- Placa do Enigma + Mapa Cartográfico Lado a Lado em Desktop -->
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch">
+                        <!-- Enigma Vexilológico -->
+                        <div class="md:col-span-7 bg-[#FAF8F5] border border-[#0A192F]/12 rounded-2xl p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden">
+                            <div>
+                                <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-[#53647C] block mb-2 font-bold">
+                                    Decodificação de Bandeira
+                                </span>
+                                <h1 id="enigma-text" class="font-heading font-extrabold text-base sm:text-xl text-[#0A192F] leading-snug">
+                                    Carregando enigma vexilológico...
+                                </h1>
+                            </div>
+
+                            <div id="hint-banner" class="hidden mt-3 px-3 py-2 rounded-xl bg-white border border-[#0A192F]/15 text-[11px] font-mono text-[#0A192F] flex items-center gap-2 panel-enter">
+                                <i class="ph-bold ph-sparkle text-[#C8102E] shrink-0"></i>
+                                <span id="hint-text"></span>
+                            </div>
+                        </div>
+
+                        <!-- Mapa Cartográfico de Contexto (D3 + TopoJSON) -->
+                        <div id="map-box" class="md:col-span-5 relative min-h-[165px] sm:min-h-[185px] rounded-2xl bg-[#FAF8F5] border border-[#0A192F]/12 overflow-hidden flex items-center justify-center">
+                            <!-- Curva topográfica sutil de canto (Verde Sálvia) -->
+                            <svg class="absolute -left-8 -bottom-8 w-32 h-32 text-[#A8C3A6] opacity-25 pointer-events-none" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+                                <circle cx="20" cy="140" r="55" stroke="currentColor" stroke-width="1.5"/>
+                                <circle cx="20" cy="140" r="85" stroke="currentColor" stroke-width="1.5"/>
+                                <circle cx="20" cy="140" r="115" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+
+                            <svg id="svg-mapa" class="w-full h-full block" role="img" aria-label="Mapa cartográfico de contexto"></svg>
+
+                            <div id="map-loading" class="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[#FAF8F5]/95 text-xs font-mono text-[#53647C] z-10">
+                                <i class="ph-bold ph-globe-hemisphere-west text-2xl text-[#0A192F]"></i>
+                                <span>Carregando projeção...</span>
+                            </div>
+
+                            <div class="absolute bottom-2 left-2.5 z-20 flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/92 border border-[#0A192F]/12 text-[10px] font-mono text-[#53647C] shadow-xs pointer-events-none">
+                                <i id="map-badge-icon" class="ph-bold ph-map-pin text-[#C8102E]"></i>
+                                <span id="map-status-label">Localização revelada após o palpite</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GRADE DE 4 OPÇÕES (LACRADAS ATÉ O PALPITE) -->
+                <div class="mt-2">
+                    <div id="options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
+                        <!-- Preenchido dinamicamente -->
+                    </div>
+                </div>
+
+                <!-- PAINEL DE REVELAÇÃO VEXILOLÓGICA -->
+                <div id="reveal-panel" class="hidden mt-3.5 p-3.5 sm:p-4 rounded-xl bg-[#FAF8F5] border border-[#0A192F]/12 flex-col gap-3 panel-enter">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <i id="reveal-icon" class="ph-fill ph-check-circle text-emerald-700 text-xl"></i>
+                            <span id="reveal-title" class="font-heading font-bold text-sm text-[#0A192F]"></span>
+                        </div>
+                        <span id="reveal-symbol-pill" class="px-2.5 py-0.5 rounded-full bg-[#0A192F] text-[#F5F2EB] text-[10px] font-mono font-bold uppercase tracking-wider"></span>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-3 sm:p-3.5 border border-[#0A192F]/10 flex flex-col sm:flex-row items-start gap-3.5">
+                        <div class="w-24 h-16 sm:w-28 sm:h-20 rounded-lg overflow-hidden border border-[#0A192F]/20 bg-[#FAF8F5] shrink-0 shadow-xs flex items-center justify-center">
+                            <img id="reveal-flag" src="" alt="" class="w-full h-full object-contain bg-[#FAF8F5]">
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1">
+                                <span id="reveal-country-name" class="font-heading font-extrabold text-sm sm:text-base text-[#0A192F]"></span>
+                                <span id="reveal-meta" class="text-[10px] font-mono text-[#53647C]"></span>
+                            </div>
+                            <p id="reveal-explanation" class="text-xs text-[#1F334E] leading-relaxed font-sans"></p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-mono text-[#53647C] hidden sm:inline">Atalho: Enter para avançar</span>
+                        <button type="button" onclick="proximaRodada()" id="btn-next-round" class="ml-auto px-5 py-2.5 rounded-xl bg-[#0A192F] hover:bg-[#112236] text-white font-heading font-bold text-xs flex items-center gap-1.5 transition shadow-xs">
+                            <span id="btn-next-label">Próxima Bandeira</span>
+                            <i class="ph-bold ph-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- TELA DE FIM DE JOGO / SCORECARD -->
+            <div id="stage-gameover" class="hidden editorial-card p-6 sm:p-8 w-full flex-col items-center text-center relative shadow-lg">
+                <div class="w-16 h-16 rounded-2xl bg-[#A8C3A6]/30 border border-[#0A192F]/15 flex items-center justify-center text-[#0A192F] text-3xl mb-4">
+                    <i class="ph-fill ph-trophy"></i>
+                </div>
+
+                <h2 id="gameover-title" class="text-2xl sm:text-3xl font-heading font-black text-[#0A192F] mb-1">
+                    Expedição Concluída
+                </h2>
+                <p id="gameover-subtitle" class="text-sm text-[#53647C] mb-5 max-w-md">
+                    Seu domínio sobre a simbologia, cores e geometria das bandeiras mundiais foi registrado.
+                </p>
+
+                <!-- Quadro de Estatísticas -->
+                <div class="grid grid-cols-3 gap-2.5 sm:gap-3 w-full max-w-md mb-5">
+                    <div class="bg-[#FAF8F5] border border-[#0A192F]/10 rounded-xl p-3">
+                        <span class="text-[10px] font-mono uppercase tracking-wider text-[#53647C] block mb-1 font-medium">Acertos</span>
+                        <span id="final-score" class="font-display font-black text-xl sm:text-2xl text-[#0A192F]">0</span>
+                    </div>
+                    <div class="bg-[#FAF8F5] border border-[#0A192F]/10 rounded-xl p-3">
+                        <span class="text-[10px] font-mono uppercase tracking-wider text-[#53647C] block mb-1 font-medium">Precisão</span>
+                        <span id="final-accuracy" class="font-display font-black text-xl sm:text-2xl text-[#C8102E]">0%</span>
+                    </div>
+                    <div class="bg-[#FAF8F5] border border-[#0A192F]/10 rounded-xl p-3">
+                        <span class="text-[10px] font-mono uppercase tracking-wider text-[#53647C] block mb-1 font-medium">Recorde</span>
+                        <span id="final-record" class="font-display font-black text-xl sm:text-2xl text-emerald-700">0</span>
+                    </div>
+                </div>
+
+                <!-- Resumo Visual Diário (Quadrados Vetoriais) -->
+                <div id="daily-summary-grid" class="hidden items-center justify-center gap-1.5 mb-4"></div>
+
+                <!-- Título Honorífico -->
+                <div class="mb-6 px-4 py-2 rounded-xl bg-[#0A192F]/5 border border-[#0A192F]/15 text-[#0A192F] font-mono text-xs font-bold inline-flex items-center gap-2">
+                    <i class="ph-bold ph-flag-banner text-[#C8102E]"></i>
+                    <span id="honorific-title">Decifrador de Estandartes</span>
+                </div>
+
+                <!-- Ações -->
+                <div class="flex flex-wrap items-center justify-center gap-3 w-full max-w-md">
+                    <button type="button" onclick="compartilharResultado()" class="flex-1 min-w-[180px] bg-[#25D366] hover:bg-[#20ba59] text-white font-heading font-bold text-sm py-3.5 px-5 rounded-xl flex items-center justify-center gap-2 transition shadow-xs">
+                        <i class="ph-bold ph-whatsapp-logo"></i>
+                        <span>Desafiar no WhatsApp</span>
+                    </button>
+                    <button type="button" onclick="jogarNovamentePosFim()" class="flex-1 min-w-[180px] bg-[#C8102E] hover:bg-[#a60d26] text-white font-heading font-bold text-sm py-3.5 px-5 rounded-xl transition flex items-center justify-center gap-2 shadow-sm">
+                        <i class="ph-bold ph-arrow-counter-clockwise"></i>
+                        <span id="btn-play-again-label">Jogar Novamente</span>
+                    </button>
+                </div>
+
+                <!-- Ponte de Ecossistema VitaleGeo -->
+                <div class="mt-6 pt-4 border-t border-[#0A192F]/10 w-full flex flex-wrap items-center justify-center gap-4 text-xs font-mono text-[#53647C]">
+                    <a href="/jogos/" class="hover:text-[#0A192F] transition inline-flex items-center gap-1">
+                        <i class="ph-bold ph-game-controller text-[#C8102E]"></i> Outros Jogos
+                    </a>
+                    <a href="/ferramentas/bandeiras-gemeas/" class="hover:text-[#0A192F] transition inline-flex items-center gap-1">
+                        <i class="ph-bold ph-magnifying-glass text-[#C8102E]"></i> Bandeiras Gêmeas
+                    </a>
+                    <a href="/blog/" class="hover:text-[#0A192F] transition inline-flex items-center gap-1">
+                        <i class="ph-bold ph-newspaper text-[#C8102E]"></i> Posts
+                    </a>
+                    <a href="https://www.youtube.com/@vitalegeo" target="_blank" rel="noopener noreferrer" class="hover:text-[#0A192F] transition inline-flex items-center gap-1">
+                        <i class="ph-bold ph-youtube-logo text-[#C8102E]"></i> YouTube
+                    </a>
+                </div>
+            </div>
+
+            <!-- PUBLICIDADE INFERIOR (ESPAÇO RESERVADO ANTI-CLS) -->
+            <section class="editorial-card p-3 text-center min-h-[100px] sm:min-h-[120px] flex flex-col justify-center items-center mt-3">
+                <span class="text-[9px] uppercase tracking-widest text-[#53647C] block mb-1 font-mono font-medium">PUBLICIDADE</span>
+                <div class="w-full min-h-[90px] flex items-center justify-center">
+                    <ins class="adsbygoogle"
+                         style="display:block"
+                         data-ad-client="ca-pub-6879770260785828"
+                         data-ad-slot="5140105675"
+                         data-ad-format="auto"
+                         data-full-width-responsive="true"></ins>
+                    <script>
+                        try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+                    </script>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- ANÚNCIO LATERAL DIREITO -->
+        <aside class="hidden xl:flex flex-col items-center justify-start w-[160px] 2xl:w-[200px] shrink-0 sticky top-24 min-h-[600px] bg-white border border-[#0A192F]/10 rounded-2xl p-2 text-center text-xs font-mono text-[#53647C] shadow-xs">
+            <span class="text-[9px] uppercase tracking-widest text-[#53647C] block mb-2 font-medium">PUBLICIDADE</span>
+            <div class="w-full flex-1 flex items-center justify-center">
+                <ins class="adsbygoogle"
+                     style="display:inline-block;width:160px;height:600px"
+                     data-ad-client="ca-pub-6879770260785828"
+                     data-ad-slot="5140105675"></ins>
+                <script>
+                    try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+                </script>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- Rodapé Oficial VitaleGeo em Azul Marinho -->
+    <footer class="site-footer">
+        <div class="max-w-5xl mx-auto">
+            <div class="site-footer__social">
+                <a href="https://github.com/vitaledev" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="ph-fill ph-github-logo"></i></a>
+                <a href="https://www.youtube.com/@vitalegeo" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="ph-fill ph-youtube-logo"></i></a>
+            </div>
+            <p class="site-footer__brand">VitaleGeo</p>
+            <p class="text-[#CBD5E1] text-xs">Observatório independente de geopolítica, cartografia e dados territoriais.</p>
+            <div class="site-footer__links">
+                <a href="/sobre/">Sobre</a>
+                <span>·</span>
+                <a href="/politica/">Privacidade</a>
+                <span>·</span>
+                <a href="/ferramentas/">Ferramentas</a>
+                <span>·</span>
+                <a href="/jogos/">Jogos</a>
+                <span>·</span>
+                <a href="/blog/">Posts</a>
+            </div>
+            <p class="text-[11px] text-[#53647C] mt-6">&copy; 2026 VitaleGeo. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- MOTOR DO JOGO SÍMBOLOS DAS BANDEIRAS -->
+    <script>
+        // --- 1. BASE GEOGRÁFICA + CATÁLOGO VEXILOLÓGICO (65 DESAFIOS VERIFICADOS) ---
+        const PAISES = (window.CerebroGeo && window.CerebroGeo.paises) ? window.CerebroGeo.paises : [];
+        const paisByIso = new Map(PAISES.map(p => [p.iso2.toLowerCase(), p]));
+
+        const DESAFIOS_BANDEIRAS = [
+            {
+                iso2: 'mz',
+                categoria: 'ARMAS & SÍMBOLOS',
+                enigma: 'Única bandeira nacional soberana que estampa um fuzil AK-47 com baioneta cruzado com uma enxada sobre um livro aberto.',
+                dica: 'Fundo com faixas verde, preta e amarela e um triângulo vermelho na tralha.',
+                tituloSimbolo: 'AK-47, Enxada & Livro',
+                distratores: ['ao', 'zw', 'gw'],
+                explicacao: 'Adotada em 1983, a bandeira de Moçambique simboliza a defesa (fuzil), a agricultura (enxada) e a educação (livro) sobre a estrela do internacionalismo.'
+            },
+            {
+                iso2: 'np',
+                categoria: 'GEOMETRIA RARA',
+                enigma: 'Única bandeira nacional do mundo que não é retangular nem quadrada, formada por duas flâmulas triangulares sobrepostas.',
+                dica: 'Borda azul escura envolvendo campo carmesim com Sol e Lua brancos.',
+                tituloSimbolo: 'Duas Flâmulas dos Himalaias',
+                distratores: ['bt', 'ch', 'va'],
+                explicacao: 'Os dois triângulos do Nepal representam as cadeias montanhosas do Himalaia e as duas principais religiões do país (hinduísmo e budismo).'
+            },
+            {
+                iso2: 'ch',
+                categoria: 'GEOMETRIA RARA',
+                enigma: 'Ao lado apenas do Vaticano, mantém proporção oficial perfeitamente quadrada (1:1) exibindo uma cruz grega branca centrada.',
+                dica: 'Fundo vermelho vivo; suas proporções inspiraram o emblema inverso da Cruz Vermelha.',
+                tituloSimbolo: 'Cruz Grega em Quadrado 1:1',
+                distratores: ['at', 'dk', 'mt'],
+                explicacao: 'A proporção quadrada da Suíça remonta aos brasões militares dos cantões confederados medievais e foi oficializada na constituição de 1889.'
+            },
+            {
+                iso2: 'va',
+                categoria: 'GEOMETRIA RARA',
+                enigma: 'Uma das duas únicas bandeiras nacionais quadradas (1:1), trazendo as chaves cruzadas de São Pedro em ouro e prata sob a tiara papal.',
+                dica: 'Dividida em duas faixas verticais iguais: amarela à esquerda e branca à direita.',
+                tituloSimbolo: 'Chaves de São Pedro & Tiara',
+                distratores: ['sm', 'mt', 'ch'],
+                explicacao: 'Instituída em 1929 pelo Tratado de Latrão, a bandeira do Vaticano une as cores heráldicas ouro e prata, exceção clássica às regras heráldicas comuns.'
+            },
+            {
+                iso2: 'dm',
+                categoria: 'CORES RARAS',
+                enigma: 'Uma das duas únicas bandeiras soberanas do planeta que contêm a cor roxa, visível nas penas do papagaio endêmico Sisserou ao centro.',
+                dica: 'Campo verde cortado por cruz tricolor com 10 estrelas verdes contornadas de amarelo.',
+                tituloSimbolo: 'Papagaio Sisserou & Cor Roxa',
+                distratores: ['lc', 'gd', 'vc'],
+                explicacao: 'O raro pigmento púrpura tornou-se caro na história da vexilologia; Dominica o exibe no peito de seu papagaio-imperial desde 1978.'
+            },
+            {
+                iso2: 'ni',
+                categoria: 'CORES RARAS',
+                enigma: 'Segunda única bandeira nacional com a cor roxa oficial, oculta dentro do arco-íris do brasão central com cinco vulcões entre dois oceanos.',
+                dica: 'Duas faixas azuis horizontais separadas por uma branca, com brasão triangular.',
+                tituloSimbolo: 'Arco-Íris & Cinco Vulcões',
+                distratores: ['sv', 'hn', 'gt'],
+                explicacao: 'Os cinco vulcões da Nicarágua representam os cinco Estados originais da antiga Federação Centro-Americana, coroados pelo barrete frígio da liberdade.'
+            },
+            {
+                iso2: 'jm',
+                categoria: 'CORES RARAS',
+                enigma: 'Única bandeira nacional soberana no mundo que não utiliza nenhuma das três cores mais comuns da vexilologia: vermelho, branco ou azul.',
+                dica: 'Cruz diagonal dourada (sautor) separando triângulos verdes e pretos.',
+                tituloSimbolo: 'Sautor Ouro, Verde & Preto',
+                distratores: ['gy', 'bs', 'tt'],
+                explicacao: 'Desde 2017 (quando a Mauritânia adicionou faixas vermelhas), a Jamaica tornou-se a única nação sem vermelho, branco nem azul em seu pavilhão.'
+            },
+            {
+                iso2: 'kh',
+                categoria: 'ARQUITETURA & TEMPLOS',
+                enigma: 'Exibe em branco no centro a silhueta real do complexo de templos de Angkor Wat, construído no século XII.',
+                dica: 'Faixas horizontais azul, vermelha larga no centro e azul na base.',
+                tituloSimbolo: 'Templo de Angkor Wat',
+                distratores: ['la', 'th', 'mm'],
+                explicacao: 'O Camboja coloca o monumento de Angkor Wat em quase todas as suas bandeiras desde 1863 como símbolo da continuidade do Império Khmer.'
+            },
+            {
+                iso2: 'lb',
+                categoria: 'FAUNA & FLORA',
+                enigma: 'Traz uma árvore milenar inteiramente verde no centro da faixa branca, citada em textos da Antiguidade como símbolo de eternidade.',
+                dica: 'Duas faixas vermelhas horizontais nas extremidades e branca dupla ao centro.',
+                tituloSimbolo: 'Cedro-do-Líbano',
+                distratores: ['jo', 'sy', 'cy'],
+                explicacao: 'O Cedro-do-Líbano domina a bandeira libanesa desde a independência em 1943, representando firmeza e longevidade nos montes do Levante.'
+            },
+            {
+                iso2: 'bt',
+                categoria: 'FAUNA & MITOLOGIA',
+                enigma: 'Apresenta um dragão branco mítico segurando joias nas quatro garras, cruzando diagonalmente os campos amarelo e laranja.',
+                dica: 'O animal mitológico dá ao país seu nome local: "Terra do Dragão do Trovão".',
+                tituloSimbolo: 'Druk (Dragão do Trovão)',
+                distratores: ['np', 'mn', 'lk'],
+                explicacao: 'Na bandeira do Butão, o amarelo simboliza a autoridade civil da monarquia, o laranja representa a tradição budista e as joias indicam prosperidade.'
+            },
+            {
+                iso2: 'br',
+                categoria: 'ASTRONOMIA & CÉU',
+                enigma: 'Reproduz com precisão astronômica o céu estrelado visto sobre sua antiga capital às 8h30 de 15 de novembro de 1889.',
+                dica: 'Retângulo verde, losango amarelo e esfera azul com 27 estrelas e faixa branca.',
+                tituloSimbolo: 'Cruzeiro do Sul & 27 Estrelas',
+                distratores: ['uy', 'ar', 've'],
+                explicacao: 'A bandeira do Brasil traz as estrelas invertidas, como vistas por um observador fora da esfera celeste, com cada estrela correspondendo a um estado e ao DF.'
+            },
+            {
+                iso2: 'ar',
+                categoria: 'ASTRONOMIA & CÉU',
+                enigma: 'Traz no centro o Sol de Maio dourado com rosto humano e 32 raios alternando entre retos e ondulados.',
+                dica: 'Três faixas horizontais em azul-celeste e branco.',
+                tituloSimbolo: 'Sol de Maio (32 Raios)',
+                distratores: ['uy', 'hn', 'ni'],
+                explicacao: 'Criado a partir do deus inca Inti e das primeiras moedas argentinas de 1813, o Sol de Maio da Argentina celebra a Revolução de Maio de 1810.'
+            },
+            {
+                iso2: 'uy',
+                categoria: 'ASTRONOMIA & CÉU',
+                enigma: 'Combina nove listras horizontais alternadas em branco e azul com o Sol de Maio dourado de 16 raios posicionado no cantão branco.',
+                dica: 'As nove listras representam os departamentos originais na época da independência.',
+                tituloSimbolo: 'Nove Listras & Sol de Maio',
+                distratores: ['ar', 'gr', 'cl'],
+                explicacao: 'A bandeira do Uruguai adotada em 1830 possui 4 listras azuis e 5 brancas, totalizando 9, além do Sol de Maio no canto superior esquerdo.'
+            },
+            {
+                iso2: 'ca',
+                categoria: 'FAUNA & FLORA',
+                enigma: 'Estampa uma folha estilizada com exatamente 11 pontas vermelhas no centro de um quadrado branco chamado de "pala canadense".',
+                dica: 'Duas faixas verticais vermelhas nas laterais na proporção 1:2:1.',
+                tituloSimbolo: 'Folha de Bordo (11 Pontas)',
+                distratores: ['pe', 'lb', 'at'],
+                explicacao: 'Projetada por George Stanley em 1965, a folha de bordo do Canadá foi reduzida de 13 para 11 pontas após testes em túnel de vento melhorarem sua legibilidade.'
+            },
+            {
+                iso2: 'kr',
+                categoria: 'FILOSOFIA & HERÁLDICA',
+                enigma: 'Combina o círculo Taegeuk vermelho e azul no centro com quatro trigramas pretos nos cantos simbolizando céu, terra, água e fogo.',
+                dica: 'Fundo inteiramente branco simbolizando pureza e paz.',
+                tituloSimbolo: 'Taegeuk & Quatro Trigramas',
+                distratores: ['jp', 'kp', 'mn'],
+                explicacao: 'Os quatro trigramas da bandeira da Coreia do Sul (Taegeukgi) derivam do clássico I Ching e expressam equilíbrio dinâmico de forças opostas.'
+            },
+            {
+                iso2: 'jp',
+                categoria: 'ASTRONOMIA & CÉU',
+                enigma: 'Conhecida localmente como Nisshōki ou Hinomaru, reduz sua composição a um único disco carmesim perfeitamente centrado sobre fundo branco.',
+                dica: 'O nome tradicional do país significa literalmente "Origem do Sol".',
+                tituloSimbolo: 'Hinomaru (Disco Solar)',
+                distratores: ['bd', 'pw', 'kr'],
+                explicacao: 'A bandeira do Japão traz o disco solar centrado; diferente de Bangladesh e Palau, cujos discos são propositalmente deslocados para a esquerda.'
+            },
+            {
+                iso2: 'bd',
+                categoria: 'ASTRONOMIA & CÉU',
+                enigma: 'Possui um círculo vermelho propositalmente deslocado ligeiramente para o mastro sobre um campo verde-garrafa escuro.',
+                dica: 'Quando tremula ao vento, o deslocamento faz o disco parecer centrado visualmente.',
+                tituloSimbolo: 'Sol Deslocado sobre Verde',
+                distratores: ['jp', 'pw', 'pk'],
+                explicacao: 'Na bandeira de Bangladesh (1972), o círculo vermelho representa o sol nascente sobre a vegetação de Bengala e o sangue da independência.'
+            },
+            {
+                iso2: 'pw',
+                categoria: 'ASTRONOMIA & CÉU',
+                enigma: 'Exibe uma lua cheia dourada deslocada ligeiramente para a esquerda sobre um campo azul-celeste que representa o Oceano Pacífico.',
+                dica: 'Pequeno arquipélago da Micronésia na Oceania.',
+                tituloSimbolo: 'Lua Dourada sobre Azul',
+                distratores: ['bd', 'fm', 'nr'],
+                explicacao: 'Ao contrário do Japão e de Bangladesh, o disco amarelo de Palau simboliza a lua cheia, momento tradicional de celebrações, pesca e colheita nas ilhas.'
+            },
+            {
+                iso2: 'cy',
+                categoria: 'CARTOGRAFIA NA BANDEIRA',
+                enigma: 'Uma das duas únicas bandeiras soberanas que imprimem o próprio mapa geográfico do país, pintado em cor de cobre acima de dois ramos de oliveira.',
+                dica: 'O nome do país tem ligação histórica com as antigas minas de cobre do Mediterrâneo.',
+                tituloSimbolo: 'Mapa em Cobre & Oliveiras',
+                distratores: ['xk', 'mt', 'gr'],
+                explicacao: 'Desenhada em 1960 por İsmet Güney, a bandeira de Chipre evitou o azul grego e o vermelho turco para simbolizar a neutralidade entre as duas comunidades.'
+            },
+            {
+                iso2: 'xk',
+                categoria: 'CARTOGRAFIA NA BANDEIRA',
+                enigma: 'Exibe a silhueta dourada do território sob um arco de seis estrelas brancas sobre fundo azul-real.',
+                dica: 'Nações dos Bálcãs que declarou independência em 2008.',
+                tituloSimbolo: 'Mapa Dourado & Seis Estrelas',
+                distratores: ['cy', 'ba', 'al'],
+                explicacao: 'Junto a Chipre, Kosovo é um dos únicos países a usar o contorno de seu próprio mapa na bandeira; as 6 estrelas representam seus principais grupos étnicos.'
+            },
+            {
+                iso2: 'sa',
+                categoria: 'ESCRITA & ARMAS',
+                enigma: 'Traz a profissão de fé islâmica (Shahada) em caligrafia branca acima de uma espada horizontal — razão pela qual nunca é hasteada a meio-mastro.',
+                dica: 'Fundo inteiramente verde vivo e bordas simétricas para leitura em ambos os lados.',
+                tituloSimbolo: 'Shahada & Espada Horizontal',
+                distratores: ['pk', 'ir', 'iq'],
+                explicacao: 'Como exibe o texto sagrado da Shahada, a bandeira da Arábia Saudita jamais pode ser baixada a meio-mastro mesmo em luto nacional.'
+            },
+            {
+                iso2: 'ke',
+                categoria: 'ARMAS & SÍMBOLOS',
+                enigma: 'Exibe um escudo tradicional guerreiro Maasai cruzado por duas lanças brancas sobre faixas horizontais preta, vermelha e verde.',
+                dica: 'Faixas finas brancas separam o vermelho central do preto e do verde.',
+                tituloSimbolo: 'Escudo Maasai & Duas Lanças',
+                distratores: ['ss', 'ug', 'tz'],
+                explicacao: 'O escudo tradicional da bandeira do Quênia simboliza a defesa da liberdade conquistada em 1963, unindo herança cultural e cores pan-africanas.'
+            },
+            {
+                iso2: 'lk',
+                categoria: 'FAUNA & ARMAS',
+                enigma: 'Um leão dourado segurando uma espada Kastane ocupa o painel bordô, cercado por quatro folhas douradas da figueira sagrada Bo nos cantos.',
+                dica: 'À esquerda do painel bordô há duas faixas verticais estreitas em verde e laranja.',
+                tituloSimbolo: 'Leão com Espada & Folhas Bo',
+                distratores: ['bt', 'in', 'bd'],
+                explicacao: 'No Sri Lanka, o leão representa a etnia cingalesa, as quatro folhas Bo simbolizam virtudes budistas e as faixas verde e laranja representam muçulmanos e tâmeis.'
+            },
+            {
+                iso2: 'kz',
+                categoria: 'FAUNA & HERÁLDICA',
+                enigma: 'Mostra uma águia-real da estepe voando sob um sol dourado de 32 raios, além de uma faixa ornamental vertical de tapete nômade à esquerda.',
+                dica: 'Campo inteiramente azul-turquesa vibrante.',
+                tituloSimbolo: 'Águia da Estepe & Koshkar-Muiz',
+                distratores: ['kg', 'uz', 'tm'],
+                explicacao: 'O azul-turquesa do Cazaquistão evoca o céu aberto dos povos túrquicos da estepe, enquanto o ornamento "chifre de carneiro" celebra a arte tradicional.'
+            },
+            {
+                iso2: 'kg',
+                categoria: 'HERÁLDICA & CULTURA',
+                enigma: 'Traz no centro de um campo vermelho um sol dourado de 40 raios atravessado pela vista superior do teto circular de uma tenda nômade (Tunduk).',
+                dica: 'Os 40 raios solares fazem referência às 40 tribos unidas pelo herói épico Manas.',
+                tituloSimbolo: 'Tunduk da Yurt & Sol de 40 Raios',
+                distratores: ['kz', 'tj', 'mn'],
+                explicacao: 'Na bandeira do Quirguistão, o Tunduk é a abertura circular no topo das tendas yurt pelas quais entra a luz solar e sai a fumaça do lar.'
+            },
+            {
+                iso2: 'mn',
+                categoria: 'FILOSOFIA & HERÁLDICA',
+                enigma: 'Estampa na faixa vermelha esquerda o símbolo dourado Soyombo, encimado por uma chama de três línguas simbolizando passado, presente e futuro.',
+                dica: 'Três faixas verticais (vermelha, azul, vermelha) com o emblema apenas à esquerda.',
+                tituloSimbolo: 'Emblema Soyombo',
+                distratores: ['bt', 'kz', 'kg'],
+                explicacao: 'Criado no século XVII pelo erudito Zanabazar, o Soyombo da Mongólia reúne fogo, sol, lua, yin-yang e muralhas de proteção.'
+            },
+            {
+                iso2: 'al',
+                categoria: 'FAUNA & HERÁLDICA',
+                enigma: 'Exibe uma águia bicéfala negra estilizada em posição de voo no centro de um campo vermelho-carmesim sólido.',
+                dica: 'Ligada ao herói medieval Skanderbeg; o nome local do país remete a "Terra das Águias".',
+                tituloSimbolo: 'Águia Bicéfala Negra',
+                distratores: ['me', 'rs', 'mk'],
+                explicacao: 'A águia bicéfala da Albânia deriva do selo de Gjergj Kastrioti (Skanderbeg) no século XV e inspira a identidade nacional albanesa.'
+            },
+            {
+                iso2: 'me',
+                categoria: 'FAUNA & HERÁLDICA',
+                enigma: 'Apresenta uma águia bicéfala dourada com coroa real, cetro e orbe em um campo vermelho inteiramente emoldurado por borda dourada.',
+                dica: 'No peito da águia há um pequeno escudo azul e verde com um leão passante.',
+                tituloSimbolo: 'Águia Dourada & Borda de Ouro',
+                distratores: ['al', 'rs', 'md'],
+                explicacao: 'Adotada em 2004 antes da separação definitiva da Sérvia, a bandeira de Montenegro resgata o brasão da antiga dinastia real Petrović-Njegoš.'
+            },
+            {
+                iso2: 'pt',
+                categoria: 'NAVEGAÇÃO & HERÁLDICA',
+                enigma: 'Posiciona sobre a divisão vertical verde e vermelha uma esfera armilar dourada — instrumento astronômico das navegações — atrás do escudo das quinas.',
+                dica: 'As sete torres douradas no escudo evocam fortalezas históricas.',
+                tituloSimbolo: 'Esfera Armilar & Cinco Quinas',
+                distratores: ['es', 'ao', 'gw'],
+                explicacao: 'Na bandeira de Portugal (1911), a esfera armilar homenageia a era dos descobrimentos marítimos e envolve as cinco quinas azuis tradicionais.'
+            },
+            {
+                iso2: 'mx',
+                categoria: 'FAUNA & HISTÓRIA',
+                enigma: 'Mostra no centro branco uma águia-real pousada sobre um cacto devorando uma serpente, conforme a profecia da fundação de Tenochtitlán.',
+                dica: 'Tricolor vertical verde, branco e vermelho, com brasão rico em detalhes.',
+                tituloSimbolo: 'Águia sobre Cacto & Serpente',
+                distratores: ['it', 'gt', 'ec'],
+                explicacao: 'Segundo a lenda mexica, os astecas deveriam fundar sua capital onde vissem uma águia devorando uma cobra sobre um cacto nascido de uma rocha no lago.'
+            },
+            {
+                iso2: 'gt',
+                categoria: 'FAUNA & HISTÓRIA',
+                enigma: 'Traz no centro um pássaro quetzal de cauda verde longa pousado sobre um pergaminho com a data 15 de setembro de 1821 e fuzis cruzados.',
+                dica: 'Três faixas verticais: azul-celeste, branca e azul-celeste.',
+                tituloSimbolo: 'Quetzal & Rifles Cruzados',
+                distratores: ['ni', 'sv', 'hn'],
+                explicacao: 'O quetzal da Guatemala tornou-se símbolo de liberdade porque, segundo a tradição maia, a ave morre caso seja mantida em cativeiro.'
+            },
+            {
+                iso2: 'ec',
+                categoria: 'FAUNA & RELEVO',
+                enigma: 'Mostra um condor-dos-andes de asas abertas sobre um escudo oval que retrata o vulcão Chimborazo coberto de neve e um navio a vapor.',
+                dica: 'Três faixas horizontais: amarela dupla no topo, azul e vermelha.',
+                tituloSimbolo: 'Condor & Vulcão Chimborazo',
+                distratores: ['co', 've', 'bo'],
+                explicacao: 'O brasão do Equador retrata o pico do Chimborazo — ponto da superfície terrestre mais distante do centro do planeta — e o rio Guayas.'
+            },
+            {
+                iso2: 'bb',
+                categoria: 'SÍMBOLOS MARÍTIMOS',
+                enigma: 'Exibe a ponta quebrada de um tridente negro centrada em uma faixa vertical dourada entre duas faixas azul-ultramarino.',
+                dica: 'O tridente partido simboliza o rompimento com o passado colonial mantendo a ligação com o mar.',
+                tituloSimbolo: 'Tridente Quebrado Negro',
+                distratores: ['bs', 'vc', 'lc'],
+                explicacao: 'Na bandeira de Barbados (1966), as três pontas do tridente representam os princípios democráticos: governo do povo, pelo povo e para o povo.'
+            },
+            {
+                iso2: 'za',
+                categoria: 'CORES & GEOMETRIA',
+                enigma: 'Reúne seis cores distintas sem nenhum brasão, organizadas por um grande "Y" verde horizontal que simboliza a convergência de povos.',
+                dica: 'Preto, amarelo, verde, branco, vermelho e azul formando uma forquilha da tralha para o batente.',
+                tituloSimbolo: 'Forquilha em Y de Seis Cores',
+                distratores: ['sc', 'na', 'zw'],
+                explicacao: 'Projetada em 1994 por Fred Brownell para o fim do apartheid, a bandeira da África do Sul une as cores do Congresso Nacional Africano às antigas tradições.'
+            },
+            {
+                iso2: 'sc',
+                categoria: 'CORES & GEOMETRIA',
+                enigma: 'Cinco faixas diagonais de cores diferentes (azul, amarelo, vermelho, branco e verde) irradiam em leque a partir do canto inferior esquerdo.',
+                dica: 'Nação insular do Oceano Índico cuja bandeira lembra raios dinâmicos rumo ao futuro.',
+                tituloSimbolo: 'Cinco Raios Diagonais em Leque',
+                distratores: ['za', 'mu', 'km'],
+                explicacao: 'Adotada em 1996, a bandeira das Seicheles fundiu as cores dos dois principais partidos políticos do arquipélago em um desenho radial dinâmico.'
+            },
+            {
+                iso2: 'mk',
+                categoria: 'ASTRONOMIA & CÉU',
+                enigma: 'Apresenta um sol dourado estilizado no centro irradiando oito feixes que se alargam até tocar as bordas de um fundo vermelho.',
+                dica: 'Conhecida por lembrar um "novo sol da liberdade", hino nacional do país balcânico.',
+                tituloSimbolo: 'Sol Dourado de Oito Raios',
+                distratores: ['jp', 'kg', 'al'],
+                explicacao: 'A Macedônia do Norte adotou seu desenho atual em 1995 após acordo diplomático com a Grécia para substituir o antigo Sol de Vergina de 16 pontas.'
+            },
+            {
+                iso2: 'dk',
+                categoria: 'LINHAGENS & HISTÓRIA',
+                enigma: 'Conhecida como Dannebrog, é a bandeira nacional mais antiga em uso contínuo, com uma cruz branca deslocada para o mastro sobre fundo vermelho.',
+                dica: 'Deu origem ao padrão da "Cruz Nórdica" adotado por toda a Escandinávia.',
+                tituloSimbolo: 'Dannebrog (Cruz Nórdica Original)',
+                distratores: ['no', 'se', 'ch'],
+                explicacao: 'Segundo a tradição dinamarquesa, a bandeira da Dinamarca teria caído do céu em 1219 na Batalha de Lyndanisse e serviu de modelo para todos os vizinhos nórdicos.'
+            },
+            {
+                iso2: 'no',
+                categoria: 'LINHAGENS & HISTÓRIA',
+                enigma: 'Foi a primeira bandeira nórdica a combinar três cores: uma cruz azul-marinho contornada de branco sobre fundo vermelho.',
+                dica: 'Esconde visualmente em seu desenho as combinações de Indonésia, Polônia, Finlândia e França.',
+                tituloSimbolo: 'Cruz Nórdica Tricolor',
+                distratores: ['is', 'dk', 'fi'],
+                explicacao: 'Projetada em 1821 por Fredrik Meltzer, a bandeira da Noruega uniu o vermelho da antiga união com a Dinamarca ao azul revolucionário francês e americano.'
+            },
+            {
+                iso2: 'gr',
+                categoria: 'LINHAGENS & HISTÓRIA',
+                enigma: 'Possui nove listras horizontais azuis e brancas correspondentes às nove sílabas do lema histórico "Liberdade ou Morte" (Eleftheria i Thanatos).',
+                dica: 'Traz uma cruz grega branca no cantão azul superior esquerdo.',
+                tituloSimbolo: 'Nove Sílabas & Cruz no Cantão',
+                distratores: ['uy', 'fi', 'il'],
+                explicacao: 'As cinco listras azuis e quatro brancas da Grécia ecoam as nove sílabas do grito de independência grego contra o Império Otomano em 1821.'
+            },
+            {
+                iso2: 'il',
+                categoria: 'SÍMBOLOS & TRADIÇÃO',
+                enigma: 'Inspira-se no xale de oração judaico (Tallit), com duas listras azuis horizontais enquadrando a Estrela de Davi de seis pontas ao centro.',
+                dica: 'Fundo branco com todos os elementos em azul.',
+                tituloSimbolo: 'Estrela de Davi & Listas do Tallit',
+                distratores: ['gr', 'fi', 'ma'],
+                explicacao: 'Adotada em 1948, a bandeira de Israel reproduz as faixas tradicionais do xale litúrgico Tallit e o Magen David (Escudo de Davi) ao centro.'
+            },
+            {
+                iso2: 'tr',
+                categoria: 'ASTRONOMIA & CÉU',
+                enigma: 'Chamada de Ay Yıldız ("Lua e Estrela"), exibe um crescente lunar branco e uma estrela de cinco pontas centrados sobre fundo vermelho.',
+                dica: 'O desenho inspirou diversas bandeiras de países de maioria muçulmana no século XX.',
+                tituloSimbolo: 'Ay Yıldız (Crescente & Estrela)',
+                distratores: ['tn', 'dz', 'az'],
+                explicacao: 'Formalizada por lei na República da Turquia em 1936 com proporções matemáticas rígidas, a Ay Yıldız descende dos estandartes otomanos do século XIX.'
+            },
+            {
+                iso2: 'ma',
+                categoria: 'SÍMBOLOS & TRADIÇÃO',
+                enigma: 'Estampa um pentagrama verde entrelaçado de cinco pontas — o Selo de Salomão — no centro exato de um campo vermelho sólido.',
+                dica: 'O verde é a cor tradicional associada à dinastia alauíta e ao Islã.',
+                tituloSimbolo: 'Selo de Salomão Verde',
+                distratores: ['vn', 'et', 'tn'],
+                explicacao: 'Adotada em 1915, a estrela de cinco pontas do Marrocos tem seus traços entrelaçados como um nó contínuo, representando os cinco pilares do Islã.'
+            },
+            {
+                iso2: 'et',
+                categoria: 'LINHAGENS & CORES',
+                enigma: 'Bandeira pioneira cujas faixas verde, amarela e vermelha inspiraram dezenas de nações africanas nas independências, trazendo um pentagrama em disco azul.',
+                dica: 'Um dos poucos países africanos que resistiram à partilha colonial europeia.',
+                tituloSimbolo: 'Berço das Cores Pan-Africanas',
+                distratores: ['gh', 'sn', 'cm'],
+                explicacao: 'A trinca verde-amarelo-vermelho da Etiópia (1897) tornou-se símbolo de soberania africana e inspirou bandeiras de Gana a Mali e Senegal.'
+            },
+            {
+                iso2: 'gh',
+                categoria: 'LINHAGENS & CORES',
+                enigma: 'Primeira colônia da África Subsaariana a conquistar independência moderna e adotar a "Estrela Negra da Liberdade Africana" no centro da faixa amarela.',
+                dica: 'Faixas horizontais vermelha, amarela e verde.',
+                tituloSimbolo: 'Estrela Negra Pan-Africana',
+                distratores: ['et', 'cm', 'sn'],
+                explicacao: 'Projetada por Theodosia Okoh em 1957, a bandeira de Gana deu origem ao apelido da seleção nacional ("Black Stars") e inspirou a Guiné e o Mali.'
+            },
+            {
+                iso2: 'ao',
+                categoria: 'ARMAS & SÍMBOLOS',
+                enigma: 'Combina metade de uma roda dentada (indústria), um facão (campesinato) e uma estrela amarela sobre faixas horizontais vermelha e preta.',
+                dica: 'País lusófono da África Austral independente desde 1975.',
+                tituloSimbolo: 'Roda Dentada, Catana & Estrela',
+                distratores: ['mz', 'gw', 'cv'],
+                explicacao: 'Na bandeira de Angola, a meia roda dentada dourada e a catana formam um emblema que remete propositalmente ao formato da foice e martelo.'
+            },
+            {
+                iso2: 'in',
+                categoria: 'FILOSOFIA & HERÁLDICA',
+                enigma: 'Traz no centro da faixa branca a roda Ashoka Chakra em azul-marinho com exatamente 24 raios, símbolo do movimento eterno da lei e da justiça.',
+                dica: 'Faixas horizontais açafrão no topo, branca ao centro e verde na base.',
+                tituloSimbolo: 'Roda Ashoka Chakra (24 Raios)',
+                distratores: ['ne', 'ie', 'ci'],
+                explicacao: 'Inspirada nos pilares do imperador Ashoka (século III a.C.), a roda azul da Índia possui 24 raios, número frequentemente associado às 24 horas do dia.'
+            },
+            {
+                iso2: 'bh',
+                categoria: 'GEOMETRIA RARA',
+                enigma: 'Divide o branco da tralha e o vermelho do campo por uma borda ziguezagueada vertical com exatamente cinco pontas brancas.',
+                dica: 'As cinco pontas triangulares remetem aos cinco pilares do Islã.',
+                tituloSimbolo: 'Ziguezague de Cinco Pontas',
+                distratores: ['qa', 'om', 'kw'],
+                explicacao: 'O Bahrein reduziu o número de triângulos serrilhados para exatamente cinco em 2002, evitando confusão visual direta com o vizinho Catar.'
+            },
+            {
+                iso2: 'qa',
+                categoria: 'GEOMETRIA RARA',
+                enigma: 'Detém a proporção mais alongada entre todas as bandeiras nacionais (11:28) e uma serrilha vertical de nove pontas separando branco e bordô.',
+                dica: 'Sua cor escura característica (Pantone 1955 C) resultou historicamente da reação do corante vermelho ao sol do deserto.',
+                tituloSimbolo: 'Proporção 11:28 & Nove Pontas',
+                distratores: ['bh', 'ae', 'ye'],
+                explicacao: 'O Catar é o único país com razão oficial 11:28 (mais que o dobro da largura) e tom bordô oficializado em homenagem aos antigos tingimentos naturais.'
+            },
+            {
+                iso2: 'nr',
+                categoria: 'CARTOGRAFIA NA BANDEIRA',
+                enigma: 'Uma linha dourada horizontal corta o azul-marinho exatamente ao meio representando o Equador, com uma estrela branca de 12 pontas logo abaixo.',
+                dica: 'A estrela está abaixo da linha porque a ilha fica 1° ao sul da Linha do Equador.',
+                tituloSimbolo: 'Linha do Equador & Estrela 12 Pontas',
+                distratores: ['pw', 'fm', 'mh'],
+                explicacao: 'A bandeira de Nauru funciona como um verdadeiro mapa geográfico minimalista: a estrela branca mostra sua posição exata no Pacífico Sul, logo abaixo do Equador.'
+            },
+            {
+                iso2: 'ki',
+                categoria: 'FAUNA & ASTRONOMIA',
+                enigma: 'Exibe uma fragata dourada voando sobre um sol nascente de 17 raios acima de três ondas brancas e azuis.',
+                dica: 'País insular do Pacífico cortado tanto pelo Equador quanto pela Linha Internacional de Data.',
+                tituloSimbolo: 'Fragata Dourada & Sol sobre Ondas',
+                distratores: ['fj', 'tv', 'ws'],
+                explicacao: 'Os 17 raios solares de Kiribati representam as 16 ilhas Gilbert mais a ilha Banaba, enquanto a fragata simboliza poder, liberdade e dança cultural.'
+            },
+            {
+                iso2: 'tv',
+                categoria: 'CARTOGRAFIA NA BANDEIRA',
+                enigma: 'Sobre um campo azul-celeste com a Union Jack no cantão, distribui nove estrelas douradas exatamente nas posições geográficas de seus nove atóis.',
+                dica: 'As estrelas só ficam no alinhamento correto do mapa quando a bandeira é girada na vertical.',
+                tituloSimbolo: 'Nove Estrelas Mapeando Atóis',
+                distratores: ['fj', 'nz', 'au'],
+                explicacao: 'Cada estrela na bandeira de Tuvalu corresponde a uma das nove ilhas do arquipélago polinésio, formando um mapa estelar territorial.'
+            },
+            {
+                iso2: 'zw',
+                categoria: 'FAUNA & HERÁLDICA',
+                enigma: 'Traz no triângulo branco à esquerda a escultura em pedra-sabão de um pássaro ancestral sobre uma estrela vermelha de cinco pontas.',
+                dica: 'Sete faixas horizontais simétricas em verde, amarelo, vermelho e preto no centro.',
+                tituloSimbolo: 'Pássaro de Pedra-Sabão',
+                distratores: ['ug', 'zm', 'mz'],
+                explicacao: 'O pássaro esculpido na bandeira do Zimbábue reproduz as estátuas milenares encontradas nas ruínas de pedra do Grande Zimbábue.'
+            },
+            {
+                iso2: 'ug',
+                categoria: 'FAUNA & FLORA',
+                enigma: 'Estampa um grou-coroado-cinzento com uma pata erguida dentro de um círculo branco central atravessado por seis faixas pretas, amarelas e vermelhas.',
+                dica: 'A ave com a pata levantada representa o progresso contínuo da nação.',
+                tituloSimbolo: 'Grou-Coroado em Marcha',
+                distratores: ['ke', 'zw', 'tz'],
+                explicacao: 'Ave nacional de Uganda desde o período colonial, o grou-coroado é retratado em perfil caminhando para a frente com crista dourada.'
+            },
+            {
+                iso2: 'tm',
+                categoria: 'CULTURA & HERÁLDICA',
+                enigma: 'Considerada uma das bandeiras mais detalhadas do mundo, exibe cinco medalhões tradicionais de tapetes (guls) dentro de uma faixa bordô vertical.',
+                dica: 'Campo verde com cinco estrelas, crescente branco e dois ramos de oliveira na base.',
+                tituloSimbolo: 'Cinco Medalhões de Tapete (Guls)',
+                distratores: ['uz', 'az', 'tj'],
+                explicacao: 'Os cinco desenhos geométricos do Turcomenistão honram as cinco tribos históricas produtoras de tapetes do país; os ramos de oliveira simbolizam neutralidade.'
+            },
+            {
+                iso2: 'ph',
+                categoria: 'PROTOCOLO ÚNICO',
+                enigma: 'Única bandeira nacional soberana que muda de orientação por lei: em tempos de paz o azul fica no topo; em estado de guerra, o vermelho sobe.',
+                dica: 'Triângulo branco na tralha com sol de 8 raios e três estrelas douradas nos vértices.',
+                tituloSimbolo: 'Inversão Azul/Vermelho de Guerra',
+                distratores: ['cz', 'cu', 'my'],
+                explicacao: 'A constituição das Filipinas determina que a faixa vermelha seja hasteada no topo durante conflitos armados declarados, indicando bravura e estado de guerra.'
+            },
+            {
+                iso2: 'bz',
+                categoria: 'HERÁLDICA & HISTÓRIA',
+                enigma: 'Única bandeira soberana cujo emblema traz figuras humanas como protagonistas: dois lenhadores locais (um mestiço e um afrodescendente) ao lado de um mogno.',
+                dica: 'Campo azul-real emoldurado por duas faixas vermelhas finas no topo e na base.',
+                tituloSimbolo: 'Dois Lenhadores & Árvore de Mogno',
+                distratores: ['gy', 'sr', 'ht'],
+                explicacao: 'O brasão de Belize celebra a história da extração de madeira de mogno e traz os instrumentos (machado e remo) com o lema "Sub Umbra Floreo".'
+            },
+            {
+                iso2: 'hr',
+                categoria: 'HERÁLDICA & HISTÓRIA',
+                enigma: 'Ostenta no centro da faixa branca o xadrez vermelho e branco (Šahovnica) coroado por cinco pequenos escudos de regiões históricas.',
+                dica: 'Tricolor horizontal vermelho, branco e azul sem simetria no brasão.',
+                tituloSimbolo: 'Xadrez Šahovnica & Cinco Escudos',
+                distratores: ['rs', 'si', 'sk'],
+                explicacao: 'O tabuleiro de 25 quadrados da Croácia data da Idade Média e recebe no topo uma coroa formada pelos brasões de Croácia antiga, Dubrovnik, Dalmácia, Ístria e Eslavônia.'
+            },
+            {
+                iso2: 'es',
+                categoria: 'HERÁLDICA & HISTÓRIA',
+                enigma: 'Flanqueia o escudo real com as duas Colunas de Hércules envoltas em faixas com o lema "Plus Ultra" (Mais Além), celebrando o Estreito de Gibraltar.',
+                dica: 'Três faixas horizontais (vermelha, amarela dupla e vermelha).',
+                tituloSimbolo: 'Colunas de Hércules (Plus Ultra)',
+                distratores: ['pt', 'ad', 'co'],
+                explicacao: 'Na bandeira da Espanha, "Plus Ultra" substituiu o antigo aviso medieval "Non Plus Ultra" após as navegações cruzarem o Atlântico.'
+            },
+            {
+                iso2: 'vn',
+                categoria: 'ASTRONOMIA & CÉU',
+                enigma: 'Reduz sua composição a uma grande estrela dourada solitária de cinco pontas centrada sobre fundo inteiramente vermelho.',
+                dica: 'As cinco pontas representam trabalhadores, camponeses, intelectuais, jovens e soldados.',
+                tituloSimbolo: 'Estrela Dourada Solitária',
+                distratores: ['cn', 'ma', 'kp'],
+                explicacao: 'Criada em 1940 e adotada em todo o território após a reunificação, a bandeira do Vietnã distingue-se da chinesa por ter apenas uma estrela central.'
+            },
+            {
+                iso2: 'cn',
+                categoria: 'ASTRONOMIA & CÉU',
+                enigma: 'Posiciona no cantão superior esquerdo uma estrela amarela maior ladeada em arco por quatro estrelas menores apontando para o centro da principal.',
+                dica: 'Campo vermelho sólido; as quatro estrelas menores representam as classes sociais unidas.',
+                tituloSimbolo: 'Cinco Estrelas no Cantão',
+                distratores: ['vn', 'tw', 'sg'],
+                explicacao: 'Desenhada por Zeng Liansong em 1949, cada uma das quatro estrelas menores da China tem uma ponta orientada exatamente para o centro da estrela maior.'
+            },
+            {
+                iso2: 'au',
+                categoria: 'ASTRONOMIA & CÉU',
+                enigma: 'Exibe sob a Union Jack uma grande estrela branca de sete pontas (Estrela da Commonwealth) e, à direita, as cinco estrelas do Cruzeiro do Sul.',
+                dica: 'Seis pontas representam os estados originais e a sétima simboliza os territórios.',
+                tituloSimbolo: 'Estrela de Sete Pontas & Cruz do Sul',
+                distratores: ['nz', 'fj', 'tv'],
+                explicacao: 'A bandeira da Austrália possui cinco estrelas brancas do Cruzeiro do Sul (quatro de sete pontas e uma menor de cinco pontas), diferenciando-a da Nova Zelândia.'
+            },
+            {
+                iso2: 'nz',
+                categoria: 'ASTRONOMIA & CÉU',
+                enigma: 'Exibe quatro estrelas vermelhas de cinco pontas contornadas de branco representando apenas as estrelas principais do Cruzeiro do Sul.',
+                dica: 'Fundo azul-marinho com a Union Jack no cantão superior esquerdo.',
+                tituloSimbolo: 'Quatro Estrelas Vermelhas',
+                distratores: ['au', 'pg', 'ws'],
+                explicacao: 'Adotada oficialmente em 1902, a bandeira da Nova Zelândia não inclui a estrela branca gigante abaixo da Union Jack nem a quinta estrela do Cruzeiro do Sul.'
+            },
+            {
+                iso2: 'pg',
+                categoria: 'FAUNA & ASTRONOMIA',
+                enigma: 'Dividida na diagonal entre preto e vermelho, combina a ave-do-paraíso dourada em voo de um lado e o Cruzeiro do Sul branco do outro.',
+                dica: 'Desenhada em 1971 por uma estudante de 15 anos chamada Susan Karike.',
+                tituloSimbolo: 'Ave-do-Paraíso & Cruzeiro do Sul',
+                distratores: ['sb', 'tl', 'vu'],
+                explicacao: 'Na bandeira de Papua-Nova Guiné, o preto e o vermelho evocam pigmentos tradicionais das tribos locais, enquanto a ave-do-paraíso simboliza a unidade nacional.'
+            },
+            {
+                iso2: 'jo',
+                categoria: 'LINHAGENS & HISTÓRIA',
+                enigma: 'Dentro do triângulo vermelho na tralha, exibe uma rara estrela branca de sete pontas representando os sete versículos da abertura do Alcorão.',
+                dica: 'Três faixas horizontais (preta, branca e verde) da família pan-árabe.',
+                tituloSimbolo: 'Estrela de Sete Pontas Pan-Árabe',
+                distratores: ['ps', 'kw', 'sd'],
+                explicacao: 'A estrela heptagonal diferencia imediatamente a bandeira da Jordânia da bandeira da Palestina, que possui as mesmas faixas e triângulo sem estrela.'
+            },
+            {
+                iso2: 'fm',
+                categoria: 'ASTRONOMIA & CÉU',
+                enigma: 'Quatro estrelas brancas de cinco pontas formam um losango no centro de um campo azul-celeste, cada uma representando um estado insular federado.',
+                dica: 'Estados representados: Chuuk, Kosrae, Pohnpei e Yap.',
+                tituloSimbolo: 'Quatro Estrelas em Losango',
+                distratores: ['pw', 'mh', 'nr'],
+                explicacao: 'O azul claro dos Estados Federados da Micronésia homenageia o Oceano Pacífico e sua herança ligada ao antigo Protetorado das Ilhas do Pacífico da ONU.'
+            },
+            {
+                iso2: 'mh',
+                categoria: 'ASTRONOMIA & GEOMETRIA',
+                enigma: 'Traz uma faixa diagonal dupla (laranja e branca) que se alarga rumo ao canto superior direito, além de um sol branco de 24 pontas no cantão.',
+                dica: 'As duas faixas representam as duas cadeias paralelas de atóis: Ratak (amanhecer) e Ralik (pôr do sol).',
+                tituloSimbolo: 'Raio Bicolor & Estrela 24 Pontas',
+                distratores: ['fm', 'nr', 'ki'],
+                explicacao: 'Na bandeira das Ilhas Marshall, as 24 pontas da estrela branca representam os 24 municípios eleitorais, com quatro raios alongados formando uma cruz.'
+            }
+        ];
+
+        const DESAFIOS_VALIDOS = DESAFIOS_BANDEIRAS.filter(item => {
+            const temAlvo = paisByIso.has(item.iso2);
+            const temDists = item.distratores.every(d => paisByIso.has(d) && d !== item.iso2);
+            return temAlvo && temDists;
+        });
+
+        // --- 2. PRNG DETERMINÍSTICO (DESAFIO DIÁRIO) ---
+        function getHojeISO() {
+            const d = new Date();
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
+        }
+
+        function hashString(str) {
+            let h = 2166136261 >>> 0;
+            for (let i = 0; i < str.length; i++) {
+                h ^= str.charCodeAt(i);
+                h = Math.imul(h, 16777619);
+            }
+            return h >>> 0;
+        }
+
+        function mulberry32(a) {
+            return function() {
+                let t = a += 0x6D2B79F5;
+                t = Math.imul(t ^ (t >>> 15), t | 1);
+                t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+                return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+            };
+        }
+
+        function shuffleWithRng(arr, rng) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(rng() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        // --- 3. ÁUDIO SINTETIZADO (WEB AUDIO API) ---
+        let audioCtx = null;
+        let somAtivo = true;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (AudioCtx) audioCtx = new AudioCtx();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => {});
+            }
+        }
+
+        function playSound(tipo) {
+            if (!somAtivo) return;
+            initAudio();
+            if (!audioCtx) return;
+
+            const t = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            if (tipo === 'acerto') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, t);
+                osc.frequency.exponentialRampToValueAtTime(783.99, t + 0.12);
+                gain.gain.setValueAtTime(0.18, t);
+                gain.gain.exponentialRampToValueAtTime(0.005, t + 0.25);
+                osc.start(t);
+                osc.stop(t + 0.25);
+            } else if (tipo === 'combo') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, t);
+                osc.frequency.setValueAtTime(659.25, t + 0.08);
+                osc.frequency.setValueAtTime(783.99, t + 0.16);
+                osc.frequency.setValueAtTime(1046.50, t + 0.24);
+                gain.gain.setValueAtTime(0.22, t);
+                gain.gain.exponentialRampToValueAtTime(0.005, t + 0.48);
+                osc.start(t);
+                osc.stop(t + 0.48);
+            } else if (tipo === 'erro') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(280, t);
+                osc.frequency.exponentialRampToValueAtTime(130, t + 0.22);
+                gain.gain.setValueAtTime(0.22, t);
+                gain.gain.exponentialRampToValueAtTime(0.005, t + 0.24);
+                osc.start(t);
+                osc.stop(t + 0.24);
+            } else if (tipo === 'dica') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(440, t);
+                osc.frequency.exponentialRampToValueAtTime(587.33, t + 0.12);
+                gain.gain.setValueAtTime(0.12, t);
+                gain.gain.exponentialRampToValueAtTime(0.005, t + 0.22);
+                osc.start(t);
+                osc.stop(t + 0.22);
+            }
+        }
+
+        function alternarSom() {
+            somAtivo = !somAtivo;
+            const icon = document.getElementById('sound-icon');
+            if (somAtivo) {
+                icon.className = 'ph-bold ph-speaker-high';
+                playSound('acerto');
+            } else {
+                icon.className = 'ph-bold ph-speaker-slash text-slate-400';
+            }
+            try { localStorage.setItem('vg_som_simbolos_bandeiras', somAtivo ? '1' : '0'); } catch (e) {}
+        }
+
+        function alternarTelaCheia() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {});
+            } else if (document.exitFullscreen) {
+                document.exitFullscreen();
+            }
+        }
+
+        // --- 4. MOTOR CARTOGRÁFICO D3 + TOPOJSON ---
+        let svgMapa, gMapa, gPaises, gPins, projecao, pathGen;
+        let featuresMundo = [];
+        let featureByIso = new Map();
+        let isoByFeature = new Map();
+        let mapaPronto = false;
+
+        const MICROESTADOS_PINS = new Set([
+            'mc', 'ad', 'sm', 'va', 'li', 'sg', 'mt', 'bh', 'mv', 'sc', 'kn', 'ag', 'dm', 'lc', 'vc', 'gd', 'bb', 'ws', 'to', 'fm', 'pw', 'mh', 'ki', 'tv', 'nr'
+        ]);
+
+        function mapearFeaturesParaPaises(features) {
+            featureByIso.clear();
+            isoByFeature.clear();
+            const usados = new Set();
+
+            const fCyprus = features.find(f => String(f.id) === '196');
+            if (fCyprus) { featureByIso.set('cy', fCyprus); isoByFeature.set(fCyprus, 'cy'); usados.add(fCyprus); }
+            const fKosovo = features.find(f => f.properties && f.properties.name === 'Kosovo');
+            if (fKosovo) { featureByIso.set('xk', fKosovo); isoByFeature.set(fKosovo, 'xk'); usados.add(fKosovo); }
+
+            PAISES.forEach(p => {
+                const iso = p.iso2.toLowerCase();
+                if (MICROESTADOS_PINS.has(iso) || featureByIso.has(iso)) return;
+                let match = features.find(ft => !usados.has(ft) && d3.geoContains(ft, [p.lng, p.lat]));
+                if (!match) {
+                    let best = null, bestD = Infinity;
+                    features.forEach(ft => {
+                        if (usados.has(ft)) return;
+                        const c = d3.geoCentroid(ft);
+                        const d = Math.hypot(c[0] - p.lng, c[1] - p.lat);
+                        if (d < bestD) { bestD = d; best = ft; }
+                    });
+                    if (bestD < 4.5) match = best;
+                }
+                if (match) {
+                    featureByIso.set(iso, match);
+                    isoByFeature.set(match, iso);
+                    usados.add(match);
+                }
+            });
+        }
+
+        function carregarWorldAtlas() {
+            return fetch('/data/maps/countries-110m.json')
+                .then(r => {
+                    if (!r.ok) throw new Error('Local map error');
+                    return r.json();
+                })
+                .catch(() => fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(r => {
+                    if (!r.ok) throw new Error('CDN map error');
+                    return r.json();
+                }));
+        }
+
+        function inicializarMapa() {
+            const mapLoading = document.getElementById('map-loading');
+            if (typeof d3 === 'undefined' || typeof topojson === 'undefined') {
+                mapLoading.innerHTML = '<i class="ph-bold ph-compass text-2xl text-[#0A192F]"></i><span>Mapa indisponível — Jogue normalmente.</span>';
+                return;
+            }
+
+            carregarWorldAtlas()
+                .then(world => {
+                    featuresMundo = topojson.feature(world, world.objects.countries).features
+                        .filter(f => !(f.properties && f.properties.name === 'Antarctica'));
+                    mapearFeaturesParaPaises(featuresMundo);
+
+                    const svgEl = document.getElementById('svg-mapa');
+                    const w = svgEl.clientWidth || 300;
+                    const h = svgEl.clientHeight || 185;
+                    svgMapa = d3.select('#svg-mapa').attr('viewBox', `0 0 ${w} ${h}`);
+
+                    mapLoading.classList.add('hidden');
+                    mapaPronto = true;
+                    renderizarMapaEstado('neutro');
+                })
+                .catch(() => {
+                    mapLoading.innerHTML = '<i class="ph-bold ph-compass text-2xl text-[#0A192F]"></i><span>Mapa indisponível — Jogue normalmente.</span>';
+                });
+        }
+
+        function renderizarMapaEstado(estado, acertou = true, isoEscolhido = null) {
+            if (!mapaPronto || !svgMapa) return;
+
+            const svgEl = document.getElementById('svg-mapa');
+            const w = svgEl.clientWidth || 300;
+            const h = svgEl.clientHeight || 185;
+            svgMapa.attr('viewBox', `0 0 ${w} ${h}`);
+            svgMapa.selectAll('*').remove();
+
+            const mapBox = document.getElementById('map-box');
+            const statusLabel = document.getElementById('map-status-label');
+            const badgeIcon = document.getElementById('map-badge-icon');
+
+            if (estado === 'neutro' || estado === 'dica') {
+                mapBox.style.backgroundColor = '#FAF8F5';
+                badgeIcon.className = estado === 'dica' ? 'ph-bold ph-compass text-emerald-700' : 'ph-bold ph-map-pin text-[#C8102E]';
+
+                projecao = d3.geoNaturalEarth1().fitExtent([[6, 8], [w - 6, h - 18]], {
+                    type: 'FeatureCollection',
+                    features: featuresMundo
+                });
+                pathGen = d3.geoPath().projection(projecao);
+
+                gMapa = svgMapa.append('g');
+                const graticule = d3.geoGraticule().step([20, 20]);
+                gMapa.append('path')
+                    .datum(graticule)
+                    .attr('d', pathGen)
+                    .attr('fill', 'none')
+                    .attr('stroke', '#0A192F')
+                    .attr('stroke-width', 0.4)
+                    .attr('stroke-opacity', 0.1)
+                    .attr('stroke-dasharray', '3 3');
+
+                const continenteAlvo = (estado === 'dica' && paisAtual) ? paisAtual.continente : null;
+
+                gPaises = gMapa.append('g');
+                gPaises.selectAll('path')
+                    .data(featuresMundo)
+                    .enter()
+                    .append('path')
+                    .attr('d', pathGen)
+                    .attr('class', d => {
+                        if (!continenteAlvo) return 'country-poly';
+                        const iso = isoByFeature.get(d);
+                        const p = iso ? paisByIso.get(iso) : null;
+                        return (p && p.continente === continenteAlvo) ? 'country-poly country-region-hint' : 'country-poly';
+                    });
+
+                statusLabel.innerText = estado === 'dica' && continenteAlvo
+                    ? `Região destacada: ${continenteAlvo}`
+                    : 'Localização revelada após o palpite';
+                return;
+            }
+
+            // ESTADO REVEAL: Zoom Regional no País-Alvo
+            if (!paisAtual) return;
+            const isoAlvo = paisAtual.iso2.toLowerCase();
+            const featAlvo = featureByIso.get(isoAlvo);
+
+            mapBox.style.backgroundColor = '#DCE8F0';
+            badgeIcon.className = acertou ? 'ph-bold ph-check-circle text-emerald-700' : 'ph-bold ph-crosshair text-[#C8102E]';
+
+            const spanLng = featAlvo ? Math.max(16, Math.min(46, Math.sqrt(paisAtual.area_km2 || 50000) * 0.04)) : 18;
+            const spanLat = spanLng * 0.62;
+            const boxFeature = {
+                type: 'Feature',
+                geometry: {
+                    type: 'Polygon',
+                    coordinates: [[
+                        [paisAtual.lng - spanLng, Math.max(-80, paisAtual.lat - spanLat)],
+                        [paisAtual.lng + spanLng, Math.max(-80, paisAtual.lat - spanLat)],
+                        [paisAtual.lng + spanLng, Math.min(82, paisAtual.lat + spanLat)],
+                        [paisAtual.lng - spanLng, Math.min(82, paisAtual.lat + spanLat)],
+                        [paisAtual.lng - spanLng, Math.max(-80, paisAtual.lat - spanLat)]
+                    ]]
+                }
+            };
+
+            projecao = d3.geoMercator().fitExtent([[10, 10], [w - 10, h - 22]], featAlvo ? {
+                type: 'FeatureCollection',
+                features: [boxFeature, featAlvo]
+            } : boxFeature);
+            pathGen = d3.geoPath().projection(projecao);
+
+            gMapa = svgMapa.append('g');
+            const graticule = d3.geoGraticule().step([10, 10]);
+            gMapa.append('path')
+                .datum(graticule)
+                .attr('d', pathGen)
+                .attr('fill', 'none')
+                .attr('stroke', '#0A192F')
+                .attr('stroke-width', 0.45)
+                .attr('stroke-opacity', 0.14)
+                .attr('stroke-dasharray', '3 3');
+
+            const vizinhosSet = new Set(Array.isArray(paisAtual.fronteiras) ? paisAtual.fronteiras : []);
+
+            gPaises = gMapa.append('g');
+            gPaises.selectAll('path')
+                .data(featuresMundo)
+                .enter()
+                .append('path')
+                .attr('d', pathGen)
+                .attr('class', d => {
+                    const iso = isoByFeature.get(d);
+                    if (iso === isoAlvo) {
+                        return acertou ? 'country-poly country-target-hit' : 'country-poly country-target-miss';
+                    }
+                    if (!acertou && isoEscolhido && iso === isoEscolhido) {
+                        return 'country-poly country-wrong-reveal';
+                    }
+                    if (iso && vizinhosSet.has(iso)) {
+                        return 'country-poly country-neighbor';
+                    }
+                    return 'country-poly';
+                });
+
+            const xy = projecao([paisAtual.lng, paisAtual.lat]);
+            if (xy) {
+                gPins = gMapa.append('g').attr('transform', `translate(${xy[0]}, ${xy[1]})`);
+                gPins.append('circle')
+                    .attr('r', 12)
+                    .attr('fill', '#C8102E')
+                    .attr('fill-opacity', 0.18);
+                gPins.append('circle')
+                    .attr('r', 5.5)
+                    .attr('fill', '#C8102E')
+                    .attr('stroke', '#F5F2EB')
+                    .attr('stroke-width', 1.8);
+            }
+
+            statusLabel.innerText = `${paisAtual.nome} · ${paisAtual.continente}`;
+        }
+
+        // --- 5. ESTADO DO JOGO E GERADOR DE RODADAS ---
+        let modoJogo = 'diario'; // 'diario' | 'sobrevivencia' | 'blitz'
+        let filaDiaria = [];
+        let indiceDiario = 0;
+        let filaLivre = [];
+        let indiceLivre = 0;
+        let desafioAtual = null;
+        let paisAtual = null;
+        let opcoesAtuais = [];
+        let dicaUsada = false;
+
+        let pontuacaoAtual = 0;
+        let tentativasTotais = 0;
+        let acertosTotais = 0;
+        let melhorRecorde = 0;
+        let streakDiaria = 0;
+        let vidas = 3;
+        let tempoRestante = 60;
+        let timerInterval = null;
+        let gameOverTimer = null;
+        let rodadaAtiva = false;
+        let historicoDiario = [];
+
+        try {
+            const rec = localStorage.getItem('vg_recorde_simbolos_bandeiras');
+            if (rec) melhorRecorde = parseInt(rec, 10) || 0;
+            const somSalvo = localStorage.getItem('vg_som_simbolos_bandeiras');
+            if (somSalvo === '0') somAtivo = false;
+            const st = localStorage.getItem('vg_streak_simbolos_bandeiras');
+            if (st) streakDiaria = parseInt(st, 10) || 0;
+        } catch (e) {}
+
+        function atualizarDisplayRecorde() {
+            document.getElementById('record-display').innerText = `Rec: ${melhorRecorde}`;
+            document.getElementById('final-record').innerText = melhorRecorde;
+            document.getElementById('daily-streak-val').innerText = `${streakDiaria}d`;
+        }
+
+        function renderizarVidas() {
+            const container = document.getElementById('vidas-container');
+            let html = '';
+            for (let i = 0; i < 3; i++) {
+                html += i < vidas
+                    ? '<i class="ph-fill ph-heart text-[#C8102E]"></i>'
+                    : '<i class="ph-bold ph-heart text-slate-300"></i>';
+            }
+            container.innerHTML = html;
+        }
+
+        function mudarModoJogo(novoModo) {
+            modoJogo = novoModo;
+            const btns = {
+                diario: document.getElementById('mode-btn-diario'),
+                sobrevivencia: document.getElementById('mode-btn-sob'),
+                blitz: document.getElementById('mode-btn-blitz')
+            };
+            Object.keys(btns).forEach(k => {
+                btns[k].className = k === modoJogo
+                    ? 'px-3 py-1.5 rounded-full text-xs font-mono font-bold transition bg-[#C8102E] text-white shadow-xs inline-flex items-center gap-1.5'
+                    : 'px-3 py-1.5 rounded-full text-xs font-mono font-medium transition bg-[#FAF8F5] text-[#53647C] hover:bg-white border border-[#0A192F]/10 inline-flex items-center gap-1.5';
+            });
+
+            const statusLives = document.getElementById('status-lives');
+            const statusTimer = document.getElementById('status-timer');
+            if (modoJogo === 'blitz') {
+                statusLives.classList.add('hidden');
+                statusTimer.classList.remove('hidden');
+                statusTimer.classList.add('flex');
+            } else {
+                statusLives.classList.remove('hidden');
+                statusTimer.classList.add('hidden');
+                statusTimer.classList.remove('flex');
+                if (timerInterval) clearInterval(timerInterval);
+            }
+            reiniciarJogo();
+        }
+
+        function gerarFilaDiaria() {
+            const rng = mulberry32(hashString('vitalegeo-simbolos-bandeiras-' + getHojeISO()));
+            return shuffleWithRng(DESAFIOS_VALIDOS, rng).slice(0, 10);
+        }
+
+        function gerarFilaLivre() {
+            return shuffleWithRng(DESAFIOS_VALIDOS, Math.random);
+        }
+
+        // --- 6. RENDERIZAÇÃO E FLUXO DA RODADA ---
+        function carregarRodada() {
+            rodadaAtiva = true;
+            dicaUsada = false;
+
+            if (modoJogo === 'diario') {
+                if (indiceDiario >= filaDiaria.length) {
+                    finalizarJogo();
+                    return;
+                }
+                desafioAtual = filaDiaria[indiceDiario];
+                document.getElementById('round-progress-badge').innerText = `RODADA ${indiceDiario + 1}/${filaDiaria.length}`;
+            } else {
+                if (indiceLivre >= filaLivre.length) {
+                    filaLivre = gerarFilaLivre();
+                    indiceLivre = 0;
+                }
+                desafioAtual = filaLivre[indiceLivre];
+                indiceLivre++;
+                document.getElementById('round-progress-badge').innerText = modoJogo === 'blitz'
+                    ? `ACERTOS: ${acertosTotais}`
+                    : `SEQUÊNCIA #${tentativasTotais + 1}`;
+            }
+
+            paisAtual = paisByIso.get(desafioAtual.iso2);
+
+            // Montar 4 opções (1 correta + 3 distratores curados)
+            const rngOp = modoJogo === 'diario'
+                ? mulberry32(hashString('op-' + getHojeISO() + '-' + indiceDiario))
+                : Math.random;
+
+            const candidatos = [desafioAtual.iso2, ...desafioAtual.distratores]
+                .map(iso => paisByIso.get(iso))
+                .filter(Boolean);
+            opcoesAtuais = shuffleWithRng(candidatos, rngOp);
+
+            // Reset UI
+            document.getElementById('reveal-panel').classList.add('hidden');
+            document.getElementById('reveal-panel').classList.remove('flex');
+            document.getElementById('hint-banner').classList.add('hidden');
+
+            const btnHint = document.getElementById('btn-hint');
+            btnHint.disabled = false;
+            btnHint.classList.remove('opacity-45', 'cursor-not-allowed');
+
+            document.getElementById('theme-badge-label').innerText = desafioAtual.categoria;
+            document.getElementById('enigma-text').innerText = desafioAtual.enigma;
+
+            const grid = document.getElementById('options-grid');
+            grid.innerHTML = opcoesAtuais.map((p, idx) => `
+                <button type="button" onclick="escolherOpcao('${p.iso2}')" id="opt-btn-${p.iso2}"
+                    class="option-card bg-white hover:bg-[#FAF8F5] border-2 border-[#0A192F]/15 rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 text-left group shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E]">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div id="opt-seal-${p.iso2}" class="w-12 h-8 rounded-md bg-[#FAF8F5] border border-[#0A192F]/15 flex items-center justify-center text-[#53647C] shrink-0 overflow-hidden transition">
+                            <i class="ph-bold ph-flag-banner text-base group-hover:text-[#C8102E] transition"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <span class="font-heading font-extrabold text-sm sm:text-base text-[#0A192F] group-hover:text-[#C8102E] transition block truncate">
+                                ${p.nome}
+                            </span>
+                            <span class="text-[11px] text-[#53647C] font-medium block truncate">
+                                ${p.continente} · ${p.subregiao}
+                            </span>
+                        </div>
+                    </div>
+                    <span class="w-7 h-7 rounded-full bg-[#FAF8F5] border border-[#0A192F]/10 flex items-center justify-center text-xs font-mono text-[#53647C] font-bold shrink-0">${idx + 1}</span>
+                </button>
+            `).join('');
+
+            renderizarMapaEstado('neutro');
+        }
+
+        function revelarPista() {
+            if (!rodadaAtiva || dicaUsada || !desafioAtual || !paisAtual) return;
+            dicaUsada = true;
+            playSound('dica');
+
+            document.getElementById('hint-text').innerText = `${paisAtual.continente} (Capital: ${paisAtual.capital}) · ${desafioAtual.dica}`;
+            document.getElementById('hint-banner').classList.remove('hidden');
+
+            const btnHint = document.getElementById('btn-hint');
+            btnHint.disabled = true;
+            btnHint.classList.add('opacity-45', 'cursor-not-allowed');
+
+            renderizarMapaEstado('dica');
+        }
+
+        function escolherOpcao(isoEscolhido) {
+            if (!rodadaAtiva || !desafioAtual || !paisAtual) return;
+            rodadaAtiva = false;
+            tentativasTotais += 1;
+
+            const isoCorreto = desafioAtual.iso2;
+            const acertou = (isoEscolhido === isoCorreto);
+
+            // Desabilitar botões e revelar bandeiras reais em todas as 4 opções
+            opcoesAtuais.forEach(p => {
+                const btn = document.getElementById(`opt-btn-${p.iso2}`);
+                const seal = document.getElementById(`opt-seal-${p.iso2}`);
+                if (seal) {
+                    seal.innerHTML = `<img src="https://flagcdn.com/w160/${p.iso2}.png" alt="Bandeira de ${p.nome}" class="w-full h-full object-contain bg-[#FAF8F5]">`;
+                }
+                if (!btn) return;
+                btn.disabled = true;
+
+                if (p.iso2 === isoCorreto) {
+                    btn.className = 'option-card bg-emerald-50 border-2 border-emerald-600 rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 text-left shadow-sm';
+                } else if (!acertou && p.iso2 === isoEscolhido) {
+                    btn.className = 'option-card bg-red-50 border-2 border-[#C8102E] rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 text-left';
+                } else {
+                    btn.className = 'option-card bg-[#FAF8F5] border-2 border-[#0A192F]/10 opacity-60 rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 text-left';
+                }
+            });
+
+            if (modoJogo === 'diario') {
+                historicoDiario.push(acertou);
+            }
+
+            renderizarMapaEstado('reveal', acertou, isoEscolhido);
+
+            const panel = document.getElementById('reveal-panel');
+            const icon = document.getElementById('reveal-icon');
+            const title = document.getElementById('reveal-title');
+            const symbolPill = document.getElementById('reveal-symbol-pill');
+            const flagEl = document.getElementById('reveal-flag');
+            const countryEl = document.getElementById('reveal-country-name');
+            const metaEl = document.getElementById('reveal-meta');
+            const expEl = document.getElementById('reveal-explanation');
+            const nextLabel = document.getElementById('btn-next-label');
+
+            if (acertou) {
+                acertosTotais += 1;
+                pontuacaoAtual += 1;
+                document.getElementById('score-val').innerText = pontuacaoAtual;
+
+                if (pontuacaoAtual > melhorRecorde) {
+                    melhorRecorde = pontuacaoAtual;
+                    try { localStorage.setItem('vg_recorde_simbolos_bandeiras', melhorRecorde.toString()); } catch (e) {}
+                    atualizarDisplayRecorde();
+                }
+
+                if (modoJogo === 'blitz') {
+                    tempoRestante = Math.min(99, tempoRestante + 2);
+                    document.getElementById('timer-val').innerText = `${tempoRestante}s`;
+                }
+
+                icon.className = 'ph-fill ph-check-circle text-emerald-700 text-xl';
+                title.innerText = `Exato! ${paisAtual.nome} é a bandeira correta.`;
+                title.className = 'font-heading font-bold text-sm text-emerald-800';
+
+                if (pontuacaoAtual % 5 === 0) {
+                    playSound('combo');
+                    if (typeof confetti === 'function') {
+                        confetti({ particleCount: 55, spread: 62, origin: { y: 0.62 } });
+                    }
+                } else {
+                    playSound('acerto');
+                }
+            } else {
+                playSound('erro');
+                const stage = document.getElementById('stage-active');
+                stage.classList.add('shake-damage');
+                setTimeout(() => stage.classList.remove('shake-damage'), 400);
+
+                icon.className = 'ph-fill ph-x-circle text-[#C8102E] text-xl';
+                title.innerText = `Na trave! A bandeira correta pertence a ${paisAtual.nome}.`;
+                title.className = 'font-heading font-bold text-sm text-[#C8102E]';
+
+                if (modoJogo === 'sobrevivencia') {
+                    pontuacaoAtual = 0;
+                    document.getElementById('score-val').innerText = '0';
+                    vidas -= 1;
+                    renderizarVidas();
+                } else if (modoJogo === 'blitz') {
+                    tempoRestante = Math.max(0, tempoRestante - 3);
+                    document.getElementById('timer-val').innerText = `${tempoRestante}s`;
+                }
+            }
+
+            symbolPill.innerText = desafioAtual.tituloSimbolo;
+            flagEl.src = `https://flagcdn.com/w320/${paisAtual.iso2.toLowerCase()}.png`;
+            flagEl.alt = `Bandeira oficial de ${paisAtual.nome}`;
+            countryEl.innerText = `${paisAtual.nome} (${paisAtual.capital})`;
+            metaEl.innerText = `${paisAtual.lat.toFixed(1)}°, ${paisAtual.lng.toFixed(1)}°`;
+            expEl.innerText = desafioAtual.explicacao;
+
+            if (modoJogo === 'diario') {
+                nextLabel.innerText = indiceDiario + 1 >= filaDiaria.length ? 'Ver Resultado Final' : 'Próxima Bandeira';
+            } else if (modoJogo === 'sobrevivencia' && vidas <= 0) {
+                nextLabel.innerText = 'Ver Resultado Final';
+            } else {
+                nextLabel.innerText = 'Próxima Bandeira';
+            }
+
+            panel.classList.remove('hidden');
+            panel.classList.add('flex');
+
+            if (modoJogo === 'sobrevivencia' && vidas <= 0) {
+                gameOverTimer = setTimeout(finalizarJogo, 1600);
+            } else if (modoJogo === 'blitz' && tempoRestante <= 0) {
+                gameOverTimer = setTimeout(finalizarJogo, 600);
+            }
+        }
+
+        function proximaRodada() {
+            if (gameOverTimer) {
+                clearTimeout(gameOverTimer);
+                gameOverTimer = null;
+            }
+            if (modoJogo === 'sobrevivencia' && vidas <= 0) {
+                finalizarJogo();
+                return;
+            }
+            if (modoJogo === 'diario') {
+                indiceDiario++;
+            }
+            carregarRodada();
+        }
+
+        // Atalhos de teclado (1-4 para opções, H para pista, Enter/Espaço para avançar)
+        window.addEventListener('keydown', (e) => {
+            if (document.getElementById('stage-active').classList.contains('hidden')) return;
+            const k = e.key.toLowerCase();
+            if (rodadaAtiva) {
+                if (['1', '2', '3', '4'].includes(k)) {
+                    const idx = parseInt(k, 10) - 1;
+                    if (opcoesAtuais[idx]) {
+                        e.preventDefault();
+                        escolherOpcao(opcoesAtuais[idx].iso2);
+                    }
+                } else if (k === 'h') {
+                    e.preventDefault();
+                    revelarPista();
+                }
+            } else if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                proximaRodada();
+            }
+        });
+
+        // --- 7. TIMER BLITZ, STREAK DIÁRIA E FIM DE JOGO ---
+        function iniciarTimerBlitz() {
+            tempoRestante = 60;
+            document.getElementById('timer-val').innerText = `${tempoRestante}s`;
+            if (timerInterval) clearInterval(timerInterval);
+
+            timerInterval = setInterval(() => {
+                tempoRestante -= 1;
+                document.getElementById('timer-val').innerText = `${tempoRestante}s`;
+                if (tempoRestante <= 0) {
+                    clearInterval(timerInterval);
+                    finalizarJogo();
+                }
+            }, 1000);
+        }
+
+        function registrarConclusaoDiaria() {
+            const hoje = getHojeISO();
+            try {
+                const ultimoDia = localStorage.getItem('vg_diario_simbolos_bandeiras_data');
+                if (ultimoDia !== hoje) {
+                    const ontem = new Date();
+                    ontem.setDate(ontem.getDate() - 1);
+                    const ontemISO = `${ontem.getFullYear()}-${String(ontem.getMonth() + 1).padStart(2, '0')}-${String(ontem.getDate()).padStart(2, '0')}`;
+                    streakDiaria = (ultimoDia === ontemISO) ? streakDiaria + 1 : 1;
+                    localStorage.setItem('vg_diario_simbolos_bandeiras_data', hoje);
+                    localStorage.setItem('vg_streak_simbolos_bandeiras', streakDiaria.toString());
+                    localStorage.setItem('vg_diario_simbolos_bandeiras', JSON.stringify({
+                        data: hoje,
+                        acertos: acertosTotais,
+                        historico: historicoDiario
+                    }));
+                    atualizarDisplayRecorde();
+                }
+            } catch (e) {}
+        }
+
+        function finalizarJogo() {
+            rodadaAtiva = false;
+            if (timerInterval) clearInterval(timerInterval);
+            if (gameOverTimer) { clearTimeout(gameOverTimer); gameOverTimer = null; }
+
+            if (modoJogo === 'diario' && historicoDiario.length === filaDiaria.length) {
+                registrarConclusaoDiaria();
+            }
+
+            document.getElementById('stage-active').classList.add('hidden');
+            const overStage = document.getElementById('stage-gameover');
+            overStage.classList.remove('hidden');
+            overStage.classList.add('flex');
+
+            const precisao = tentativasTotais > 0 ? Math.round((acertosTotais / tentativasTotais) * 100) : 0;
+            document.getElementById('final-score').innerText = acertosTotais;
+            document.getElementById('final-accuracy').innerText = `${precisao}%`;
+            document.getElementById('final-record').innerText = melhorRecorde;
+
+            const gridEl = document.getElementById('daily-summary-grid');
+            if (modoJogo === 'diario' && historicoDiario.length > 0) {
+                gridEl.innerHTML = historicoDiario.map(ok =>
+                    `<span class="w-4 h-4 rounded-sm ${ok ? 'bg-emerald-600' : 'bg-[#C8102E]'} inline-block" title="${ok ? 'Acerto' : 'Erro'}"></span>`
+                ).join('');
+                gridEl.classList.remove('hidden');
+                gridEl.classList.add('flex');
+            } else {
+                gridEl.classList.add('hidden');
+                gridEl.classList.remove('flex');
+            }
+
+            const titleEl = document.getElementById('gameover-title');
+            const subEl = document.getElementById('gameover-subtitle');
+            const btnAgainLabel = document.getElementById('btn-play-again-label');
+
+            if (modoJogo === 'diario') {
+                titleEl.innerText = `Desafio Diário · ${acertosTotais}/${filaDiaria.length}`;
+                subEl.innerText = 'Os mesmos 10 enigmas vexilológicos são sorteados hoje para todos os jogadores.';
+                btnAgainLabel.innerText = 'Jogar Sobrevivência';
+            } else {
+                titleEl.innerText = 'Expedição Concluída';
+                subEl.innerText = 'Seu conhecimento sobre brasões, geometrias e cores raras foi registrado.';
+                btnAgainLabel.innerText = 'Jogar Novamente';
+            }
+
+            const honorific = document.getElementById('honorific-title');
+            if ((modoJogo === 'diario' && acertosTotais >= 9) || acertosTotais >= 20) {
+                honorific.innerText = 'Mestre Vexilólogo (Rank S)';
+                if (typeof confetti === 'function') confetti({ particleCount: 90, spread: 75, origin: { y: 0.5 } });
+            } else if ((modoJogo === 'diario' && acertosTotais >= 7) || acertosTotais >= 12) {
+                honorific.innerText = 'Decifrador de Brasões (Rank A)';
+            } else if (acertosTotais >= 5) {
+                honorific.innerText = 'Observador de Estandartes (Rank B)';
+            } else {
+                honorific.innerText = 'Aprendiz de Vexilologia (Rank C)';
+            }
+        }
+
+        function jogarNovamentePosFim() {
+            if (modoJogo === 'diario') {
+                mudarModoJogo('sobrevivencia');
+                return;
+            }
+            reiniciarJogo();
+        }
+
+        function reiniciarJogo() {
+            if (gameOverTimer) { clearTimeout(gameOverTimer); gameOverTimer = null; }
+            if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+
+            pontuacaoAtual = 0;
+            tentativasTotais = 0;
+            acertosTotais = 0;
+            vidas = 3;
+            indiceDiario = 0;
+            historicoDiario = [];
+
+            document.getElementById('score-val').innerText = '0';
+            renderizarVidas();
+            atualizarDisplayRecorde();
+
+            document.getElementById('stage-gameover').classList.add('hidden');
+            document.getElementById('stage-gameover').classList.remove('flex');
+            document.getElementById('stage-active').classList.remove('hidden');
+
+            if (modoJogo === 'diario') {
+                filaDiaria = gerarFilaDiaria();
+            } else {
+                filaLivre = gerarFilaLivre();
+                indiceLivre = 0;
+                if (modoJogo === 'blitz') iniciarTimerBlitz();
+            }
+
+            carregarRodada();
+        }
+
+        function compartilharResultado() {
+            const precisao = tentativasTotais > 0 ? Math.round((acertosTotais / tentativasTotais) * 100) : 0;
+            let texto = '';
+            if (modoJogo === 'diario') {
+                const grade = historicoDiario.map(ok => ok ? '🟩' : '🟥').join('');
+                texto = `Símbolos das Bandeiras — VitaleGeo (${getHojeISO()})\n${grade} (${acertosTotais}/${filaDiaria.length})\nVocê consegue decifrar os segredos das bandeiras mundiais?\nJogue grátis: https://www.vitalegeo.com.br/jogos/simbolos-bandeiras/`;
+            } else {
+                const labelModo = modoJogo === 'blitz' ? 'Blitz 60s' : 'Sobrevivência';
+                texto = `Símbolos das Bandeiras — VitaleGeo\nFiz ${acertosTotais} acertos (${precisao}% de precisão) no modo ${labelModo}!\nJogue grátis: https://www.vitalegeo.com.br/jogos/simbolos-bandeiras/`;
+            }
+            window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(texto)}`, '_blank', 'noopener,noreferrer');
+        }
+
+        // --- 8. INICIALIZAÇÃO ---
+        window.addEventListener('DOMContentLoaded', () => {
+            if (!somAtivo) {
+                document.getElementById('sound-icon').className = 'ph-bold ph-speaker-slash text-slate-400';
+            }
+            atualizarDisplayRecorde();
+            renderizarVidas();
+            filaDiaria = gerarFilaDiaria();
+            carregarRodada();
+            inicializarMapa();
+        });
+    </script>
+</body>
+</html>

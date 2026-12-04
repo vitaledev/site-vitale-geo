@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth bg-[#F5F2EB]">
+<head>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="canonical" href="https://www.vitalegeo.com.br/ferramentas/polo-inacessibilidade/">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bússola do Polo de Inacessibilidade (Distância Até o Oceano) | VitaleGeo</title>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="alternate" type="application/rss+xml" title="VitaleGeo | Feed RSS" href="https://www.vitalegeo.com.br/rss.xml">
+    <meta name="description" content="Clique em qualquer ponto do mapa, busque cidades brasileiras ou capitais mundiais e calcule a distância geodésica exata até o oceano mais próximo — e explore os Polos de Inacessibilidade da Terra e o Ponto Nemo.">
+    <meta name="keywords" content="polo de inacessibilidade, distancia ate o oceano, cidade mais longe do mar brasil, ponto nemo, dzungaria, arenapolis mato grosso, bussola geodesica, vitalegeo">
+
+    <!-- Open Graph / Redes Sociais -->
+    <meta property="og:title" content="Bússola do Polo de Inacessibilidade | VitaleGeo">
+    <meta property="og:description" content="Qual é o lugar mais longe do mar no Brasil e no mundo? Clique em qualquer ponto da Terra e meça a distância exata até o oceano mais próximo.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.vitalegeo.com.br/ferramentas/polo-inacessibilidade/">
+    <meta property="og:image" content="https://www.vitalegeo.com.br/assets/img/ferramentas/polo-inacessibilidade.svg">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Bússola do Polo de Inacessibilidade | VitaleGeo">
+    <meta name="twitter:description" content="Calcule a distância geodésica exata de qualquer cidade ou coordenada até a água salgada mais próxima e explore o Ponto Nemo.">
+    <meta name="twitter:image" content="https://www.vitalegeo.com.br/assets/img/ferramentas/polo-inacessibilidade.svg">
+
+    <!-- Google AdSense Oficial VitaleGeo -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6879770260785828" crossorigin="anonymous"></script>
+
+    <!-- Tailwind CSS & Estilos VitaleGeo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/assets/css/style.css">
+
+    <!-- Tipografia Oficial VitaleGeo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- D3.js v7 & TopoJSON -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://unpkg.com/topojson-client@3"></script>
+
+    <!-- Cérebro Geográfico Local -->
+    <script src="/assets/js/cerebro-geo.js"></script>
+
+    <!-- Schema.org Estruturado -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Bússola do Polo de Inacessibilidade",
+      "url": "https://www.vitalegeo.com.br/ferramentas/polo-inacessibilidade/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "pt-BR",
+      "description": "Instrumento geodésico interativo que calcula a distância ortodrômica exata de qualquer coordenada, cidade brasileira ou país até o oceano mais próximo, além do raio de isolamento oceânico no Ponto Nemo.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "VitaleGeo"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      }
+    }
+    </script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'system-ui', 'sans-serif'],
+                        heading: ['Montserrat', 'system-ui', 'sans-serif'],
+                        display: ['Orbitron', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    },
+                    colors: {
+                        geoBg: '#F5F2EB',
+                        geoCard: '#FFFFFF',
+                        geoNavy: '#0A192F',
+                        geoSage: '#A8C3A6',
+                        geoRed: '#C8102E',
+                        geoSlate: '#53647C'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .dropdown-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .dropdown-scroll::-webkit-scrollbar-thumb {
+            background: rgba(10, 25, 47, 0.25);
+            border-radius: 9999px;
+        }
+        .sphere-ocean {
+            fill: #EAF0F6;
+            stroke: #0A192F;
+            stroke-width: 1.25;
+            stroke-opacity: 0.35;
+            cursor: crosshair;
+        }
+        .graticule-line {
+            fill: none;
+            stroke: #0A192F;
+            stroke-width: 0.45;
+            stroke-opacity: 0.14;
+            pointer-events: none;
+        }
+        .land-poly {
+            fill: #FFFFFF;
+            stroke: #0A192F;
+            stroke-width: 0.55;
+            stroke-opacity: 0.55;
+            cursor: crosshair;
+        }
+        .country-border {
+            fill: none;
+            stroke: #0A192F;
+            stroke-width: 0.35;
+            stroke-opacity: 0.22;
+            pointer-events: none;
+        }
+        .isolation-circle {
+            fill: rgba(200, 16, 46, 0.14);
+            stroke: #C8102E;
+            stroke-width: 1.75;
+            stroke-dasharray: 5 3;
+            pointer-events: none;
+        }
+        .geodesic-ray {
+            fill: none;
+            stroke: #C8102E;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            pointer-events: none;
+        }
+        .pole-marker {
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .compass-needle {
+            transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+            transform-origin: 60px 60px;
+        }
+    </style>
+</head>
+<body class="bg-[#F5F2EB] text-[#0A192F] font-sans antialiased selection:bg-[#C8102E] selection:text-white min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+    <!-- Navegação Flutuante em Pílula -->
+    <nav class="floating-pill-nav">
+        <div class="px-4 sm:px-6 h-16 flex justify-between items-center w-full">
+            <a href="/" class="flex items-center gap-2.5 group" aria-label="VitaleGeo Início">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center text-[#0A192F] group-hover:text-[#C8102E] group-hover:scale-105 transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" class="w-full h-full" fill="none">
+                        <path stroke="currentColor" stroke-width="15" stroke-linecap="butt" stroke-linejoin="miter" d="M 193 63 A 92 92 0 1 0 220 128 L 154 128" />
+                        <rect x="123" y="14" width="10" height="20" rx="2" fill="currentColor"/>
+                        <rect x="123" y="222" width="10" height="20" rx="2" fill="currentColor"/>
+                        <rect x="14" y="123" width="20" height="10" rx="2" fill="currentColor"/>
+                        <ellipse cx="128" cy="128" rx="48" ry="92" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5" opacity="0.4"/>
+                        <line x1="128" y1="36" x2="128" y2="220" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 5" opacity="0.35"/>
+                        <line x1="36" y1="128" x2="136" y2="128" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5" opacity="0.4"/>
+                        <path fill="currentColor" d="M 74 76 L 94 76 L 118 156 L 142 76 L 162 76 L 128 180 C 124 190 112 190 108 180 Z"/>
+                    </svg>
+                </div>
+                <span class="text-base sm:text-lg font-['Orbitron',sans-serif] font-black tracking-wider leading-none text-[#0A192F] group-hover:text-[#C8102E] transition">
+                    VITALEGEO
+                </span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-1 text-xs font-medium text-[#53647C] bg-white/75 p-1 rounded-full border border-[#0A192F]/10 shadow-sm">
+                <a href="/" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Início</a>
+                <a href="/blog" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Posts</a>
+                <a href="/ferramentas" class="px-3 py-1 rounded-full text-[#0A192F] bg-white font-semibold shadow-xs">Ferramentas</a>
+                <a href="/jogos" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Jogos</a>
+                <a href="/videos" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Vídeos</a>
+            </div>
+
+            <a href="/ferramentas" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0A192F] hover:text-[#C8102E] transition px-3 min-h-[44px] sm:min-h-[36px] rounded-full bg-white border border-[#0A192F]/10 shadow-sm">
+                <i class="ph-bold ph-arrow-left"></i>
+                <span class="hidden sm:inline">Ferramentas</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Grade Desktop 3 Colunas com AdSense Lateral Não Intrusivo -->
+    <div class="w-full max-w-[1700px] mx-auto flex justify-center gap-6 px-4 pt-28 sm:pt-32 pb-12">
+
+        <!-- Skyscraper AdSense Lateral Esquerdo (Desktop xl:) -->
+        <aside class="hidden xl:flex flex-col w-[160px] 2xl:w-[200px] shrink-0 sticky top-24 h-[600px] items-center justify-center bg-white/50 rounded-xl border border-[#0A192F]/10 overflow-hidden text-center text-xs text-[#53647C]">
+            <ins class="adsbygoogle"
+                 style="display:inline-block;width:160px;height:600px"
+                 data-ad-client="ca-pub-6879770260785828"
+                 data-ad-slot="5140105675"></ins>
+            <script>
+                 try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+            </script>
+        </aside>
+
+        <!-- Área Principal da Ferramenta -->
+        <main class="max-w-5xl flex-1 w-full min-w-0">
+
+            <!-- Cabeçalho Enxuto com Popover Explicativo -->
+            <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 pb-4 border-b border-[#0A192F]/12">
+                <div>
+                    <span class="text-[11px] font-mono font-semibold uppercase tracking-[0.15em] text-[#C8102E] block mb-1">
+                        Geodésia &amp; Isolamento Marítimo
+                    </span>
+                    <h1 class="text-2xl sm:text-3xl font-heading font-extrabold text-[#0A192F] tracking-tight">
+                        Bússola do Polo de Inacessibilidade
+                    </h1>
+                    <p class="text-xs sm:text-sm text-[#53647C] mt-1 max-w-2xl">
+                        Toque em qualquer lugar da Terra, busque cidades brasileiras ou países e descubra a distância ortodrômica exata até o oceano mais próximo — ou até a terra firme em alto-mar.
+                    </p>
+                </div>
+
+                <div class="hover-info-container self-start sm:self-end shrink-0">
+                    <button type="button" id="btnInfoPopover" class="hover-info-trigger min-h-[44px] sm:min-h-[38px]" aria-label="Metodologia geodésica">
+                        <i class="ph-bold ph-info text-[#C8102E]"></i>
+                        <span>Como funciona?</span>
+                    </button>
+                    <div class="hover-info-popover">
+                        <h4 class="font-heading font-bold text-[#0A192F] text-xs uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <i class="ph-fill ph-compass text-[#C8102E]"></i> Cálculo Esférico de Costa
+                        </h4>
+                        <p class="mb-2 text-[#1F334E]">
+                            O algoritmo projeta cada ponto em coordenadas cartesianas 3D sobre a esfera terrestre (R = 6.371 km) e encontra o menor arco de grande círculo até todos os segmentos costeiros oceânicos.
+                        </p>
+                        <ul class="space-y-1.5 text-[11px] text-[#53647C] border-t border-[#0A192F]/10 pt-2">
+                            <li><strong>Mar Cáspio excluído:</strong> Por ser um lago endorreico fechado, não conta como oceano aberto.</li>
+                            <li><strong>Golfo de Ob (Eurásia):</strong> Considerado braço do Ártico nos modelos modernos, deslocando o polo eurasiático entre Dzungaria (~2.510 km) e o marco clássico (2.645 km).</li>
+                            <li><strong>Ponto Nemo:</strong> No oceano, o cálculo inverte e mede a distância até a ilha ou costa mais próxima (~2.688 km).</li>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Painel de Controles (Acima da Dobra) -->
+            <section class="bg-white p-4 sm:p-5 rounded-2xl border border-[#0A192F]/12 shadow-sm mb-5" aria-label="Seleção de polo ou coordenada">
+
+                <!-- Presets dos Polos Oficiais + Brasil -->
+                <div class="flex flex-wrap items-center gap-1.5 pb-4 mb-4 border-b border-[#0A192F]/10">
+                    <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#53647C] mr-1 flex items-center gap-1">
+                        <i class="ph-bold ph-compass text-[#C8102E]"></i> Polos &amp; Marcos:
+                    </span>
+                    <button type="button" data-preset="pole-eurasia" class="preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#0A192F] text-white text-xs font-mono font-bold transition">
+                        Eurásia (Dzungaria)
+                    </button>
+                    <button type="button" data-preset="pole-nemo" class="preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                        Ponto Nemo
+                    </button>
+                    <button type="button" data-preset="pole-sa" class="preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                        Arenápolis (MT)
+                    </button>
+                    <button type="button" data-preset="br-cuiaba" class="preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                        Cuiabá (MT)
+                    </button>
+                    <button type="button" data-preset="pole-na" class="preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                        América do Norte
+                    </button>
+                    <button type="button" data-preset="pole-af" class="preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                        África (Obo)
+                    </button>
+                    <button type="button" data-preset="pole-au" class="preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                        Austrália
+                    </button>
+                    <button type="button" data-preset="pole-aq" class="preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                        Antártida
+                    </button>
+                </div>
+
+                <!-- Busca de Local + Coordenadas Manuais + Minha Localização -->
+                <div class="grid grid-cols-1 lg:grid-cols-[1.3fr_1fr_auto] gap-3 items-end">
+                    <div class="relative">
+                        <label for="inputBuscaLocal" class="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#0A192F] mb-1.5">
+                            Buscar Cidade Brasileira, País ou Polo
+                        </label>
+                        <div class="relative">
+                            <i class="ph-bold ph-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-[#53647C]"></i>
+                            <input id="inputBuscaLocal" type="search" autocomplete="off"
+                                   placeholder="Ex: Cuiabá, Brasília, Suíça, Uzbequistão..."
+                                   class="w-full min-h-[44px] pl-9 pr-3 py-2 bg-[#F5F2EB]/65 border border-[#0A192F]/15 rounded-xl text-sm font-medium text-[#0A192F] placeholder-[#53647C] focus:outline-none focus:ring-2 focus:ring-[#0A192F]/30 transition">
+                        </div>
+                        <div id="dropdownBusca" class="hidden absolute z-30 left-0 right-0 mt-1.5 bg-white border border-[#0A192F]/15 rounded-xl shadow-xl max-h-64 overflow-y-auto dropdown-scroll divide-y divide-[#0A192F]/8"></div>
+                    </div>
+
+                    <form id="formCoords" class="grid grid-cols-[1fr_1fr_auto] gap-2 items-end">
+                        <div>
+                            <label for="inputLat" class="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#53647C] mb-1.5">
+                                Latitude
+                            </label>
+                            <input id="inputLat" type="number" step="0.01" min="-90" max="90" value="46.28"
+                                   class="w-full min-h-[44px] px-2.5 py-2 bg-[#F5F2EB]/65 border border-[#0A192F]/15 rounded-xl text-xs font-mono font-bold text-[#0A192F] focus:outline-none focus:ring-2 focus:ring-[#0A192F]/30">
+                        </div>
+                        <div>
+                            <label for="inputLng" class="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#53647C] mb-1.5">
+                                Longitude
+                            </label>
+                            <input id="inputLng" type="number" step="0.01" min="-180" max="180" value="86.67"
+                                   class="w-full min-h-[44px] px-2.5 py-2 bg-[#F5F2EB]/65 border border-[#0A192F]/15 rounded-xl text-xs font-mono font-bold text-[#0A192F] focus:outline-none focus:ring-2 focus:ring-[#0A192F]/30">
+                        </div>
+                        <button type="submit" aria-label="Ir para coordenadas"
+                                class="min-h-[44px] px-3 py-2 rounded-xl bg-[#0A192F] hover:bg-[#C8102E] text-white font-mono text-xs font-bold transition">
+                            Ir
+                        </button>
+                    </form>
+
+                    <button type="button" id="btnMinhaLoc"
+                            class="min-h-[44px] px-4 py-2 rounded-xl bg-[#C8102E] hover:bg-[#A00D24] text-white font-heading font-bold text-xs inline-flex items-center justify-center gap-2 transition shadow-sm shrink-0">
+                        <i class="ph-bold ph-crosshair"></i>
+                        <span>Minha Localização</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Mapa Interativo + Bússola de Azimute ao Vivo -->
+            <div class="grid grid-cols-1 lg:grid-cols-[1.55fr_1fr] gap-5 mb-5">
+
+                <!-- Mapa D3.js (Natural Earth / Globo 3D Ortográfico) -->
+                <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm overflow-hidden flex flex-col" aria-label="Mapa de distância oceânica">
+                    <div class="px-4 py-3 border-b border-[#0A192F]/10 flex flex-wrap items-center justify-between gap-2 bg-[#F5F2EB]/40">
+                        <div class="flex items-center gap-2">
+                            <i class="ph-bold ph-compass text-[#C8102E] text-lg"></i>
+                            <div>
+                                <h2 class="font-heading font-bold text-sm text-[#0A192F]">Raio de Isolamento &amp; Vetor Ortodrômico</h2>
+                                <p class="text-[11px] font-mono text-[#53647C]">Toque em qualquer continente ou oceano para recalcular</p>
+                            </div>
+                        </div>
+
+                        <div class="inline-flex bg-white p-0.5 rounded-lg border border-[#0A192F]/12">
+                            <button type="button" data-view="flat" class="view-btn min-h-[34px] px-2.5 py-1 rounded-md bg-[#0A192F] text-white font-mono text-[10px] font-bold transition">Mapa</button>
+                            <button type="button" data-view="globe" class="view-btn min-h-[34px] px-2.5 py-1 rounded-md text-[#53647C] hover:text-[#0A192F] font-mono text-[10px] font-bold transition">Globo 3D</button>
+                        </div>
+                    </div>
+
+                    <div class="relative w-full h-[340px] sm:h-[410px] bg-[#F5F2EB]">
+                        <div id="loadingMap" class="absolute inset-0 flex flex-col items-center justify-center z-10 text-[#53647C] bg-[#F5F2EB]/90">
+                            <i class="ph-bold ph-spinner animate-spin text-2xl text-[#C8102E] mb-2"></i>
+                            <span class="text-xs font-mono">Carregando malha costeira global...</span>
+                        </div>
+                        <svg id="svgMapa" class="w-full h-full block"></svg>
+
+                        <div id="mapFloatingHud" class="pointer-events-none absolute top-3 left-3 z-20 bg-white/92 backdrop-blur-sm border border-[#0A192F]/15 rounded-xl px-3 py-2 shadow-sm max-w-[260px]">
+                            <div class="flex items-center gap-2">
+                                <span id="hudDot" class="w-2.5 h-2.5 rounded-full bg-[#C8102E] shrink-0"></span>
+                                <span id="hudTitle" class="font-heading font-bold text-xs text-[#0A192F] truncate">Polo da Eurásia</span>
+                            </div>
+                            <span id="hudCoords" class="font-mono text-[10px] text-[#53647C] block mt-0.5">46.28°, 86.67°</span>
+                        </div>
+                    </div>
+
+                    <div class="px-4 py-2.5 border-t border-[#0A192F]/10 bg-[#F5F2EB]/40 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-[#53647C]">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-[#C8102E] inline-block"></span> Ponto medido</span>
+                            <span class="inline-flex items-center gap-1"><span class="w-3 h-0.5 bg-[#C8102E] inline-block"></span> Menor arco até a costa</span>
+                            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-[#0A192F] border border-white inline-block"></span> Costa / Terra mais próxima</span>
+                        </div>
+                        <span id="lblInteracaoHint">Toque no mapa</span>
+                    </div>
+                </section>
+
+                <!-- Painel Lateral: Resultado Principal + Bússola Vetorial Ao Vivo -->
+                <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm p-4 sm:p-5 flex flex-col justify-between gap-4" aria-label="Leitura da bússola e resultado">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-[#0A192F]/10">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <img id="imgFlagRef" src="/assets/flags/cn.svg" alt="" class="w-9 h-6 object-cover rounded border border-[#0A192F]/15 shrink-0">
+                                <div id="iconOceanRef" class="hidden w-9 h-6 rounded bg-[#0A192F] text-white items-center justify-center shrink-0">
+                                    <i class="ph-bold ph-waves text-sm"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <span id="badgeTipoPonto" class="inline-block px-2 py-0.5 rounded bg-[#0A192F] text-white font-mono text-[10px] font-bold uppercase tracking-wider">TERRA FIRME</span>
+                                    <h2 id="tituloPonto" class="font-heading font-extrabold text-base sm:text-lg text-[#0A192F] truncate mt-0.5">Polo da Eurásia</h2>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Destaque Principal da Distância -->
+                        <div class="bg-[#0A192F] text-white rounded-xl p-4 mb-4">
+                            <div class="flex items-center justify-between gap-2">
+                                <span id="lblDistanciaTitulo" class="font-mono text-[10px] uppercase tracking-widest text-[#A8C3A6]">Distância ao Oceano</span>
+                                <span id="badgeNivelIsolamento" class="font-mono font-bold text-[10px] text-[#C8102E] bg-white px-2 py-0.5 rounded">EXTREMO</span>
+                            </div>
+                            <div id="valDistanciaKm" class="font-display font-black text-3xl sm:text-4xl tracking-tight text-white mt-1.5">2.367 km</div>
+                            <div class="flex items-center justify-between text-[11px] font-mono text-slate-300 mt-2 pt-2 border-t border-white/10">
+                                <span id="valMilhasNauticas">1.278 NM</span>
+                                <span id="valOceanoDestino">Oceano Ártico</span>
+                            </div>
+                        </div>
+
+                        <!-- Mostrador da Bússola + Rumo Exato -->
+                        <div class="bg-[#F5F2EB] rounded-xl p-3.5 border border-[#0A192F]/12 flex items-center gap-4">
+                            <div class="w-24 h-24 shrink-0 relative">
+                                <svg viewBox="0 0 120 120" class="w-full h-full">
+                                    <circle cx="60" cy="60" r="52" fill="#FFFFFF" stroke="#0A192F" stroke-width="1.5" stroke-opacity="0.25"/>
+                                    <circle cx="60" cy="60" r="44" fill="none" stroke="#A8C3A6" stroke-width="1" stroke-dasharray="3 3"/>
+                                    <text x="60" y="18" text-anchor="middle" fill="#C8102E" font-family="Orbitron, sans-serif" font-size="10" font-weight="800">N</text>
+                                    <text x="104" y="63" text-anchor="middle" fill="#53647C" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">L</text>
+                                    <text x="60" y="110" text-anchor="middle" fill="#53647C" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">S</text>
+                                    <text x="16" y="63" text-anchor="middle" fill="#53647C" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">O</text>
+                                    <g id="agulhaBussola" class="compass-needle" style="transform: rotate(0deg);">
+                                        <polygon points="60,22 65,60 60,66 55,60" fill="#C8102E"/>
+                                        <polygon points="60,98 65,60 60,54 55,60" fill="#0A192F" fill-opacity="0.35"/>
+                                        <circle cx="60" cy="60" r="4.5" fill="#0A192F" stroke="#FFFFFF" stroke-width="1.5"/>
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <span class="font-mono text-[10px] uppercase tracking-wider text-[#53647C] block">Azimute Geodésico</span>
+                                <div class="flex items-baseline gap-2 mt-0.5">
+                                    <span id="valAzimute" class="font-display font-black text-2xl text-[#0A192F]">342°</span>
+                                    <span id="valRumoCardeal" class="font-mono font-bold text-xs text-[#C8102E]">NNO</span>
+                                </div>
+                                <span id="valCostaCoords" class="font-mono text-[11px] text-[#53647C] block mt-1 truncate">Costa: 66.17°N, 72.42°E</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botões de Compartilhamento Viral -->
+                    <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[#0A192F]/10">
+                        <a id="btnShareWhatsApp" href="#" target="_blank" rel="noopener noreferrer"
+                           class="flex-1 min-h-[44px] px-3.5 py-2 rounded-xl bg-[#0A192F] hover:bg-[#C8102E] text-white font-heading font-bold text-xs inline-flex items-center justify-center gap-1.5 transition shadow-sm">
+                            <i class="ph-bold ph-whatsapp-logo text-base"></i>
+                            <span>Compartilhar</span>
+                        </a>
+                        <button type="button" id="btnCopiarResumo"
+                                class="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F5F2EB] hover:bg-[#0A192F] text-[#0A192F] hover:text-white border border-[#0A192F]/15 font-mono font-bold text-xs inline-flex items-center justify-center gap-1.5 transition">
+                            <i class="ph-bold ph-copy"></i>
+                            <span id="txtCopiarResumo">Copiar</span>
+                        </button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- 4 KPIs Secundários de Contexto Físico e Espacial -->
+            <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-5" aria-label="Métricas comparativas">
+                <div class="bg-white rounded-xl p-4 border border-[#0A192F]/12 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-[#53647C]">Comparação Espacial</span>
+                        <i class="ph-bold ph-planet text-[#C8102E]"></i>
+                    </div>
+                    <div id="valIssComp" class="font-heading font-extrabold text-base text-[#0A192F] mt-1.5">5,8× mais longe que a ISS</div>
+                    <span class="font-mono text-[11px] text-[#53647C] block mt-1">Órbita da ISS: ~408 km acima</span>
+                </div>
+
+                <div class="bg-white rounded-xl p-4 border border-[#0A192F]/12 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-[#53647C]">Voo em Linha Reta</span>
+                        <i class="ph-bold ph-airplane-tilt text-[#0A192F]"></i>
+                    </div>
+                    <div id="valTempoVoo" class="font-display font-black text-lg text-[#0A192F] mt-1.5">2h 38min</div>
+                    <span id="valTempoCarro" class="font-mono text-[11px] text-[#53647C] block mt-1">~23,7 h de carro (100 km/h)</span>
+                </div>
+
+                <div class="bg-white rounded-xl p-4 border border-[#0A192F]/12 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-[#53647C]">Status Territorial</span>
+                        <i class="ph-bold ph-flag text-[#0A192F]"></i>
+                    </div>
+                    <div id="valStatusPais" class="font-heading font-extrabold text-base text-[#0A192F] mt-1.5 truncate">China (Com Litoral)</div>
+                    <span id="valContinente" class="font-mono text-[11px] text-[#53647C] block mt-1">Ásia · Interior Continental</span>
+                </div>
+
+                <div class="bg-white rounded-xl p-4 border border-[#0A192F]/12 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-[#53647C]">Referência Polar</span>
+                        <i class="ph-bold ph-chart-line-up text-[#C8102E]"></i>
+                    </div>
+                    <div id="valPctPolo" class="font-display font-black text-lg text-[#0A192F] mt-1.5">100% do Máximo</div>
+                    <span id="valResumoRef" class="font-mono text-[11px] text-[#53647C] block mt-1">vs Polo da Eurásia</span>
+                </div>
+            </section>
+
+            <!-- Ranking Interativo: Polos, Cidades do Brasil e Países Encravados -->
+            <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm p-4 sm:p-5 mb-6" aria-label="Ranking de distância ao oceano">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-[#0A192F]/10">
+                    <div>
+                        <h2 class="font-heading font-bold text-sm sm:text-base text-[#0A192F] flex items-center gap-2">
+                            <i class="ph-bold ph-list-numbers text-[#C8102E]"></i>
+                            <span>Ranking de Distância Até o Mar</span>
+                        </h2>
+                        <p class="text-[11px] font-mono text-[#53647C] mt-0.5">Toque em qualquer linha para traçar a bússola até o oceano no mapa</p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input id="inputFiltroTabela" type="search" placeholder="Filtrar cidade ou país..."
+                               class="min-h-[38px] px-3 py-1.5 bg-[#F5F2EB] border border-[#0A192F]/15 rounded-xl text-xs font-medium text-[#0A192F] placeholder-[#53647C] focus:outline-none focus:border-[#C8102E] w-44 sm:w-48">
+
+                        <select id="filtroGrupoTabela" aria-label="Filtrar categoria"
+                                class="min-h-[38px] px-3 py-1.5 bg-[#F5F2EB] border border-[#0A192F]/15 rounded-xl text-xs font-semibold text-[#0A192F] focus:outline-none">
+                            <option value="polos">8 Polos de Inacessibilidade</option>
+                            <option value="brasil" selected>Brasil: Capitais &amp; Interior</option>
+                            <option value="encravados">Países Sem Mar (Encravados)</option>
+                            <option value="all">Todos os Pontos</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto max-h-[420px] overflow-y-auto dropdown-scroll">
+                    <table class="w-full text-left border-collapse min-w-[600px]">
+                        <thead class="sticky top-0 bg-white z-10 shadow-[0_1px_0_rgba(10,25,47,0.12)]">
+                            <tr class="text-[10px] font-mono uppercase tracking-wider text-[#53647C]">
+                                <th class="py-2.5 pr-3">#</th>
+                                <th class="py-2.5 px-2">Localidade</th>
+                                <th class="py-2.5 px-2">Grupo</th>
+                                <th class="py-2.5 px-2 text-right">Distância</th>
+                                <th class="py-2.5 px-2 text-right">Rumo</th>
+                                <th class="py-2.5 pl-3 text-right">Oceano / Destino</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbodyRanking" class="divide-y divide-[#0A192F]/8 text-xs"></tbody>
+                    </table>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-[#0A192F]/10 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-[#53647C]">
+                    <span>Fontes: Natural Earth 110m Coastline · IBGE · CerebroGeo VitaleGeo</span>
+                    <span>Elipsoide de referência média: R = 6.371 km</span>
+                </div>
+            </section>
+
+            <!-- Banner AdSense Inferior Responsivo -->
+            <div class="w-full my-6 text-center min-h-[120px] sm:min-h-[250px] bg-white/50 rounded-xl border border-[#0A192F]/10 flex items-center justify-center overflow-hidden">
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-client="ca-pub-6879770260785828"
+                     data-ad-slot="5140105675"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"></ins>
+                <script>
+                     try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+                </script>
+            </div>
+
+            <!-- Box Discreto de Retenção -->
+            <div class="p-5 rounded-2xl bg-[#0A192F] text-white flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                    <h4 class="font-heading font-bold text-sm text-white">Onde você sairia se cavasse um túnel pelo centro da Terra?</h4>
+                    <p class="text-xs text-slate-300 mt-1">Descubra o ponto antípoda exato de qualquer cidade brasileira ou coordenada do globo.</p>
+                </div>
+                <a href="/ferramentas/calculadora-antipodas/" class="min-h-[44px] px-4 py-2 rounded-xl bg-[#C8102E] hover:bg-[#A00D24] text-white font-heading font-bold text-xs inline-flex items-center gap-2 transition shadow-sm shrink-0">
+                    <i class="ph-bold ph-globe-hemisphere-west"></i>
+                    <span>Abrir Antípodas</span>
+                </a>
+            </div>
+
+        </main>
+
+        <!-- Skyscraper AdSense Lateral Direito (Desktop xl:) -->
+        <aside class="hidden xl:flex flex-col w-[160px] 2xl:w-[200px] shrink-0 sticky top-24 h-[600px] items-center justify-center bg-white/50 rounded-xl border border-[#0A192F]/10 overflow-hidden text-center text-xs text-[#53647C]">
+            <ins class="adsbygoogle"
+                 style="display:inline-block;width:160px;height:600px"
+                 data-ad-client="ca-pub-6879770260785828"
+                 data-ad-slot="5140105675"></ins>
+            <script>
+                 try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+            </script>
+        </aside>
+
+    </div>
+
+    <!-- Rodapé VitaleGeo -->
+    <footer class="border-t border-[#0A192F]/10 bg-white py-8 px-6 text-center text-xs text-[#53647C]">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <span class="font-mono">© 2026 VitaleGeo — Observatório &amp; Cartografia Independente</span>
+            <div class="flex items-center gap-4">
+                <a href="/sobre" class="hover:text-[#0A192F] transition">Sobre</a>
+                <a href="/politica" class="hover:text-[#0A192F] transition">Privacidade</a>
+                <a href="/ferramentas" class="hover:text-[#0A192F] transition">Ferramentas</a>
+                <a href="/jogos" class="hover:text-[#0A192F] transition">Jogos</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            const R_TERRA = 6371;
+            const CEREBRO = (window.CerebroGeo && window.CerebroGeo.paises) ? window.CerebroGeo.paises : [];
+
+            // 8 Polos Oficiais de Inacessibilidade (Continentais e Oceânico)
+            const POLOS_OFICIAIS = [
+                { id: 'pole-eurasia', nome: 'Polo da Eurásia (Dzungaria)', sub: 'Deserto de Dzungaria, Xinjiang, China', lat: 46.283, lng: 86.667, iso2: 'cn', grupo: 'polos', obs: 'Ponto continental mais distante de qualquer oceano (2.510–2.645 km conforme critérios do Golfo de Ob).' },
+                { id: 'pole-nemo', nome: 'Ponto Nemo (Polo Oceânico)', sub: 'Oceano Pacífico Sul', lat: -48.8767, lng: -123.3933, iso2: '', grupo: 'polos', isOcean: true, obs: 'Ponto marítimo mais isolado da Terra: os humanos mais próximos costumam ser os astronautas na ISS.' },
+                { id: 'pole-sa', nome: 'Polo da América do Sul (Arenápolis)', sub: 'Mato Grosso, Brasil', lat: -14.05, lng: -56.85, iso2: 'br', grupo: 'polos', obs: 'Coração geodésico sul-americano no médio-norte mato-grossense.' },
+                { id: 'pole-na', nome: 'Polo da América do Norte (Allen)', sub: 'Dakota do Sul, Estados Unidos', lat: 43.36, lng: -101.97, iso2: 'us', grupo: 'polos', obs: 'Reserva de Pine Ridge, distante de Atlântico, Pacífico e Baía de Hudson.' },
+                { id: 'pole-af', nome: 'Polo da África (Obo)', sub: 'República Centro-Africana', lat: 5.65, lng: 26.17, iso2: 'cf', grupo: 'polos', obs: 'Tríplice fronteira entre RCA, Sudão do Sul e RD Congo.' },
+                { id: 'pole-au', nome: 'Polo da Austrália (Papunya)', sub: 'Território do Norte, Austrália', lat: -23.17, lng: 132.27, iso2: 'au', grupo: 'polos', obs: 'Deserto Central Australiano, próximo ao Monte Liebig.' },
+                { id: 'pole-aq', nome: 'Polo Sul de Inacessibilidade', sub: 'Planalto Antártico Oriental', lat: -82.10, lng: 54.97, iso2: 'aq', grupo: 'polos', obs: 'Ponto do continente antártico mais distante das bordas marítimas.' },
+                { id: 'pole-atl', nome: 'Polo Oceânico do Atlântico Sul', sub: 'Entre Brasil, África e Tristão da Cunha', lat: -24.15, lng: -19.80, iso2: '', grupo: 'polos', isOcean: true, obs: 'Região oceânica remota no centro do Giro do Atlântico Sul.' }
+            ];
+
+            // Cidades Brasileiras (27 Capitais + Interior de Destaque)
+            const CIDADES_BRASIL = [
+                { id: 'br-arenapolis', nome: 'Arenápolis (MT)', sub: 'Polo Sul-Americano · Mato Grosso', lat: -14.45, lng: -56.85, iso2: 'br', grupo: 'brasil' },
+                { id: 'br-sinop', nome: 'Sinop (MT)', sub: 'Norte de Mato Grosso', lat: -11.86, lng: -55.50, iso2: 'br', grupo: 'brasil' },
+                { id: 'br-alta-floresta', nome: 'Alta Floresta (MT)', sub: 'Extremo Norte de Mato Grosso', lat: -9.87, lng: -56.08, iso2: 'br', grupo: 'brasil' },
+                { id: 'br-sorriso', nome: 'Sorriso (MT)', sub: 'Médio-Norte de Mato Grosso', lat: -12.54, lng: -55.72, iso2: 'br', grupo: 'brasil' },
+                { id: 'br-caceres', nome: 'Cáceres (MT)', sub: 'Pantanal · Fronteira Bolívia', lat: -16.07, lng: -57.68, iso2: 'br', grupo: 'brasil' },
+                { id: 'br-cuiaba', nome: 'Cuiabá (MT)', sub: 'Capital mais distante do mar', lat: -15.601, lng: -56.097, iso2: 'br', grupo: 'brasil' },
+                { id: 'br-vilhena', nome: 'Vilhena (RO)', sub: 'Cone Sul de Rondônia', lat: -12.74, lng: -60.14, iso2: 'br', grupo: 'brasil' },
+                { id: 'br-ji-parana', nome: 'Ji-Paraná (RO)', sub: 'Centro de Rondônia', lat: -10.88, lng: -61.95, iso2: 'br', grupo: 'brasil' },
+                { id: 'br-porto-velho', nome: 'Porto Velho (RO)', sub: 'Capital de Rondônia', lat: -8.76, lng: -63.90, iso2: 'br', grupo: 'brasil' },
+                { id: 'br-rio-branco', nome: 'Rio Branco (AC)', sub: 'Capital do Acre (mais perto do Pacífico!)', lat: -9.97, lng: -67.81, iso2: 'br', grupo: 'brasil' },
+                { id: 'br-cruzeiro-sul', nome: 'Cruzeiro do Sul (AC)', sub: 'Extremo Oeste do Brasil', lat: -7.63, lng: -72.67, iso2: 'br', grupo: 'brasil' },
+                { id: 'br-manaus', nome: 'Manaus (AM)', sub: 'Capital do Amazonas', lat: -3.11, lng: -60.02, iso2: 'br', grupo: 'brasil' },
+                { id: 'br-palmas', nome: 'Palmas (TO)', sub: 'Capital do Tocantins', lat: -10.18, lng: -48.33, iso2: 'br', grupo: 'brasil' },
+                { id: 'br-goiania', nome: 'Goiânia (GO)', sub: 'Capital de Goiás', lat: -16.68, lng: -49.25, iso2: 'br', grupo: 'brasil' },
+                { id: 'br-brasilia', nome: 'Brasília (DF)', sub: 'Capital Federal', lat: -15.79, lng: -47.88, iso2: 'br', grupo: 'brasil' },
+                { id: 'br-campo-grande', nome: 'Campo Grande (MS)', sub: 'Capital de Mato Grosso do Sul', lat: -20.44, lng: -54.64, iso2: 'br', grupo: 'brasil' },
+                { id: 'br-corumba', nome: 'Corumbá (MS)', sub: 'Pantanal Sul-Mato-Grossense', lat: -19.01, lng: -57.65, iso2: 'br', grupo: 'brasil' },
+                { id: 'br-boa-vista', nome: 'Boa Vista (RR)', sub: 'Capital de Roraima', lat: 2.82, lng: -60.67, iso2: 'br', grupo: 'brasil' },
+                { id: 'br-uberlandia', nome: 'Uberlândia (MG)', sub: 'Triângulo Mineiro', lat: -18.91, lng: -48.27, iso2: 'br', grupo: 'brasil' },
+                { id: 'br-bh', nome: 'Belo Horizonte (MG)', sub: 'Capital de Minas Gerais', lat: -19.92, lng: -43.93, iso2: 'br', grupo: 'brasil' },
+                { id: 'br-ribeirao', nome: 'Ribeirão Preto (SP)', sub: 'Interior de São Paulo', lat: -21.17, lng: -47.81, iso2: 'br', grupo: 'brasil' },
+                { id: 'br-londrina', nome: 'Londrina (PR)', sub: 'Norte do Paraná', lat: -23.31, lng: -51.16, iso2: 'br', grupo: 'brasil' },
+                { id: 'br-curitiba', nome: 'Curitiba (PR)', sub: 'Capital do Paraná', lat: -25.43, lng: -49.27, iso2: 'br', grupo: 'brasil' },
+                { id: 'br-sp', nome: 'São Paulo (SP)', sub: 'Capital de São Paulo', lat: -23.55, lng: -46.63, iso2: 'br', grupo: 'brasil' },
+                { id: 'br-teresina', nome: 'Teresina (PI)', sub: 'Capital do Piauí', lat: -5.09, lng: -42.80, iso2: 'br', grupo: 'brasil' },
+                { id: 'br-petrolina', nome: 'Petrolina (PE)', sub: 'Sertão do São Francisco', lat: -9.39, lng: -40.50, iso2: 'br', grupo: 'brasil' },
+                { id: 'br-poa', nome: 'Porto Alegre (RS)', sub: 'Capital do Rio Grande do Sul', lat: -30.03, lng: -51.22, iso2: 'br', grupo: 'brasil' },
+                { id: 'br-rio', nome: 'Rio de Janeiro (RJ)', sub: 'Capital Fluminense', lat: -22.90, lng: -43.17, iso2: 'br', grupo: 'brasil' },
+                { id: 'br-salvador', nome: 'Salvador (BA)', sub: 'Capital da Bahia', lat: -12.97, lng: -38.50, iso2: 'br', grupo: 'brasil' },
+                { id: 'br-recife', nome: 'Recife (PE)', sub: 'Capital de Pernambuco', lat: -8.05, lng: -34.88, iso2: 'br', grupo: 'brasil' }
+            ];
+
+            // Ilhas oceânicas remotas (garante precisão no Ponto Nemo e oceanos abertos além da resolução 110m)
+            const ILHAS_REMOTAS = [
+                { nome: 'Ilha Ducie (Pitcairn)', lat: -24.682, lng: -124.785 },
+                { nome: 'Motu Nui (Ilha de Páscoa)', lat: -27.203, lng: -109.453 },
+                { nome: 'Ilha Maher (Antártida)', lat: -72.967, lng: -126.367 },
+                { nome: 'Ilha Pitcairn', lat: -25.067, lng: -130.100 },
+                { nome: 'Tristão da Cunha', lat: -37.105, lng: -12.277 },
+                { nome: 'Ilha Bouvet', lat: -54.420, lng: 3.360 },
+                { nome: 'Santa Helena', lat: -15.965, lng: -5.708 },
+                { nome: 'Ilha de Ascensão', lat: -7.946, lng: -14.355 },
+                { nome: 'Fernando de Noronha', lat: -3.854, lng: -32.423 },
+                { nome: 'Ilha da Trindade (BR)', lat: -20.506, lng: -29.331 },
+                { nome: 'Arquipélago Kerguelen', lat: -49.350, lng: 69.500 },
+                { nome: 'Geórgia do Sul', lat: -54.250, lng: -36.750 },
+                { nome: 'Diego Garcia', lat: -7.313, lng: 72.411 },
+                { nome: 'Atol Midway', lat: 28.207, lng: -177.373 },
+                { nome: 'Ilha Wake', lat: 19.282, lng: 166.647 },
+                { nome: 'Havaí (Oahu)', lat: 21.307, lng: -157.858 },
+                { nome: 'Taiti', lat: -17.650, lng: -149.426 },
+                { nome: 'Açores (São Miguel)', lat: 37.780, lng: -25.497 },
+                { nome: 'Bermudas', lat: 32.307, lng: -64.750 },
+                { nome: 'Ilhas Galápagos', lat: -0.620, lng: -90.360 },
+                { nome: 'Ilhas Malvinas', lat: -51.796, lng: -59.523 },
+                { nome: 'Ilha Reunião', lat: -21.115, lng: 55.536 }
+            ];
+
+            // Países encravados clássicos para destaque e status
+            const ENCRAVADOS_DUPLOS = new Set(['li', 'uz']);
+
+            // =========================================================================
+            // UTILITÁRIOS GEODÉSICOS
+            // =========================================================================
+            function toRad(deg) { return (deg * Math.PI) / 180; }
+            function toDeg(rad) { return (rad * 180) / Math.PI; }
+
+            function toVec(lat, lng) {
+                const la = toRad(lat);
+                const lo = toRad(lng);
+                return [Math.cos(la) * Math.cos(lo), Math.cos(la) * Math.sin(lo), Math.sin(la)];
+            }
+
+            function haversineKm(lat1, lng1, lat2, lng2) {
+                const dLat = toRad(lat2 - lat1);
+                const dLng = toRad(lng2 - lng1);
+                const a = Math.sin(dLat / 2) ** 2 +
+                          Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+                return 2 * R_TERRA * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+            }
+
+            function calcularAzimute(lat1, lng1, lat2, lng2) {
+                const p1 = toRad(lat1);
+                const p2 = toRad(lat2);
+                const dl = toRad(lng2 - lng1);
+                const y = Math.sin(dl) * Math.cos(p2);
+                const x = Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl);
+                return (toDeg(Math.atan2(y, x)) + 360) % 360;
+            }
+
+            function rumoCardeal(deg) {
+                const dirs = ['N', 'NNE', 'NE', 'ENE', 'L', 'ESE', 'SE', 'SSE', 'S', 'SSO', 'SO', 'OSO', 'O', 'ONO', 'NO', 'NNO'];
+                return dirs[Math.round(deg / 22.5) % 16];
+            }
+
+            function formatCoord(val, posChar, negChar) {
+                const dir = val >= 0 ? posChar : negChar;
+                return `${Math.abs(val).toFixed(2)}°${dir}`;
+            }
+
+            function identificarOceano(lat, lng) {
+                if (lat >= 66.5) return 'Oceano Ártico';
+                if (lat <= -60.0) return 'Oceano Antártico';
+                if (lng >= 20 && lng <= 120 && lat <= 30) return 'Oceano Índico';
+                if (lng > -70 && lng < 20) return lat >= 0 ? 'Atlântico Norte' : 'Atlântico Sul';
+                if (lng >= -100 && lng <= -70 && lat >= 8 && lat <= 31) return 'Mar do Caribe / Golfo';
+                if (lng >= -6 && lng <= 42 && lat >= 30 && lat <= 47) return 'Mar Mediterrâneo / Negro';
+                if (lat >= 0) return 'Oceano Pacífico Norte';
+                return 'Oceano Pacífico Sul';
+            }
+
+            function estaNoMarCaspio(lat, lng) {
+                return lat >= 36.4 && lat <= 47.2 && lng >= 46.5 && lng <= 54.5;
+            }
+
+            function normalizar(str) {
+                return (str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+            }
+
+            // =========================================================================
+            // ESTADO & INDEXAÇÃO DE SEGMENTOS COSTEIROS
+            // =========================================================================
+            let landGeo = null;
+            let countryFeatures = [];
+            let isoByFeature = new Map();
+            let paisByIso = new Map();
+            let coastSegs = [];
+            let ilhaVecs = ILHAS_REMOTAS.map(i => ({ ...i, v: toVec(i.lat, i.lng) }));
+
+            CEREBRO.forEach(p => {
+                if (p.iso2) paisByIso.set(p.iso2, p);
+            });
+
+            const todasLocalidades = [
+                ...POLOS_OFICIAIS,
+                ...CIDADES_BRASIL,
+                ...CEREBRO.map(p => ({
+                    id: `country-${p.iso2}`,
+                    nome: `${p.capital} (${p.nome})`,
+                    sub: `${p.nome} · ${p.continente}`,
+                    lat: p.lat,
+                    lng: p.lng,
+                    iso2: p.iso2,
+                    grupo: (p.fronteiras && p.fronteiras.length > 0 && isLikelyLandlocked(p)) ? 'encravados' : 'paises',
+                    paisData: p
+                }))
+            ];
+
+            // Lista oficial dos 44 países sem saída para o mar (para filtro preciso)
+            const ISO_ENCRAVADOS = new Set([
+                'af','ad','am','at','az','by','bt','bo','bw','bf','bi','cf','td','cz','sz','et',
+                'hu','kz','kg','la','ls','li','lu','mw','ml','md','mn','np','ne','mk','py','rw',
+                'sm','rs','sk','ss','ch','tj','tm','ug','uz','va','zm','zw'
+            ]);
+
+            function isLikelyLandlocked(p) {
+                return ISO_ENCRAVADOS.has(p.iso2);
+            }
+
+            // Reclassifica grupo de países encravados com exatidão
+            todasLocalidades.forEach(loc => {
+                if (loc.paisData && ISO_ENCRAVADOS.has(loc.iso2)) {
+                    loc.grupo = 'encravados';
+                }
+            });
+
+            const locById = new Map(todasLocalidades.map(l => [l.id, l]));
+
+            function construirSegmentosCosteiros(geo) {
+                coastSegs = [];
+                const features = geo.type === 'FeatureCollection' ? geo.features : [geo];
+                for (const feat of features) {
+                    const polys = feat.geometry.type === 'MultiPolygon'
+                        ? feat.geometry.coordinates
+                        : [feat.geometry.coordinates];
+                    for (const poly of polys) {
+                        const ring = poly[0]; // Apenas anel exterior (exclui o Mar Cáspio)
+                        for (let i = 0; i < ring.length - 1; i++) {
+                            const a = toVec(ring[i][1], ring[i][0]);
+                            const b = toVec(ring[i + 1][1], ring[i + 1][0]);
+                            const nx = a[1] * b[2] - a[2] * b[1];
+                            const ny = a[2] * b[0] - a[0] * b[2];
+                            const nz = a[0] * b[1] - a[1] * b[0];
+                            const nlen = Math.hypot(nx, ny, nz);
+                            if (nlen > 1e-10) {
+                                coastSegs.push({ a, b, n: [nx / nlen, ny / nlen, nz / nlen] });
+                            }
+                        }
+                    }
+                }
+            }
+
+            function calcularCostaMaisProxima(lat, lng) {
+                const p = toVec(lat, lng);
+                let maxDot = -2;
+                let bestV = null;
+                let ilhaNome = null;
+
+                for (let i = 0; i < coastSegs.length; i++) {
+                    const seg = coastSegs[i];
+                    const a = seg.a, b = seg.b, n = seg.n;
+                    const dA = p[0] * a[0] + p[1] * a[1] + p[2] * a[2];
+                    const dB = p[0] * b[0] + p[1] * b[1] + p[2] * b[2];
+                    if (dA > maxDot) { maxDot = dA; bestV = a; }
+                    if (dB > maxDot) { maxDot = dB; bestV = b; }
+
+                    const pn = p[0] * n[0] + p[1] * n[1] + p[2] * n[2];
+                    const qx = p[0] - pn * n[0];
+                    const qy = p[1] - pn * n[1];
+                    const qz = p[2] - pn * n[2];
+                    const ql = Math.hypot(qx, qy, qz);
+                    if (ql > 1e-9) {
+                        const q0 = qx / ql, q1 = qy / ql, q2 = qz / ql;
+                        const c1 = (a[1] * q2 - a[2] * q1) * n[0] + (a[2] * q0 - a[0] * q2) * n[1] + (a[0] * q1 - a[1] * q0) * n[2];
+                        const c2 = (q1 * b[2] - q2 * b[1]) * n[0] + (q2 * b[0] - q0 * b[2]) * n[1] + (q0 * b[1] - q1 * b[0]) * n[2];
+                        if (c1 >= 0 && c2 >= 0) {
+                            const dq = p[0] * q0 + p[1] * q1 + p[2] * q2;
+                            if (dq > maxDot) { maxDot = dq; bestV = [q0, q1, q2]; }
+                        }
+                    }
+                }
+
+                // Verifica se o ponto está em mar aberto ou terra firme
+                let onLand = true;
+                if (landGeo) {
+                    onLand = d3.geoContains(landGeo, [lng, lat]) || estaNoMarCaspio(lat, lng);
+                }
+
+                // Se estiver no oceano, também checa ilhas oceânicas remotas (para precisão do Ponto Nemo)
+                if (!onLand) {
+                    for (const ilha of ilhaVecs) {
+                        const di = p[0] * ilha.v[0] + p[1] * ilha.v[1] + p[2] * ilha.v[2];
+                        if (di > maxDot) {
+                            maxDot = di;
+                            bestV = ilha.v;
+                            ilhaNome = ilha.nome;
+                        }
+                    }
+                }
+
+                if (!bestV) return { km: 0, coastLat: lat, coastLng: lng, onLand, azimute: 0, ilhaNome: null };
+
+                const km = Math.round(R_TERRA * Math.acos(Math.max(-1, Math.min(1, maxDot))));
+                const coastLat = toDeg(Math.asin(Math.max(-1, Math.min(1, bestV[2]))));
+                const coastLng = toDeg(Math.atan2(bestV[1], bestV[0]));
+                const azimute = Math.round(calcularAzimute(lat, lng, coastLat, coastLng)) % 360;
+
+                return { km, coastLat, coastLng, onLand, azimute, ilhaNome };
+            }
+
+            function detectarPaisPorCoord(lat, lng) {
+                for (const ft of countryFeatures) {
+                    if (d3.geoContains(ft, [lng, lat])) {
+                        const iso = isoByFeature.get(ft);
+                        return iso ? paisByIso.get(iso) || null : null;
+                    }
+                }
+                return null;
+            }
+
+            // =========================================================================
+            // ESTADO DA APLICAÇÃO
+            // =========================================================================
+            const estado = {
+                id: 'pole-eurasia',
+                nome: 'Polo da Eurásia (Dzungaria)',
+                sub: 'Deserto de Dzungaria, Xinjiang, China',
+                lat: 46.283,
+                lng: 86.667,
+                iso2: 'cn',
+                viewMode: 'flat',
+                filtroTabela: 'brasil',
+                buscaTabela: ''
+            };
+
+            let svgMapa = null;
+            let projecao = null;
+            let pathGen = null;
+            let gLayers = null;
+            let globeRotate = [-86.67, -46.28];
+
+            function atualizarInterface() {
+                document.getElementById('inputLat').value = estado.lat.toFixed(2);
+                document.getElementById('inputLng').value = estado.lng.toFixed(2);
+
+                document.querySelectorAll('.preset-btn').forEach(btn => {
+                    const ativo = btn.dataset.preset === estado.id;
+                    btn.className = ativo
+                        ? 'preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#0A192F] text-white text-xs font-mono font-bold transition'
+                        : 'preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition';
+                });
+
+                if (coastSegs.length === 0) return;
+
+                const res = calcularCostaMaisProxima(estado.lat, estado.lng);
+                const paisDetectado = estado.iso2 ? paisByIso.get(estado.iso2) : detectarPaisPorCoord(estado.lat, estado.lng);
+                const oceano = res.onLand
+                    ? identificarOceano(res.coastLat, res.coastLng)
+                    : (res.ilhaNome || 'Terra firme mais próxima');
+
+                // Cabeçalho do painel lateral
+                const imgFlag = document.getElementById('imgFlagRef');
+                const iconOcean = document.getElementById('iconOceanRef');
+                const isoShow = estado.iso2 || (paisDetectado ? paisDetectado.iso2 : '');
+                if (res.onLand && isoShow && isoShow !== 'aq') {
+                    imgFlag.src = `/assets/flags/${isoShow}.svg`;
+                    imgFlag.classList.remove('hidden');
+                    iconOcean.classList.add('hidden');
+                    iconOcean.classList.remove('flex');
+                } else {
+                    imgFlag.classList.add('hidden');
+                    iconOcean.classList.remove('hidden');
+                    iconOcean.classList.add('flex');
+                }
+
+                document.getElementById('badgeTipoPonto').textContent = res.onLand ? 'TERRA FIRME' : 'ALTO-MAR / OCEANO';
+                document.getElementById('tituloPonto').textContent = estado.nome;
+                document.getElementById('hudTitle').textContent = estado.nome;
+                document.getElementById('hudCoords').textContent = `${formatCoord(estado.lat, 'N', 'S')}, ${formatCoord(estado.lng, 'E', 'W')}`;
+
+                // KPI Principal
+                document.getElementById('lblDistanciaTitulo').textContent = res.onLand
+                    ? 'Distância ao Oceano Mais Próximo'
+                    : 'Distância à Terra Firme Mais Próxima';
+
+                let badgeNivel = 'LITORAL';
+                if (!res.onLand) badgeNivel = res.km > 1500 ? 'ISOLAMENTO OCEÂNICO' : 'MAR ABERTO';
+                else if (res.km >= 2000) badgeNivel = 'POLO CONTINENTAL';
+                else if (res.km >= 1200) badgeNivel = 'INTERIOR PROFUNDO';
+                else if (res.km >= 300) badgeNivel = 'INTERIOR';
+
+                document.getElementById('badgeNivelIsolamento').textContent = badgeNivel;
+                document.getElementById('valDistanciaKm').textContent = `${res.km.toLocaleString('pt-BR')} km`;
+                const nm = Math.round(res.km / 1.852);
+                document.getElementById('valMilhasNauticas').textContent = `${nm.toLocaleString('pt-BR')} NM`;
+                document.getElementById('valOceanoDestino').textContent = oceano;
+
+                // Bússola & Azimute
+                document.getElementById('agulhaBussola').style.transform = `rotate(${res.azimute}deg)`;
+                document.getElementById('valAzimute').textContent = `${String(res.azimute).padStart(3, '0')}°`;
+                document.getElementById('valRumoCardeal').textContent = rumoCardeal(res.azimute);
+                document.getElementById('valCostaCoords').textContent = `${res.onLand ? 'Costa' : 'Terra'}: ${formatCoord(res.coastLat, 'N', 'S')}, ${formatCoord(res.coastLng, 'E', 'W')}`;
+
+                // 4 KPIs Secundários
+                const issEl = document.getElementById('valIssComp');
+                if (res.km > 408) {
+                    const fatorIss = (res.km / 408).toLocaleString('pt-BR', { maximumFractionDigits: 1 });
+                    issEl.textContent = `${fatorIss}× mais longe que a ISS`;
+                } else if (res.km === 0) {
+                    issEl.textContent = 'Na linha costeira';
+                } else {
+                    issEl.textContent = `Mais perto do mar que da ISS`;
+                }
+
+                const hVoo = res.km / 900;
+                const hInt = Math.floor(hVoo);
+                const mInt = Math.round((hVoo - hInt) * 60);
+                document.getElementById('valTempoVoo').textContent = res.km === 0 ? '0 min' : `${hInt}h ${String(mInt).padStart(2, '0')}min`;
+                document.getElementById('valTempoCarro').textContent = `~${(res.km / 100).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} h de carro (100 km/h)`;
+
+                if (!res.onLand) {
+                    document.getElementById('valStatusPais').textContent = 'Águas Internacionais / Mar';
+                    document.getElementById('valContinente').textContent = identificarOceano(estado.lat, estado.lng);
+                } else if (paisDetectado) {
+                    const tipoMar = ENCRAVADOS_DUPLOS.has(paisDetectado.iso2)
+                        ? 'Duplamente Encravado'
+                        : ISO_ENCRAVADOS.has(paisDetectado.iso2)
+                            ? 'Sem Mar (Encravado)'
+                            : 'Com Litoral';
+                    document.getElementById('valStatusPais').textContent = `${paisDetectado.nome} (${tipoMar})`;
+                    document.getElementById('valContinente').textContent = `${paisDetectado.continente} · ${paisDetectado.capital}`;
+                } else {
+                    document.getElementById('valStatusPais').textContent = estado.nome;
+                    document.getElementById('valContinente').textContent = estado.sub || 'Superfície Terrestre';
+                }
+
+                const maxRef = res.onLand ? 2510 : 2688;
+                const pctPolo = Math.min(100, Math.round((res.km / maxRef) * 100));
+                document.getElementById('valPctPolo').textContent = `${pctPolo}% do Máximo`;
+                document.getElementById('valResumoRef').textContent = res.onLand ? 'vs Polo da Eurásia' : 'vs Ponto Nemo';
+
+                desenharSobreposicaoMapa(res);
+                atualizarCompartilhamento(res, oceano);
+                renderTabela();
+            }
+
+            // =========================================================================
+            // MAPA D3.JS (MAPA PLANO NATURAL EARTH & GLOBO 3D ORTOGRÁFICO)
+            // =========================================================================
+            function configurarProjecao(w, h) {
+                if (estado.viewMode === 'globe') {
+                    const raio = Math.min(w, h) * 0.45;
+                    projecao = d3.geoOrthographic()
+                        .translate([w / 2, h / 2])
+                        .scale(raio)
+                        .clipAngle(90)
+                        .rotate(globeRotate);
+                    document.getElementById('lblInteracaoHint').textContent = 'Arraste para girar · Toque para medir';
+                } else {
+                    projecao = d3.geoNaturalEarth1().fitExtent([[12, 12], [w - 12, h - 12]], { type: 'Sphere' });
+                    document.getElementById('lblInteracaoHint').textContent = 'Toque em qualquer ponto do globo';
+                }
+                pathGen = d3.geoPath().projection(projecao);
+            }
+
+            function renderizarMapaBase() {
+                if (!svgMapa || !landGeo) return;
+                const svgEl = document.getElementById('svgMapa');
+                const w = svgEl.clientWidth || 640;
+                const h = svgEl.clientHeight || 400;
+                svgMapa.attr('viewBox', `0 0 ${w} ${h}`);
+                configurarProjecao(w, h);
+
+                svgMapa.selectAll('*').remove();
+
+                svgMapa.append('path')
+                    .datum({ type: 'Sphere' })
+                    .attr('class', 'sphere-ocean')
+                    .attr('d', pathGen)
+                    .on('click', aoClicarMapa);
+
+                svgMapa.append('path')
+                    .datum(d3.geoGraticule10())
+                    .attr('class', 'graticule-line')
+                    .attr('d', pathGen);
+
+                svgMapa.append('path')
+                    .datum(landGeo)
+                    .attr('class', 'land-poly')
+                    .attr('d', pathGen)
+                    .on('click', aoClicarMapa);
+
+                svgMapa.append('g')
+                    .selectAll('path.country-border')
+                    .data(countryFeatures)
+                    .enter()
+                    .append('path')
+                    .attr('class', 'country-border')
+                    .attr('d', pathGen);
+
+                gLayers = svgMapa.append('g');
+
+                // Arrasto suave no modo Globo 3D
+                if (estado.viewMode === 'globe') {
+                    let arrastou = false;
+                    const drag = d3.drag()
+                        .on('start', () => { arrastou = false; })
+                        .on('drag', (event) => {
+                            if (Math.abs(event.dx) > 1 || Math.abs(event.dy) > 1) arrastou = true;
+                            const k = 75 / projecao.scale();
+                            globeRotate = [
+                                globeRotate[0] + event.dx * k,
+                                Math.max(-85, Math.min(85, globeRotate[1] - event.dy * k))
+                            ];
+                            projecao.rotate(globeRotate);
+                            atualizarCaminhosGlobo();
+                        });
+                    svgMapa.call(drag);
+                } else {
+                    svgMapa.on('.drag', null);
+                }
+            }
+
+            function atualizarCaminhosGlobo() {
+                if (!svgMapa || !pathGen) return;
+                svgMapa.selectAll('path.sphere-ocean, path.graticule-line, path.land-poly, path.country-border').attr('d', pathGen);
+                const res = calcularCostaMaisProxima(estado.lat, estado.lng);
+                desenharSobreposicaoMapa(res);
+            }
+
+            function desenharSobreposicaoMapa(res) {
+                if (!gLayers || !pathGen) return;
+                gLayers.selectAll('*').remove();
+
+                // Círculo geodésico de raio = distância ao oceano/terra
+                if (res.km > 25) {
+                    const deg = Math.min(179, toDeg(res.km / R_TERRA));
+                    const circle = d3.geoCircle().center([estado.lng, estado.lat]).radius(deg)();
+                    gLayers.append('path')
+                        .datum(circle)
+                        .attr('class', 'isolation-circle')
+                        .attr('d', pathGen);
+                }
+
+                // Linha ortodrômica até a costa / terra mais próxima
+                const line = {
+                    type: 'LineString',
+                    coordinates: [[estado.lng, estado.lat], [res.coastLng, res.coastLat]]
+                };
+                gLayers.append('path')
+                    .datum(line)
+                    .attr('class', 'geodesic-ray')
+                    .attr('d', pathGen);
+
+                // Marcadores discretos dos 8 Polos Oficiais
+                POLOS_OFICIAIS.forEach(p => {
+                    const pt = projecao([p.lng, p.lat]);
+                    if (!pt || isNaN(pt[0])) return;
+                    if (estado.viewMode === 'globe') {
+                        const d = d3.geoDistance([p.lng, p.lat], [-globeRotate[0], -globeRotate[1]]);
+                        if (d > Math.PI / 2) return;
+                    }
+                    const ativo = p.id === estado.id;
+                    gLayers.append('circle')
+                        .attr('cx', pt[0])
+                        .attr('cy', pt[1])
+                        .attr('r', ativo ? 4 : 3.2)
+                        .attr('fill', ativo ? '#C8102E' : '#A8C3A6')
+                        .attr('stroke', '#0A192F')
+                        .attr('stroke-width', 1.2)
+                        .attr('class', 'pole-marker')
+                        .on('click', (event) => {
+                            event.stopPropagation();
+                            selecionarLocalidade(p);
+                        });
+                });
+
+                // Ponto da costa / terra mais próxima
+                const ptCosta = projecao([res.coastLng, res.coastLat]);
+                if (ptCosta && !isNaN(ptCosta[0])) {
+                    const visivelCosta = estado.viewMode !== 'globe' ||
+                        d3.geoDistance([res.coastLng, res.coastLat], [-globeRotate[0], -globeRotate[1]]) <= Math.PI / 2;
+                    if (visivelCosta) {
+                        gLayers.append('circle')
+                            .attr('cx', ptCosta[0])
+                            .attr('cy', ptCosta[1])
+                            .attr('r', 5)
+                            .attr('fill', '#0A192F')
+                            .attr('stroke', '#FFFFFF')
+                            .attr('stroke-width', 2)
+                            .style('pointer-events', 'none');
+                    }
+                }
+
+                // Ponto selecionado (Alvo Principal)
+                const ptAlvo = projecao([estado.lng, estado.lat]);
+                if (ptAlvo && !isNaN(ptAlvo[0])) {
+                    const visivelAlvo = estado.viewMode !== 'globe' ||
+                        d3.geoDistance([estado.lng, estado.lat], [-globeRotate[0], -globeRotate[1]]) <= Math.PI / 2;
+                    if (visivelAlvo) {
+                        gLayers.append('circle')
+                            .attr('cx', ptAlvo[0])
+                            .attr('cy', ptAlvo[1])
+                            .attr('r', 11)
+                            .attr('fill', 'none')
+                            .attr('stroke', '#C8102E')
+                            .attr('stroke-width', 1.5)
+                            .attr('stroke-opacity', 0.55)
+                            .style('pointer-events', 'none');
+
+                        gLayers.append('circle')
+                            .attr('cx', ptAlvo[0])
+                            .attr('cy', ptAlvo[1])
+                            .attr('r', 5.5)
+                            .attr('fill', '#C8102E')
+                            .attr('stroke', '#FFFFFF')
+                            .attr('stroke-width', 2)
+                            .style('pointer-events', 'none');
+                    }
+                }
+            }
+
+            function aoClicarMapa(event) {
+                if (!projecao) return;
+                const [mx, my] = d3.pointer(event);
+                const coords = projecao.invert([mx, my]);
+                if (!coords || isNaN(coords[0]) || isNaN(coords[1])) return;
+                const [lng, lat] = coords;
+                if (lat < -90 || lat > 90 || lng < -180 || lng > 180) return;
+
+                const pais = detectarPaisPorCoord(lat, lng);
+                estado.id = 'custom';
+                estado.lat = lat;
+                estado.lng = lng;
+                estado.iso2 = pais ? pais.iso2 : '';
+                estado.nome = pais ? `Ponto em ${pais.nome}` : identificarOceano(lat, lng);
+                estado.sub = `${formatCoord(lat, 'N', 'S')}, ${formatCoord(lng, 'E', 'W')}`;
+                atualizarInterface();
+            }
+
+            function selecionarLocalidade(loc) {
+                estado.id = loc.id;
+                estado.nome = loc.nome;
+                estado.sub = loc.sub || '';
+                estado.lat = loc.lat;
+                estado.lng = loc.lng;
+                estado.iso2 = loc.iso2 || '';
+                globeRotate = [-loc.lng, -loc.lat];
+                if (estado.viewMode === 'globe') renderizarMapaBase();
+                atualizarInterface();
+            }
+
+            function mapearPaises(features) {
+                isoByFeature.clear();
+                const usados = new Set();
+                const fCyprus = features.find(f => String(f.id) === '196');
+                if (fCyprus) { isoByFeature.set(fCyprus, 'cy'); usados.add(fCyprus); }
+                const fTaiwan = features.find(f => String(f.id) === '158');
+                if (fTaiwan) { isoByFeature.set(fTaiwan, 'tw'); usados.add(fTaiwan); }
+
+                CEREBRO.forEach(p => {
+                    if ([...isoByFeature.values()].includes(p.iso2)) return;
+                    let match = features.find(ft => !usados.has(ft) && d3.geoContains(ft, [p.lng, p.lat]));
+                    if (!match) {
+                        let best = null, bestD = Infinity;
+                        features.forEach(ft => {
+                            if (usados.has(ft)) return;
+                            const c = d3.geoCentroid(ft);
+                            const dist = Math.hypot(c[0] - p.lng, c[1] - p.lat);
+                            if (dist < bestD) { bestD = dist; best = ft; }
+                        });
+                        if (bestD < 4.5) match = best;
+                    }
+                    if (match) {
+                        isoByFeature.set(match, p.iso2);
+                        usados.add(match);
+                    }
+                });
+            }
+
+            async function carregarAtlas() {
+                try {
+                    const [resLand, resCountries] = await Promise.all([
+                        fetch('/data/maps/land-110m.json').then(r => r.ok ? r : fetch('https://unpkg.com/world-atlas@2.0.2/land-110m.json')).then(r => r.json()),
+                        fetch('/data/maps/countries-110m.json').then(r => r.ok ? r : fetch('https://unpkg.com/world-atlas@2.0.2/countries-110m.json')).then(r => r.json())
+                    ]);
+                    landGeo = topojson.feature(resLand, resLand.objects.land);
+                    countryFeatures = topojson.feature(resCountries, resCountries.objects.countries).features.filter(f => String(f.id) !== '010');
+                    mapearPaises(countryFeatures);
+                    construirSegmentosCosteiros(landGeo);
+
+                    document.getElementById('loadingMap').style.display = 'none';
+                    svgMapa = d3.select('#svgMapa');
+                    renderizarMapaBase();
+                    atualizarInterface();
+                } catch {
+                    document.getElementById('loadingMap').innerHTML = '<span class="text-xs font-mono text-[#C8102E]">Não foi possível carregar a malha costeira.</span>';
+                }
+            }
+
+            // =========================================================================
+            // RANKING TABULAR
+            // =========================================================================
+            let cacheRanking = null;
+
+            function obterRankingCalculado() {
+                if (cacheRanking) return cacheRanking;
+                const lista = [
+                    ...POLOS_OFICIAIS,
+                    ...CIDADES_BRASIL,
+                    ...todasLocalidades.filter(l => l.grupo === 'encravados')
+                ].map(item => {
+                    const calc = calcularCostaMaisProxima(item.lat, item.lng);
+                    const destino = calc.onLand ? identificarOceano(calc.coastLat, calc.coastLng) : (calc.ilhaNome || 'Terra firme');
+                    return { ...item, km: calc.km, azimute: calc.azimute, destino };
+                });
+                lista.sort((a, b) => b.km - a.km);
+                cacheRanking = lista;
+                return cacheRanking;
+            }
+
+            function renderTabela() {
+                if (coastSegs.length === 0) return;
+                const base = obterRankingCalculado();
+                const termo = normalizar(estado.buscaTabela.trim());
+
+                const filtrada = base.filter(item => {
+                    if (estado.filtroTabela !== 'all' && item.grupo !== estado.filtroTabela) return false;
+                    if (!termo) return true;
+                    return normalizar(item.nome).includes(termo) || normalizar(item.sub).includes(termo);
+                });
+
+                const tbody = document.getElementById('tbodyRanking');
+                tbody.innerHTML = filtrada.map((item, idx) => {
+                    const ativo = item.id === estado.id;
+                    const flagHtml = item.iso2 && item.iso2 !== 'aq'
+                        ? `<img src="/assets/flags/${item.iso2}.svg" alt="" class="w-5 h-3.5 object-cover rounded-[2px] border border-[#0A192F]/15 shrink-0">`
+                        : `<span class="w-5 h-3.5 rounded-[2px] bg-[#0A192F] text-white inline-flex items-center justify-center shrink-0"><i class="ph-bold ph-compass text-[9px]"></i></span>`;
+                    const grupoLabel = item.grupo === 'polos' ? 'Polo' : item.grupo === 'brasil' ? 'Brasil' : 'Encravado';
+
+                    return `
+                        <tr data-id="${item.id}" class="rank-row cursor-pointer transition ${ativo ? 'bg-[#C8102E]/10 font-semibold' : 'hover:bg-[#F5F2EB]/75'}">
+                            <td class="py-2.5 pr-3 font-mono text-[11px] text-[#53647C]">${idx + 1}</td>
+                            <td class="py-2.5 px-2">
+                                <div class="flex items-center gap-2.5">
+                                    ${flagHtml}
+                                    <div>
+                                        <span class="font-heading font-bold text-[#0A192F]">${item.nome}</span>
+                                        <span class="block text-[10px] font-mono text-[#53647C]">${item.sub}</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="py-2.5 px-2">
+                                <span class="px-2 py-0.5 rounded bg-[#F5F2EB] border border-[#0A192F]/10 font-mono text-[10px] text-[#0A192F]">${grupoLabel}</span>
+                            </td>
+                            <td class="py-2.5 px-2 text-right font-mono font-bold text-[#0A192F]">${item.km.toLocaleString('pt-BR')} km</td>
+                            <td class="py-2.5 px-2 text-right font-mono text-[#C8102E] font-bold">${String(item.azimute).padStart(3, '0')}° ${rumoCardeal(item.azimute)}</td>
+                            <td class="py-2.5 pl-3 text-right font-mono text-[11px] text-[#53647C]">${item.destino}</td>
+                        </tr>
+                    `;
+                }).join('');
+
+                tbody.querySelectorAll('.rank-row').forEach(tr => {
+                    tr.addEventListener('click', () => {
+                        const loc = locById.get(tr.dataset.id);
+                        if (loc) selecionarLocalidade(loc);
+                    });
+                });
+            }
+
+            // =========================================================================
+            // BUSCA INSTANTÂNEA & COMPARTILHAMENTO
+            // =========================================================================
+            function atualizarCompartilhamento(res, oceano) {
+                const url = new URL(window.location.href);
+                url.searchParams.set('lat', estado.lat.toFixed(3));
+                url.searchParams.set('lng', estado.lng.toFixed(3));
+                url.searchParams.set('nome', estado.nome);
+
+                const msg = res.onLand
+                    ? `${estado.nome} está a ${res.km.toLocaleString('pt-BR')} km do oceano mais próximo (${oceano}, rumo ${String(res.azimute).padStart(3, '0')}° ${rumoCardeal(res.azimute)}). Calcule qualquer ponto no VitaleGeo: ${url.toString()}`
+                    : `${estado.nome} está a ${res.km.toLocaleString('pt-BR')} km da terra firme mais próxima (${oceano}, rumo ${String(res.azimute).padStart(3, '0')}° ${rumoCardeal(res.azimute)}). Explore no VitaleGeo: ${url.toString()}`;
+
+                document.getElementById('btnShareWhatsApp').href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+                document.getElementById('btnCopiarResumo').dataset.resumo = msg;
+            }
+
+            const inputBusca = document.getElementById('inputBuscaLocal');
+            const dropdownBusca = document.getElementById('dropdownBusca');
+
+            inputBusca.addEventListener('input', () => {
+                const q = normalizar(inputBusca.value.trim());
+                if (!q) {
+                    dropdownBusca.classList.add('hidden');
+                    return;
+                }
+                const matches = todasLocalidades.filter(l =>
+                    normalizar(l.nome).includes(q) || normalizar(l.sub).includes(q)
+                ).slice(0, 14);
+
+                if (matches.length === 0) {
+                    dropdownBusca.innerHTML = '<div class="p-3 text-xs font-mono text-[#53647C]">Nenhuma localidade encontrada.</div>';
+                } else {
+                    dropdownBusca.innerHTML = matches.map(m => `
+                        <button type="button" data-id="${m.id}" class="busca-opt w-full text-left px-3 py-2.5 hover:bg-[#F5F2EB] flex items-center justify-between gap-2 transition">
+                            <div class="min-w-0">
+                                <span class="font-heading font-bold text-xs text-[#0A192F] block truncate">${m.nome}</span>
+                                <span class="font-mono text-[10px] text-[#53647C] block truncate">${m.sub}</span>
+                            </div>
+                            <i class="ph-bold ph-arrow-up-right text-[#C8102E] shrink-0"></i>
+                        </button>
+                    `).join('');
+                }
+                dropdownBusca.classList.remove('hidden');
+
+                dropdownBusca.querySelectorAll('.busca-opt').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const loc = locById.get(btn.dataset.id);
+                        if (loc) {
+                            inputBusca.value = loc.nome;
+                            dropdownBusca.classList.add('hidden');
+                            selecionarLocalidade(loc);
+                        }
+                    });
+                });
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('#inputBuscaLocal') && !e.target.closest('#dropdownBusca')) {
+                    dropdownBusca.classList.add('hidden');
+                }
+            });
+
+            // =========================================================================
+            // EVENTOS GERAIS
+            // =========================================================================
+            document.querySelectorAll('.preset-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const loc = locById.get(btn.dataset.preset);
+                    if (loc) selecionarLocalidade(loc);
+                });
+            });
+
+            document.querySelectorAll('.view-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    estado.viewMode = btn.dataset.view;
+                    document.querySelectorAll('.view-btn').forEach(b => {
+                        const ativo = b.dataset.view === estado.viewMode;
+                        b.className = ativo
+                            ? 'view-btn min-h-[34px] px-2.5 py-1 rounded-md bg-[#0A192F] text-white font-mono text-[10px] font-bold transition'
+                            : 'view-btn min-h-[34px] px-2.5 py-1 rounded-md text-[#53647C] hover:text-[#0A192F] font-mono text-[10px] font-bold transition';
+                    });
+                    globeRotate = [-estado.lng, -estado.lat];
+                    renderizarMapaBase();
+                    atualizarInterface();
+                });
+            });
+
+            document.getElementById('formCoords').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const lat = parseFloat(document.getElementById('inputLat').value);
+                const lng = parseFloat(document.getElementById('inputLng').value);
+                if (isNaN(lat) || isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) return;
+                const pais = detectarPaisPorCoord(lat, lng);
+                selecionarLocalidade({
+                    id: 'custom',
+                    nome: pais ? `Coordenada em ${pais.nome}` : identificarOceano(lat, lng),
+                    sub: `${formatCoord(lat, 'N', 'S')}, ${formatCoord(lng, 'E', 'W')}`,
+                    lat,
+                    lng,
+                    iso2: pais ? pais.iso2 : ''
+                });
+            });
+
+            document.getElementById('btnMinhaLoc').addEventListener('click', () => {
+                const btn = document.getElementById('btnMinhaLoc');
+                if (!navigator.geolocation) return;
+                btn.disabled = true;
+                btn.querySelector('span').textContent = 'Localizando...';
+                navigator.geolocation.getCurrentPosition(
+                    (pos) => {
+                        btn.disabled = false;
+                        btn.querySelector('span').textContent = 'Minha Localização';
+                        const lat = pos.coords.latitude;
+                        const lng = pos.coords.longitude;
+                        const pais = detectarPaisPorCoord(lat, lng);
+                        selecionarLocalidade({
+                            id: 'gps',
+                            nome: 'Sua Localização Atual',
+                            sub: pais ? pais.nome : `${formatCoord(lat, 'N', 'S')}, ${formatCoord(lng, 'E', 'W')}`,
+                            lat,
+                            lng,
+                            iso2: pais ? pais.iso2 : ''
+                        });
+                    },
+                    () => {
+                        btn.disabled = false;
+                        btn.querySelector('span').textContent = 'Permissão negada';
+                        setTimeout(() => { btn.querySelector('span').textContent = 'Minha Localização'; }, 2000);
+                    },
+                    { enableHighAccuracy: false, timeout: 8000 }
+                );
+            });
+
+            document.getElementById('filtroGrupoTabela').addEventListener('change', (e) => {
+                estado.filtroTabela = e.target.value;
+                renderTabela();
+            });
+
+            document.getElementById('inputFiltroTabela').addEventListener('input', (e) => {
+                estado.buscaTabela = e.target.value;
+                renderTabela();
+            });
+
+            document.getElementById('btnCopiarResumo').addEventListener('click', async () => {
+                const btn = document.getElementById('btnCopiarResumo');
+                const txt = document.getElementById('txtCopiarResumo');
+                try {
+                    await navigator.clipboard.writeText(btn.dataset.resumo || '');
+                    txt.textContent = 'Copiado!';
+                    setTimeout(() => { txt.textContent = 'Copiar'; }, 1800);
+                } catch {}
+            });
+
+            function carregarDeUrl() {
+                const params = new URLSearchParams(window.location.search);
+                const latP = parseFloat(params.get('lat'));
+                const lngP = parseFloat(params.get('lng'));
+                const nomeP = params.get('nome');
+                if (!isNaN(latP) && !isNaN(lngP) && latP >= -90 && latP <= 90 && lngP >= -180 && lngP <= 180) {
+                    estado.id = 'custom';
+                    estado.lat = latP;
+                    estado.lng = lngP;
+                    estado.nome = nomeP || `Ponto (${latP.toFixed(2)}, ${lngP.toFixed(2)})`;
+                    estado.iso2 = '';
+                    globeRotate = [-lngP, -latP];
+                }
+            }
+
+            window.addEventListener('resize', () => {
+                if (landGeo) {
+                    renderizarMapaBase();
+                    atualizarInterface();
+                }
+            });
+
+            window.addEventListener('DOMContentLoaded', () => {
+                carregarDeUrl();
+                carregarAtlas();
+            });
+        })();
+    </script>
+</body>
+</html>

@@ -167,5 +167,12 @@ const toolsDB = [
         icon: "ph-bold ph-users-three",
         cover: "/assets/img/ferramentas/densometro-mundial.svg",
         link: "/ferramentas/densometro-mundial/"
+    },
+    {
+        titulo: "Bússola do Polo de Inacessibilidade",
+        desc: "Calcule a distância geodésica exata de qualquer cidade ou coordenada até o oceano mais próximo e explore o Ponto Nemo e o interior do Brasil.",
+        icon: "ph-bold ph-compass",
+        cover: "/assets/img/ferramentas/polo-inacessibilidade.svg",
+        link: "/ferramentas/polo-inacessibilidade/"
     }
 ];

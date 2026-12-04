@@ -12,6 +12,17 @@ export interface GameItem {
 
 export const gamesDB: GameItem[] = [
   {
+    id: "simbolos-bandeiras",
+    titulo: "Símbolos das Bandeiras",
+    desc: "Decifre brasões, cores raras, proporções únicas e astros ocultos nas bandeiras soberanas do planeta no mapa interativo.",
+    icon: "ph-fill ph-shield-star",
+    cover: "/assets/img/jogos/simbolos-bandeiras.svg",
+    link: "/jogos/simbolos-bandeiras/",
+    categoria: "Símbolos & Capitais",
+    badge: "DESAFIO DIÁRIO",
+    tags: ["simbolos das bandeiras", "vexilologia", "brasoes", "cores raras", "proporcao bandeiras", "diario", "sobrevivencia", "blitz"]
+  },
+  {
     id: "mao-inglesa",
     titulo: "Mão Inglesa ou Direita?",
     desc: "Descubra em qual lado da pista cada país dirige no mapa interativo, das fronteiras sul-americanas às viradas históricas de trânsito.",

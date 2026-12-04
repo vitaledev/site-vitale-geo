@@ -1,6 +1,14 @@
 // BANCO DE DADOS DE JOGOS — VITALEGEO ARCADE
 const gamesDB = [
     {
+        titulo: "Símbolos das Bandeiras",
+        desc: "Decifre brasões, cores raras, proporções únicas e astros ocultos nas bandeiras soberanas do planeta no mapa interativo.",
+        icon: "ph-fill ph-shield-star",
+        cover: "/assets/img/jogos/simbolos-bandeiras.svg",
+        link: "/jogos/simbolos-bandeiras/",
+        badge: "DESAFIO DIÁRIO"
+    },
+    {
         titulo: "Mão Inglesa ou Direita?",
         desc: "Descubra em qual lado da pista cada país dirige no mapa interativo, das fronteiras sul-americanas às viradas históricas de trânsito.",
         icon: "ph-fill ph-arrows-left-right",

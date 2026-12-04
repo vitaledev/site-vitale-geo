@@ -275,5 +275,16 @@ export const toolsDB: ToolItem[] = [
     categoria: "Projeções & Território",
     badge: "DEMOGRAFIA",
     tags: ["densometro mundial", "densidade demografica", "populacao mundial", "8 bilhoes", "equal earth", "area equivalente", "brasil", "paris", "monaco"]
+  },
+  {
+    id: "polo-inacessibilidade",
+    titulo: "Bússola do Polo de Inacessibilidade",
+    desc: "Calcule a distância geodésica exata de qualquer cidade ou coordenada até o oceano mais próximo, explore o Ponto Nemo e descubra a cidade brasileira mais longe do mar.",
+    icon: "ph-bold ph-compass",
+    cover: "/assets/img/ferramentas/polo-inacessibilidade.svg",
+    link: "/ferramentas/polo-inacessibilidade/",
+    categoria: "Geodésia & Rotas",
+    badge: "GEODÉSIA",
+    tags: ["polo de inacessibilidade", "distancia ao oceano", "ponto nemo", "dzungaria", "arenapolis", "cuiaba", "bussola", "azimute", "mar", "litoral"]
   }
 ];

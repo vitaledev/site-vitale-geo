@@ -3,6 +3,86 @@
 
 const blogPosts = [
     {
+        titulo: "Como Quatro Províncias, a Compra de Rupert e o Alasca Desenharam o Mapa do Canadá?",
+        categoria: "História",
+        data: "03 Dez 2026 - 07:30",
+        img: "/assets/img/blog/historia-do-canada-confederacao-rupert-alaska-terranova-fronteiras.png",
+        link: "historia-do-canada-confederacao-rupert-alaska-terranova-fronteiras/",
+        resumo: "Da Confederação de 1867 à compra da Terra de Rupert por 300 mil libras em 1870, à decisão do Alasca em 1903 e a Nunavut em 1999: entenda como nasceu o mapa do Canadá."
+    },
+    {
+        titulo: "Como o Cabo da Boa Esperança e a Crise no Mar Vermelho Transformaram a África do Sul em Pivô Naval?",
+        categoria: "Geopolítica",
+        data: "03 Dez 2026 - 09:15",
+        img: "/assets/img/blog/geopolitica-da-africa-do-sul-cabo-boa-esperanca-rotas-atlantico-indico.jpg",
+        link: "geopolitica-da-africa-do-sul-cabo-boa-esperanca-rotas-atlantico-indico/",
+        resumo: "Com desvios de 3.500 milhas náuticas fora do Canal de Suez, a Base Naval de Simon's Town e exercícios BRICS+, entenda a geopolítica estratégica da África do Sul."
+    },
+    {
+        titulo: "Como o Porto de Roterdã e a ASML Transformaram os Países Baixos em Gargalo Tecnológico da Europa?",
+        categoria: "Geoeconomia",
+        data: "03 Dez 2026 - 11:00",
+        img: "/assets/img/blog/geoeconomia-dos-paises-baixos-porto-roterda-asml-litografia-europa.jpg",
+        link: "geoeconomia-dos-paises-baixos-porto-roterda-asml-litografia-europa/",
+        resumo: "Com 428 milhões de toneladas anuais em Roterdã, o monopólio mundial da ASML em litografia EUV e o fechamento do gás de Groningen, entenda a geoeconomia dos Países Baixos."
+    },
+    {
+        titulo: "Por Que o Estreito de Bohai É o Gargalo Que Protege o Acesso Marítimo de Pequim?",
+        categoria: "Geopolítica",
+        data: "03 Dez 2026 - 12:45",
+        img: "/assets/img/blog/estreito-de-bohai-china-porta-maritima-pequim-tunel-dalian.jpg",
+        link: "estreito-de-bohai-china-porta-maritima-pequim-tunel-dalian/",
+        resumo: "Com 106 km entre Liaodong e Shandong, dezenas de ilhas formando um escudo natural e o projeto do túnel submarino de 123 km, entenda o Estreito de Bohai."
+    },
+    {
+        titulo: "Por Que a Passagem de Ombai-Wetar É o Corredor Secreto de Submarinos Entre o Pacífico e o Índico?",
+        categoria: "Geopolítica",
+        data: "03 Dez 2026 - 14:30",
+        img: "/assets/img/blog/passagem-ombai-wetar-indonesia-timor-leste-submarinos-oceano-indico.jpg",
+        link: "passagem-ombai-wetar-indonesia-timor-leste-submarinos-oceano-indico/",
+        resumo: "Com abismos de até 3.250 metros entre a Indonésia e o Timor-Leste e status de rota arquipelágica ALKI III na ONU, entenda a Passagem de Ombai-Wetar."
+    },
+    {
+        titulo: "Por Que a Bélgica e os Países Baixos Trocaram Território Sem Disparar Um Único Tiro em 2018?",
+        categoria: "Fronteiras",
+        data: "03 Dez 2026 - 16:15",
+        img: "/assets/img/blog/troca-territorial-rio-mosa-belgica-paises-baixos-fronteira-2018.jpg",
+        link: "troca-territorial-rio-mosa-belgica-paises-baixos-fronteira-2018/",
+        resumo: "Após obras de retificação do Rio Mosa entre 1961 e 1980 deixarem penínsulas belgas sem acesso terrestre, Bruxelas e Haia redesenharam a fronteira em 1º de janeiro de 2018."
+    },
+    {
+        titulo: "Por Que a Rússia e a China Partiram Ao Meio Uma Ilha Estratégica Entre Dois Rios em 2008?",
+        categoria: "Fronteiras",
+        data: "03 Dez 2026 - 18:00",
+        img: "/assets/img/blog/ilha-bolshoy-ussuriysky-heixiazi-fronteira-russia-china-2008.jpg",
+        link: "ilha-bolshoy-ussuriysky-heixiazi-fronteira-russia-china-2008/",
+        resumo: "Ocupada em 1929 e dividida pelo acordo de 2004 concluído em 14 de outubro de 2008, entenda por que a Ilha Bolshoy Ussuriysky (Heixiazi) encerrou a disputa China–Rússia."
+    },
+    {
+        titulo: "Por Que Quase Nenhum Voo Comercial Cruza o Centro da Antártida?",
+        categoria: "Curiosidades",
+        data: "03 Dez 2026 - 19:30",
+        img: "/assets/img/blog/por-que-voos-comerciais-evitam-cruzar-o-centro-da-antartida.jpg",
+        link: "por-que-voos-comerciais-evitam-cruzar-o-centro-da-antartida/",
+        resumo: "Mesmo com jatos ETOPS 330 voando até 74°S entre Santiago e Sydney, o interior da Antártida permanece um vazio aéreo por falta de aeroportos alternativos homologados."
+    },
+    {
+        titulo: "Quais São os Dez Países com as Maiores Reservas de Estanho do Mundo Segundo o USGS?",
+        categoria: "Rankings",
+        data: "03 Dez 2026 - 21:00",
+        img: "/assets/img/blog/ranking-maiores-reservas-de-estanho-do-mundo-usgs.jpg",
+        link: "ranking-maiores-reservas-de-estanho-do-mundo-usgs/",
+        resumo: "Com 1,4 milhão de toneladas na Indonésia, 1,2 milhão na China e 700 mil toneladas no Brasil, conheça os dez países que concentram o estanho vital da eletrônica mundial."
+    },
+    {
+        titulo: "Quais São os Dez Países com Maior Capacidade de Energia Solar do Mundo Segundo a IRENA?",
+        categoria: "Rankings",
+        data: "03 Dez 2026 - 22:30",
+        img: "/assets/img/blog/ranking-paises-maior-capacidade-energia-solar-do-mundo-irena.jpg",
+        link: "ranking-paises-maior-capacidade-energia-solar-do-mundo-irena/",
+        resumo: "Com 1.200 GW instalados na China (mais da metade do planeta), 210 GW nos EUA e 64,6 GW no Brasil em 6º lugar, veja o Top 10 da energia solar segundo a IRENA 2026."
+    },
+    {
         titulo: "Como Valáquia, Moldávia e o Tratado de Trianon Desenharam o Mapa da Romênia?",
         categoria: "História",
         data: "02 Dez 2026 - 07:30",
