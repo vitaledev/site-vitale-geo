@@ -286,5 +286,16 @@ export const toolsDB: ToolItem[] = [
     categoria: "Geodésia & Rotas",
     badge: "GEODÉSIA",
     tags: ["polo de inacessibilidade", "distancia ao oceano", "ponto nemo", "dzungaria", "arenapolis", "cuiaba", "bussola", "azimute", "mar", "litoral"]
+  },
+  {
+    id: "gargalos-maritimos",
+    titulo: "Radar dos Gargalos Marítimos (Chokepoints)",
+    desc: "Explore os 7 principais gargalos navais do planeta (Ormuz, Suez, Malaca, Panamá, Bab el-Mandeb, Bósforo e Gibraltar) e simule bloqueios com desvios e dias extras.",
+    icon: "ph-bold ph-anchor",
+    cover: "/assets/img/ferramentas/gargalos-maritimos.svg",
+    link: "/ferramentas/gargalos-maritimos/",
+    categoria: "Geodésia & Rotas",
+    badge: "CHOKEPOINTS",
+    tags: ["gargalos maritimos", "chokepoints", "ormuz", "suez", "malaca", "panama", "bab el mandeb", "bosforo", "gibraltar", "rotas navais", "comercio maritimo", "petroleo"]
   }
 ];

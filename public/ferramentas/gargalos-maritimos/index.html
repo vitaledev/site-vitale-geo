@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth bg-[#F5F2EB]">
+<head>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="canonical" href="https://www.vitalegeo.com.br/ferramentas/gargalos-maritimos/">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radar dos Gargalos Marítimos (Chokepoints Globais) | VitaleGeo</title>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="alternate" type="application/rss+xml" title="VitaleGeo | Feed RSS" href="https://www.vitalegeo.com.br/rss.xml">
+    <meta name="description" content="Explore os 7 principais gargalos marítimos do planeta (Ormuz, Suez, Malaca, Panamá, Bab el-Mandeb, Bósforo e Gibraltar) e simule bloqueios com rotas de desvio, dias extras e impacto no comércio global.">
+    <meta name="keywords" content="gargalos maritimos, chokepoints, estreito de ormuz, canal de suez, estreito de malaca, canal do panama, bab el mandeb, bosforo, gibraltar, comercio maritimo, vitalegeo">
+
+    <!-- Open Graph / Redes Sociais -->
+    <meta property="og:title" content="Radar dos Gargalos Marítimos (Chokepoints Globais) | VitaleGeo">
+    <meta property="og:description" content="Simule o bloqueio de Suez, Ormuz, Malaca ou Panamá e calcule o desvio em quilômetros, dias extras de navegação e impacto no petróleo mundial.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.vitalegeo.com.br/ferramentas/gargalos-maritimos/">
+    <meta property="og:image" content="https://www.vitalegeo.com.br/assets/img/ferramentas/gargalos-maritimos.svg">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Radar dos Gargalos Marítimos (Chokepoints Globais) | VitaleGeo">
+    <meta name="twitter:description" content="Mapa interativo dos gargalos navais que sustentam o comércio e a energia do planeta, com simulador de bloqueio e desvio geodésico.">
+    <meta name="twitter:image" content="https://www.vitalegeo.com.br/assets/img/ferramentas/gargalos-maritimos.svg">
+
+    <!-- Google AdSense Oficial VitaleGeo -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6879770260785828" crossorigin="anonymous"></script>
+
+    <!-- Tailwind CSS & Estilos VitaleGeo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/assets/css/style.css">
+
+    <!-- Tipografia Oficial VitaleGeo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- D3.js v7 & TopoJSON -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://unpkg.com/topojson-client@3"></script>
+
+    <!-- Cérebro Geográfico Local -->
+    <script src="/assets/js/cerebro-geo.js"></script>
+
+    <!-- Schema.org Estruturado -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Radar dos Gargalos Marítimos (Chokepoints Globais)",
+      "url": "https://www.vitalegeo.com.br/ferramentas/gargalos-maritimos/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "pt-BR",
+      "description": "Simulador geográfico e geopolítico dos 7 principais gargalos marítimos do planeta e passagens navais estratégicas, com cálculo de desvios ortodrômicos em caso de bloqueio.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "VitaleGeo"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      }
+    }
+    </script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'system-ui', 'sans-serif'],
+                        heading: ['Montserrat', 'system-ui', 'sans-serif'],
+                        display: ['Orbitron', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    },
+                    colors: {
+                        geoBg: '#F5F2EB',
+                        geoCard: '#FFFFFF',
+                        geoNavy: '#0A192F',
+                        geoSage: '#A8C3A6',
+                        geoRed: '#C8102E',
+                        geoSlate: '#53647C'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .dropdown-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .dropdown-scroll::-webkit-scrollbar-thumb {
+            background: rgba(10, 25, 47, 0.25);
+            border-radius: 9999px;
+        }
+        .sphere-ocean {
+            fill: #EAF0F6;
+            stroke: #0A192F;
+            stroke-width: 1.2;
+            stroke-opacity: 0.3;
+        }
+        .graticule-line {
+            fill: none;
+            stroke: #0A192F;
+            stroke-width: 0.45;
+            stroke-opacity: 0.13;
+            pointer-events: none;
+        }
+        .land-poly {
+            fill: #FFFFFF;
+            stroke: #0A192F;
+            stroke-width: 0.55;
+            stroke-opacity: 0.55;
+        }
+        .route-normal {
+            fill: none;
+            stroke: #0A192F;
+            stroke-width: 2.3;
+            stroke-dasharray: 6 4;
+            stroke-linecap: round;
+            pointer-events: none;
+        }
+        .route-detour {
+            fill: none;
+            stroke: #C8102E;
+            stroke-width: 2.8;
+            stroke-linecap: round;
+            pointer-events: none;
+        }
+        .chokepoint-node {
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .chokepoint-node:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body class="bg-[#F5F2EB] text-[#0A192F] font-sans antialiased selection:bg-[#C8102E] selection:text-white min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+    <!-- Navegação Flutuante em Pílula -->
+    <nav class="floating-pill-nav">
+        <div class="px-4 sm:px-6 h-16 flex justify-between items-center w-full">
+            <a href="/" class="flex items-center gap-2.5 group" aria-label="VitaleGeo Início">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center text-[#0A192F] group-hover:text-[#C8102E] group-hover:scale-105 transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" class="w-full h-full" fill="none">
+                        <path stroke="currentColor" stroke-width="15" stroke-linecap="butt" stroke-linejoin="miter" d="M 193 63 A 92 92 0 1 0 220 128 L 154 128" />
+                        <rect x="123" y="14" width="10" height="20" rx="2" fill="currentColor"/>
+                        <rect x="123" y="222" width="10" height="20" rx="2" fill="currentColor"/>
+                        <rect x="14" y="123" width="20" height="10" rx="2" fill="currentColor"/>
+                        <ellipse cx="128" cy="128" rx="48" ry="92" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5" opacity="0.4"/>
+                        <line x1="128" y1="36" x2="128" y2="220" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 5" opacity="0.35"/>
+                        <line x1="36" y1="128" x2="136" y2="128" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5" opacity="0.4"/>
+                        <path fill="currentColor" d="M 74 76 L 94 76 L 118 156 L 142 76 L 162 76 L 128 180 C 124 190 112 190 108 180 Z"/>
+                    </svg>
+                </div>
+                <span class="text-base sm:text-lg font-['Orbitron',sans-serif] font-black tracking-wider leading-none text-[#0A192F] group-hover:text-[#C8102E] transition">
+                    VITALEGEO
+                </span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-1 text-xs font-medium text-[#53647C] bg-white/75 p-1 rounded-full border border-[#0A192F]/10 shadow-sm">
+                <a href="/" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Início</a>
+                <a href="/blog" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Posts</a>
+                <a href="/ferramentas" class="px-3 py-1 rounded-full text-[#0A192F] bg-white font-semibold shadow-xs">Ferramentas</a>
+                <a href="/jogos" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Jogos</a>
+                <a href="/videos" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Vídeos</a>
+            </div>
+
+            <a href="/ferramentas" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0A192F] hover:text-[#C8102E] transition px-3 min-h-[44px] sm:min-h-[36px] rounded-full bg-white border border-[#0A192F]/10 shadow-sm">
+                <i class="ph-bold ph-arrow-left"></i>
+                <span class="hidden sm:inline">Ferramentas</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Grade Desktop 3 Colunas com AdSense Lateral Não Intrusivo -->
+    <div class="w-full max-w-[1700px] mx-auto flex justify-center gap-6 px-4 pt-28 sm:pt-32 pb-12">
+
+        <!-- Skyscraper AdSense Lateral Esquerdo (Desktop xl:) -->
+        <aside class="hidden xl:flex flex-col w-[160px] 2xl:w-[200px] shrink-0 sticky top-24 h-[600px] items-center justify-center bg-white/50 rounded-xl border border-[#0A192F]/10 overflow-hidden text-center text-xs text-[#53647C]">
+            <ins class="adsbygoogle"
+                 style="display:inline-block;width:160px;height:600px"
+                 data-ad-client="ca-pub-6879770260785828"
+                 data-ad-slot="5140105675"></ins>
+            <script>
+                 try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+            </script>
+        </aside>
+
+        <!-- Área Principal da Ferramenta -->
+        <main class="max-w-5xl flex-1 w-full min-w-0">
+
+            <!-- Cabeçalho Enxuto com Popover Explicativo -->
+            <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 pb-4 border-b border-[#0A192F]/12">
+                <div>
+                    <span class="text-[11px] font-mono font-semibold uppercase tracking-[0.15em] text-[#C8102E] block mb-1">
+                        Geopolítica &amp; Rotas Marítimas
+                    </span>
+                    <h1 class="text-2xl sm:text-3xl font-heading font-extrabold text-[#0A192F] tracking-tight">
+                        Radar dos Gargalos Marítimos
+                    </h1>
+                    <p class="text-xs sm:text-sm text-[#53647C] mt-1 max-w-2xl">
+                        Explore os 7 principais chokepoints do comércio mundial e passagens estratégicas. Simule bloqueios em tempo real para medir desvios náuticos, dias extras e risco energético.
+                    </p>
+                </div>
+
+                <div class="hover-info-container self-start sm:self-end shrink-0">
+                    <button type="button" id="btnInfoPopover" class="hover-info-trigger min-h-[44px] sm:min-h-[38px]" aria-label="Metodologia e fontes">
+                        <i class="ph-bold ph-info text-[#C8102E]"></i>
+                        <span>Como funciona?</span>
+                    </button>
+                    <div class="hover-info-popover">
+                        <h4 class="font-heading font-bold text-[#0A192F] text-xs uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <i class="ph-fill ph-anchor text-[#C8102E]"></i> Simulação de Rotas &amp; Desvios
+                        </h4>
+                        <p class="mb-2 text-[#1F334E]">
+                            Cada gargalo possui uma rota marítima de referência entre portos globais reais. Ao ativar o modo <strong>Bloqueado</strong>, a rota é recalculada pelos corredores oceânicos alternativos (Cabo da Boa Esperança, Cabo Horn ou Estreito de Lombok).
+                        </p>
+                        <ul class="space-y-1.5 text-[11px] text-[#53647C] border-t border-[#0A192F]/10 pt-2">
+                            <li><strong>Velocidade Náutica:</strong> 1 nó = 1,852 km/h. Navios cargueiros operam entre 14 nós (eco) e 22 nós.</li>
+                            <li><strong>Trancamento Direto:</strong> Em gargalos sem alternativa marítima (Ormuz e Bósforo), o fechamento isola os portos internos, exigindo oleodutos ou ferrovias.</li>
+                            <li><strong>Fontes:</strong> U.S. EIA, UNCTAD Review of Maritime Transport, IMO e CerebroGeo VitaleGeo.</li>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Barra de Seleção Rápida dos 7 Gargalos Primários + Simulador -->
+            <section class="bg-white p-4 sm:p-5 rounded-2xl border border-[#0A192F]/12 shadow-sm mb-5" aria-label="Seleção de gargalo e controles de bloqueio">
+                <div class="flex flex-wrap items-center gap-1.5 pb-4 mb-4 border-b border-[#0A192F]/10">
+                    <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#53647C] mr-1 flex items-center gap-1">
+                        <i class="ph-bold ph-warning-octagon text-[#C8102E]"></i> 7 Gargalos Primários:
+                    </span>
+                    <button type="button" data-choke="ormuz" class="choke-preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#0A192F] text-white text-xs font-mono font-bold transition">
+                        Ormuz
+                    </button>
+                    <button type="button" data-choke="suez" class="choke-preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                        Canal de Suez
+                    </button>
+                    <button type="button" data-choke="malaca" class="choke-preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                        Malaca
+                    </button>
+                    <button type="button" data-choke="panama" class="choke-preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                        Canal do Panamá
+                    </button>
+                    <button type="button" data-choke="bab-el-mandeb" class="choke-preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                        Bab el-Mandeb
+                    </button>
+                    <button type="button" data-choke="bosforo" class="choke-preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                        Bósforo
+                    </button>
+                    <button type="button" data-choke="gibraltar" class="choke-preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                        Gibraltar
+                    </button>
+                </div>
+
+                <!-- Controles de Bloqueio, Seletor Completo e Velocidade do Navio -->
+                <div class="grid grid-cols-1 lg:grid-cols-[1.25fr_1fr_auto] gap-3 items-end">
+                    <div>
+                        <label for="selectPassagem" class="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#0A192F] mb-1.5">
+                            Estreito ou Canal Selecionado (15 Passagens)
+                        </label>
+                        <select id="selectPassagem"
+                                class="w-full min-h-[44px] px-3 py-2 bg-[#F5F2EB]/65 border border-[#0A192F]/15 rounded-xl text-sm font-semibold text-[#0A192F] focus:outline-none focus:ring-2 focus:ring-[#0A192F]/30 transition">
+                        </select>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label for="sliderVelocidade" class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#53647C]">
+                                Velocidade do Navio
+                            </label>
+                            <span id="lblVelocidade" class="font-mono font-bold text-xs text-[#0A192F]">18 nós (33,3 km/h)</span>
+                        </div>
+                        <div class="min-h-[44px] px-3 py-2 bg-[#F5F2EB]/65 border border-[#0A192F]/15 rounded-xl flex items-center gap-3">
+                            <span class="font-mono text-[10px] text-[#53647C]">12</span>
+                            <input id="sliderVelocidade" type="range" min="12" max="24" step="1" value="18"
+                                   class="w-full accent-[#C8102E] cursor-pointer">
+                            <span class="font-mono text-[10px] text-[#53647C]">24</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <button type="button" id="btnToggleBloqueio"
+                                class="w-full lg:w-auto min-h-[44px] px-4 py-2 rounded-xl bg-[#C8102E] hover:bg-[#A00D24] text-white font-heading font-bold text-xs inline-flex items-center justify-center gap-2 transition shadow-sm shrink-0">
+                            <i id="iconBloqueio" class="ph-bold ph-prohibit text-base"></i>
+                            <span id="txtToggleBloqueio">Simular Bloqueio</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mapa Interativo + Painel de Impacto Geopolítico e Desvio -->
+            <div class="grid grid-cols-1 lg:grid-cols-[1.55fr_1fr] gap-5 mb-5">
+
+                <!-- Mapa D3.js (Mapa Plano com Zoom ou Globo 3D Ortográfico) -->
+                <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm overflow-hidden flex flex-col" aria-label="Mapa dos gargalos marítimos">
+                    <div class="px-4 py-3 border-b border-[#0A192F]/10 flex flex-wrap items-center justify-between gap-2 bg-[#F5F2EB]/40">
+                        <div class="flex items-center gap-2">
+                            <i class="ph-bold ph-compass text-[#C8102E] text-lg"></i>
+                            <div>
+                                <h2 class="font-heading font-bold text-sm text-[#0A192F]">Mapa de Rotas &amp; Estrangulamento</h2>
+                                <p id="lblSubtituloRota" class="text-[11px] font-mono text-[#53647C]">Corredor: Ras Tanura → Roterdã</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-1.5">
+                            <div class="inline-flex bg-white p-0.5 rounded-lg border border-[#0A192F]/12">
+                                <button type="button" id="btnZoomIn" aria-label="Aproximar mapa" class="min-h-[34px] w-8 flex items-center justify-center rounded-md text-[#0A192F] hover:bg-[#F5F2EB] font-mono text-xs font-bold transition">+</button>
+                                <button type="button" id="btnZoomOut" aria-label="Afastar mapa" class="min-h-[34px] w-8 flex items-center justify-center rounded-md text-[#0A192F] hover:bg-[#F5F2EB] font-mono text-xs font-bold transition">-</button>
+                                <button type="button" id="btnZoomReset" aria-label="Centralizar mapa" class="min-h-[34px] px-2 flex items-center justify-center rounded-md text-[#53647C] hover:text-[#0A192F] hover:bg-[#F5F2EB] font-mono text-[10px] font-bold transition">Reset</button>
+                            </div>
+
+                            <div class="inline-flex bg-white p-0.5 rounded-lg border border-[#0A192F]/12">
+                                <button type="button" data-view="flat" class="view-btn min-h-[34px] px-2.5 py-1 rounded-md bg-[#0A192F] text-white font-mono text-[10px] font-bold transition">Mapa</button>
+                                <button type="button" data-view="globe" class="view-btn min-h-[34px] px-2.5 py-1 rounded-md text-[#53647C] hover:text-[#0A192F] font-mono text-[10px] font-bold transition">Globo 3D</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative w-full h-[360px] sm:h-[430px] bg-[#F5F2EB]">
+                        <div id="loadingMap" class="absolute inset-0 flex flex-col items-center justify-center z-10 text-[#53647C] bg-[#F5F2EB]/90">
+                            <i class="ph-bold ph-spinner animate-spin text-2xl text-[#C8102E] mb-2"></i>
+                            <span class="text-xs font-mono">Carregando cartografia marítima...</span>
+                        </div>
+                        <svg id="svgMapa" class="w-full h-full block"></svg>
+
+                        <div id="mapFloatingHud" class="pointer-events-none absolute top-3 left-3 z-20 bg-white/92 backdrop-blur-sm border border-[#0A192F]/15 rounded-xl px-3 py-2 shadow-sm max-w-[265px]">
+                            <div class="flex items-center gap-2">
+                                <span id="hudDot" class="w-2.5 h-2.5 rounded-full bg-[#C8102E] shrink-0"></span>
+                                <span id="hudTitle" class="font-heading font-bold text-xs text-[#0A192F] truncate">Estreito de Ormuz</span>
+                            </div>
+                            <span id="hudCoords" class="font-mono text-[10px] text-[#53647C] block mt-0.5">26.57°N, 56.25°E · ABERTO</span>
+                        </div>
+                    </div>
+
+                    <div class="px-4 py-2.5 border-t border-[#0A192F]/10 bg-[#F5F2EB]/40 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-[#53647C]">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#C8102E] inline-block"></span> Gargalo Primário</span>
+                            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#0A192F] inline-block"></span> Passagem Secundária</span>
+                            <span class="inline-flex items-center gap-1"><span class="w-3.5 h-0.5 bg-[#0A192F] inline-block"></span> Rota Normal</span>
+                            <span class="inline-flex items-center gap-1"><span class="w-3.5 h-0.5 bg-[#C8102E] inline-block"></span> Rota de Desvio</span>
+                        </div>
+                        <span id="lblInteracaoHint">Toque nos pontos do mapa</span>
+                    </div>
+                </section>
+
+                <!-- Painel Lateral: Diagnóstico Geopolítico + Simulação de Bloqueio -->
+                <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm p-4 sm:p-5 flex flex-col justify-between gap-4" aria-label="Dados e impacto de bloqueio">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 pb-3 mb-3 border-b border-[#0A192F]/10">
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5 flex-wrap mb-1">
+                                    <span id="badgeCategoria" class="inline-block px-2 py-0.5 rounded bg-[#0A192F] text-white font-mono text-[10px] font-bold uppercase tracking-wider">GARGALO PRIMÁRIO</span>
+                                    <span id="badgeStatusBloqueio" class="inline-block px-2 py-0.5 rounded bg-[#A8C3A6]/35 text-[#0A192F] font-mono text-[10px] font-bold uppercase tracking-wider">TRÂNSITO NORMAL</span>
+                                </div>
+                                <h2 id="tituloGargalo" class="font-heading font-extrabold text-base sm:text-lg text-[#0A192F] leading-snug">Estreito de Ormuz</h2>
+                            </div>
+
+                            <div id="flagsContainer" class="flex items-center gap-1 shrink-0 pt-0.5"></div>
+                        </div>
+
+                        <!-- Destaque Principal: Impacto / Desvio -->
+                        <div class="bg-[#0A192F] text-white rounded-xl p-4 mb-3.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span id="lblImpactoTitulo" class="font-mono text-[10px] uppercase tracking-widest text-[#A8C3A6]">Rota Naval de Referência</span>
+                                <span id="badgeRisco" class="font-mono font-bold text-[10px] text-[#C8102E] bg-white px-2 py-0.5 rounded">RISCO CRÍTICO</span>
+                            </div>
+                            <div id="valDistanciaPrincipal" class="font-display font-black text-2xl sm:text-3xl tracking-tight text-white mt-1.5">11.680 km</div>
+                            <div class="flex items-center justify-between text-[11px] font-mono text-slate-300 mt-2 pt-2 border-t border-white/10">
+                                <span id="valDiasViagem">14,6 dias de viagem</span>
+                                <span id="valMilhasNauticas">6.307 NM</span>
+                            </div>
+                        </div>
+
+                        <!-- Card Comparativo de Desvio em Caso de Bloqueio -->
+                        <div id="boxDesvio" class="bg-[#F5F2EB] rounded-xl p-3.5 border border-[#0A192F]/12 mb-3.5 transition-colors">
+                            <div class="flex items-center justify-between gap-2 mb-1.5">
+                                <span id="lblDesvioHeader" class="font-mono text-[10px] font-bold uppercase tracking-wider text-[#53647C]">
+                                    Simulação se bloqueado
+                                </span>
+                                <span id="valDesvioBadge" class="font-mono text-[10px] font-bold text-[#C8102E]">
+                                    TRANCAMENTO DO GOLFO
+                                </span>
+                            </div>
+                            <div id="valDesvioResumo" class="font-heading font-bold text-sm text-[#0A192F] leading-snug">
+                                Sem saída marítima alternativa — requer oleoduto terrestre até o Mar Vermelho.
+                            </div>
+                            <p id="txtFatoEstrategico" class="text-xs text-[#1F334E] mt-2 pt-2 border-t border-[#0A192F]/10 leading-relaxed">
+                                Com apenas 33 km no ponto mais estreito, liga o Golfo Pérsico ao Oceano Índico e escoa 20% do petróleo mundial.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Botões de Compartilhamento Viral -->
+                    <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[#0A192F]/10">
+                        <a id="btnShareWhatsApp" href="#" target="_blank" rel="noopener noreferrer"
+                           class="flex-1 min-h-[44px] px-3.5 py-2 rounded-xl bg-[#0A192F] hover:bg-[#C8102E] text-white font-heading font-bold text-xs inline-flex items-center justify-center gap-1.5 transition shadow-sm">
+                            <i class="ph-bold ph-whatsapp-logo text-base"></i>
+                            <span>Compartilhar</span>
+                        </a>
+                        <button type="button" id="btnCopiarResumo"
+                                class="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F5F2EB] hover:bg-[#0A192F] text-[#0A192F] hover:text-white border border-[#0A192F]/15 font-mono font-bold text-xs inline-flex items-center justify-center gap-1.5 transition">
+                            <i class="ph-bold ph-copy"></i>
+                            <span id="txtCopiarResumo">Copiar</span>
+                        </button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- 4 KPIs Secundários de Fluxo e Geografia Física -->
+            <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-5" aria-label="Indicadores estratégicos">
+                <div class="bg-white rounded-xl p-4 border border-[#0A192F]/12 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-[#53647C]">Largura Mínima</span>
+                        <i class="ph-bold ph-arrows-horizontal text-[#C8102E]"></i>
+                    </div>
+                    <div id="valLargura" class="font-display font-black text-lg text-[#0A192F] mt-1.5">33 km</div>
+                    <span id="valTipoCanal" class="font-mono text-[11px] text-[#53647C] block mt-1">Estreito natural profundo</span>
+                </div>
+
+                <div class="bg-white rounded-xl p-4 border border-[#0A192F]/12 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-[#53647C]">Fluxo Energético / Carga</span>
+                        <i class="ph-bold ph-drop text-[#C8102E]"></i>
+                    </div>
+                    <div id="valFluxo" class="font-heading font-extrabold text-base text-[#0A192F] mt-1.5">20% do petróleo global</div>
+                    <span id="valFluxoSub" class="font-mono text-[11px] text-[#53647C] block mt-1">20,5M barris/dia · 20% GNL</span>
+                </div>
+
+                <div class="bg-white rounded-xl p-4 border border-[#0A192F]/12 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-[#53647C]">Tráfego Anual</span>
+                        <i class="ph-bold ph-boat text-[#0A192F]"></i>
+                    </div>
+                    <div id="valNavios" class="font-display font-black text-lg text-[#0A192F] mt-1.5">~28.000 navios</div>
+                    <span id="valNaviosSub" class="font-mono text-[11px] text-[#53647C] block mt-1">Petroleiros e metaneiros</span>
+                </div>
+
+                <div class="bg-white rounded-xl p-4 border border-[#0A192F]/12 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-[#53647C]">Mares Conectados</span>
+                        <i class="ph-bold ph-waves text-[#0A192F]"></i>
+                    </div>
+                    <div id="valConexao" class="font-heading font-extrabold text-sm text-[#0A192F] mt-1.5">Golfo Pérsico ↔ Mar da Arábia</div>
+                    <span id="valCosteiros" class="font-mono text-[11px] text-[#53647C] block mt-1 truncate">Irã, Omã, EAU</span>
+                </div>
+            </section>
+
+            <!-- Catálogo Comparativo dos 15 Gargalos e Passagens -->
+            <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm p-4 sm:p-5 mb-6" aria-label="Tabela comparativa de gargalos marítimos">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-[#0A192F]/10">
+                    <div>
+                        <h2 class="font-heading font-bold text-sm sm:text-base text-[#0A192F] flex items-center gap-2">
+                            <i class="ph-bold ph-list-numbers text-[#C8102E]"></i>
+                            <span>Inventário Global de Passagens Estratégicas</span>
+                        </h2>
+                        <p class="text-[11px] font-mono text-[#53647C] mt-0.5">Selecione qualquer passagem para traçar a rota e testar o impacto de bloqueio</p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input id="inputFiltroTabela" type="search" placeholder="Filtrar estreito ou país..."
+                               class="min-h-[38px] px-3 py-1.5 bg-[#F5F2EB] border border-[#0A192F]/15 rounded-xl text-xs font-medium text-[#0A192F] placeholder-[#53647C] focus:outline-none focus:border-[#C8102E] w-44 sm:w-48">
+
+                        <select id="filtroGrupoTabela" aria-label="Filtrar categoria"
+                                class="min-h-[38px] px-3 py-1.5 bg-[#F5F2EB] border border-[#0A192F]/15 rounded-xl text-xs font-semibold text-[#0A192F] focus:outline-none">
+                            <option value="primarios">7 Gargalos Primários</option>
+                            <option value="secundarios">Passagens Secundárias</option>
+                            <option value="all" selected>Todas as 15 Passagens</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto max-h-[420px] overflow-y-auto dropdown-scroll">
+                    <table class="w-full text-left border-collapse min-w-[660px]">
+                        <thead class="sticky top-0 bg-white z-10 shadow-[0_1px_0_rgba(10,25,47,0.12)]">
+                            <tr class="text-[10px] font-mono uppercase tracking-wider text-[#53647C]">
+                                <th class="py-2.5 pr-3">#</th>
+                                <th class="py-2.5 px-2">Passagem</th>
+                                <th class="py-2.5 px-2">Países / Territórios</th>
+                                <th class="py-2.5 px-2 text-right">Largura Mín.</th>
+                                <th class="py-2.5 px-2">Relevância</th>
+                                <th class="py-2.5 pl-3 text-right">Desvio se Bloqueado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbodyGargalos" class="divide-y divide-[#0A192F]/8 text-xs"></tbody>
+                    </table>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-[#0A192F]/10 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-[#53647C]">
+                    <span>Fontes: U.S. EIA World Oil Transit Chokepoints · UNCTAD · IMO · CerebroGeo</span>
+                    <span>Distâncias calculadas sobre grande círculo WGS 84 (R = 6.371 km)</span>
+                </div>
+            </section>
+
+            <!-- Banner AdSense Inferior Responsivo -->
+            <div class="w-full my-6 text-center min-h-[120px] sm:min-h-[250px] bg-white/50 rounded-xl border border-[#0A192F]/10 flex items-center justify-center overflow-hidden">
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-client="ca-pub-6879770260785828"
+                     data-ad-slot="5140105675"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"></ins>
+                <script>
+                     try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+                </script>
+            </div>
+
+            <!-- Box Discreto de Retenção -->
+            <div class="p-5 rounded-2xl bg-[#0A192F] text-white flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                    <h4 class="font-heading font-bold text-sm text-white">Qual é a maior rota marítima em linha reta da Terra?</h4>
+                    <p class="text-xs text-slate-300 mt-1">Compare curvas de grande círculo com a projeção plana e navegue pelos 32.000 km sem tocar terra firme.</p>
+                </div>
+                <a href="/ferramentas/rotas-extremas/" class="min-h-[44px] px-4 py-2 rounded-xl bg-[#C8102E] hover:bg-[#A00D24] text-white font-heading font-bold text-xs inline-flex items-center gap-2 transition shadow-sm shrink-0">
+                    <i class="ph-bold ph-compass"></i>
+                    <span>Abrir Rotas Extremas</span>
+                </a>
+            </div>
+
+        </main>
+
+        <!-- Skyscraper AdSense Lateral Direito (Desktop xl:) -->
+        <aside class="hidden xl:flex flex-col w-[160px] 2xl:w-[200px] shrink-0 sticky top-24 h-[600px] items-center justify-center bg-white/50 rounded-xl border border-[#0A192F]/10 overflow-hidden text-center text-xs text-[#53647C]">
+            <ins class="adsbygoogle"
+                 style="display:inline-block;width:160px;height:600px"
+                 data-ad-client="ca-pub-6879770260785828"
+                 data-ad-slot="5140105675"></ins>
+            <script>
+                 try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+            </script>
+        </aside>
+
+    </div>
+
+    <!-- Rodapé VitaleGeo -->
+    <footer class="border-t border-[#0A192F]/10 bg-white py-8 px-6 text-center text-xs text-[#53647C]">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <span class="font-mono">© 2026 VitaleGeo — Observatório &amp; Cartografia Independente</span>
+            <div class="flex items-center gap-4">
+                <a href="/sobre" class="hover:text-[#0A192F] transition">Sobre</a>
+                <a href="/politica" class="hover:text-[#0A192F] transition">Privacidade</a>
+                <a href="/ferramentas" class="hover:text-[#0A192F] transition">Ferramentas</a>
+                <a href="/jogos" class="hover:text-[#0A192F] transition">Jogos</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            const R_TERRA = 6371;
+            const CEREBRO_LOCAIS = (window.CerebroGeo && window.CerebroGeo.locais) ? window.CerebroGeo.locais : [];
+
+            function buscarFatoCerebro(nomeParcial, fallback) {
+                const found = CEREBRO_LOCAIS.find(l => l.nome && l.nome.toLowerCase().includes(nomeParcial.toLowerCase()));
+                return found ? found.fato : fallback;
+            }
+
+            const CHOKEPOINTS = [
+                {
+                    id: 'ormuz',
+                    nome: 'Estreito de Ormuz',
+                    grupo: 'primarios',
+                    risco: 'CRÍTICO',
+                    lat: 26.57,
+                    lng: 56.25,
+                    paises: 'Irã · Omã · EAU',
+                    flags: ['ir', 'om', 'ae'],
+                    largura: '33 km',
+                    tipoCanal: 'Estreito natural (3 km por faixa naval)',
+                    fluxo: '20% do petróleo global',
+                    fluxoSub: '20,5M barris/dia · 20% do GNL',
+                    navios: '~28.000 / ano',
+                    naviosSub: 'Petroleiros e navios de GNL do Catar',
+                    conexao: 'Golfo Pérsico ↔ Golfo de Omã',
+                    corredorNome: 'Ras Tanura (Arábia Saudita) → Roterdã',
+                    rotaNormal: [[50.16, 26.71], [56.25, 26.57], [59.8, 22.5], [51.0, 12.0], [43.33, 12.58], [38.5, 21.0], [32.34, 30.70], [20.0, 35.0], [10.0, 37.5], [-5.60, 35.97], [-9.8, 38.5], [-4.5, 48.0], [4.47, 51.92]],
+                    rotaDesvio: null,
+                    trancamentoMsg: 'Trancamento sem saída marítima alternativa — requer oleodutos terrestres até Yanbu (Mar Vermelho) ou Fujairah.',
+                    fato: buscarFatoCerebro('Ormuz', 'Com apenas 33 km de largura no ponto mais estreito, o Estreito de Ormuz é a artéria energética mais vigiada do Golfo Pérsico.')
+                },
+                {
+                    id: 'suez',
+                    nome: 'Canal de Suez',
+                    grupo: 'primarios',
+                    risco: 'CRÍTICO',
+                    lat: 30.71,
+                    lng: 32.34,
+                    paises: 'Egito',
+                    flags: ['eg'],
+                    largura: '205 m',
+                    tipoCanal: 'Canal artificial sem eclusas (193 km)',
+                    fluxo: '12% do comércio global',
+                    fluxoSub: '~30% dos contêineres mundiais',
+                    navios: '~22.000 / ano',
+                    naviosSub: 'Porta-contêineres Ásia–Europa',
+                    conexao: 'Mar Vermelho ↔ Mar Mediterrâneo',
+                    corredorNome: 'Xangai (China) → Roterdã (Países Baixos)',
+                    rotaNormal: [[121.5, 31.2], [114.2, 22.2], [103.82, 1.35], [96.0, 5.8], [80.0, 5.8], [60.0, 11.5], [43.33, 12.58], [38.5, 21.0], [32.34, 30.71], [20.0, 35.0], [10.0, 37.5], [-5.60, 35.97], [-9.8, 38.5], [-4.5, 48.0], [4.47, 51.92]],
+                    rotaDesvio: [[121.5, 31.2], [114.2, 22.2], [103.82, 1.35], [96.0, 5.8], [76.0, -5.0], [50.0, -24.0], [32.0, -33.5], [18.49, -34.36], [10.0, -22.0], [-10.0, 0.0], [-18.5, 18.0], [-15.0, 36.0], [-4.5, 48.0], [4.47, 51.92]],
+                    trancamentoMsg: 'Desvio obrigatório pelo Cabo da Boa Esperança (África do Sul), somando milhares de quilômetros em mar aberto.',
+                    fato: buscarFatoCerebro('Suez', 'Inaugurado em 1869, o canal corta o Egito e economiza cerca de 6.500 km de viagem entre a Ásia e a Europa.')
+                },
+                {
+                    id: 'malaca',
+                    nome: 'Estreito de Malaca',
+                    grupo: 'primarios',
+                    risco: 'CRÍTICO',
+                    lat: 2.50,
+                    lng: 101.50,
+                    paises: 'Cingapura · Malásia · Indonésia',
+                    flags: ['sg', 'my', 'id'],
+                    largura: '2,8 km',
+                    tipoCanal: 'Estreito natural (Canal de Phillip)',
+                    fluxo: '30% do comércio marítimo',
+                    fluxoSub: '16M barris/dia · 80% do petróleo da China',
+                    navios: '~94.000 / ano',
+                    naviosSub: 'Passagem mais movimentada da Ásia',
+                    conexao: 'Oceano Índico ↔ Mar da China Meridional',
+                    corredorNome: 'Ras Tanura (Golfo Pérsico) → Yokohama (Japão)',
+                    rotaNormal: [[50.16, 26.71], [56.25, 26.57], [68.0, 16.0], [80.0, 5.8], [96.0, 5.8], [101.50, 2.50], [103.82, 1.35], [114.2, 15.0], [123.0, 25.0], [139.64, 35.44]],
+                    rotaDesvio: [[50.16, 26.71], [56.25, 26.57], [68.0, 16.0], [80.0, 4.0], [98.0, -4.5], [105.7, -6.1], [115.7, -8.7], [118.0, -2.0], [120.0, 6.0], [126.0, 16.0], [133.0, 26.0], [139.64, 35.44]],
+                    trancamentoMsg: 'Desvio pelo Estreito de Lombok e Mar de Celebes (Indonésia), exigindo águas profundas para superpetroleiros.',
+                    fato: buscarFatoCerebro('Malaca', 'Mais de 90 mil navios cruzam Malaca todo ano, abastecendo China, Japão e Coreia do Sul com energia e matérias-primas.')
+                },
+                {
+                    id: 'panama',
+                    nome: 'Canal do Panamá',
+                    grupo: 'primarios',
+                    risco: 'ALTO',
+                    lat: 9.08,
+                    lng: -79.68,
+                    paises: 'Panamá',
+                    flags: ['pa'],
+                    largura: '55 m',
+                    tipoCanal: 'Canal com eclusas a +26 m (82 km)',
+                    fluxo: '5% do comércio global',
+                    fluxoSub: '40% dos contêineres EUA Costa Leste–Ásia',
+                    navios: '~13.500 / ano',
+                    naviosSub: 'Sensível a secas no Lago Gatún',
+                    conexao: 'Mar do Caribe (Atlântico) ↔ Pacífico',
+                    corredorNome: 'Nova York (EUA) → Tóquio (Japão)',
+                    rotaNormal: [[-74.01, 40.71], [-75.0, 24.0], [-79.68, 9.08], [-90.0, 10.0], [-125.0, 22.0], [-157.8, 25.0], [170.0, 31.0], [139.77, 35.65]],
+                    rotaDesvio: [[-74.01, 40.71], [-55.0, 22.0], [-34.0, -5.0], [-52.0, -36.0], [-67.27, -55.98], [-76.0, -45.0], [-85.0, -15.0], [-125.0, 10.0], [-157.8, 22.0], [170.0, 30.0], [139.77, 35.65]],
+                    trancamentoMsg: 'Desvio extremo contornando a América do Sul pelo Cabo Horn / Estreito de Magalhães.',
+                    fato: buscarFatoCerebro('Panamá', 'Utiliza um sistema de eclusas alimentado por água doce que ergue os cargueiros a 26 metros acima do nível do mar no Lago Gatún.')
+                },
+                {
+                    id: 'bab-el-mandeb',
+                    nome: 'Estreito de Bab el-Mandeb',
+                    grupo: 'primarios',
+                    risco: 'CRÍTICO',
+                    lat: 12.58,
+                    lng: 43.33,
+                    paises: 'Iêmen · Djibuti · Eritreia',
+                    flags: ['ye', 'dj', 'er'],
+                    largura: '26 km',
+                    tipoCanal: 'Estreito dividido pela Ilha de Perim',
+                    fluxo: '9% do petróleo marítimo',
+                    fluxoSub: '8,6M barris/dia · Porta sul de Suez',
+                    navios: '~21.000 / ano',
+                    naviosSub: 'Corredor Europa–Ásia–Golfo',
+                    conexao: 'Golfo de Áden (Índico) ↔ Mar Vermelho',
+                    corredorNome: 'Jeddah (Mar Vermelho) → Cingapura',
+                    rotaNormal: [[39.17, 21.48], [43.33, 12.58], [52.0, 12.0], [72.0, 8.0], [95.0, 5.8], [103.82, 1.35]],
+                    rotaDesvio: [[39.17, 21.48], [32.34, 30.71], [20.0, 35.0], [-5.60, 35.97], [-18.0, 18.0], [-10.0, 0.0], [18.49, -34.36], [48.0, -24.0], [76.0, -6.0], [96.0, 4.0], [103.82, 1.35]],
+                    trancamentoMsg: 'Portos do Mar Vermelho precisam sair pelo norte via Suez e contornar toda a África pelo Cabo da Boa Esperança.',
+                    fato: buscarFatoCerebro('Bab el-Mandeb', 'Conhecido em árabe como A Porta das Lágrimas, forma com o Canal de Suez o eixo marítimo mais vulnerável entre Europa e Ásia.')
+                },
+                {
+                    id: 'bosforo',
+                    nome: 'Estreitos Turcos (Bósforo)',
+                    grupo: 'primarios',
+                    risco: 'ALTO',
+                    lat: 41.12,
+                    lng: 29.08,
+                    paises: 'Turquia',
+                    flags: ['tr'],
+                    largura: '700 m',
+                    tipoCanal: 'Estreito natural sinuoso em Istambul',
+                    fluxo: '3% do petróleo + grãos globais',
+                    fluxoSub: '3,2M barris/dia · Escoamento do Mar Negro',
+                    navios: '~40.000 / ano',
+                    naviosSub: 'Regido pela Convenção de Montreux (1936)',
+                    conexao: 'Mar Negro ↔ Mar de Mármara / Egeu',
+                    corredorNome: 'Odessa (Mar Negro) → Alexandria (Egito)',
+                    rotaNormal: [[30.73, 46.48], [29.08, 41.12], [26.40, 40.20], [25.5, 37.5], [29.89, 31.20]],
+                    rotaDesvio: null,
+                    trancamentoMsg: 'Trancamento total do Mar Negro — única saída marítima de Ucrânia, Romênia, Bulgária e Geórgia fica isolada.',
+                    fato: buscarFatoCerebro('Bósforo', 'Corta Istambul ao meio dividindo a Europa da Ásia; é regulado pela Convenção de Montreux de 1936.')
+                },
+                {
+                    id: 'gibraltar',
+                    nome: 'Estreito de Gibraltar',
+                    grupo: 'primarios',
+                    risco: 'MODERADO',
+                    lat: 35.97,
+                    lng: -5.60,
+                    paises: 'Espanha · Marrocos · Reino Unido',
+                    flags: ['es', 'ma', 'gb'],
+                    largura: '14 km',
+                    tipoCanal: 'Estreito natural (300–900 m prof.)',
+                    fluxo: '10% do tráfego de navios',
+                    fluxoSub: 'Acesso atlântico ao Mediterrâneo',
+                    navios: '~100.000 / ano',
+                    naviosSub: 'Um navio cruza a cada 5 minutos',
+                    conexao: 'Oceano Atlântico ↔ Mar Mediterrâneo',
+                    corredorNome: 'Gênova (Itália) → Santos (Brasil)',
+                    rotaNormal: [[8.93, 44.41], [4.0, 39.5], [-5.60, 35.97], [-12.0, 32.0], [-25.0, 12.0], [-36.0, -10.0], [-46.33, -23.96]],
+                    rotaDesvio: [[8.93, 44.41], [15.0, 37.0], [32.34, 30.71], [43.33, 12.58], [52.0, 0.0], [42.0, -24.0], [18.49, -34.36], [-10.0, -30.0], [-46.33, -23.96]],
+                    trancamentoMsg: 'Desvio pelo Canal de Suez e Cabo da Boa Esperança para ligar o Mediterrâneo ao Oceano Atlântico.',
+                    fato: buscarFatoCerebro('Gibraltar', 'Separa a Europa da África por apenas 14 km; na Antiguidade era conhecido como as Colunas de Hércules.')
+                },
+                {
+                    id: 'cabo-boa-esperanca',
+                    nome: 'Cabo da Boa Esperança',
+                    grupo: 'secundarios',
+                    risco: 'BAIXO',
+                    lat: -34.36,
+                    lng: 18.49,
+                    paises: 'África do Sul',
+                    flags: ['za'],
+                    largura: 'Mar aberto',
+                    tipoCanal: 'Rota oceânica de contorno continental',
+                    fluxo: 'Válvula de escape de Suez',
+                    fluxoSub: 'Recebe desvios em crises do Mar Vermelho',
+                    navios: '~30.000 / ano',
+                    naviosSub: 'Superpetroleiros VLCC e graneleiros',
+                    conexao: 'Atlântico Sul ↔ Oceano Índico',
+                    corredorNome: 'Santos (Brasil) → Cingapura (Rota Austral)',
+                    rotaNormal: [[-46.33, -23.96], [-20.0, -32.0], [18.49, -34.36], [52.0, -24.0], [82.0, -8.0], [103.82, 1.35]],
+                    rotaDesvio: [[-46.33, -23.96], [-28.0, -2.0], [-16.0, 24.0], [-5.60, 35.97], [20.0, 35.0], [32.34, 30.71], [43.33, 12.58], [72.0, 8.0], [103.82, 1.35]],
+                    trancamentoMsg: 'Contorno pelo hemisfério norte via Gibraltar e Canal de Suez amplia drasticamente a rota do Atlântico Sul à Ásia.',
+                    fato: 'Principal rota alternativa global quando o Canal de Suez ou Bab el-Mandeb sofrem bloqueios ou ataques.'
+                },
+                {
+                    id: 'taiwan',
+                    nome: 'Estreito de Taiwan',
+                    grupo: 'secundarios',
+                    risco: 'ALTO',
+                    lat: 24.00,
+                    lng: 119.50,
+                    paises: 'China · Taiwan',
+                    flags: ['cn', 'tw'],
+                    largura: '130 km',
+                    tipoCanal: 'Braço marítimo raso (60 m média)',
+                    fluxo: '48% da frota de contêineres',
+                    fluxoSub: '88% dos maiores meganavios do planeta',
+                    navios: '~50.000 / ano',
+                    naviosSub: 'Eixo industrial Leste Asiático',
+                    conexao: 'Mar da China Oriental ↔ Meridional',
+                    corredorNome: 'Xangai (China) → Cingapura',
+                    rotaNormal: [[121.5, 31.2], [119.5, 24.0], [114.2, 16.0], [103.82, 1.35]],
+                    rotaDesvio: [[121.5, 31.2], [125.0, 26.0], [124.5, 19.0], [118.0, 12.0], [103.82, 1.35]],
+                    trancamentoMsg: 'Desvio a leste da ilha de Taiwan pelo Oceano Pacífico e Canal de Bashi até o Mar da China Meridional.',
+                    fato: buscarFatoCerebro('Taiwan', 'Por ele navega cerca de metade da frota global de porta-contêineres ligando portos chineses, coreanos e japoneses à Europa.')
+                },
+                {
+                    id: 'dover',
+                    nome: 'Estreito de Dover (Calais)',
+                    grupo: 'secundarios',
+                    risco: 'BAIXO',
+                    lat: 51.00,
+                    lng: 1.45,
+                    paises: 'Reino Unido · França',
+                    flags: ['gb', 'fr'],
+                    largura: '33 km',
+                    tipoCanal: 'Estreito com esquema de separação de tráfego',
+                    fluxo: 'Principal artéria do Norte Europeu',
+                    fluxoSub: '~400 navios comerciais/dia + Eurotúnel',
+                    navios: '~145.000 / ano',
+                    naviosSub: 'Maior densidade de cruzamentos do mundo',
+                    conexao: 'Canal da Mancha ↔ Mar do Norte',
+                    corredorNome: 'Le Havre (França) → Roterdã (Países Baixos)',
+                    rotaNormal: [[0.10, 49.49], [1.45, 51.00], [4.47, 51.92]],
+                    rotaDesvio: [[0.10, 49.49], [-5.5, 49.8], [-6.5, 54.5], [-2.0, 59.2], [2.5, 56.5], [4.47, 51.92]],
+                    trancamentoMsg: 'Obriga a contornar toda a Grã-Bretanha pela Escócia (Mar da Irlanda e Mar do Norte).',
+                    fato: buscarFatoCerebro('Dover', 'O ponto mais estreito do Canal da Mancha; sob seu leito passa o Eurotúnel ferroviário de 50 km.')
+                },
+                {
+                    id: 'kiel',
+                    nome: 'Canal de Kiel',
+                    grupo: 'secundarios',
+                    risco: 'BAIXO',
+                    lat: 54.33,
+                    lng: 9.83,
+                    paises: 'Alemanha',
+                    flags: ['de'],
+                    largura: '102 m',
+                    tipoCanal: 'Canal artificial com eclusas (98 km)',
+                    fluxo: 'Atalho Mar do Norte–Báltico',
+                    fluxoSub: 'Economiza ~460 km ao redor da Dinamarca',
+                    navios: '~27.000 / ano',
+                    naviosSub: 'Canal artificial mais movimentado em nº de navios',
+                    conexao: 'Mar do Norte ↔ Mar Báltico',
+                    corredorNome: 'Hamburgo (Alemanha) → Gdansk (Polônia)',
+                    rotaNormal: [[9.98, 53.54], [9.83, 54.33], [14.0, 54.5], [18.65, 54.35]],
+                    rotaDesvio: [[9.98, 53.54], [8.0, 55.8], [10.6, 57.8], [12.6, 55.7], [18.65, 54.35]],
+                    trancamentoMsg: 'Desvio contornando a Península da Jutlândia (Dinamarca) pelos estreitos de Skagerrak e Kattegat.',
+                    fato: buscarFatoCerebro('Kiel', 'Canal de 98 km no norte da Alemanha que evita o contorno tempestuoso da Dinamarca entre o Mar do Norte e o Báltico.')
+                },
+                {
+                    id: 'magalhaes',
+                    nome: 'Estreito de Magalhães',
+                    grupo: 'secundarios',
+                    risco: 'BAIXO',
+                    lat: -53.50,
+                    lng: -70.50,
+                    paises: 'Chile · Argentina',
+                    flags: ['cl', 'ar'],
+                    largura: '3,7 km',
+                    tipoCanal: 'Passagem subpolar abrigada (570 km)',
+                    fluxo: 'Alternativa abrigada ao Cabo Horn',
+                    fluxoSub: 'Rota natural Atlântico Sul–Pacífico Sul',
+                    navios: '~2.000 / ano',
+                    naviosSub: 'Crucial para navios maiores que Panamax',
+                    conexao: 'Atlântico Sul ↔ Pacífico Sul',
+                    corredorNome: 'Buenos Aires (Argentina) → Valparaíso (Chile)',
+                    rotaNormal: [[-58.38, -34.60], [-65.0, -47.0], [-70.50, -53.50], [-75.5, -49.0], [-71.62, -33.04]],
+                    rotaDesvio: [[-58.38, -34.60], [-62.0, -48.0], [-67.27, -55.98], [-76.0, -50.0], [-71.62, -33.04]],
+                    trancamentoMsg: 'Obriga os navios a enfrentar a Passagem de Drake ao sul do Cabo Horn, uma das águas mais turbulentas da Terra.',
+                    fato: buscarFatoCerebro('Magalhães', 'Descoberto por Fernão de Magalhães em 1520 na primeira expedição de circum-navegação do planeta.')
+                },
+                {
+                    id: 'kerch',
+                    nome: 'Estreito de Kerch',
+                    grupo: 'secundarios',
+                    risco: 'ALTO',
+                    lat: 45.30,
+                    lng: 36.50,
+                    paises: 'Ucrânia · Rússia (Crimeia)',
+                    flags: ['ua', 'ru'],
+                    largura: '4,5 km',
+                    tipoCanal: 'Estreito raso sob a Ponte da Crimeia',
+                    fluxo: 'Acesso ao Mar de Azov',
+                    fluxoSub: 'Aço, carvão e grãos da bacia do Don',
+                    navios: '~6.000 / ano',
+                    naviosSub: 'Zona de restrições militares desde 2018',
+                    conexao: 'Mar Negro ↔ Mar de Azov',
+                    corredorNome: 'Mariupol (Mar de Azov) → Istambul (Turquia)',
+                    rotaNormal: [[37.55, 47.09], [36.50, 45.30], [32.0, 43.2], [29.08, 41.12]],
+                    rotaDesvio: null,
+                    trancamentoMsg: 'Trancamento total do Mar de Azov — nenhuma embarcação oceânica consegue entrar ou sair sem cruzar Kerch.',
+                    fato: buscarFatoCerebro('Kerch', 'Único canal que conecta o Mar Negro ao Mar de Azov, sob intenso controle militar e estratégico.')
+                },
+                {
+                    id: 'bering',
+                    nome: 'Estreito de Bering',
+                    grupo: 'secundarios',
+                    risco: 'MODERADO',
+                    lat: 65.80,
+                    lng: -168.90,
+                    paises: 'Rússia · Estados Unidos',
+                    flags: ['ru', 'us'],
+                    largura: '82 km',
+                    tipoCanal: 'Passagem polar com gelo sazonal',
+                    fluxo: 'Rota Marítima do Norte (Ártico)',
+                    fluxoSub: 'Ganha relevância com degelo estival',
+                    navios: '~500 / ano',
+                    naviosSub: 'Tráfego sazonal de verão e quebra-gelos',
+                    conexao: 'Oceano Pacífico ↔ Oceano Ártico',
+                    corredorNome: 'Busan (Coreia do Sul) → Murmansk (Rússia)',
+                    rotaNormal: [[129.04, 35.10], [145.0, 45.0], [172.0, 58.0], [-168.90, 65.80], [140.0, 74.0], [80.0, 74.0], [33.08, 68.97]],
+                    rotaDesvio: [[129.04, 35.10], [114.2, 20.0], [103.82, 1.35], [75.0, 6.0], [43.33, 12.58], [32.34, 30.71], [-5.60, 35.97], [-8.0, 50.0], [6.0, 63.0], [33.08, 68.97]],
+                    trancamentoMsg: 'Bloqueio ártico força a rota tradicional meridional via Malaca, Canal de Suez, Gibraltar e Mar do Norte.',
+                    fato: buscarFatoCerebro('Bering', 'Separa a Ásia da América por apenas 82 km; durante a Era Glacial formou a ponte terrestre da Beríngia.')
+                },
+                {
+                    id: 'dardanelos',
+                    nome: 'Estreito de Dardanelos',
+                    grupo: 'secundarios',
+                    risco: 'ALTO',
+                    lat: 40.20,
+                    lng: 26.40,
+                    paises: 'Turquia',
+                    flags: ['tr'],
+                    largura: '1,2 km',
+                    tipoCanal: 'Estreito natural (61 km de extensão)',
+                    fluxo: 'Porta sul do Mar de Mármara',
+                    fluxoSub: 'Ligado ao Bósforo no sistema dos Estreitos Turcos',
+                    navios: '~41.000 / ano',
+                    naviosSub: 'Ponte Çanakkale 1915 (maior vão do mundo)',
+                    conexao: 'Mar de Mármara ↔ Mar Egeu',
+                    corredorNome: 'Istambul (Mármara) → Pireu (Grécia)',
+                    rotaNormal: [[29.00, 41.00], [27.50, 40.65], [26.40, 40.20], [24.8, 38.8], [23.64, 37.94]],
+                    rotaDesvio: null,
+                    trancamentoMsg: 'Trancamento conjunto do Mar de Mármara e do Mar Negro — isola o comércio marítimo em direção ao Mediterrâneo.',
+                    fato: buscarFatoCerebro('Dardanelos', 'Palco da campanha de Galípoli na 1ª Guerra Mundial e caminho obrigatório entre o Mar Egeu e Istambul.')
+                }
+            ];
+
+            function haversineKm(lon1, lat1, lon2, lat2) {
+                const toRad = d => d * Math.PI / 180;
+                const dLat = toRad(lat2 - lat1);
+                const dLon = toRad(lon2 - lon1);
+                const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+                return R_TERRA * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+            }
+
+            function routeDistanceKm(coords) {
+                if (!coords || coords.length < 2) return 0;
+                let total = 0;
+                for (let i = 0; i < coords.length - 1; i++) {
+                    total += haversineKm(coords[i][0], coords[i][1], coords[i + 1][0], coords[i + 1][1]);
+                }
+                return Math.round(total);
+            }
+
+            function formatCoord(lat, lng) {
+                const latDir = lat >= 0 ? 'N' : 'S';
+                const lngDir = lng >= 0 ? 'E' : 'O';
+                return `${Math.abs(lat).toFixed(2)}°${latDir}, ${Math.abs(lng).toFixed(2)}°${lngDir}`;
+            }
+
+            // Estado da aplicação
+            let selectedId = 'ormuz';
+            let isBlocked = false;
+            let shipSpeedKnots = 18;
+            let viewMode = 'flat';
+            let worldLand = null;
+            let worldCountries = null;
+            let currentRotation = [-56, -24];
+            let currentZoomTransform = d3.zoomIdentity;
+
+            const svg = d3.select('#svgMapa');
+            const selectPassagem = document.getElementById('selectPassagem');
+            const sliderVelocidade = document.getElementById('sliderVelocidade');
+            const lblVelocidade = document.getElementById('lblVelocidade');
+            const btnToggleBloqueio = document.getElementById('btnToggleBloqueio');
+            const txtToggleBloqueio = document.getElementById('txtToggleBloqueio');
+            const iconBloqueio = document.getElementById('iconBloqueio');
+
+            // Popular dropdown de passagens
+            const grpPrim = document.createElement('optgroup');
+            grpPrim.label = '7 Gargalos Primários';
+            const grpSec = document.createElement('optgroup');
+            grpSec.label = 'Passagens Secundárias';
+
+            CHOKEPOINTS.forEach(c => {
+                const opt = document.createElement('option');
+                opt.value = c.id;
+                opt.textContent = `${c.nome} (${c.paises})`;
+                if (c.grupo === 'primarios') grpPrim.appendChild(opt);
+                else grpSec.appendChild(opt);
+            });
+            selectPassagem.appendChild(grpPrim);
+            selectPassagem.appendChild(grpSec);
+
+            function getSelected() {
+                return CHOKEPOINTS.find(c => c.id === selectedId) || CHOKEPOINTS[0];
+            }
+
+            function updateUI() {
+                const item = getSelected();
+                const kmNormal = routeDistanceKm(item.rotaNormal);
+                const kmDesvio = item.rotaDesvio ? routeDistanceKm(item.rotaDesvio) : null;
+                const kmPerHour = shipSpeedKnots * 1.852;
+                const diasNormal = kmNormal / (kmPerHour * 24);
+
+                lblVelocidade.textContent = `${shipSpeedKnots} nós (${kmPerHour.toFixed(1).replace('.', ',')} km/h)`;
+                selectPassagem.value = item.id;
+
+                // Presets ativos
+                document.querySelectorAll('.choke-preset-btn').forEach(btn => {
+                    const active = btn.dataset.choke === item.id;
+                    btn.className = active
+                        ? 'choke-preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#0A192F] text-white text-xs font-mono font-bold transition'
+                        : 'choke-preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition';
+                });
+
+                // Botão de bloqueio
+                if (isBlocked) {
+                    btnToggleBloqueio.className = 'w-full lg:w-auto min-h-[44px] px-4 py-2 rounded-xl bg-[#0A192F] hover:bg-[#1F334E] text-white font-heading font-bold text-xs inline-flex items-center justify-center gap-2 transition shadow-sm shrink-0';
+                    iconBloqueio.className = 'ph-bold ph-check-circle text-base';
+                    txtToggleBloqueio.textContent = 'Reabrir Passagem';
+                } else {
+                    btnToggleBloqueio.className = 'w-full lg:w-auto min-h-[44px] px-4 py-2 rounded-xl bg-[#C8102E] hover:bg-[#A00D24] text-white font-heading font-bold text-xs inline-flex items-center justify-center gap-2 transition shadow-sm shrink-0';
+                    iconBloqueio.className = 'ph-bold ph-prohibit text-base';
+                    txtToggleBloqueio.textContent = 'Simular Bloqueio';
+                }
+
+                // HUD flutuante e cabeçalho lateral
+                document.getElementById('hudTitle').textContent = item.nome;
+                document.getElementById('hudCoords').textContent = `${formatCoord(item.lat, item.lng)} · ${isBlocked ? 'BLOQUEADO' : 'ABERTO'}`;
+                document.getElementById('hudDot').className = isBlocked
+                    ? 'w-2.5 h-2.5 rounded-full bg-[#C8102E] shrink-0'
+                    : 'w-2.5 h-2.5 rounded-full bg-[#0A192F] shrink-0';
+
+                document.getElementById('lblSubtituloRota').textContent = `Corredor: ${item.corredorNome}`;
+                document.getElementById('tituloGargalo').textContent = item.nome;
+                document.getElementById('badgeCategoria').textContent = item.grupo === 'primarios' ? 'GARGALO PRIMÁRIO' : 'PASSAGEM ESTRATÉGICA';
+
+                const badgeStatus = document.getElementById('badgeStatusBloqueio');
+                if (isBlocked) {
+                    badgeStatus.textContent = 'BLOQUEIO SIMULADO';
+                    badgeStatus.className = 'inline-block px-2 py-0.5 rounded bg-[#C8102E] text-white font-mono text-[10px] font-bold uppercase tracking-wider';
+                } else {
+                    badgeStatus.textContent = 'TRÂNSITO NORMAL';
+                    badgeStatus.className = 'inline-block px-2 py-0.5 rounded bg-[#A8C3A6]/35 text-[#0A192F] font-mono text-[10px] font-bold uppercase tracking-wider';
+                }
+
+                document.getElementById('badgeRisco').textContent = `RISCO ${item.risco}`;
+
+                // Bandeiras locais
+                const flagsEl = document.getElementById('flagsContainer');
+                flagsEl.innerHTML = item.flags.map(iso =>
+                    `<img src="/assets/flags/${iso}.svg" alt="${iso.toUpperCase()}" class="w-7 h-5 object-cover rounded border border-[#0A192F]/15">`
+                ).join('');
+
+                // Painel de distância e desvio
+                const lblImpactoTitulo = document.getElementById('lblImpactoTitulo');
+                const valDistanciaPrincipal = document.getElementById('valDistanciaPrincipal');
+                const valDiasViagem = document.getElementById('valDiasViagem');
+                const valMilhasNauticas = document.getElementById('valMilhasNauticas');
+                const lblDesvioHeader = document.getElementById('lblDesvioHeader');
+                const valDesvioBadge = document.getElementById('valDesvioBadge');
+                const valDesvioResumo = document.getElementById('valDesvioResumo');
+                const boxDesvio = document.getElementById('boxDesvio');
+
+                if (isBlocked) {
+                    if (kmDesvio) {
+                        const diasDesvio = kmDesvio / (kmPerHour * 24);
+                        const extraKm = kmDesvio - kmNormal;
+                        const extraDias = diasDesvio - diasNormal;
+                        const nmDesvio = Math.round(kmDesvio / 1.852);
+
+                        lblImpactoTitulo.textContent = 'Rota Forçada de Desvio';
+                        valDistanciaPrincipal.textContent = `${kmDesvio.toLocaleString('pt-BR')} km`;
+                        valDiasViagem.textContent = `${diasDesvio.toFixed(1).replace('.', ',')} dias (+${extraDias.toFixed(1).replace('.', ',')} d)`;
+                        valMilhasNauticas.textContent = `${nmDesvio.toLocaleString('pt-BR')} NM`;
+
+                        lblDesvioHeader.textContent = 'Impacto do Bloqueio Ativo';
+                        valDesvioBadge.textContent = `+${extraKm.toLocaleString('pt-BR')} KM EXTRA`;
+                        valDesvioResumo.textContent = `${item.trancamentoMsg} Acréscimo de ${extraDias.toFixed(1).replace('.', ',')} dias de navegação a ${shipSpeedKnots} nós.`;
+                    } else {
+                        lblImpactoTitulo.textContent = 'Status da Rota Naval';
+                        valDistanciaPrincipal.textContent = 'ROTA INTERROMPIDA';
+                        valDiasViagem.textContent = 'Trancamento marítimo direto';
+                        valMilhasNauticas.textContent = `Rota base: ${kmNormal.toLocaleString('pt-BR')} km`;
+
+                        lblDesvioHeader.textContent = 'Impacto do Bloqueio Ativo';
+                        valDesvioBadge.textContent = 'SEM ALTERNATIVA NAVAL';
+                        valDesvioResumo.textContent = item.trancamentoMsg;
+                    }
+                    boxDesvio.className = 'bg-[#C8102E]/10 rounded-xl p-3.5 border border-[#C8102E]/35 mb-3.5 transition-colors';
+                } else {
+                    const nmNormal = Math.round(kmNormal / 1.852);
+                    lblImpactoTitulo.textContent = 'Rota Naval de Referência';
+                    valDistanciaPrincipal.textContent = `${kmNormal.toLocaleString('pt-BR')} km`;
+                    valDiasViagem.textContent = `${diasNormal.toFixed(1).replace('.', ',')} dias a ${shipSpeedKnots} nós`;
+                    valMilhasNauticas.textContent = `${nmNormal.toLocaleString('pt-BR')} NM`;
+
+                    if (kmDesvio) {
+                        const extraKm = kmDesvio - kmNormal;
+                        const extraDias = (kmDesvio - kmNormal) / (kmPerHour * 24);
+                        lblDesvioHeader.textContent = 'Previsão se bloqueado';
+                        valDesvioBadge.textContent = `+${extraKm.toLocaleString('pt-BR')} KM (+${extraDias.toFixed(1).replace('.', ',')}d)`;
+                        valDesvioResumo.textContent = item.trancamentoMsg;
+                    } else {
+                        lblDesvioHeader.textContent = 'Previsão se bloqueado';
+                        valDesvioBadge.textContent = 'TRANCAMENTO TOTAL';
+                        valDesvioResumo.textContent = item.trancamentoMsg;
+                    }
+                    boxDesvio.className = 'bg-[#F5F2EB] rounded-xl p-3.5 border border-[#0A192F]/12 mb-3.5 transition-colors';
+                }
+
+                document.getElementById('txtFatoEstrategico').textContent = item.fato;
+
+                // KPIs inferiores
+                document.getElementById('valLargura').textContent = item.largura;
+                document.getElementById('valTipoCanal').textContent = item.tipoCanal;
+                document.getElementById('valFluxo').textContent = item.fluxo;
+                document.getElementById('valFluxoSub').textContent = item.fluxoSub;
+                document.getElementById('valNavios').textContent = item.navios;
+                document.getElementById('valNaviosSub').textContent = item.naviosSub;
+                document.getElementById('valConexao').textContent = item.conexao;
+                document.getElementById('valCosteiros').textContent = item.paises;
+
+                // Links de compartilhamento
+                const resumoShare = buildShareText(item, kmNormal, kmDesvio);
+                document.getElementById('btnShareWhatsApp').href = `https://wa.me/?text=${encodeURIComponent(resumoShare)}`;
+
+                renderTabela();
+                drawMap();
+            }
+
+            function buildShareText(item, kmNormal, kmDesvio) {
+                const statusTxt = isBlocked ? 'BLOQUEADO (Simulação)' : 'Aberto';
+                const extraTxt = kmDesvio
+                    ? `Se fechar, o desvio adiciona +${(kmDesvio - kmNormal).toLocaleString('pt-BR')} km (+${(((kmDesvio - kmNormal) / (shipSpeedKnots * 1.852 * 24)).toFixed(1)).replace('.', ',')} dias a ${shipSpeedKnots} nós).`
+                    : 'Se fechar, não há saída marítima alternativa direta.';
+                return `*Radar dos Gargalos Marítimos — VitaleGeo*\n${item.nome} (${item.paises})\nStatus: ${statusTxt}\nFluxo: ${item.fluxo}\nLargura mínima: ${item.largura}\n${extraTxt}\nSimule no mapa: https://www.vitalegeo.com.br/ferramentas/gargalos-maritimos/`;
+            }
+
+            // Tabela de inventário
+            function renderTabela() {
+                const filtroTexto = (document.getElementById('inputFiltroTabela').value || '').toLowerCase().trim();
+                const filtroGrupo = document.getElementById('filtroGrupoTabela').value;
+                const tbody = document.getElementById('tbodyGargalos');
+
+                const lista = CHOKEPOINTS.filter(c => {
+                    const matchGrupo = filtroGrupo === 'all' || c.grupo === filtroGrupo;
+                    const matchTexto = !filtroTexto ||
+                        c.nome.toLowerCase().includes(filtroTexto) ||
+                        c.paises.toLowerCase().includes(filtroTexto) ||
+                        c.conexao.toLowerCase().includes(filtroTexto);
+                    return matchGrupo && matchTexto;
+                });
+
+                tbody.innerHTML = '';
+                if (!lista.length) {
+                    tbody.innerHTML = '<tr><td colspan="6" class="py-6 text-center font-mono text-xs text-[#53647C]">Nenhuma passagem encontrada para esse filtro.</td></tr>';
+                    return;
+                }
+
+                lista.forEach((c, idx) => {
+                    const kmN = routeDistanceKm(c.rotaNormal);
+                    const kmD = c.rotaDesvio ? routeDistanceKm(c.rotaDesvio) : null;
+                    const desvioCol = kmD ? `+${(kmD - kmN).toLocaleString('pt-BR')} km` : 'Sem saída naval';
+                    const isSel = c.id === selectedId;
+
+                    const tr = document.createElement('tr');
+                    tr.className = `cursor-pointer transition ${isSel ? 'bg-[#C8102E]/10 font-semibold' : 'hover:bg-[#F5F2EB]/75'}`;
+                    tr.innerHTML = `
+                        <td class="py-2.5 pr-3 font-mono text-[11px] text-[#53647C]">${idx + 1}</td>
+                        <td class="py-2.5 px-2">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full ${c.grupo === 'primarios' ? 'bg-[#C8102E]' : 'bg-[#0A192F]'} shrink-0"></span>
+                                <span class="font-heading font-bold text-[#0A192F]">${c.nome}</span>
+                            </div>
+                        </td>
+                        <td class="py-2.5 px-2 text-[#53647C]">
+                            <div class="flex items-center gap-1.5">
+                                <img src="/assets/flags/${c.flags[0]}.svg" alt="" class="w-4 h-3 object-cover rounded-xs border border-[#0A192F]/15">
+                                <span>${c.paises}</span>
+                            </div>
+                        </td>
+                        <td class="py-2.5 px-2 text-right font-mono text-[#0A192F]">${c.largura}</td>
+                        <td class="py-2.5 px-2 text-[#1F334E]">${c.fluxo}</td>
+                        <td class="py-2.5 pl-3 text-right font-mono font-bold ${kmD ? 'text-[#0A192F]' : 'text-[#C8102E]'}">${desvioCol}</td>
+                    `;
+                    tr.addEventListener('click', () => selectChokepoint(c.id));
+                    tbody.appendChild(tr);
+                });
+            }
+
+            function selectChokepoint(id) {
+                selectedId = id;
+                const item = getSelected();
+                currentRotation = [-item.lng, -Math.max(-55, Math.min(55, item.lat))];
+                updateUI();
+            }
+
+            // Zoom D3 para o modo plano
+            const zoomBehavior = d3.zoom()
+                .scaleExtent([1, 7])
+                .on('zoom', (event) => {
+                    if (viewMode !== 'flat') return;
+                    currentZoomTransform = event.transform;
+                    svg.select('g.map-viewport').attr('transform', event.transform);
+                });
+
+            function drawMap() {
+                if (!worldLand) return;
+
+                const width = svg.node().clientWidth || 720;
+                const height = svg.node().clientHeight || 420;
+                svg.selectAll('*').remove();
+
+                const item = getSelected();
+                let projection;
+
+                if (viewMode === 'globe') {
+                    const radius = Math.min(width, height) * 0.43;
+                    projection = d3.geoOrthographic()
+                        .scale(radius)
+                        .translate([width / 2, height / 2])
+                        .rotate(currentRotation)
+                        .clipAngle(90);
+                } else {
+                    projection = d3.geoNaturalEarth1()
+                        .fitExtent([[18, 18], [width - 18, height - 18]], { type: 'Sphere' });
+                }
+
+                const path = d3.geoPath(projection);
+                const viewport = svg.append('g').attr('class', 'map-viewport');
+
+                // Oceano e grade
+                viewport.append('path')
+                    .datum({ type: 'Sphere' })
+                    .attr('class', 'sphere-ocean')
+                    .attr('d', path);
+
+                viewport.append('path')
+                    .datum(d3.geoGraticule10())
+                    .attr('class', 'graticule-line')
+                    .attr('d', path);
+
+                // Países
+                viewport.selectAll('.land-poly')
+                    .data(worldCountries ? worldCountries.features : worldLand.features)
+                    .enter()
+                    .append('path')
+                    .attr('class', 'land-poly')
+                    .attr('d', path);
+
+                // Rota normal e rota de desvio
+                if (item.rotaNormal && item.rotaNormal.length >= 2) {
+                    viewport.append('path')
+                        .datum({ type: 'LineString', coordinates: item.rotaNormal })
+                        .attr('class', 'route-normal')
+                        .attr('stroke-opacity', isBlocked ? 0.35 : 0.9)
+                        .attr('d', path);
+                }
+
+                if (isBlocked && item.rotaDesvio && item.rotaDesvio.length >= 2) {
+                    viewport.append('path')
+                        .datum({ type: 'LineString', coordinates: item.rotaDesvio })
+                        .attr('class', 'route-detour')
+                        .attr('d', path);
+                }
+
+                // Portos de origem e destino da rota
+                const startPt = item.rotaNormal[0];
+                const endPt = item.rotaNormal[item.rotaNormal.length - 1];
+                [startPt, endPt].forEach(coord => {
+                    const p = projection(coord);
+                    if (!p) return;
+                    if (viewMode === 'globe') {
+                        const center = [-currentRotation[0], -currentRotation[1]];
+                        if (d3.geoDistance(coord, center) > Math.PI / 2) return;
+                    }
+                    viewport.append('circle')
+                        .attr('cx', p[0])
+                        .attr('cy', p[1])
+                        .attr('r', 4.2)
+                        .attr('fill', '#0A192F')
+                        .attr('stroke', '#FFFFFF')
+                        .attr('stroke-width', 1.5)
+                        .style('pointer-events', 'none');
+                });
+
+                // Marcadores de todos os gargalos
+                CHOKEPOINTS.forEach(c => {
+                    const coord = [c.lng, c.lat];
+                    const p = projection(coord);
+                    if (!p) return;
+                    if (viewMode === 'globe') {
+                        const center = [-currentRotation[0], -currentRotation[1]];
+                        if (d3.geoDistance(coord, center) > Math.PI / 2) return;
+                    }
+
+                    const isSelected = c.id === item.id;
+                    const g = viewport.append('g')
+                        .attr('class', 'chokepoint-node')
+                        .attr('transform', `translate(${p[0]}, ${p[1]})`)
+                        .on('click', (event) => {
+                            event.stopPropagation();
+                            selectChokepoint(c.id);
+                        });
+
+                    if (isSelected) {
+                        g.append('circle')
+                            .attr('r', 15)
+                            .attr('fill', 'none')
+                            .attr('stroke', '#C8102E')
+                            .attr('stroke-width', 1.5)
+                            .attr('stroke-dasharray', '3 2')
+                            .attr('opacity', 0.85);
+                        g.append('circle')
+                            .attr('r', 9)
+                            .attr('fill', 'rgba(200, 16, 46, 0.18)');
+                    }
+
+                    g.append('circle')
+                        .attr('r', isSelected ? 6 : (c.grupo === 'primarios' ? 4.8 : 3.8))
+                        .attr('fill', isSelected || c.grupo === 'primarios' ? '#C8102E' : '#0A192F')
+                        .attr('stroke', '#FFFFFF')
+                        .attr('stroke-width', isSelected ? 2 : 1.4);
+
+                    if (isSelected) {
+                        g.append('text')
+                            .attr('y', -18)
+                            .attr('text-anchor', 'middle')
+                            .attr('fill', '#0A192F')
+                            .attr('font-family', 'JetBrains Mono, monospace')
+                            .attr('font-size', '10px')
+                            .attr('font-weight', '700')
+                            .text(c.nome.toUpperCase());
+                    }
+                });
+
+                // Configurar interação conforme o modo
+                svg.on('.drag', null);
+                svg.on('.zoom', null);
+
+                if (viewMode === 'flat') {
+                    svg.call(zoomBehavior);
+                    svg.call(zoomBehavior.transform, currentZoomTransform);
+                    document.getElementById('lblInteracaoHint').textContent = 'Arraste ou use zoom · Toque nos pontos';
+                } else {
+                    const dragGlobe = d3.drag().on('drag', (event) => {
+                        currentRotation = [
+                            currentRotation[0] + event.dx * 0.45,
+                            Math.max(-80, Math.min(80, currentRotation[1] - event.dy * 0.45))
+                        ];
+                        drawMap();
+                    });
+                    svg.call(dragGlobe);
+                    document.getElementById('lblInteracaoHint').textContent = 'Arraste para girar o globo 3D';
+                }
+            }
+
+            // Event Listeners
+            document.querySelectorAll('.choke-preset-btn').forEach(btn => {
+                btn.addEventListener('click', () => selectChokepoint(btn.dataset.choke));
+            });
+
+            selectPassagem.addEventListener('change', (e) => selectChokepoint(e.target.value));
+
+            sliderVelocidade.addEventListener('input', (e) => {
+                shipSpeedKnots = parseInt(e.target.value, 10) || 18;
+                updateUI();
+            });
+
+            btnToggleBloqueio.addEventListener('click', () => {
+                isBlocked = !isBlocked;
+                updateUI();
+            });
+
+            document.querySelectorAll('.view-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    viewMode = btn.dataset.view;
+                    document.querySelectorAll('.view-btn').forEach(b => {
+                        const active = b.dataset.view === viewMode;
+                        b.className = active
+                            ? 'view-btn min-h-[34px] px-2.5 py-1 rounded-md bg-[#0A192F] text-white font-mono text-[10px] font-bold transition'
+                            : 'view-btn min-h-[34px] px-2.5 py-1 rounded-md text-[#53647C] hover:text-[#0A192F] font-mono text-[10px] font-bold transition';
+                    });
+                    drawMap();
+                });
+            });
+
+            document.getElementById('btnZoomIn').addEventListener('click', () => {
+                if (viewMode !== 'flat') return;
+                svg.transition().duration(240).call(zoomBehavior.scaleBy, 1.5);
+            });
+            document.getElementById('btnZoomOut').addEventListener('click', () => {
+                if (viewMode !== 'flat') return;
+                svg.transition().duration(240).call(zoomBehavior.scaleBy, 0.67);
+            });
+            document.getElementById('btnZoomReset').addEventListener('click', () => {
+                currentZoomTransform = d3.zoomIdentity;
+                if (viewMode === 'flat') {
+                    svg.transition().duration(240).call(zoomBehavior.transform, d3.zoomIdentity);
+                } else {
+                    const item = getSelected();
+                    currentRotation = [-item.lng, -Math.max(-55, Math.min(55, item.lat))];
+                    drawMap();
+                }
+            });
+
+            document.getElementById('inputFiltroTabela').addEventListener('input', renderTabela);
+            document.getElementById('filtroGrupoTabela').addEventListener('change', renderTabela);
+
+            document.getElementById('btnCopiarResumo').addEventListener('click', () => {
+                const item = getSelected();
+                const kmN = routeDistanceKm(item.rotaNormal);
+                const kmD = item.rotaDesvio ? routeDistanceKm(item.rotaDesvio) : null;
+                const txt = buildShareText(item, kmN, kmD);
+                navigator.clipboard.writeText(txt).then(() => {
+                    const span = document.getElementById('txtCopiarResumo');
+                    span.textContent = 'Copiado';
+                    setTimeout(() => { span.textContent = 'Copiar'; }, 1800);
+                }).catch(() => {});
+            });
+
+            // Popover touch fallback
+            const btnInfo = document.getElementById('btnInfoPopover');
+            const popoverContainer = btnInfo ? btnInfo.closest('.hover-info-container') : null;
+            if (btnInfo && popoverContainer) {
+                btnInfo.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    popoverContainer.classList.toggle('active');
+                });
+                document.addEventListener('click', (e) => {
+                    if (!popoverContainer.contains(e.target)) {
+                        popoverContainer.classList.remove('active');
+                    }
+                });
+            }
+
+            window.addEventListener('resize', () => drawMap());
+
+            // Carregar malha cartográfica local
+            d3.json('/data/maps/countries-110m.json').then(world => {
+                worldCountries = topojson.feature(world, world.objects.countries);
+                worldLand = topojson.feature(world, world.objects.land);
+                const loader = document.getElementById('loadingMap');
+                if (loader) loader.style.display = 'none';
+                updateUI();
+            }).catch(() => {
+                const loader = document.getElementById('loadingMap');
+                if (loader) loader.innerHTML = '<span class="text-xs font-mono text-[#C8102E]">Erro ao carregar malha cartográfica local.</span>';
+            });
+        })();
+    </script>
+</body>
+</html>

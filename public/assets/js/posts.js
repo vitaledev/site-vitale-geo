@@ -3,6 +3,86 @@
 
 const blogPosts = [
     {
+        titulo: "Como a Conquista do Hejaz e o Tratado de Uqair Desenharam o Mapa da Arábia Saudita?",
+        categoria: "História",
+        data: "04 Dez 2026 - 07:30",
+        img: "/assets/img/blog/historia-da-arabia-saudita-nejd-hejaz-tratado-uqair-fronteiras.png",
+        link: "historia-da-arabia-saudita-nejd-hejaz-tratado-uqair-fronteiras/",
+        resumo: "De Riad em 1902 ao lápis vermelho de Percy Cox em Uqair (1922), à tomada de Meca e ao Tratado de Jedá em 2000: entenda como nasceu o mapa da Arábia Saudita."
+    },
+    {
+        titulo: "Por Que o Azerbaijão Se Tornou o Pivô Entre o Mar Cáspio, a Rússia, o Irã e a Europa?",
+        categoria: "Geopolítica",
+        data: "04 Dez 2026 - 09:15",
+        img: "/assets/img/blog/geopolitica-do-azerbaijao-mar-caspio-corredor-zangezur-caucaso.png",
+        link: "geopolitica-do-azerbaijao-mar-caspio-corredor-zangezur-caucaso/",
+        resumo: "De Baku ao oleoduto BTC, ao Corredor do Meio de 5,5 milhões de toneladas e ao Corredor de Zangezur, entenda a geopolítica estratégica do Azerbaijão em 2026."
+    },
+    {
+        titulo: "Como Uma Ilha Sem Petróleo Passou a Produzir Mais de 90% dos Chips Mais Avançados do Mundo?",
+        categoria: "Geoeconomia",
+        data: "04 Dez 2026 - 11:00",
+        img: "/assets/img/blog/geoeconomia-de-taiwan-tsmc-semicondutores-cabos-submarinos.jpg",
+        link: "geoeconomia-de-taiwan-tsmc-semicondutores-cabos-submarinos/",
+        resumo: "Com a TSMC fabricando mais de 90% dos chips abaixo de 7 nm, mas importando 94% a 98% da energia e dependendo de 15 cabos submarinos, entenda a geoeconomia de Taiwan."
+    },
+    {
+        titulo: "Por Que o Estreito de Tartária Congela no Inverno e Esconde um Túnel Abandonado de Stalin?",
+        categoria: "Geopolítica",
+        data: "04 Dez 2026 - 12:45",
+        img: "/assets/img/blog/estreito-de-tartaria-russia-sacalina-tunel-stalin-pacifico.png",
+        link: "estreito-de-tartaria-russia-sacalina-tunel-stalin-pacifico/",
+        resumo: "Com 7,3 km no ponto mais estreito em Nevelskoy, gelo sólido no inverno e o túnel secreto Projeto 507 de Stalin (1950–1953), entenda o Estreito de Tartária."
+    },
+    {
+        titulo: "Por Que o Estreito de Juan de Fuca É a Porta Estratégica dos Submarinos Nucleares no Pacífico?",
+        categoria: "Geopolítica",
+        data: "04 Dez 2026 - 14:30",
+        img: "/assets/img/blog/estreito-juan-de-fuca-eua-canada-submarinos-pacific-northwest.jpg",
+        link: "estreito-juan-de-fuca-eua-canada-submarinos-pacific-northwest/",
+        resumo: "Com 154 km de extensão entre Washington e a Ilha de Vancouver, o Estreito de Juan de Fuca guarda a rota dos submarinos Trident em Kitsap-Bangor e o Porto de Vancouver."
+    },
+    {
+        titulo: "Por Que Duas Fortalezas Rivais Se Encaram A Apenas 150 Metros na Fronteira da OTAN com a Rússia?",
+        categoria: "Fronteiras",
+        data: "04 Dez 2026 - 16:15",
+        img: "/assets/img/blog/rio-narva-fronteira-estonia-russia-fortalezas-ponte-otan.jpg",
+        link: "rio-narva-fronteira-estonia-russia-fortalezas-ponte-otan/",
+        resumo: "Separadas apenas pelo Rio Narva e ligadas pela Ponte da Amizade de 162 metros, as fortalezas de Hermann e Ivangorod marcam a fronteira mais tensa entre Estônia e Rússia."
+    },
+    {
+        titulo: "Por Que as Duas Capitais Mais Próximas do Mundo Continuam Sem Nenhuma Ponte Entre Elas?",
+        categoria: "Fronteiras",
+        data: "04 Dez 2026 - 18:00",
+        img: "/assets/img/blog/kinshasa-brazzaville-capitais-mais-proximas-rio-congo-sem-ponte.jpg",
+        link: "kinshasa-brazzaville-capitais-mais-proximas-rio-congo-sem-ponte/",
+        resumo: "Separadas por apenas 4 km sobre o Rio Congo, Kinshasa e Brazzaville somam mais de 21 milhões de moradores e nunca tiveram ponte — mas um projeto rodoferroviário quer mudar o mapa."
+    },
+    {
+        titulo: "Por Que o Maior Porto Espacial da Rússia Fica em Outro País e Tem Aluguel Até 2050?",
+        categoria: "Curiosidades",
+        data: "04 Dez 2026 - 19:30",
+        img: "/assets/img/blog/cosmodromo-de-baikonur-cazaquistao-russia-aluguel-2050.jpg",
+        link: "cosmodromo-de-baikonur-cazaquistao-russia-aluguel-2050/",
+        resumo: "Com 6.717 km² na estepe do Cazaquistão, contrato de US$ 115 milhões anuais assinado em 1994 e estendido até 2050, entenda a anomalia geográfica do Cosmódromo de Baikonur."
+    },
+    {
+        titulo: "Quais São os Dez Países com Maior Capacidade de Energia Eólica do Mundo Segundo a IRENA?",
+        categoria: "Rankings",
+        data: "04 Dez 2026 - 21:00",
+        img: "/assets/img/blog/ranking-paises-maior-capacidade-energia-eolica-do-mundo-irena.jpg",
+        link: "ranking-paises-maior-capacidade-energia-eolica-do-mundo-irena/",
+        resumo: "Com 640,5 GW na China (metade do planeta), 161,2 GW nos EUA e o Brasil em 5º lugar com 36 GW, veja o Top 10 mundial da energia eólica segundo dados de 2026."
+    },
+    {
+        titulo: "Quais Países Concentram Quase 100% das Reservas de Manganês do Mundo Segundo o USGS?",
+        categoria: "Rankings",
+        data: "04 Dez 2026 - 22:30",
+        img: "/assets/img/blog/ranking-maiores-reservas-de-manganes-do-mundo-usgs.png",
+        link: "ranking-maiores-reservas-de-manganes-do-mundo-usgs/",
+        resumo: "Com 580 milhões de toneladas na Austrália, 550 milhões na África do Sul e 300 milhões no Brasil em 3º lugar, veja o ranking oficial de manganês do USGS 2026."
+    },
+    {
         titulo: "Como Quatro Províncias, a Compra de Rupert e o Alasca Desenharam o Mapa do Canadá?",
         categoria: "História",
         data: "03 Dez 2026 - 07:30",
