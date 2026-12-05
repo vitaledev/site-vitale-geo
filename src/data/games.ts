@@ -12,6 +12,17 @@ export interface GameItem {
 
 export const gamesDB: GameItem[] = [
   {
+    id: "duelo-antipodas",
+    titulo: "Duelo de Antípodas",
+    desc: "Se você perfurar a Terra em linha reta partindo do Brasil, da Espanha ou do Havaí, onde emerge? Desafios diários no globo ortográfico.",
+    icon: "ph-fill ph-globe-hemisphere-west",
+    cover: "/assets/img/jogos/duelo-antipodas.svg",
+    link: "/jogos/duelo-antipodas/",
+    categoria: "Mapa Mudo & Localização",
+    badge: "DESAFIO DIÁRIO",
+    tags: ["duelo de antipodas", "antipodas", "outro lado da terra", "globo ortografico", "brasil japao", "diario", "sobrevivencia", "blitz"]
+  },
+  {
     id: "simbolos-bandeiras",
     titulo: "Símbolos das Bandeiras",
     desc: "Decifre brasões, cores raras, proporções únicas e astros ocultos nas bandeiras soberanas do planeta no mapa interativo.",

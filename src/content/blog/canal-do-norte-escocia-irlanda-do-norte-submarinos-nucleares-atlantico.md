@@ -72,6 +72,15 @@ Entre o cabo escocês de Mull of Kintyre e a costa da Irlanda do Norte em Torr H
 <p>A geografia do Canal do Norte explica também por que a possível independência da Escócia é tratada em Londres como questão existencial de defesa. O Partido Nacional Escocês (SNP) defende historicamente a remoção das armas nucleares de Faslane em caso de separação do Reino Unido.</p>
 <p>Mudar a base dos submarinos <em>Vanguard</em> e o depósito de ogivas próximo em Coulport exigiria bilhões de libras e mais de uma década de obras em portos ingleses como Devonport ou Barrow-in-Furness — além de perder a saída rápida pelo Canal do Norte para o Atlântico profundo.</p>
 
+<h2>Por que uma ponte ou túnel no Canal do Norte sempre fracassou</h2>
+<p>Ao longo do último século, engenheiros e governos britânicos ressuscitaram repetidamente projetos de ligação fixa entre a Escócia e a Irlanda do Norte — seja uma ponte suspensa entre Portpatrick e Larne, seja um túnel submarino cruzando o Estreito de Moyle. Em 2021, uma revisão oficial de conectividade do Reino Unido encomendada por Londres arquivou novamente a proposta devido aos custos superiores a 200 bilhões de libras e aos riscos técnicos extremos.</p>
+<p>Os obstáculos são puramente cartográficos e geológicos. Além dos 312 metros de profundidade da fossa de Beaufort's Dyke — muito mais funda que os cerca de 75 metros máximos do Eurotúnel sob o Canal da Mancha —, qualquer perfuração teria de contornar mais de um milhão de toneladas de bombas, minas e tambores químicos depositados no fundo do mar ao longo do século XX.</p>
+<p>Somam-se a isso correntes de maré que ultrapassam 4 nós nos estreitos entre ilhas escocesas e ventos atlânticos severos que tornariam pontes de grandes vãos inviáveis durante tempestades de inverno. Assim, o transporte civil entre Cairnryan, Belfast e Larne segue dependente de balsas rápidas, enquanto o subsolo marinho continua dominado por interconectores elétricos de alta tensão e rotas silenciosas de submarinos.</p>
+
+<h2>Vigilância antissubmarino e segurança da infraestrutura energética</h2>
+<p>Com o aumento da atividade naval russa no Atlântico Norte após 2022, as aproximações do Canal do Norte voltaram ao centro das operações de patrulha marítima da OTAN. Aeronaves de patrulha Poseidon P-8A baseadas em Lossiemouth, no norte da Escócia, monitoram continuamente os acessos entre as Hébridas e a costa irlandesa.</p>
+<p>O objetivo vai além da escolta dos submarinos britânicos que entram ou saem de HMNB Clyde: pelo fundo do Canal do Norte e do Mar da Irlanda passam cabos elétricos vitais como o Interconector Moyle (500 MW) e cabos de telecomunicações transatlânticos que conectam centros financeiros de Londres e Dublin à América do Norte, tornando cada quilômetro daquele funil de 21 km uma prioridade estratégica permanente.</p>
+
 <div class="my-8 p-6 bg-slate-800/60 border border-amber-400/20 rounded-xl not-prose">
 <h4 class="text-amber-400 font-mono uppercase text-xs tracking-wider mb-2 flex items-center gap-2">
 <i class="ph-bold ph-crosshair text-amber-400"></i> Conexão Direta Com o Corredor GIUK Gap

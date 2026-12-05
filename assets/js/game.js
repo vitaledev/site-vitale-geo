@@ -1,6 +1,14 @@
 // BANCO DE DADOS DE JOGOS — VITALEGEO ARCADE
 const gamesDB = [
     {
+        titulo: "Duelo de Antípodas",
+        desc: "Se você perfurar a Terra em linha reta partindo do Brasil, da Espanha ou do Havaí, onde emerge? Desafios diários no globo ortográfico.",
+        icon: "ph-fill ph-globe-hemisphere-west",
+        cover: "/assets/img/jogos/duelo-antipodas.svg",
+        link: "/jogos/duelo-antipodas/",
+        badge: "DESAFIO DIÁRIO"
+    },
+    {
         titulo: "Símbolos das Bandeiras",
         desc: "Decifre brasões, cores raras, proporções únicas e astros ocultos nas bandeiras soberanas do planeta no mapa interativo.",
         icon: "ph-fill ph-shield-star",

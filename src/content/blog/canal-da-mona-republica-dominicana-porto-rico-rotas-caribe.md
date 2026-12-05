@@ -71,6 +71,16 @@ Entre o extremo leste da República Dominicana e a costa oeste de Porto Rico abr
 <p>Além das ondas, o Canal da Mona assenta sobre uma zona de fratura ativa onde a Placa Norte-Americana desliza contra a Placa do Caribe — região que já produziu terremotos e tsunamis locais severos, como o sismo de San Fermín em 1918 na costa de Porto Rico.</p>
 <p>Por ser o principal corredor entre San Juan e Santo Domingo, qualquer bloqueio, tempestade tropical severa ou incidente ambiental no Canal da Mona afeta imediatamente o abastecimento de combustíveis, alimentos e cargas conteinerizadas das Grandes Antilhas orientais.</p>
 
+<h2>A importância histórica desde os galeões espanhóis à Doutrina Monroe</h2>
+<p>A relevância estratégica do Canal da Mona antecede em séculos a abertura do Canal do Panamá em 1914. Desde o século XVI, frotas espanholas que partiam de Sevilha rumo a Cartagena das Índias, Veracruz e Havana usavam os ventos alísios para entrar no Mar do Caribe através das Pequenas Antilhas ou cruzar entre Hispaniola e Porto Rico sob vigilância das fortalezas de San Juan e Santo Domingo.</p>
+<p>No século XIX, estrategistas navais norte-americanos como Alfred Thayer Mahan passaram a classificar as passagens das Grandes Antilhas — em especial a Passagem dos Ventos e o Canal da Mona — como chaves obrigatórias para proteger o futuro canal interoceânico na América Central. Após a Guerra Hispano-Americana de 1898, a aquisição de Porto Rico pelos Estados Unidos colocou a margem oriental do Canal da Mona permanentemente sob bandeira norte-americana.</p>
+<p>Durante a Segunda Guerra Mundial, submarinos alemães (U-boats) patrulharam os arredores do estreito em busca de petroleiros vindos da Venezuela e de Trinidad que seguiam para a Costa Leste dos EUA. Esse histórico explica por que o Departamento de Defesa e a Guarda Costeira mantêm radares costeiros e patrulhamento aéreo integrado em ambos os lados da passagem.</p>
+
+<h2>Reserva ecológica de Isla de Mona e cabos de fibra óptica no Caribe</h2>
+<p>No coração do canal, a desabitada Isla de Mona funciona hoje como santuário natural protegido pelo Departamento de Recursos Naturais de Porto Rico, abrigando cavernas calcárias com petroglifos taínos, colônias de iguanas endêmicas e praias de desova de tartarugas marinhas sob controle de guardas florestais.</p>
+<p>Enquanto a superfície da ilha permanece quase intacta, o fundo marinho ao redor desempenha papel invisível na conectividade digital das Américas. Diversos sistemas de cabos submarinos que ligam a Flórida, Santo Domingo, San Juan e a costa da Venezuela e da Colômbia contornam ou atravessam as bordas do Canal da Mona, exigindo mapeamento batimétrico preciso para evitar rupturas em zonas de declive sísmico e deslizamentos submarinos.</p>
+<p>Entre tempestades atlânticas, sismos profundos, navios de carga e patrulhas navais conjuntas, os 130 quilômetros entre República Dominicana e Porto Rico condensam em um único estreito toda a pressão logística, ambiental e geopolítica do Caribe Oriental.</p>
+
 <div class="my-8 p-6 bg-slate-800/60 border border-amber-400/20 rounded-xl not-prose">
 <h4 class="text-amber-400 font-mono uppercase text-xs tracking-wider mb-2 flex items-center gap-2">
 <i class="ph-bold ph-crosshair text-amber-400"></i> Por Que Porto Rico Depende Tanto da Navegação Pelo Canal

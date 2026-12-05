@@ -73,6 +73,16 @@ Esticado como um "S" de 1.650 quilômetros entre a fronteira chinesa e a princip
 <p>No norte, novos berços de contêineres no porto de Lach Huyen, em Haiphong, permitem atracar navios-mãe de 12.000 a 18.000 TEUs diretamente rumo à costa oeste norte-americana e à Europa. No sul, o complexo de Cai Mep–Thi Vai cumpre exatamente o mesmo papel para a região metropolitana de Ho Chi Minh.</p>
 <p>Ao eliminar escalas intermediárias e combinar acordos comerciais com Estados Unidos, União Europeia, Japão e China ao mesmo tempo — a chamada "diplomacia do bambu" —, o Vietnã transformou sua costa estreita em uma plataforma de exportação quase impossível de substituir no curto prazo.</p>
 
+<h2>A geografia dos rios Vermelho e Mekong e o custo da energia</h2>
+<p>Por trás dos números recordes de exportação de eletrônicos, calçados e componentes industriais, a economia vietnamita apoia-se em dois deltas aluviais separados por mais de mil quilômetros de faixa costeira estreita e montanhas centrais da Cordilheira Anamita.</p>
+<p>Ao norte, o Delta do Rio Vermelho abriga a capital Hanói, o porto de Haiphong e a maior concentração de fábricas de placas eletrônicas, baterias e semicondutores do país. Ao sul, o Delta do Rio Mekong sustenta a metrópole de Ho Chi Minh e a maior base agrícola do país, cercada por canais de navegação que ligam polos industriais de Binh Duong e Dong Nai ao mar aberto.</p>
+<p>O maior gargalo físico dessa expansão é o suprimento elétrico. Ondas de calor intenso no verão combinadas ao baixo nível de reservatórios hidrelétricos no norte já provocaram racionamentos pontuais em parques industriais nos últimos anos, levando Hanói a acelerar a expansão da rede de transmissão norte–sul de 500 kV, parques eólicos costeiros e importações de gás natural liquefeito para garantir energia firme às fábricas de chips.</p>
+
+<h2>A diplomacia do bambu entre Estados Unidos, China, Japão e União Europeia</h2>
+<p>Poucos países no mundo conseguiram firmar parcerias estratégicas abrangentes simultaneamente com Washington, Pequim, Tóquio, Seul e Moscou. Essa flexibilidade diplomática permite ao Vietnã absorver fábricas que buscam reduzir a dependência exclusiva da China sem romper com sua principal vizinha e fornecedora de insumos industriais.</p>
+<p>Mais de um terço das matérias-primas e subcomponentes usados nas linhas de montagem do norte vietnamita ainda chega por caminhão ou trem diretamente de fábricas em Shenzhen, Dongguan e Guangxi. Ao mesmo tempo, os Estados Unidos e a União Europeia atuam como os maiores compradores finais dos produtos montados em solo vietnamita.</p>
+<p>Ao blindar suas reservas de 3,5 milhões de toneladas de terras raras contra a exportação bruta e exigir refino doméstico próximo a Haiphong, Hanói usa a geografia mineral e portuária para subir um degrau acima na cadeia global: deixar de ser apenas montadora e passar a controlar insumos essenciais da transição energética e da microeletrônica asiática.</p>
+
 <div class="my-8 p-6 bg-slate-800/60 border border-amber-400/20 rounded-xl not-prose">
 <h4 class="text-amber-400 font-mono uppercase text-xs tracking-wider mb-2 flex items-center gap-2">
 <i class="ph-bold ph-crosshair text-amber-400"></i> O Gargalo Agrícola do Delta do Mekong
