@@ -3,6 +3,86 @@
 
 const blogPosts = [
     {
+        titulo: "Como Tratados de 1895, 1910 e o Paralelo 38 Desenharam as Fronteiras da Coreia?",
+        categoria: "História",
+        data: "06 Dez 2026 - 07:30",
+        img: "/assets/img/blog/historia-da-coreia-joseon-anexacao-paralelo-38-fronteiras.jpg",
+        link: "historia-da-coreia-joseon-anexacao-paralelo-38-fronteiras/",
+        resumo: "Dos rios Yalu e Tumen na Dinastia Joseon ao Tratado de Shimonoseki (1895), à anexação de 1910 e ao Paralelo 38 em 1945: entenda como nasceu o mapa da Coreia."
+    },
+    {
+        titulo: "Por Que a Espanha Vigia a Boca do Mediterrâneo e Mantém Cidades na África?",
+        categoria: "Geopolítica",
+        data: "06 Dez 2026 - 09:15",
+        img: "/assets/img/blog/geopolitica-da-espanha-gibraltar-ceuta-melilla-canarias.jpg",
+        link: "geopolitica-da-espanha-gibraltar-ceuta-melilla-canarias/",
+        resumo: "Entre o Estreito de Gibraltar, a base naval de Rota, Ceuta e Melilla no norte da África e as Ilhas Canárias no Atlântico, entenda a geopolítica da Espanha."
+    },
+    {
+        titulo: "Como Vaca Muerta, o Lítio Andino e a Hidrovia do Paraná Sustentam a Geoeconomia da Argentina?",
+        categoria: "Geoeconomia",
+        data: "06 Dez 2026 - 11:00",
+        img: "/assets/img/blog/geoeconomia-da-argentina-vaca-muerta-litio-hidrovia-parana.png",
+        link: "geoeconomia-da-argentina-vaca-muerta-litio-hidrovia-parana/",
+        resumo: "Com a segunda maior reserva de gás de xisto do planeta em Vaca Muerta, salares de lítio na Puna e os portos de Rosário, entenda a geoeconomia da Argentina."
+    },
+    {
+        titulo: "Por Que o Estreito da Dinamarca Entre a Groenlândia e a Islândia É a Fronteira Oculta da OTAN?",
+        categoria: "Geopolítica",
+        data: "06 Dez 2026 - 12:45",
+        img: "/assets/img/blog/estreito-da-dinamarca-groenlandia-islandia-giuk-artico.png",
+        link: "estreito-da-dinamarca-groenlandia-islandia-giuk-artico/",
+        resumo: "Separando Groenlândia e Islândia por 290 km, palco da Batalha de 1941 e maior cachoeira submersa da Terra, entenda o Estreito da Dinamarca no GIUK Gap."
+    },
+    {
+        titulo: "Por Que o Estreito de Bass Entre a Austrália e a Tasmânia Concentra Petróleo, Gás e Cabos Submarinos?",
+        categoria: "Geopolítica",
+        data: "06 Dez 2026 - 14:30",
+        img: "/assets/img/blog/estreito-de-bass-australia-tasmania-energia-cabos.jpg",
+        link: "estreito-de-bass-australia-tasmania-energia-cabos/",
+        resumo: "Com cerca de 240 km entre Victoria e a Tasmânia, a Bacia de Gippsland, o cabo de alta tensão Basslink de 290 km e ventos extremos, conheça o Estreito de Bass."
+    },
+    {
+        titulo: "Por Que Um Aeroporto na França Tem Alfândega Suíça e Saída Direta Para Dois Países?",
+        categoria: "Fronteiras",
+        data: "06 Dez 2026 - 16:15",
+        img: "/assets/img/blog/fronteira-franca-suica-euroairport-basileia-mulhouse-anomalia.jpg",
+        link: "fronteira-franca-suica-euroairport-basileia-mulhouse-anomalia/",
+        resumo: "Situado na França sob a Convenção de 4 de julho de 1949, o EuroAirport Basileia-Mulhouse possui setor suíço e estrada aduaneira exclusiva até a Suíça."
+    },
+    {
+        titulo: "Por Que a Fronteira Entre a Noruega e a Rússia No Ártico Não Muda Desde 1826?",
+        categoria: "Fronteiras",
+        data: "06 Dez 2026 - 18:00",
+        img: "/assets/img/blog/fronteira-noruega-russia-rio-pasvik-storskog-artico.jpg",
+        link: "fronteira-noruega-russia-rio-pasvik-storskog-artico/",
+        resumo: "Fixada pela Convenção de São Petersburgo em 14 de maio de 1826, a divisa de 197,7 km sobre o Rio Pasvik possui usinas compartilhadas e um único posto ártico."
+    },
+    {
+        titulo: "Por Que o Túnel Submerso de 18 Quilômetros Entre Dinamarca e Alemanha Vai Redesenhar o Báltico?",
+        categoria: "Geopolítica",
+        data: "06 Dez 2026 - 19:30",
+        img: "/assets/img/blog/tunel-fehmarn-belt-dinamarca-alemanha-mar-baltico-rotas.png",
+        link: "tunel-fehmarn-belt-dinamarca-alemanha-mar-baltico-rotas/",
+        resumo: "Com 79 módulos de concreto a 40 m de profundidade, travessia em 7 minutos de trem e obra de €7,4 bilhões, conheça o Túnel de Fehmarn Belt no Mar Báltico."
+    },
+    {
+        titulo: "Quais São os 19 Países do Mundo Que Não Têm Nenhum Rio Permanente?",
+        categoria: "Curiosidades",
+        data: "06 Dez 2026 - 21:00",
+        img: "/assets/img/blog/paises-sem-nenhum-rio-permanente-no-mundo.jpg",
+        link: "paises-sem-nenhum-rio-permanente-no-mundo/",
+        resumo: "Da Arábia Saudita, com 2,15 milhões de km², a atóis do Pacífico e microestados europeus: conheça os 19 Estados soberanos sem nenhum rio permanente no mapa."
+    },
+    {
+        titulo: "Quais Países Concentram Mais de 80% das Reservas de Tungstênio do Mundo Segundo o USGS?",
+        categoria: "Rankings",
+        data: "06 Dez 2026 - 22:30",
+        img: "/assets/img/blog/ranking-maiores-reservas-de-tungstenio-do-mundo-usgs.jpg",
+        link: "ranking-maiores-reservas-de-tungstenio-do-mundo-usgs/",
+        resumo: "Com 2,5 milhões de toneladas na China, 570 mil na Austrália e 400 mil na Rússia em um total acima de 4,7 milhões, veja o ranking do tungstênio no USGS 2026."
+    },
+    {
         titulo: "Como Tratados de 1654, 1921 e 1954 Desenharam as Fronteiras da Ucrânia?",
         categoria: "História",
         data: "05 Dez 2026 - 07:30",

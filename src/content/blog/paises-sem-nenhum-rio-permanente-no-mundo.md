@@ -1,6 +1,6 @@
 ---
 titulo: "Quais São os 19 Países do Mundo Que Não Têm Nenhum Rio Permanente?"
-resumo: "Da Arábia Saudita, com 2,15 milhões de km², a ilhas calcárias do Caribe e microestados europeus: conheça os 19 Estados soberanos sem nenhum rio permanente no mapa."
+resumo: "Da Arábia Saudita, com 2,15 milhões de km², a atóis do Pacífico e microestados europeus: conheça os 19 Estados soberanos sem nenhum rio permanente no mapa."
 categoria: "Curiosidades"
 data: "06 Dez 2026 - 21:00"
 img: "/assets/img/blog/paises-sem-nenhum-rio-permanente-no-mundo.jpg"
@@ -60,16 +60,16 @@ Olhar para o mapa da Arábia Saudita revela um paradoxo geográfico impressionan
 </thead>
 <tbody class="divide-y divide-white/5 text-slate-300">
 <tr><td class="p-3 font-bold text-white">Península Arábica (7)</td><td class="p-3 text-slate-300">Arábia Saudita, Iêmen, Omã, EAU, Catar, Kuwait, Bahrein</td><td class="p-3 text-slate-300">Clima hiperárido e alta evaporação</td><td class="p-3 font-bold text-amber-400">Dessalinização e aquíferos fósseis</td></tr>
-<tr><td class="p-3 font-bold text-white">Oceania / Atóis (6)</td><td class="p-3 text-slate-300">Kiribati, Ilhas Marshall, Nauru, Tonga, Tuvalu (e atóis vizinhos)</td><td class="p-3 text-slate-300">Atóis estreitos de coral sem bacia</td><td class="p-3 font-bold text-amber-400">Captação de chuva e lentes subterrâneas</td></tr>
+<tr><td class="p-3 font-bold text-white">Oceania / Atóis (5)</td><td class="p-3 text-slate-300">Kiribati, Ilhas Marshall, Nauru, Tonga, Tuvalu</td><td class="p-3 text-slate-300">Atóis estreitos de coral sem bacia</td><td class="p-3 font-bold text-amber-400">Captação de chuva e lentes subterrâneas</td></tr>
 <tr><td class="p-3 font-bold text-white">Caribe / Índico / Med. (4)</td><td class="p-3 text-slate-300">Bahamas, Malta, Maldivas, Comores</td><td class="p-3 text-slate-300">Subsolo calcário poroso ou córregos sazonais</td><td class="p-3 font-bold text-amber-400">Dessalinização por osmose reversa e poços</td></tr>
-<tr><td class="p-3 font-bold text-white">África e Microestados (3)*</td><td class="p-3 text-slate-300">Djibuti (África), Mônaco e Vaticano (Europa)</td><td class="p-3 text-slate-300">Deserto hiperárido ou área urbana &lt; 2,1 km²</td><td class="p-3 font-bold text-amber-400">Aquedutos vizinhos e redes importadas</td></tr>
+<tr><td class="p-3 font-bold text-white">África e Microestados (3)</td><td class="p-3 text-slate-300">Djibuti (África), Mônaco e Vaticano (Europa)</td><td class="p-3 text-slate-300">Deserto hiperárido ou área urbana &lt; 2,1 km²</td><td class="p-3 font-bold text-amber-400">Aquedutos vizinhos e redes importadas</td></tr>
 </tbody>
 </table>
 </div>
 
 <h2>Geopolítica da água: usinas de dessalinização como alvos estratégicos</h2>
-<p>Não ter rios permanentes cria uma vulnerabilidade geopolítica direta que raramente aparece nos livros escolares. Mais de 70% da água potável consumida nas cidades costeiras da Arábia Saudita, do Kuwait, do Catar e dos Emirados Árabes Unidos sai de gigantescas usinas de dessalinização instaladas ao longo do Golfo Pérsico e do Mar Vermelho — com destaque para o complexo saudita de Jubail e Ras Al-Khair.</p>
-<p>Como a energia elétrica dessas usinas é movida a gás ou petróleo, qualquer vazamento de óleo no Golfo Pérsico, bloqueio no Estreito de Ormuz ou ataque por drones a uma planta de dessalinização pode deixar milhões de moradores em Riad, Doha ou Cidade do Kuwait sem água encanada em questão de dias, razão pela qual os países do Golfo mantêm estoques estratégicos subterrâneos para semanas de emergência.</p>
+<p>Não ter rios permanentes cria uma vulnerabilidade geopolítica direta que raramente aparece nos livros escolares. Mais de 70% da água potável consumida nas cidades costeiras da Arábia Saudita, do Kuwait, do Catar e dos Emirados Árabes Unidos sai de gigantescas usinas de dessalinização instaladas ao longo do Golfo Pérsico e do Mar Vermelho — com destaque para o complexo saudita de Ras Al-Khair (27°28'N · 49°14'E), capaz de produzir mais de 1 milhão de metros cúbicos de água doce por dia, além da planta de Jubail.</p>
+<p>Essa água tratada viaja por centenas de quilômetros em adutoras pressurizadas cruzando o deserto até abastecer Riad a 400 metros de altitude no Planalto do Néjede. Como a energia elétrica dessas usinas é movida a gás ou petróleo, qualquer vazamento de óleo no Golfo Pérsico, bloqueio no Estreito de Ormuz ou ataque por drones a uma planta de dessalinização pode deixar milhões de moradores em Riad, Doha ou Cidade do Kuwait sem água encanada em questão de dias, razão pela qual os países do Golfo mantêm reservatórios estratégicos subterrâneos para semanas de emergência.</p>
 
 <div class="my-8 p-6 bg-slate-800/60 border border-amber-400/20 rounded-xl not-prose">
 <h4 class="text-amber-400 font-mono uppercase text-xs tracking-wider mb-2 flex items-center gap-2">

@@ -1,6 +1,6 @@
 ---
 titulo: "Por Que o Estreito da Dinamarca Entre a Groenlândia e a Islândia É a Fronteira Oculta da OTAN?"
-resumo: "Separando a Groenlândia da Islândia por 290 km, palco da Batalha de 1941, portão submarino do GIUK Gap e maior cachoeira submersa do planeta: conheça o Estreito da Dinamarca."
+resumo: "Separando Groenlândia e Islândia por 290 km, palco da Batalha de 1941 e maior cachoeira submersa da Terra, entenda o Estreito da Dinamarca no GIUK Gap."
 categoria: "Geopolítica"
 data: "06 Dez 2026 - 12:45"
 img: "/assets/img/blog/estreito-da-dinamarca-groenlandia-islandia-giuk-artico.png"

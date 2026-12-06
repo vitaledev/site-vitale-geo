@@ -1,6 +1,6 @@
 ---
 titulo: "Por Que Um Aeroporto na França Tem Alfândega Suíça e Saída Direta Para Dois Países?"
-resumo: "Situado em território francês sob a Convenção de 4 de julho de 1949, o EuroAirport Basileia-Mulhouse possui setor suíço e estrada aduaneira exclusiva até a Suíça."
+resumo: "Situado na França sob a Convenção de 4 de julho de 1949, o EuroAirport Basileia-Mulhouse possui setor suíço e estrada aduaneira exclusiva até a Suíça."
 categoria: "Fronteiras"
 data: "06 Dez 2026 - 16:15"
 img: "/assets/img/blog/fronteira-franca-suica-euroairport-basileia-mulhouse-anomalia.jpg"

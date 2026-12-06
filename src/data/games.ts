@@ -12,6 +12,17 @@ export interface GameItem {
 
 export const gamesDB: GameItem[] = [
   {
+    id: "idiomas-do-mundo",
+    titulo: "Idiomas do Mundo",
+    desc: "Do holandês no Suriname ao persa no Irã e ao catalão em Andorra: identifique os idiomas oficiais e escritas de 75 países no mapa.",
+    icon: "ph-fill ph-chats-circle",
+    cover: "/assets/img/jogos/idiomas-do-mundo.svg",
+    link: "/jogos/idiomas-do-mundo/",
+    categoria: "Quiz & Geopolítica",
+    badge: "DESAFIO DIÁRIO",
+    tags: ["idiomas do mundo", "linguas oficiais", "geografia linguistica", "alfabetos", "suriname holandes", "diario", "sobrevivencia", "blitz"]
+  },
+  {
     id: "duelo-antipodas",
     titulo: "Duelo de Antípodas",
     desc: "Se você perfurar a Terra em linha reta partindo do Brasil, da Espanha ou do Havaí, onde emerge? Desafios diários no globo ortográfico.",

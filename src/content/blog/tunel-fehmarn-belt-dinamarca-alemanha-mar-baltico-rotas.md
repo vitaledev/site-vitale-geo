@@ -1,6 +1,6 @@
 ---
 titulo: "Por Que o Túnel Submerso de 18 Quilômetros Entre Dinamarca e Alemanha Vai Redesenhar o Báltico?"
-resumo: "Com 79 elementos de concreto pré-moldado a 40 metros de profundidade, travessia em 7 minutos de trem e orçamento de €7,4 bilhões, conheça o Túnel de Fehmarn Belt."
+resumo: "Com 79 módulos de concreto a 40 m de profundidade, travessia em 7 minutos de trem e obra de €7,4 bilhões, conheça o Túnel de Fehmarn Belt no Mar Báltico."
 categoria: "Geopolítica"
 data: "06 Dez 2026 - 19:30"
 img: "/assets/img/blog/tunel-fehmarn-belt-dinamarca-alemanha-mar-baltico-rotas.png"

@@ -1,6 +1,6 @@
 ---
 titulo: "Quais Países Concentram Mais de 80% das Reservas de Tungstênio do Mundo Segundo o USGS?"
-resumo: "Com 2,5 milhões de toneladas na China, 570 mil na Austrália e 400 mil na Rússia em um total acima de 4,7 milhões de toneladas, veja o ranking do tungstênio no USGS 2026."
+resumo: "Com 2,5 milhões de toneladas na China, 570 mil na Austrália e 400 mil na Rússia em um total acima de 4,7 milhões, veja o ranking do tungstênio no USGS 2026."
 categoria: "Rankings"
 data: "06 Dez 2026 - 22:30"
 img: "/assets/img/blog/ranking-maiores-reservas-de-tungstenio-do-mundo-usgs.jpg"
@@ -86,7 +86,8 @@ Nenhum outro metal puro da tabela periódica suporta calor extremo sem derreter 
 </div>
 
 <h2>O mapa dos minerais críticos além das terras raras</h2>
-<p>Quando se somam as quatro primeiras colocações do USGS (China, Austrália, Rússia e Vietnã), cerca de 3,64 milhões de toneladas — quase 78% de todas as reservas individuais mapeadas no relatório, e mais de 80% quando se somam Espanha e Ásia Oriental — permanecem sob controle de poucos polos geográficos, consolidando o tungstênio como um dos termômetros mais precisos da geopolítica industrial.</p>
+<p>Quando se somam as quatro primeiras colocações do USGS (China, Austrália, Rússia e Vietnã), cerca de 3,64 milhões de toneladas — quase 78% de todas as reservas individuais mapeadas no relatório, e mais de 80% quando se somam Espanha, Coreia do Norte e Europa Central — permanecem sob controle de poucos polos geográficos.</p>
+<p>Na próxima década, a entrada em operação plena de novas cavas como Boguty no Cazaquistão e a reativação de minas estratégicas na Austrália, na Coreia do Sul e na Península Ibérica testarão se o Ocidente conseguirá reduzir essa dependência, consolidando o tungstênio como um dos termômetros mais precisos da geopolítica industrial.</p>
 
 <div class="my-8 p-6 bg-slate-900 border border-white/10 rounded-2xl not-prose text-center">
 <div class="w-10 h-10 rounded-full bg-amber-400/10 border border-amber-400/20 text-amber-400 flex items-center justify-center mx-auto mb-3">
