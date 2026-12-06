@@ -297,5 +297,16 @@ export const toolsDB: ToolItem[] = [
     categoria: "Geodésia & Rotas",
     badge: "CHOKEPOINTS",
     tags: ["gargalos maritimos", "chokepoints", "ormuz", "suez", "malaca", "panama", "bab el mandeb", "bosforo", "gibraltar", "rotas navais", "comercio maritimo", "petroleo"]
+  },
+  {
+    id: "indice-ilhamento",
+    titulo: "Índice de Ilhamento (Países Sem Litoral)",
+    desc: "Mapeie os 44 países soberanos sem litoral e os 2 únicos duplamente encravados (Liechtenstein e Uzbequistão), com rotas até o porto marítimo mais próximo.",
+    icon: "ph-bold ph-intersect",
+    cover: "/assets/img/ferramentas/indice-ilhamento.svg",
+    link: "/ferramentas/indice-ilhamento/",
+    categoria: "Projeções & Território",
+    badge: "ENCRAVADOS",
+    tags: ["indice de ilhamento", "paises encravados", "duplamente encravados", "paises sem litoral", "liechtenstein", "uzbequistao", "bolivia", "paraguai", "acesso ao mar", "mar caspio"]
   }
 ];

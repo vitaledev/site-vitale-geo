@@ -77,6 +77,15 @@ Sem zinco, metade da infraestrutura de aço do planeta enferrujaria em poucos an
 <p>Dentro do bloco agregado de "Outros países" (25 milhões de toneladas em reservas globais), destaca-se o Brasil com cerca de 3,6 milhões de toneladas em reservas e produção em torno de 188 mil toneladas anuais de zinco contido segundo a Agência Nacional de Mineração (ANM), concentradas principalmente em Minas Gerais (Vazante e Paracatu) e Mato Grosso.</p>
 <p>Com a expansão global de usinas solares, estruturas eólicas offshore e redes de transmissão que exigem aço galvanizado contra corrosão marinha e climática, o zinco deixou de ser apenas metal da construção civil para integrar a lista de minerais críticos em economias como Estados Unidos e Canadá.</p>
 
+<h2>Por que China e Europa controlam o refino mesmo quando o minério vem dos Andes</h2>
+<p>Olhar apenas para a geografia das reservas subterrâneas revela metade da história do zinco. Depois de extraído e concentrado nas minas da Austrália, do Peru, do México ou da Suécia, o minério de esfalerita (sulfeto de zinco) precisa passar por fundições e refinarias eletrolíticas de alto consumo energético para virar lingote puro.</p>
+<p>Nesse elo intermediário da cadeia, a concentração asiática é ainda mais forte do que na mineração: a China responde por mais de 40% da capacidade mundial de refino de zinco metálico, importando concentrado mineral do Peru, da Austrália e da África para processar em suas próprias usinas.</p>
+<p>Na Europa, grandes fundições históricas na Bélgica, Países Baixos, Espanha, Finlândia e Noruega dependem de energia elétrica competitiva e recebem minério por via marítima de minas da Suécia, da Irlanda e da América do Sul. Quando os preços de energia disparam na Europa, diversas refinarias europeias reduzem operação, transferindo poder de precificação de volta para a Ásia.</p>
+
+<h2>Transição energética, baterias de zinco e reciclagem industrial</h2>
+<p>Embora cerca de metade do zinco siga destinada à galvanização de aço — protegendo torres de transmissão, portos e painéis fotovoltaicos por décadas — e outra parcela relevante forme latão e ligas fundidas para peças automotivas, novas aplicações tecnológicas vêm ganhando espaço no radar mineral.</p>
+<p>Baterias estacionárias de zinco-ar e zinco-íon surgiram como alternativas não inflamáveis e de baixo custo para armazenamento de energia em redes elétricas, sem depender de lítio ou cobalto. Somado a uma taxa crescente de recuperação secundária a partir de sucata de aço galvanizado, o controle geográfico das 240 milhões de toneladas mapeadas pelo USGS seguirá estratégico para toda a indústria pesada global.</p>
+
 <div class="my-8 p-6 bg-slate-800/60 border border-amber-400/20 rounded-xl not-prose">
 <h4 class="text-amber-400 font-mono uppercase text-xs tracking-wider mb-2 flex items-center gap-2">
 <i class="ph-bold ph-crosshair text-amber-400"></i> A Mina de Red Dog no Círculo Polar Ártico

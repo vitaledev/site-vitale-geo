@@ -3,6 +3,86 @@
 
 const blogPosts = [
     {
+        titulo: "Como Tratados de 1654, 1921 e 1954 Desenharam as Fronteiras da Ucrânia?",
+        categoria: "História",
+        data: "05 Dez 2026 - 07:30",
+        img: "/assets/img/blog/historia-da-ucrania-pereyaslav-riga-crimeia-fronteiras.jpg",
+        link: "historia-da-ucrania-pereyaslav-riga-crimeia-fronteiras/",
+        resumo: "De Pereyaslav em 1654 ao Tratado de Riga (1921), à transferência da Crimeia em 1954 e ao Memorando de Budapeste (1994): entenda como nasceu o mapa da Ucrânia."
+    },
+    {
+        titulo: "Por Que Omã Controla a Boca de Ormuz Sem Ficar Refém do Golfo Pérsico?",
+        categoria: "Geopolítica",
+        data: "05 Dez 2026 - 09:15",
+        img: "/assets/img/blog/geopolitica-de-oma-estreito-de-ormuz-porto-duqm-oceano-indico.jpg",
+        link: "geopolitica-de-oma-estreito-de-ormuz-porto-duqm-oceano-indico/",
+        resumo: "Com o exclave de Musandam sobre o Estreito de Ormuz e o Porto de Duqm no Mar Arábico a 1.350 km fora do gargalo, entenda a geopolítica estratégica de Omã."
+    },
+    {
+        titulo: "Como o Vietnã Transformou Portos Profundos e Terras Raras em Trunfo Tecnológico?",
+        categoria: "Geoeconomia",
+        data: "05 Dez 2026 - 11:00",
+        img: "/assets/img/blog/geoeconomia-do-vietna-terras-raras-semicondutores-portos-lach-huyen.jpg",
+        link: "geoeconomia-do-vietna-terras-raras-semicondutores-portos-lach-huyen/",
+        resumo: "Com 3,5 milhões de toneladas de terras raras revisadas pelo USGS, veto à venda de minério bruto e os portos de Lach Huyen e Cai Mep, entenda a geoeconomia do Vietnã."
+    },
+    {
+        titulo: "Por Que o Canal do Norte de Apenas 21 Quilômetros É a Saída Nuclear do Reino Unido?",
+        categoria: "Geopolítica",
+        data: "05 Dez 2026 - 12:45",
+        img: "/assets/img/blog/canal-do-norte-escocia-irlanda-do-norte-submarinos-nucleares-atlantico.png",
+        link: "canal-do-norte-escocia-irlanda-do-norte-submarinos-nucleares-atlantico/",
+        resumo: "Separando a Escócia da Irlanda do Norte por apenas 19 a 21 km e cortado pela fossa de Beaufort's Dyke de 312 metros, entenda a geopolítica do Canal do Norte."
+    },
+    {
+        titulo: "Por Que o Canal da Mona Entre Dois Países É Um Dos Estreitos Mais Traiçoeiros do Caribe?",
+        categoria: "Geopolítica",
+        data: "05 Dez 2026 - 14:30",
+        img: "/assets/img/blog/canal-da-mona-republica-dominicana-porto-rico-rotas-caribe.jpg",
+        link: "canal-da-mona-republica-dominicana-porto-rico-rotas-caribe/",
+        resumo: "Com cerca de 130 km entre a República Dominicana e Porto Rico, correntes violentas, fossas de mais de 1.000 metros e patrulhas da Guarda Costeira dos EUA, conheça o Canal da Mona."
+    },
+    {
+        titulo: "Por Que a China e a Coreia do Norte Dividiram Um Vulcão e 205 Ilhas em Segredo em 1962?",
+        categoria: "Fronteiras",
+        data: "05 Dez 2026 - 16:15",
+        img: "/assets/img/blog/fronteira-china-coreia-do-norte-rio-yalu-monte-paektu-tratado-1962.jpg",
+        link: "fronteira-china-coreia-do-norte-rio-yalu-monte-paektu-tratado-1962/",
+        resumo: "Assinado por Zhou Enlai e Kim Il Sung em 12 de outubro de 1962, o tratado secreto partiu o Lago Celestial do Monte Paektu e dividiu 205 ilhas do Rio Yalu."
+    },
+    {
+        titulo: "Por Que Uma Ponte na Fronteira do Brasil Obriga os Motoristas a Trocar de Mão no Meio do Caminho?",
+        categoria: "Fronteiras",
+        data: "05 Dez 2026 - 18:00",
+        img: "/assets/img/blog/ponte-rio-tacutu-fronteira-brasil-guiana-inversao-mao-direcao.jpg",
+        link: "ponte-rio-tacutu-fronteira-brasil-guiana-inversao-mao-direcao/",
+        resumo: "Inaugurada em 14 de setembro de 2009 entre Bonfim (Roraima) e Lethem (Guiana), a Ponte do Rio Tacutu usa um viaduto de inversão para cruzar mão direita e mão inglesa."
+    },
+    {
+        titulo: "Por Que o Rio Amazonas Não Tem Nenhuma Ponte Ao Longo de Todo o Seu Curso?",
+        categoria: "Curiosidades",
+        data: "05 Dez 2026 - 19:30",
+        img: "/assets/img/blog/por-que-o-rio-amazonas-nao-tem-nenhuma-ponte.jpg",
+        link: "por-que-o-rio-amazonas-nao-tem-nenhuma-ponte/",
+        resumo: "Com 6.400 a 6.992 km, cheias que sobem até 15 metros na várzea, leito de sedimentos profundos e poucas rodovias nas margens, entenda por que o Amazonas nunca teve ponte."
+    },
+    {
+        titulo: "Quais São os Dez Países com Maior Capacidade de Energia Geotérmica do Mundo Segundo a IRENA?",
+        categoria: "Rankings",
+        data: "05 Dez 2026 - 21:00",
+        img: "/assets/img/blog/ranking-paises-maior-capacidade-energia-geotermica-do-mundo-irena.jpg",
+        link: "ranking-paises-maior-capacidade-energia-geotermica-do-mundo-irena/",
+        resumo: "Com 2.725 MW nos Estados Unidos, 2.639 MW na Indonésia e o Quênia como potência africana com 940 MW, veja o ranking mundial de energia geotérmica da IRENA."
+    },
+    {
+        titulo: "Quais Países Concentram Mais de 90% das Reservas de Zinco do Mundo Segundo o USGS?",
+        categoria: "Rankings",
+        data: "05 Dez 2026 - 22:30",
+        img: "/assets/img/blog/ranking-maiores-reservas-de-zinco-do-mundo-usgs.jpg",
+        link: "ranking-maiores-reservas-de-zinco-do-mundo-usgs/",
+        resumo: "Com 64 milhões de toneladas na Austrália, 60 milhões na China e 29 milhões na Rússia em um total global de 240 milhões, veja o mapa mundial do zinco do USGS 2026."
+    },
+    {
         titulo: "Como a Conquista do Hejaz e o Tratado de Uqair Desenharam o Mapa da Arábia Saudita?",
         categoria: "História",
         data: "04 Dez 2026 - 07:30",

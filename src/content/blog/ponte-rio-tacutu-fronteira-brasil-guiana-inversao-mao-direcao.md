@@ -72,6 +72,15 @@ Entre os dez vizinhos terrestres do Brasil, nove dirigem pelo lado direito da pi
 <p>A herança colonial britânica explica a Guiana; já o vizinho Suriname mantém a mão esquerda porque adotou a regra quando os Países Baixos ainda utilizavam o lado esquerdo em parte de suas colônias no século XVIII e manteve o padrão por coerência regional com a Guiana vizinha e o Caribe anglófono.</p>
 <p>No caso da fronteira Brasil–Suriname no extremo sul do Pará, a Serra do Tumucumaque impõe uma barreira florestal sem nenhuma estrada ligando os dois países. Isso deixa a Ponte do Rio Tacutu como o único ponto de toda a América continental onde é possível dirigir legalmente de uma pista da mão direita diretamente para uma pista da mão esquerda sobre uma ponte internacional.</p>
 
+<h2>Da disputa do Pirara em 1904 à integração rodoviária de Roraima</h2>
+<p>A própria localização da ponte sobre o Rio Tacutu carrega mais de um século de história diplomática sul-americana. No final do século XIX, o Reino Unido e o Brasil disputavam uma vasta região de savanas conhecida como Questão do Pirara — área que inclui justamente os campos ao redor de Bonfim e Lethem.</p>
+<p>Em 6 de junho de 1904, a arbitragem internacional conduzida pelo rei Vítor Emanuel III da Itália dividiu a área contestada, estabelecendo os rios Maú (Ireng) e Tacutu como limites naturais entre o território brasileiro e a então Guiana Britânica. Durante quase cem anos após o laudo arbitral, apenas canoas, balsas precárias e pequenos aviões cruzavam a fronteira.</p>
+<p>A mudança estratégica ganhou impulso na década de 2000 com o asfaltamento da BR-401 entre Boa Vista e Bonfim (cerca de 125 km) e a decisão brasileira de custear os US$ 5 milhões da ponte sobre o Tacutu. Concluída fisicamente em meados de 2009 e aberta após testes aduaneiros em julho, a travessia foi celebrada em 14 de setembro de 2009 como símbolo físico da saída de Roraima rumo ao Atlântico Norte.</p>
+
+<h2>O impacto econômico das descobertas de petróleo na Guiana sobre a fronteira</h2>
+<p>Desde 2015, com a descoberta de gigantescas reservas offshore de petróleo no bloco Stabroek da Guiana, a pequena cidade fronteiriça de Lethem e a Ponte do Rio Tacutu ganharam novo peso econômico regional.</p>
+<p>Empresas de logística, produtores de alimentos de Roraima e investidores de Manaus passaram a acompanhar de perto o projeto financiado pelo governo guianense e por bancos multilaterais para pavimentar os mais de 450 quilômetros de estrada de terra entre Lethem e Linden. Quando toda a rodovia estiver asfaltada, o viaduto de inversão de mão na saída da ponte deixará de ser apenas uma curiosidade rodoviária para operar como corredor pesado de cargas entre a Amazônia e os portos caribenhos.</p>
+
 <div class="my-8 p-6 bg-slate-800/60 border border-amber-400/20 rounded-xl not-prose">
 <h4 class="text-amber-400 font-mono uppercase text-xs tracking-wider mb-2 flex items-center gap-2">
 <i class="ph-bold ph-crosshair text-amber-400"></i> Detalhe Aduaneiro na Travessia Bonfim–Lethem

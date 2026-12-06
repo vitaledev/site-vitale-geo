@@ -181,5 +181,12 @@ const toolsDB = [
         icon: "ph-bold ph-anchor",
         cover: "/assets/img/ferramentas/gargalos-maritimos.svg",
         link: "/ferramentas/gargalos-maritimos/"
+    },
+    {
+        titulo: "Índice de Ilhamento (Países Sem Litoral)",
+        desc: "Mapeie os 44 países soberanos sem litoral e os 2 únicos duplamente encravados (Liechtenstein e Uzbequistão), com rotas até o porto marítimo mais próximo.",
+        icon: "ph-bold ph-intersect",
+        cover: "/assets/img/ferramentas/indice-ilhamento.svg",
+        link: "/ferramentas/indice-ilhamento/"
     }
 ];

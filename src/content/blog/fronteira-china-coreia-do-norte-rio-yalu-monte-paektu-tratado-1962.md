@@ -72,6 +72,15 @@ Poucas fronteiras na Ásia têm um traçado tão incomum quanto os cerca de 1.40
 <p>Os últimos 17 quilômetros do baixo Rio Tumen formam a curta fronteira entre a Coreia do Norte e a Rússia, fechando completamente a saída da China para aquele oceano desde os tratados sino-russos de Aigun (1858) e Pequim (1860).</p>
 <p>Assim, a mesma fronteira desenhada entre rios, vulcão e ilhas garante que Pequim seja o principal pulmão econômico de Pyongyang pelo Rio Yalu em Dandong, enquanto mantém a China sem acesso marítimo próprio na foz do Tumen.</p>
 
+<h2>Da estela de 1712 ao protocolo de demarcação de 1964</h2>
+<p>A raiz cartográfica dessa fronteira remonta a maio de 1712, quando o imperador Kangxi da dinastia Qing enviou o oficial Mukedeng ao topo do Monte Paektu junto a representantes da dinastia coreana Joseon para erguer uma estela de pedra marcando a divisão das águas entre o Rio Yalu e o Rio Tumen.</p>
+<p>Durante os dois séculos seguintes, mapas coreanos, chineses e posteriormente japoneses — após a anexação da Coreia pelo Japão em 1910 — interpretaram de formas opostas a posição daquela pedra e dos dois rios tributários na nascente do Tumen. A questão nunca foi encerrada na época colonial japonesa.</p>
+<p>Somente após a Guerra da Coreia (1950–1953) e o agravamento da rivalidade sino-soviética é que Pequim decidiu selar a paz territorial definitiva com Kim Il Sung. O Tratado de 12 de outubro de 1962 foi acompanhado por levantamentos de campo conjuntos ao longo de todo o inverno de 1963 e formalizado no Protocolo de Demarcação de 20 de março de 1964, instalando marcos físicos numerados desde o Monte Paektu até a tríplice fronteira com a Rússia.</p>
+
+<h2>Hidrelétricas compartilhadas no Yalu e controle rigoroso da travessia</h2>
+<p>Além das 205 ilhas e da caldeira vulcânica, o tratado de 1962 e acordos complementares consolidaram a gestão compartilhada das grandes usinas hidrelétricas construídas ainda na década de 1930 e 1940 ao longo do Rio Yalu, como a Barragem de Sup'ung (Shuifeng), que fornece eletricidade tanto para o nordeste industrial chinês quanto para o noroeste norte-coreano.</p>
+<p>Hoje, os cerca de 1.400 quilômetros de divisa são monitorados por cercas eletrificadas, postos de guarda e patrulhas fluviais em ambas as margens, especialmente nos trechos rasos onde o rio congela durante o inverno rigoroso da Manchúria. Entre comércio vital por Dandong e vigilância militar contínua, a fronteira secreta de 1962 permanece como uma das linhas mais sensíveis do Leste Asiático.</p>
+
 <div class="my-8 p-6 bg-slate-800/60 border border-amber-400/20 rounded-xl not-prose">
 <h4 class="text-amber-400 font-mono uppercase text-xs tracking-wider mb-2 flex items-center gap-2">
 <i class="ph-bold ph-crosshair text-amber-400"></i> A Ponte da Amizade Sino-Coreana e a Nova Ponte de Yalu

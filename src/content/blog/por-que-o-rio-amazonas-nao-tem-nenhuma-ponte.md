@@ -73,6 +73,15 @@ O Rio Nilo tem dezenas de pontes dentro do Cairo e ao longo do Egito. O Danúbio
 <p>A grande maioria das cidades da calha principal — como Tabatinga, Tefé, Parintins, Santarém e Macapá — funciona historicamente como ilhas urbanas ligadas por barcos, balsas e aviões, sem rodovias contínuas atravessando a floresta densa tanto na margem norte quanto na margem sul.</p>
 <p>A única exceção de grande porte na Amazônia brasileira foi construída sobre um afluente: a Ponte Rio Negro (3,59 km), inaugurada em 2011 ligando Manaus a Iranduba e Manacapuru justamente porque ali existiam duas áreas urbanas articuladas por estradas na mesma região metropolitana. No tronco principal do Amazonas, o custo de bilhões para ligar rodovias inexistentes continua inviável frente à eficiência das balsas.</p>
 
+<h2>O gargalo da BR-156 e a ligação isolada entre Macapá e Belém</h2>
+<p>O melhor retrato dessa barreira territorial aparece no extremo leste do rio, no estado do Amapá. Embora o município de Santana e a capital Macapá estejam a menos de 400 quilômetros em linha reta de Belém no Pará, não existe nenhuma ligação rodoviária direta cruzando o delta do Rio Amazonas e a Ilha do Marajó.</p>
+<p>Toda carga pesada e praticamente todo passageiro que segue por terra ou rio entre o Amapá e o restante do Brasil depende de travessias de balsa e navios regionais que levam de 24 a 36 horas navegando entre canais da foz. Até mesmo a rodovia BR-156, que corta o Amapá de norte a sul, termina abruptamente às margens do estuário sem continuar para o sul do país.</p>
+<p>Estudos preliminares para construir pontes ou complexos mistos de balsas de alta velocidade no estreito de Breves ou em Óbidos sempre esbarraram no mesmo cálculo: o orçamento de vários bilhões de dólares e o impacto ambiental sobre várzeas protegidas superam em muitas vezes o volume de tráfego rodoviário existente.</p>
+
+<h2>Como a navegação fluvial molda cidades e fronteiras na Amazônia</h2>
+<p>Enquanto outras grandes bacias do planeta substituíram barcos por ferrovias e pontes rodoviárias no século XX, a Bacia Amazônica manteve uma civilização anfíbia adaptada ao pulso anual das águas. Portos flutuantes em Manaus, Santarém, Óbidos e Iquitos sobem e descem junto com o nível do rio por meio de balsas metálicas articuladas e cabos de aço.</p>
+<p>Essa adaptação explica por que um rio de quase sete mil quilômetros sustenta comércio internacional intenso — com navios graneleiros de soja saindo de Itacoatiara e Santarém diretamente para a Europa e a Ásia — sem precisar de uma única ponte em seu leito principal.</p>
+
 <div class="my-8 p-6 bg-slate-800/60 border border-amber-400/20 rounded-xl not-prose">
 <h4 class="text-amber-400 font-mono uppercase text-xs tracking-wider mb-2 flex items-center gap-2">
 <i class="ph-bold ph-crosshair text-amber-400"></i> A Confusão Comum: Ponte Sobre o Rio Negro e Ponte Nanay

@@ -76,6 +76,19 @@ Diferente do vento ou do sol, que dependem do clima do dia, a energia geotérmic
 <p>A tabela revela um contraste curioso: países de população pequena ou média alcançam participação elétrica altíssima mesmo abaixo de 1.000 MW. No Quênia, os 940 MW dos campos de Olkaria suprem mais de um quarto de toda a eletricidade nacional.</p>
 <p>Na Islândia, 788 MW elétricos somados ao aquecimento distrital direto permitem que praticamente 100% da eletricidade e cerca de 90% do aquecimento residencial do país venham de fontes renováveis. Já na Itália, o campo de Larderello na Toscana — onde foi acesa a primeira lâmpada geotérmica do mundo em 1904 — mantém o país entre os dez maiores líderes mais de um século depois.</p>
 
+<h2>O salto de usinas binárias e sistemas geotérmicos avançados (EGS)</h2>
+<p>Durante quase todo o século XX, a energia geotérmica dependia de reservatórios naturais raríssimos onde água, permeabilidade rochosa e calor extremo acima de 200 °C coincidiam em profundidade acessível. Essa limitação explica por que a capacidade mundial cresceu apenas 0,3 a 0,4 GW por ano na comparação com centenas de gigawatts solares e eólicos.</p>
+<p>Nos últimos anos, duas tecnologias começaram a ampliar o mapa geotérmico descrito nos levantamentos da IRENA e da REN21. A primeira são as usinas de ciclo binário, que aproveitam fluidos de temperatura moderada (entre 100 °C e 160 °C) para vaporizar um líquido orgânico secundário em circuito fechado, elevando a eficiência e reduzindo emissões gasosas em países como Turquia e Nova Zelândia.</p>
+<p>A segunda fronteira são os Sistemas Geotérmicos Aprimorados (EGS), que utilizam técnicas de perfuração profunda inspiradas na indústria de petróleo e gás para fraturar rochas quentes e secas e injetar água em áreas antes consideradas improdutivas. Projetos-piloto nos Estados Unidos, especialmente em Nevada e Utah, buscam destravar energia limpa de base 24 horas por dia inclusive para alimentar centros de dados de inteligência artificial.</p>
+
+<h2>Geografia vulcânica versus estabilidade da rede elétrica</h2>
+<p>Para países arquipelágicos e economias em crescimento rápido como Indonésia, Filipinas e Quênia, cada megawatt geotérmico tem valor estratégico superior ao de fontes intermitentes porque reduz importações de carvão e óleo diesel enquanto estabiliza a frequência da rede elétrica nacional.</p>
+<p>Mesmo enfrentando custos iniciais altos de perfuração exploratória — onde poços de dois a três quilômetros exigem investimentos pesados antes de confirmar a vazão de vapor —, o mapa da IRENA mostra que os países assentados sobre grandes zonas de subducção e fendas continentais detêm uma reserva permanente de energia firme sob os pés.</p>
+
+<p>Outro fator decisivo é o uso industrial direto do calor subterrâneo antes mesmo da conversão em eletricidade. Na Islândia, na Nova Zelândia e na Turquia, o mesmo vapor que aciona turbinas alimenta estufas agrícolas climatizadas, secagem de alimentos, aquicultura e redes urbanas de água quente, reduzindo o consumo doméstico de gás natural no inverno.</p>
+
+<p>À medida que redes elétricas passam a incorporar proporções crescentes de energia solar e eólica intermitentes, a capacidade geotérmica de países como Estados Unidos, Indonésia, Filipinas, Quênia e México deixa de ser apenas um nicho vulcânico regional para atuar como lastro estratégico contínuo de baixo carbono.</p>
+
 <div class="my-8 p-6 bg-slate-800/60 border border-amber-400/20 rounded-xl not-prose">
 <h4 class="text-amber-400 font-mono uppercase text-xs tracking-wider mb-2 flex items-center gap-2">
 <i class="ph-bold ph-crosshair text-amber-400"></i> Por Que o Brasil Não Aparece no Ranking Geotérmico Elétrico
