@@ -3,6 +3,86 @@
 
 const blogPosts = [
     {
+        titulo: "Como Tratados de 1809, 1920 e 1944 Desenharam as Fronteiras da Finlândia?",
+        categoria: "História",
+        data: "07 Dez 2026 - 07:30",
+        img: "/assets/img/blog/historia-da-finlandia-tratado-tartu-moscou-carelia-fronteiras.jpg",
+        link: "historia-da-finlandia-tratado-tartu-moscou-carelia-fronteiras/",
+        resumo: "Do Tratado de Fredrikshamn (1809) ao corredor ártico de Petsamo em Tartu (1920) e às perdas da Carélia em 1940 e 1944: entenda como nasceu o mapa da Finlândia."
+    },
+    {
+        titulo: "Por Que o Chile Controla a Passagem do Atlântico ao Pacífico no Extremo Sul?",
+        categoria: "Geopolítica",
+        data: "07 Dez 2026 - 09:15",
+        img: "/assets/img/blog/geopolitica-do-chile-estreito-magalhaes-pacifico-antartida.jpg",
+        link: "geopolitica-do-chile-estreito-magalhaes-pacifico-antartida/",
+        resumo: "Do Tratado de 1881 à crise do Canal de Beagle em 1978, da Ilha de Páscoa à Antártida: entenda por que o Chile domina o extremo sul entre dois oceanos."
+    },
+    {
+        titulo: "Como Urânio, Petróleo Offshore e o Porto de Walvis Bay Transformam a Geoeconomia da Namíbia?",
+        categoria: "Geoeconomia",
+        data: "07 Dez 2026 - 11:00",
+        img: "/assets/img/blog/geoeconomia-da-namibia-uranio-petroleo-porto-walvis-bay.jpg",
+        link: "geoeconomia-da-namibia-uranio-petroleo-porto-walvis-bay/",
+        resumo: "Terceira maior produtora de urânio do mundo, palco de bilhões de barris descobertos na Bacia de Orange e dona do Porto de Walvis Bay: entenda a Namíbia."
+    },
+    {
+        titulo: "Por Que o Estreito de Cook de Apenas 22 Quilômetros Divide e Conecta a Nova Zelândia?",
+        categoria: "Geopolítica",
+        data: "07 Dez 2026 - 12:45",
+        img: "/assets/img/blog/estreito-de-cook-nova-zelandia-cabos-energia-rotas-pacifico.jpg",
+        link: "estreito-de-cook-nova-zelandia-cabos-energia-rotas-pacifico/",
+        resumo: "Com 22 km no trecho mais estreito, ventos dos 40 Rugidores, cabos elétricos submarinos de 1965 e balsas entre Wellington e Picton, conheça o Estreito de Cook."
+    },
+    {
+        titulo: "Por Que o Estreito de Davis Entre a Groenlândia e o Canadá É a Porta do Ártico?",
+        categoria: "Geopolítica",
+        data: "07 Dez 2026 - 14:30",
+        img: "/assets/img/blog/estreito-de-davis-groenlandia-canada-passagem-noroeste-artico.png",
+        link: "estreito-de-davis-groenlandia-canada-passagem-noroeste-artico/",
+        resumo: "Com 300 a 950 km de largura, soleira submarina rasa, fronteira continental de 1973 e acesso à Passagem Noroeste, conheça o estratégico Estreito de Davis."
+    },
+    {
+        titulo: "Por Que Três Países Dividem a Mesma Baía de 32 Quilômetros no Pacífico?",
+        categoria: "Fronteiras",
+        data: "07 Dez 2026 - 16:15",
+        img: "/assets/img/blog/golfo-de-fonseca-el-salvador-honduras-nicaragua-fronteira.jpg",
+        link: "golfo-de-fonseca-el-salvador-honduras-nicaragua-fronteira/",
+        resumo: "Com boca de 36 km no Pacífico e sentença histórica de 1992 da CIJ, entenda o tridomínio único do Golfo de Fonseca e a disputa por Isla Conejo."
+    },
+    {
+        titulo: "Por Que a Bolívia Precisa de Balsas Para Chegar à Sua Própria Cidade no Lago Titicaca?",
+        categoria: "Fronteiras",
+        data: "07 Dez 2026 - 18:00",
+        img: "/assets/img/blog/peninsula-copacabana-lago-titicaca-bolivia-peru-fronteira.jpg",
+        link: "peninsula-copacabana-lago-titicaca-bolivia-peru-fronteira/",
+        resumo: "Cercada pela fronteira do Peru por terra e separada do resto da Bolívia pelo Estreito de Tiquina de 850 metros, entenda a anomalia da Península de Copacabana."
+    },
+    {
+        titulo: "Por Que Mais de 70% da População do Canadá Vive Abaixo de Cidades dos Estados Unidos?",
+        categoria: "Curiosidades",
+        data: "07 Dez 2026 - 19:30",
+        img: "/assets/img/blog/por-que-maioria-dos-canadenses-vive-abaixo-do-paralelo-49.png",
+        link: "por-que-maioria-dos-canadenses-vive-abaixo-do-paralelo-49/",
+        resumo: "Embora seja o segundo maior país do mundo, cerca de 72% dos canadenses vivem ao sul da latitude de Seattle e metade concentra-se no corredor Windsor-Quebec."
+    },
+    {
+        titulo: "Por Que a Nigéria Abandonou Lagos e Construiu Abuja no Centro Geográfico do País?",
+        categoria: "Urbanismo",
+        data: "07 Dez 2026 - 21:00",
+        img: "/assets/img/blog/abuja-nigeria-capital-planejada-transferencia-lagos-1991.jpg",
+        link: "abuja-nigeria-capital-planejada-transferencia-lagos-1991/",
+        resumo: "Criada por decreto em 1976 após o Painel Aguda e traçada por Kenzo Tange, entenda por que a Nigéria trocou Lagos por Abuja no centro do país em 1991."
+    },
+    {
+        titulo: "Quais Países Concentram Mais de 95% das Reservas de Platina do Mundo Segundo o USGS?",
+        categoria: "Rankings",
+        data: "07 Dez 2026 - 22:30",
+        img: "/assets/img/blog/ranking-maiores-reservas-de-platina-do-mundo-usgs.png",
+        link: "ranking-maiores-reservas-de-platina-do-mundo-usgs/",
+        resumo: "Com 63.000 toneladas na África do Sul e 11.000 na Rússia dentro de um total global de 76.000 toneladas, confira o ranking das reservas de platina no USGS 2026."
+    },
+    {
         titulo: "Como Tratados de 1895, 1910 e o Paralelo 38 Desenharam as Fronteiras da Coreia?",
         categoria: "História",
         data: "06 Dez 2026 - 07:30",

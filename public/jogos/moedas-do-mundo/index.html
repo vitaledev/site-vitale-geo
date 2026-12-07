@@ -1,0 +1,2889 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="bg-[#F5F2EB]">
+<head>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="canonical" href="https://www.vitalegeo.com.br/jogos/moedas-do-mundo/">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Moedas do Mundo | Arcade VitaleGeo</title>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="alternate" type="application/rss+xml" title="VitaleGeo | Feed RSS" href="https://www.vitalegeo.com.br/rss.xml">
+    <meta name="description" content="Do dólar no Equador ao euro em Montenegro e ao franco CFA na África Ocidental: identifique as moedas oficiais, códigos ISO e uniões monetárias de 98 países no mapa.">
+    <meta name="keywords" content="moedas do mundo, moeda oficial paises, geoeconomia, dolarizacao equador, zona do euro, franco cfa, vitalegeo arcade, jogo de geografia">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Moedas do Mundo | VitaleGeo">
+    <meta property="og:description" content="Você sabe qual é a moeda oficial do Equador, da Suíça, de Montenegro ou de Angola? Teste seus conhecimentos de geoeconomia no mapa!">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.vitalegeo.com.br/jogos/moedas-do-mundo/">
+    <meta property="og:image" content="https://www.vitalegeo.com.br/assets/img/jogos/moedas-do-mundo.svg">
+
+    <!-- Google AdSense Oficial VitaleGeo -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6879770260785828" crossorigin="anonymous"></script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/assets/css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://unpkg.com/topojson-client@3"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
+
+    <!-- Banco de Dados Geográfico Mestre (CerebroGeo - 198 Nações) -->
+    <script src="/assets/js/cerebro-geo.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'system-ui', 'sans-serif'],
+                        heading: ['Montserrat', 'system-ui', 'sans-serif'],
+                        display: ['Orbitron', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    },
+                    colors: {
+                        geoBg: '#F5F2EB',
+                        geoCard: '#FFFFFF',
+                        geoNavy: '#0A192F',
+                        geoNavyDark: '#112236',
+                        geoSage: '#A8C3A6',
+                        geoRed: '#C8102E',
+                        geoSlate: '#53647C'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .option-card {
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .option-card:hover:not(:disabled) {
+            transform: translateY(-2px);
+            border-color: #0A192F;
+            box-shadow: 0 10px 22px -8px rgba(10, 25, 47, 0.16);
+        }
+        .option-card:active:not(:disabled) {
+            transform: scale(0.985);
+        }
+        .country-poly {
+            fill: #FFFFFF;
+            stroke: #0A192F;
+            stroke-width: 0.55;
+            stroke-opacity: 0.28;
+            transition: fill 0.25s cubic-bezier(0.16, 1, 0.3, 1), stroke-opacity 0.25s ease;
+        }
+        .country-neighbor {
+            fill: #FAF8F5;
+            stroke: #0A192F;
+            stroke-width: 0.75;
+            stroke-opacity: 0.45;
+        }
+        .country-target-neutral {
+            fill: #0A192F !important;
+            fill-opacity: 0.85;
+            stroke: #F5F2EB !important;
+            stroke-width: 1.2 !important;
+        }
+        .country-target-hit {
+            fill: #A8C3A6 !important;
+            fill-opacity: 0.92;
+            stroke: #0A192F !important;
+            stroke-width: 1.4 !important;
+            stroke-opacity: 1 !important;
+        }
+        .country-target-miss {
+            fill: #C8102E !important;
+            fill-opacity: 0.85;
+            stroke: #0A192F !important;
+            stroke-width: 1.4 !important;
+            stroke-opacity: 1 !important;
+        }
+        @keyframes screen-shake {
+            0%, 100% { transform: translate(0, 0); }
+            20% { transform: translate(-6px, 3px); }
+            40% { transform: translate(6px, -3px); }
+            60% { transform: translate(-4px, -2px); }
+            80% { transform: translate(4px, 2px); }
+        }
+        .shake-damage {
+            animation: screen-shake 0.38s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+        }
+        @keyframes panel-reveal {
+            0% { opacity: 0; transform: translateY(6px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .panel-enter {
+            animation: panel-reveal 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, ::before, ::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-[#F5F2EB] text-[#1F334E] select-none min-h-screen flex flex-col justify-between overflow-x-hidden font-sans antialiased selection:bg-[#C8102E] selection:text-white">
+
+    <!-- Navegação Flutuante em Pílula -->
+    <nav class="floating-pill-nav">
+        <div class="px-6 h-16 flex justify-between items-center w-full">
+            <a href="/" class="flex items-center gap-2.5 group" aria-label="VitaleGeo Início">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center text-[#0A192F] group-hover:text-[#C8102E] group-hover:scale-105 transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" class="w-full h-full" fill="none">
+                        <path stroke="currentColor" stroke-width="15" stroke-linecap="butt" stroke-linejoin="miter" d="M 193 63 A 92 92 0 1 0 220 128 L 154 128" />
+                        <rect x="123" y="14" width="10" height="20" rx="2" fill="currentColor"/>
+                        <rect x="123" y="222" width="10" height="20" rx="2" fill="currentColor"/>
+                        <rect x="14" y="123" width="20" height="10" rx="2" fill="currentColor"/>
+                        <ellipse cx="128" cy="128" rx="48" ry="92" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5" opacity="0.4"/>
+                        <line x1="128" y1="36" x2="128" y2="220" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 5" opacity="0.35"/>
+                        <line x1="36" y1="128" x2="136" y2="128" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5" opacity="0.4"/>
+                        <path fill="currentColor" d="M 74 76 L 94 76 L 118 156 L 142 76 L 162 76 L 128 180 C 124 190 112 190 108 180 Z"/>
+                    </svg>
+                </div>
+                <span class="text-base sm:text-lg font-['Orbitron',sans-serif] font-black tracking-wider leading-none text-[#0A192F] group-hover:text-[#C8102E] transition">
+                    VITALEGEO
+                </span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-1 text-xs font-medium text-[#53647C] bg-white/70 p-1 rounded-full border border-[#0A192F]/10 shadow-sm">
+                <a href="/" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Início</a>
+                <a href="/blog" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Posts</a>
+                <a href="/ferramentas" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Ferramentas</a>
+                <a href="/jogos" class="px-3 py-1 rounded-full text-[#0A192F] bg-white font-semibold shadow-xs">Jogos</a>
+                <a href="/videos" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Vídeos</a>
+            </div>
+
+            <!-- Controles do Jogo no Header -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <button type="button" onclick="alternarSom()" id="btn-sound" class="p-1.5 sm:p-2 rounded-full bg-white hover:bg-[#FAF8F5] text-[#0A192F] border border-[#0A192F]/10 text-sm transition shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E]" title="Alternar Som" aria-label="Alternar Som">
+                    <i class="ph-bold ph-speaker-high" id="sound-icon"></i>
+                </button>
+                <button type="button" onclick="alternarTelaCheia()" class="p-1.5 sm:p-2 rounded-full bg-white hover:bg-[#FAF8F5] text-[#0A192F] border border-[#0A192F]/10 text-sm transition hidden sm:inline-flex shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E]" title="Tela Cheia" aria-label="Tela Cheia">
+                    <i class="ph-bold ph-arrows-out-simple"></i>
+                </button>
+                <a href="/jogos" class="inline-flex items-center gap-1 text-xs font-semibold text-[#53647C] hover:text-[#0A192F] transition px-2.5 py-1.5 rounded-full bg-white border border-[#0A192F]/10 shadow-xs">
+                    <i class="ph-bold ph-arrow-left"></i>
+                    <span class="hidden sm:inline">Jogos</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- WRAPPER 3 COLUNAS DESKTOP -->
+    <div class="w-full max-w-[1700px] mx-auto px-2 sm:px-4 pt-24 sm:pt-28 pb-12 flex items-start justify-center gap-4 flex-1">
+
+        <!-- ANÚNCIO LATERAL ESQUERDO -->
+        <aside class="hidden xl:flex flex-col items-center justify-start w-[160px] 2xl:w-[200px] shrink-0 sticky top-24 min-h-[600px] bg-white border border-[#0A192F]/10 rounded-2xl p-2 text-center text-xs font-mono text-[#53647C] shadow-xs">
+            <span class="text-[9px] uppercase tracking-widest text-[#53647C] block mb-2 font-medium">PUBLICIDADE</span>
+            <div class="w-full flex-1 flex items-center justify-center">
+                <ins class="adsbygoogle"
+                     style="display:inline-block;width:160px;height:600px"
+                     data-ad-client="ca-pub-6879770260785828"
+                     data-ad-slot="5140105675"></ins>
+                <script>
+                    try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+                </script>
+            </div>
+        </aside>
+
+        <!-- PALCO CENTRAL -->
+        <main class="w-full max-w-3xl px-1 sm:px-2 flex-1 flex flex-col justify-center" id="game-stage-container">
+
+            <!-- CARD DO PALCO ATIVO -->
+            <div id="stage-active" class="editorial-card p-4 sm:p-6 w-full flex flex-col justify-between relative shadow-sm overflow-hidden">
+
+                <!-- Barra de Status Superior -->
+                <div class="w-full flex flex-wrap items-center justify-between gap-2 text-xs font-mono pb-3 border-b border-[#0A192F]/10">
+                    <!-- Modos de Jogo -->
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <button type="button" onclick="mudarModoJogo('diario')" id="mode-btn-diario" class="px-3 py-1.5 rounded-full text-xs font-mono font-bold transition bg-[#C8102E] text-white shadow-xs inline-flex items-center gap-1.5">
+                            <i class="ph-bold ph-calendar-check"></i>
+                            <span>Diário</span>
+                        </button>
+                        <button type="button" onclick="mudarModoJogo('sobrevivencia')" id="mode-btn-sob" class="px-3 py-1.5 rounded-full text-xs font-mono font-medium transition bg-[#FAF8F5] text-[#53647C] hover:bg-white border border-[#0A192F]/10 inline-flex items-center gap-1.5">
+                            <i class="ph-bold ph-heart"></i>
+                            <span>Sobrevivência</span>
+                        </button>
+                        <button type="button" onclick="mudarModoJogo('blitz')" id="mode-btn-blitz" class="px-3 py-1.5 rounded-full text-xs font-mono font-medium transition bg-[#FAF8F5] text-[#53647C] hover:bg-white border border-[#0A192F]/10 inline-flex items-center gap-1.5">
+                            <i class="ph-bold ph-timer"></i>
+                            <span>Blitz 60s</span>
+                        </button>
+                    </div>
+
+                    <!-- Vidas / Timer, Streak, Recorde e Regras -->
+                    <div class="flex items-center gap-3">
+                        <div id="status-lives" class="flex items-center gap-1" title="Vidas restantes">
+                            <span id="vidas-container" class="flex gap-1 text-sm text-[#C8102E]">
+                                <i class="ph-fill ph-heart"></i>
+                                <i class="ph-fill ph-heart"></i>
+                                <i class="ph-fill ph-heart"></i>
+                            </span>
+                        </div>
+                        <div id="status-timer" class="hidden items-center gap-1 font-bold text-[#C8102E]">
+                            <i class="ph-bold ph-timer text-sm"></i>
+                            <span id="timer-val">60s</span>
+                        </div>
+
+                        <div class="flex items-center gap-2 pl-2 border-l border-[#0A192F]/10">
+                            <span class="text-[#53647C]">Streak:</span>
+                            <span id="score-val" class="font-bold text-[#0A192F] text-sm">0</span>
+                            <span class="text-slate-300 hidden sm:inline">|</span>
+                            <span class="text-emerald-700 font-bold hidden sm:inline" id="record-display">Rec: 0</span>
+                        </div>
+
+                        <!-- Hover Popover de Regras -->
+                        <div class="hover-info-container">
+                            <button type="button" class="hover-info-trigger" aria-label="Regras de Moedas do Mundo">
+                                <i class="ph-bold ph-info text-[#C8102E]"></i>
+                                <span>Regras</span>
+                            </button>
+                            <div class="hover-info-popover">
+                                <h4 class="font-heading font-bold text-[#0A192F] text-xs uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                                    <i class="ph-fill ph-coins text-[#C8102E]"></i> Moedas do Mundo
+                                </h4>
+                                <ul class="space-y-1.5 text-[11px] text-[#53647C] border-t border-[#0A192F]/10 pt-2 text-left">
+                                    <li>• <strong>Geoeconomia Real:</strong> Identifique a moeda de curso legal adotada por cada país destacado no mapa, incluindo casos de dolarização e uniões monetárias.</li>
+                                    <li>• <strong>Modos:</strong> Diário (10 países iguais para todos), Sobrevivência (3 vidas) e Blitz (60s com +2s por acerto e -3s por erro).</li>
+                                    <li>• <strong>Pista (Tecla H):</strong> Mostra o regime monetário, o símbolo e a pista geopolítica sem revelar a resposta.</li>
+                                    <li>• <strong>Atalhos:</strong> Teclas <strong>1–4</strong> escolhem a alternativa e <strong>Enter</strong> avança.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CABEÇALHO DO DESAFIO -->
+                <div class="pt-3 pb-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span id="theme-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0A192F]/5 border border-[#0A192F]/10 text-[#0A192F] text-[11px] font-mono font-bold uppercase tracking-wider">
+                                <i class="ph-bold ph-coins text-[#C8102E]"></i>
+                                <span id="theme-badge-label">DOLARIZAÇÃO</span>
+                            </span>
+                            <span id="round-progress-badge" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#A8C3A6]/25 border border-[#0A192F]/10 text-[#0A192F] text-[11px] font-mono font-bold">
+                                RODADA 1/10
+                            </span>
+                            <span id="daily-streak-pill" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-[#0A192F]/10 text-[#53647C] text-[11px] font-mono font-bold" title="Sequência de dias no desafio">
+                                <i class="ph-fill ph-flame text-[#C8102E]"></i>
+                                <span id="daily-streak-val">0d</span>
+                            </span>
+                        </div>
+
+                        <button type="button" onclick="revelarPista()" id="btn-hint" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white hover:bg-[#0A192F] text-[#0A192F] hover:text-white border border-[#0A192F]/15 text-[11px] font-mono font-bold transition shadow-xs" title="Revelar regime monetário e dica geopolítica (Tecla H)">
+                            <i class="ph-bold ph-lightbulb text-[#C8102E]"></i>
+                            <span>Pista (H)</span>
+                        </button>
+                    </div>
+
+                    <!-- Pergunta Principal -->
+                    <div class="mb-3">
+                        <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-[#53647C] block mb-1 font-bold">
+                            Atlas Geoeconômico de Divisas Soberanas
+                        </span>
+                        <h1 id="question-title" class="font-heading font-extrabold text-base sm:text-xl text-[#0A192F] leading-snug">
+                            Qual é a moeda oficial de <span id="country-inline" class="text-[#C8102E]">---</span>?
+                        </h1>
+                    </div>
+
+                    <!-- PAINEL DUPLO: FICHA DO PAÍS + MAPA D3 COM ZOOM REGIONAL -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 items-stretch">
+                        <!-- Esquerda: Identidade do País -->
+                        <div class="bg-[#FAF8F5] border border-[#0A192F]/12 rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between relative overflow-hidden">
+                            <div class="flex items-center gap-3.5">
+                                <div id="country-flag-box" class="w-16 h-11 rounded-lg overflow-hidden border border-[#0A192F]/15 bg-white shrink-0 shadow-xs flex items-center justify-center">
+                                    <i class="ph-bold ph-flag text-lg text-[#53647C]"></i>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <span class="text-[10px] font-mono uppercase tracking-wider text-[#53647C] font-bold block">País-Alvo</span>
+                                    <h2 id="country-name" class="font-heading font-extrabold text-base sm:text-lg text-[#0A192F] truncate">Carregando...</h2>
+                                    <p id="country-region" class="text-xs text-[#53647C] font-medium truncate">Continente · Sub-região</p>
+                                </div>
+                            </div>
+
+                            <div class="mt-3 pt-2.5 border-t border-[#0A192F]/10 grid grid-cols-2 gap-2 text-[11px] font-mono">
+                                <div class="bg-white rounded-lg px-2.5 py-1.5 border border-[#0A192F]/10 truncate">
+                                    <span class="text-[#53647C] block text-[9px] uppercase">Capital</span>
+                                    <span id="country-capital" class="font-bold text-[#0A192F]">---</span>
+                                </div>
+                                <div class="bg-white rounded-lg px-2.5 py-1.5 border border-[#0A192F]/10 truncate">
+                                    <span class="text-[#53647C] block text-[9px] uppercase">Coordenada</span>
+                                    <span id="country-coord" class="font-bold text-[#0A192F]">--.--° ?, --.--° ?</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Direita: Mapa Cartográfico D3 -->
+                        <div id="map-box" class="bg-[#FAF8F5] border border-[#0A192F]/12 rounded-2xl relative overflow-hidden min-h-[168px] flex items-center justify-center transition-colors duration-300">
+                            <svg id="svg-mapa" class="w-full h-full min-h-[168px] block" role="img" aria-label="Mapa cartográfico do país-alvo"></svg>
+                            <div id="map-loading" class="absolute inset-0 flex flex-col items-center justify-center gap-1.5 text-xs font-mono text-[#53647C] bg-[#FAF8F5]/90">
+                                <i class="ph-bold ph-globe-hemisphere-west text-2xl text-[#0A192F]"></i>
+                                <span>Carregando mapa...</span>
+                            </div>
+                            <div class="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between pointer-events-none">
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/92 backdrop-blur-xs border border-[#0A192F]/12 text-[10px] font-mono font-bold text-[#0A192F] shadow-xs">
+                                    <i id="map-badge-icon" class="ph-bold ph-map-pin text-[#C8102E]"></i>
+                                    <span id="map-status-label">Localização no mapa</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="hint-banner" class="hidden mt-2.5 px-3 py-2 rounded-xl bg-white border border-[#0A192F]/15 text-[11px] font-mono text-[#0A192F] flex items-center gap-2 panel-enter">
+                        <i class="ph-bold ph-sparkle text-[#C8102E] shrink-0"></i>
+                        <span id="hint-text"></span>
+                    </div>
+                </div>
+
+                <!-- GRADE DE 4 OPÇÕES -->
+                <div class="mt-1">
+                    <div id="options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
+                        <!-- Preenchido dinamicamente -->
+                    </div>
+                </div>
+
+                <!-- PAINEL DE REVELAÇÃO GEOECONÔMICA -->
+                <div id="reveal-panel" class="hidden mt-3.5 p-3.5 sm:p-4 rounded-xl bg-[#FAF8F5] border border-[#0A192F]/12 flex-col gap-3 panel-enter">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <i id="reveal-icon" class="ph-fill ph-check-circle text-emerald-700 text-xl"></i>
+                            <span id="reveal-title" class="font-heading font-bold text-sm text-[#0A192F]"></span>
+                        </div>
+                        <span id="reveal-regime-pill" class="px-2.5 py-0.5 rounded-full bg-[#0A192F] text-[#F5F2EB] text-[10px] font-mono font-bold uppercase tracking-wider"></span>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-3 sm:p-3.5 border border-[#0A192F]/10 flex flex-col sm:flex-row items-start gap-3.5">
+                        <div id="reveal-iso-box" class="w-16 h-14 rounded-lg border border-[#0A192F]/15 bg-[#FAF8F5] shrink-0 shadow-xs flex flex-col items-center justify-center px-1">
+                            <span id="reveal-iso-code" class="font-display font-black text-sm text-[#C8102E] leading-none">USD</span>
+                            <span id="reveal-symbol-short" class="font-mono text-[10px] font-bold text-[#0A192F] mt-1">$</span>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1">
+                                <span id="reveal-currency-name" class="font-heading font-extrabold text-sm sm:text-base text-[#0A192F]"></span>
+                                <span id="reveal-iso-meta" class="text-[10px] font-mono text-[#53647C]"></span>
+                            </div>
+                            <p id="reveal-explanation" class="text-xs text-[#1F334E] leading-relaxed font-sans"></p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-mono text-[#53647C] hidden sm:inline">Atalho: Enter para avançar</span>
+                        <button type="button" onclick="proximaRodada()" id="btn-next-round" class="ml-auto px-5 py-2.5 rounded-xl bg-[#0A192F] hover:bg-[#112236] text-white font-heading font-bold text-xs flex items-center gap-1.5 transition shadow-xs">
+                            <span id="btn-next-label">Próximo País</span>
+                            <i class="ph-bold ph-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- TELA DE FIM DE JOGO / SCORECARD -->
+            <div id="stage-gameover" class="hidden editorial-card p-6 sm:p-8 w-full flex-col items-center text-center relative shadow-lg">
+                <div class="w-16 h-16 rounded-2xl bg-[#A8C3A6]/30 border border-[#0A192F]/15 flex items-center justify-center text-[#0A192F] text-3xl mb-4">
+                    <i class="ph-fill ph-trophy"></i>
+                </div>
+
+                <h2 id="gameover-title" class="text-2xl sm:text-3xl font-heading font-black text-[#0A192F] mb-1">
+                    Auditoria Monetária Concluída
+                </h2>
+                <p id="gameover-subtitle" class="text-sm text-[#53647C] mb-5 max-w-md">
+                    Seu domínio sobre divisas soberanas, códigos ISO e zonas monetárias foi registrado.
+                </p>
+
+                <!-- Quadro de Estatísticas -->
+                <div class="grid grid-cols-3 gap-2.5 sm:gap-3 w-full max-w-md mb-5">
+                    <div class="bg-[#FAF8F5] border border-[#0A192F]/10 rounded-xl p-3">
+                        <span class="text-[10px] font-mono uppercase tracking-wider text-[#53647C] block mb-1 font-medium">Acertos</span>
+                        <span id="final-score" class="font-display font-black text-xl sm:text-2xl text-[#0A192F]">0</span>
+                    </div>
+                    <div class="bg-[#FAF8F5] border border-[#0A192F]/10 rounded-xl p-3">
+                        <span class="text-[10px] font-mono uppercase tracking-wider text-[#53647C] block mb-1 font-medium">Precisão</span>
+                        <span id="final-accuracy" class="font-display font-black text-xl sm:text-2xl text-[#C8102E]">0%</span>
+                    </div>
+                    <div class="bg-[#FAF8F5] border border-[#0A192F]/10 rounded-xl p-3">
+                        <span class="text-[10px] font-mono uppercase tracking-wider text-[#53647C] block mb-1 font-medium">Recorde</span>
+                        <span id="final-record" class="font-display font-black text-xl sm:text-2xl text-emerald-700">0</span>
+                    </div>
+                </div>
+
+                <!-- Resumo Visual Diário -->
+                <div id="daily-summary-grid" class="hidden items-center justify-center gap-1.5 mb-4"></div>
+
+                <!-- Título Honorífico -->
+                <div class="mb-6 px-4 py-2 rounded-xl bg-[#0A192F]/5 border border-[#0A192F]/15 text-[#0A192F] font-mono text-xs font-bold inline-flex items-center gap-2">
+                    <i class="ph-bold ph-coins text-[#C8102E]"></i>
+                    <span id="honorific-title">Analista de Divisas</span>
+                </div>
+
+                <!-- Ações -->
+                <div class="flex flex-wrap items-center justify-center gap-3 w-full max-w-md">
+                    <button type="button" onclick="compartilharResultado()" class="flex-1 min-w-[180px] bg-[#25D366] hover:bg-[#20ba59] text-white font-heading font-bold text-sm py-3.5 px-5 rounded-xl flex items-center justify-center gap-2 transition shadow-xs">
+                        <i class="ph-bold ph-whatsapp-logo"></i>
+                        <span>Desafiar no WhatsApp</span>
+                    </button>
+                    <button type="button" onclick="jogarNovamentePosFim()" class="flex-1 min-w-[180px] bg-[#C8102E] hover:bg-[#a60d26] text-white font-heading font-bold text-sm py-3.5 px-5 rounded-xl transition flex items-center justify-center gap-2 shadow-sm">
+                        <i class="ph-bold ph-arrow-counter-clockwise"></i>
+                        <span id="btn-play-again-label">Jogar Novamente</span>
+                    </button>
+                </div>
+
+                <!-- Ponte de Ecossistema VitaleGeo -->
+                <div class="mt-6 pt-4 border-t border-[#0A192F]/10 w-full flex flex-wrap items-center justify-center gap-4 text-xs font-mono text-[#53647C]">
+                    <a href="/jogos/" class="hover:text-[#0A192F] transition inline-flex items-center gap-1">
+                        <i class="ph-bold ph-game-controller text-[#C8102E]"></i> Outros Jogos
+                    </a>
+                    <a href="/ferramentas/" class="hover:text-[#0A192F] transition inline-flex items-center gap-1">
+                        <i class="ph-bold ph-compass text-[#C8102E]"></i> Ferramentas
+                    </a>
+                    <a href="/blog/" class="hover:text-[#0A192F] transition inline-flex items-center gap-1">
+                        <i class="ph-bold ph-newspaper text-[#C8102E]"></i> Posts
+                    </a>
+                    <a href="https://www.youtube.com/@vitalegeo" target="_blank" rel="noopener noreferrer" class="hover:text-[#0A192F] transition inline-flex items-center gap-1">
+                        <i class="ph-bold ph-youtube-logo text-[#C8102E]"></i> YouTube
+                    </a>
+                </div>
+            </div>
+
+            <!-- PUBLICIDADE INFERIOR (ESPAÇO RESERVADO ANTI-CLS) -->
+            <section class="editorial-card p-3 text-center min-h-[100px] sm:min-h-[120px] flex flex-col justify-center items-center mt-3">
+                <span class="text-[9px] uppercase tracking-widest text-[#53647C] block mb-1 font-mono font-medium">PUBLICIDADE</span>
+                <div class="w-full min-h-[90px] flex items-center justify-center">
+                    <ins class="adsbygoogle"
+                         style="display:block"
+                         data-ad-client="ca-pub-6879770260785828"
+                         data-ad-slot="5140105675"
+                         data-ad-format="auto"
+                         data-full-width-responsive="true"></ins>
+                    <script>
+                        try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+                    </script>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- ANÚNCIO LATERAL DIREITO -->
+        <aside class="hidden xl:flex flex-col items-center justify-start w-[160px] 2xl:w-[200px] shrink-0 sticky top-24 min-h-[600px] bg-white border border-[#0A192F]/10 rounded-2xl p-2 text-center text-xs font-mono text-[#53647C] shadow-xs">
+            <span class="text-[9px] uppercase tracking-widest text-[#53647C] block mb-2 font-medium">PUBLICIDADE</span>
+            <div class="w-full flex-1 flex items-center justify-center">
+                <ins class="adsbygoogle"
+                     style="display:inline-block;width:160px;height:600px"
+                     data-ad-client="ca-pub-6879770260785828"
+                     data-ad-slot="5140105675"></ins>
+                <script>
+                    try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+                </script>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- Rodapé Oficial VitaleGeo em Azul Marinho -->
+    <footer class="site-footer">
+        <div class="max-w-5xl mx-auto">
+            <div class="site-footer__social">
+                <a href="https://github.com/vitaledev" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="ph-fill ph-github-logo"></i></a>
+                <a href="https://www.youtube.com/@vitalegeo" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="ph-fill ph-youtube-logo"></i></a>
+            </div>
+            <p class="site-footer__brand">VitaleGeo</p>
+            <p class="text-[#CBD5E1] text-xs">Observatório independente de geopolítica, cartografia e dados territoriais.</p>
+            <div class="site-footer__links">
+                <a href="/sobre/">Sobre</a>
+                <span>·</span>
+                <a href="/politica/">Privacidade</a>
+                <span>·</span>
+                <a href="/ferramentas/">Ferramentas</a>
+                <span>·</span>
+                <a href="/jogos/">Jogos</a>
+                <span>·</span>
+                <a href="/blog/">Posts</a>
+            </div>
+            <p class="text-[11px] text-[#53647C] mt-6">&copy; 2026 VitaleGeo. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- MOTOR DO JOGO MOEDAS DO MUNDO -->
+    <script>
+        // --- 1. INTEGRAÇÃO COM CEREBROGEO & ACERVO VERIFICADO DE 98 DESAFIOS MONETÁRIOS ---
+        const PAISES = (window.CerebroGeo && window.CerebroGeo.paises) ? window.CerebroGeo.paises : [];
+        const paisByIso = new Map(PAISES.map(p => [p.iso2.toLowerCase(), p]));
+
+        const DESAFIOS_MOEDAS = [
+            // --- DOLARIZAÇÃO & ÂNCORAS EXTERNAS ---
+            {
+                iso2: 'ec',
+                categoria: 'DOLARIZAÇÃO & ÂNCORAS',
+                pergunta: 'Qual é a moeda de curso legal adotada pelo {PAIS} desde 2000?',
+                correta: { nome: 'Dólar Americano', tag: 'USD · Dolarização Plena' },
+                distratores: [
+                    { nome: 'Sucre Equatoriano', tag: 'ECS · Extinta em 2000' },
+                    { nome: 'Peso Equatoriano', tag: 'Nunca circulou com este código' },
+                    { nome: 'Sol Equatoriano', tag: 'Moeda do Peru vizinho' }
+                ],
+                codigo: 'USD',
+                simbolo: '$',
+                regime: 'Dolarização Oficial',
+                dica: 'Abandonou o antigo sucre em 2000 após uma grave crise bancária e inflacionária.',
+                explicacao: 'Em janeiro de 2000, o Equador substituiu o sucre pelo dólar americano (USD) como moeda oficial para conter a hiperinflação, mantendo apenas moedas fracionárias locais em centavos.'
+            },
+            {
+                iso2: 'sv',
+                categoria: 'DOLARIZAÇÃO & ÂNCORAS',
+                pergunta: 'Qual moeda fiduciária circula oficialmente em {PAIS} desde 2001?',
+                correta: { nome: 'Dólar Americano', tag: 'USD · Dolarização Oficial' },
+                distratores: [
+                    { nome: 'Colón Salvadorenho', tag: 'SVC · Substituído na prática' },
+                    { nome: 'Lempira', tag: 'HNL · Moeda de Honduras' },
+                    { nome: 'Quetzal', tag: 'GTQ · Moeda da Guatemala' }
+                ],
+                codigo: 'USD',
+                simbolo: '$',
+                regime: 'Dolarização Oficial',
+                dica: 'Substituiu o antigo colón salvadorenho no início do século XXI e depois adotou o Bitcoin em paralelo.',
+                explicacao: 'El Salvador dolarizou sua economia em 2001 com a Lei de Integração Monetária, retirando o colón de circulação e usando o dólar americano em todas as transações cotidianas.'
+            },
+            {
+                iso2: 'pa',
+                categoria: 'DOLARIZAÇÃO & ÂNCORAS',
+                pergunta: 'Qual par monetário circula oficialmente em paridade 1:1 no {PAIS}?',
+                correta: { nome: 'Balboa e Dólar Americano', tag: 'PAB / USD · Paridade 1:1' },
+                distratores: [
+                    { nome: 'Peso Panamenho', tag: 'Inexistente desde 1904' },
+                    { nome: 'Colón Panamenho', tag: 'Moeda da Costa Rica' },
+                    { nome: 'Córdoba', tag: 'NIO · Moeda da Nicarágua' }
+                ],
+                codigo: 'PAB',
+                simbolo: 'B/.',
+                regime: 'Paridade Fixa & Dolarização',
+                dica: 'As cédulas em circulação são todas norte-americanas, enquanto apenas moedas metálicas levam o nome de um navegador espanhol.',
+                explicacao: 'Desde a independência em 1904, o Panamá emite apenas moedas metálicas de balboa (PAB) atreladas 1:1 ao dólar americano (USD), que fornece todas as cédulas do país.'
+            },
+            {
+                iso2: 'tl',
+                categoria: 'DOLARIZAÇÃO & ÂNCORAS',
+                pergunta: 'Qual é a moeda oficial adotada por {PAIS} após a independência em 2002?',
+                correta: { nome: 'Dólar Americano', tag: 'USD · Moeda Oficial' },
+                distratores: [
+                    { nome: 'Escudo Timorense', tag: 'Antiga moeda colonial até 1975' },
+                    { nome: 'Rupia Indonésia', tag: 'IDR · Usada até 1999' },
+                    { nome: 'Real Timorense', tag: 'Inexistente' }
+                ],
+                codigo: 'USD',
+                simbolo: '$',
+                regime: 'Dolarização Oficial',
+                dica: 'Para evitar vínculos com o antigo ocupante e garantir estabilidade na transição da ONU, adotou uma divisa global.',
+                explicacao: 'Timor-Leste adotou o dólar americano (USD) como moeda oficial na transição administrada pela ONU, emitindo apenas moedas próprias de centavos com paridade exata ao centavo americano.'
+            },
+            {
+                iso2: 'me',
+                categoria: 'DOLARIZAÇÃO & ÂNCORAS',
+                pergunta: 'Qual moeda circula oficialmente em {PAIS}, embora o país não integre a União Europeia?',
+                correta: { nome: 'Euro', tag: 'EUR · Adoção Unilateral' },
+                distratores: [
+                    { nome: 'Dinar Montenegrino', tag: 'Inexistente' },
+                    { nome: 'Marco Conversível', tag: 'BAM · Bósnia e Herzegovina' },
+                    { nome: 'Dinar Sérvio', tag: 'RSD · Usado apenas até 1999' }
+                ],
+                codigo: 'EUR',
+                simbolo: '€',
+                regime: 'Euroização Unilateral',
+                dica: 'Substituiu o marco alemão em 2002 sem acordo formal com o Banco Central Europeu.',
+                explicacao: 'Após usar o marco alemão para escapar da hiperinflação iugoslava nos anos 1990, Montenegro adotou unilateralmente o euro (EUR) em 2002, mesmo fora da UE e da Zona do Euro oficial.'
+            },
+            {
+                iso2: 'xk',
+                categoria: 'DOLARIZAÇÃO & ÂNCORAS',
+                pergunta: 'Qual moeda é a divisa oficial de fato em {PAIS}, fora da União Europeia?',
+                correta: { nome: 'Euro', tag: 'EUR · Adoção Unilateral' },
+                distratores: [
+                    { nome: 'Lek Albanês', tag: 'ALL · Moeda da Albânia' },
+                    { nome: 'Dinar Kosovar', tag: 'Inexistente' },
+                    { nome: 'Lira Turca', tag: 'TRY · Moeda da Turquia' }
+                ],
+                codigo: 'EUR',
+                simbolo: '€',
+                regime: 'Euroização Unilateral',
+                dica: 'Adotada durante a administração da ONU após o conflito de 1999, acompanhando a transição do marco alemão.',
+                explicacao: 'Assim como Montenegro, o Kosovo adotou o marco alemão em 1999 e migrou para o euro (EUR) em 2002 sem assento no Banco Central Europeu.'
+            },
+            {
+                iso2: 'ad',
+                categoria: 'DOLARIZAÇÃO & ÂNCORAS',
+                pergunta: 'Qual moeda é oficial em {PAIS} por acordo monetário com a União Europeia?',
+                correta: { nome: 'Euro', tag: 'EUR · Acordo Monetário UE' },
+                distratores: [
+                    { nome: 'Franco Andorrano', tag: 'Inexistente' },
+                    { nome: 'Peseta Catalã', tag: 'Inexistente' },
+                    { nome: 'Franco Suíço', tag: 'CHF · Moeda da Suíça' }
+                ],
+                codigo: 'EUR',
+                simbolo: '€',
+                regime: 'Acordo Monetário com a UE',
+                dica: 'Antes de 2002, circulavam simultaneamente o franco francês e a peseta espanhola.',
+                explicacao: 'Situada entre França e Espanha, Andorra não tinha moeda nacional própria e usava francos e pesetas até adotar o euro (EUR), passando a cunhar suas próprias moedas metálicas em 2014.'
+            },
+            {
+                iso2: 'mc',
+                categoria: 'DOLARIZAÇÃO & ÂNCORAS',
+                pergunta: 'Qual moeda é oficial no Principado de {PAIS}?',
+                correta: { nome: 'Euro', tag: 'EUR · União Monetária via França' },
+                distratores: [
+                    { nome: 'Franco Suíço', tag: 'CHF · Moeda da Suíça' },
+                    { nome: 'Franco Monegasco', tag: 'MCF · Substituído em 2002' },
+                    { nome: 'Libra Esterlina', tag: 'GBP · Reino Unido' }
+                ],
+                codigo: 'EUR',
+                simbolo: '€',
+                regime: 'Acordo Monetário com a UE',
+                dica: 'Mantém união monetária histórica com a França e cunha moedas com a efígie do príncipe soberano.',
+                explicacao: 'Apesar de não pertencer à União Europeia, Mônaco integra a Zona do Euro por união monetária com a França e emite edições limitadas muito disputadas por colecionadores.'
+            },
+            {
+                iso2: 'va',
+                categoria: 'DOLARIZAÇÃO & ÂNCORAS',
+                pergunta: 'Qual é a moeda oficial do Estado da Cidade do {PAIS}?',
+                correta: { nome: 'Euro', tag: 'EUR · Acordo Monetário via Itália' },
+                distratores: [
+                    { nome: 'Lira Vaticana', tag: 'VAL · Substituída em 2002' },
+                    { nome: 'Escudo Papal', tag: 'Moeda histórica do séc. XIX' },
+                    { nome: 'Franco Suíço', tag: 'CHF · Guarda Suíça' }
+                ],
+                codigo: 'EUR',
+                simbolo: '€',
+                regime: 'Acordo Monetário com a UE',
+                dica: 'Substituiu a antiga lira vaticana por meio de tratado monetário firmado com a Itália.',
+                explicacao: 'Por tratado bilateral com a República Italiana e aval da União Europeia, o Vaticano utiliza o euro (EUR) desde 2002 e cunha séries numismáticas papais oficiais.'
+            },
+            {
+                iso2: 'zw',
+                categoria: 'DOLARIZAÇÃO & ÂNCORAS',
+                pergunta: 'Qual moeda lastreada em ouro foi lançada pelo {PAIS} em 2024 após anos de crise cambial?',
+                correta: { nome: 'ZiG (Zimbabwe Gold)', tag: 'ZWG · Lastro em Ouro e Reservas' },
+                distratores: [
+                    { nome: 'Rand Zimbabuano', tag: 'Inexistente (o Rand é da África do Sul)' },
+                    { nome: 'Xelim do Zimbábue', tag: 'Inexistente' },
+                    { nome: 'Kwanza', tag: 'AOA · Moeda de Angola' }
+                ],
+                codigo: 'ZWG',
+                simbolo: 'ZiG',
+                regime: 'Lastro em Ouro & Cesta Cambial',
+                dica: 'Ficou famoso pelas cédulas de 100 trilhões de dólares na hiperinflação de 2008 e criou o "Zimbabwe Gold".',
+                explicacao: 'Após a hiperinflação histórica de 2008 e sucessivas moedas instáveis, o Zimbábue lançou em abril de 2024 o ZiG (Zimbabwe Gold, código ZWG), lastreado em reservas de ouro e divisas.'
+            },
+            {
+                iso2: 'lr',
+                categoria: 'DOLARIZAÇÃO & ÂNCORAS',
+                pergunta: 'Qual é a moeda nacional da {PAIS}, que circula lado a lado com o dólar americano?',
+                correta: { nome: 'Dólar Liberiano', tag: 'LRD · Sistema Bimonetário' },
+                distratores: [
+                    { nome: 'Franco CFA', tag: 'XOF · Vizinhos francófonos' },
+                    { nome: 'Leone', tag: 'SLE · Serra Leoa' },
+                    { nome: 'Cedi', tag: 'GHS · Gana' }
+                ],
+                codigo: 'LRD',
+                simbolo: 'L$',
+                regime: 'Circulação Dupla (LRD + USD)',
+                dica: 'Fundada por ex-escravizados norte-americanos, herdou o nome da moeda dos Estados Unidos.',
+                explicacao: 'A Libéria adota o dólar liberiano (LRD) desde 1943, em sistema bimonetário onde o dólar americano (USD) também tem curso legal cotidiano.'
+            },
+            {
+                iso2: 'sm',
+                categoria: 'DOLARIZAÇÃO & ÂNCORAS',
+                pergunta: 'Qual moeda oficial circula em {PAIS}, enclave soberano dentro da Itália?',
+                correta: { nome: 'Euro', tag: 'EUR · Acordo Monetário via Itália' },
+                distratores: [
+                    { nome: 'Lira Sammarinesa', tag: 'SML · Substituída em 2002' },
+                    { nome: 'Franco Suíço', tag: 'CHF · Suíça' },
+                    { nome: 'Coroa Alpina', tag: 'Inexistente' }
+                ],
+                codigo: 'EUR',
+                simbolo: '€',
+                regime: 'Acordo Monetário com a UE',
+                dica: 'Acompanhou a Itália na transição da lira para a moeda única europeia.',
+                explicacao: 'Embora não faça parte da União Europeia, a República de San Marino usa o euro (EUR) por acordo monetário com a Itália e emite moedas próprias desde 2002.'
+            },
+
+            // --- EUROPA FORA DO EURO ---
+            {
+                iso2: 'ch',
+                categoria: 'EUROPA FORA DO EURO',
+                pergunta: 'Qual é a moeda oficial da {PAIS} (e também de Liechtenstein)?',
+                correta: { nome: 'Franco Suíço', tag: 'CHF · Porto Seguro Global' },
+                distratores: [
+                    { nome: 'Euro', tag: 'EUR · Países vizinhos da UE' },
+                    { nome: 'Marco Suíço', tag: 'Inexistente' },
+                    { nome: 'Coroa Helvética', tag: 'Inexistente' }
+                ],
+                codigo: 'CHF',
+                simbolo: 'CHF',
+                regime: 'Câmbio Flutuante Independente',
+                dica: 'Seu código ISO vem do latim "Confoederatio Helvetica" e é considerada uma das moedas mais estáveis do mundo.',
+                explicacao: 'O franco suíço (CHF) é uma das principais divisas de reserva do planeta e circula também no principado vizinho de Liechtenstein por união aduaneira e monetária.'
+            },
+            {
+                iso2: 'gb',
+                categoria: 'EUROPA FORA DO EURO',
+                pergunta: 'Qual é a moeda oficial mais antiga ainda em uso contínuo, emitida pelo {PAIS}?',
+                correta: { nome: 'Libra Esterlina', tag: 'GBP · Banco da Inglaterra' },
+                distratores: [
+                    { nome: 'Euro', tag: 'EUR · União Europeia' },
+                    { nome: 'Coroa Britânica', tag: 'Nome de moeda divisionária antiga' },
+                    { nome: 'Dólar Britânico', tag: 'Inexistente' }
+                ],
+                codigo: 'GBP',
+                simbolo: '£',
+                regime: 'Moeda Soberana Histórica',
+                dica: 'O país jamais adotou o euro, nem mesmo quando integrava a União Europeia antes do Brexit.',
+                explicacao: 'A libra esterlina (GBP) tem mais de 1.200 anos de história contínua. O Reino Unido negociou cláusula de exclusão permanente do euro no Tratado de Maastricht (1992) antes de deixar a UE.'
+            },
+            {
+                iso2: 'se',
+                categoria: 'EUROPA FORA DO EURO',
+                pergunta: 'Qual moeda a {PAIS} manteve após rejeitar o euro em referendo de 2003?',
+                correta: { nome: 'Coroa Sueca', tag: 'SEK · Fora da Zona do Euro' },
+                distratores: [
+                    { nome: 'Euro', tag: 'EUR · Adotado apenas pela Finlândia' },
+                    { nome: 'Coroa Nórdica', tag: 'União histórica extinta em 1914' },
+                    { nome: 'Marco Sueco', tag: 'Inexistente' }
+                ],
+                codigo: 'SEK',
+                simbolo: 'kr',
+                regime: 'Moeda Própria na UE',
+                dica: 'Membro da União Europeia, o país é um dos mais avançados do mundo em pagamentos sem dinheiro em papel.',
+                explicacao: 'Embora seja membro da União Europeia, a Suécia rejeitou o euro no referendo de 2003 e adia indefinidamente a adesão ao mecanismo cambial europeu, mantendo a coroa sueca (SEK).'
+            },
+            {
+                iso2: 'dk',
+                categoria: 'EUROPA FORA DO EURO',
+                pergunta: 'Qual é a moeda oficial da {PAIS}, membro da União Europeia com cláusula de exceção ao euro?',
+                correta: { nome: 'Coroa Dinamarquesa', tag: 'DKK · Atrelada ao Euro (ERM II)' },
+                distratores: [
+                    { nome: 'Euro', tag: 'EUR · Apenas âncora cambial' },
+                    { nome: 'Marco Dinamarquês', tag: 'Inexistente' },
+                    { nome: 'Libra Dinamarquesa', tag: 'Inexistente' }
+                ],
+                codigo: 'DKK',
+                simbolo: 'kr',
+                regime: 'Opt-Out Formal do Euro',
+                dica: 'Circula também na Groenlândia e nas Ilhas Faroé, mantendo taxa de câmbio fixa em relação ao euro.',
+                explicacao: 'A Dinamarca possui direito legal permanente (opt-out) de não adotar o euro. Sua moeda é a coroa dinamarquesa (DKK), mantida dentro de banda estreita frente ao euro no ERM II.'
+            },
+            {
+                iso2: 'no',
+                categoria: 'EUROPA FORA DO EURO',
+                pergunta: 'Qual é a moeda oficial da {PAIS}, fora da União Europeia?',
+                correta: { nome: 'Coroa Norueguesa', tag: 'NOK · Economia Petrolífera' },
+                distratores: [
+                    { nome: 'Euro', tag: 'EUR · Zona do Euro' },
+                    { nome: 'Florim Norueguês', tag: 'Inexistente' },
+                    { nome: 'Rublo Ártico', tag: 'Inexistente' }
+                ],
+                codigo: 'NOK',
+                simbolo: 'kr',
+                regime: 'Câmbio Flutuante Independente',
+                dica: 'Compartilha o termo "krone/krona" com Suécia, Dinamarca e Islândia.',
+                explicacao: 'A Noruega rejeitou ingressar na União Europeia em dois referendos (1972 e 1994) e mantém a coroa norueguesa (NOK), sustentada pelas receitas do maior fundo soberano do mundo.'
+            },
+            {
+                iso2: 'is',
+                categoria: 'EUROPA FORA DO EURO',
+                pergunta: 'Qual é a menor economia soberana a manter moeda própria flutuante na Europa: a {PAIS} usa o quê?',
+                correta: { nome: 'Coroa Islandesa', tag: 'ISK · Króna' },
+                distratores: [
+                    { nome: 'Euro', tag: 'EUR · Zona do Euro' },
+                    { nome: 'Coroa Dinamarquesa', tag: 'DKK · Usada até 1918' },
+                    { nome: 'Libra Atlântica', tag: 'Inexistente' }
+                ],
+                codigo: 'ISK',
+                simbolo: 'kr',
+                regime: 'Câmbio Flutuante Insular',
+                dica: 'Com menos de 400 mil habitantes, preservou sua própria "króna" após a crise financeira de 2008.',
+                explicacao: 'A Islândia mantém a coroa islandesa (ISK) desde a autonomia em relação à Dinamarca. É uma das menores nações do planeta com banco central e moeda totalmente independentes.'
+            },
+            {
+                iso2: 'pl',
+                categoria: 'EUROPA FORA DO EURO',
+                pergunta: 'Qual é a moeda oficial da {PAIS}, maior economia da UE fora da Zona do Euro?',
+                correta: { nome: 'Złoty Polonês', tag: 'PLN · Significa "Dourado"' },
+                distratores: [
+                    { nome: 'Euro', tag: 'EUR · Ainda não adotado' },
+                    { nome: 'Coroa Polonesa', tag: 'Inexistente' },
+                    { nome: 'Marco Polonês', tag: 'Extinto em 1924' }
+                ],
+                codigo: 'PLN',
+                simbolo: 'zł',
+                regime: 'Moeda Própria na UE',
+                dica: 'Seu nome significa literalmente "de ouro" em polonês e tem código PLN.',
+                explicacao: 'Apesar de integrar a União Europeia desde 2004, a Polônia conserva o złoty (PLN) como instrumento de política monetária autônoma e não tem cronograma definido para entrar no euro.'
+            },
+            {
+                iso2: 'hu',
+                categoria: 'EUROPA FORA DO EURO',
+                pergunta: 'Qual é a moeda oficial da {PAIS}, na Europa Central?',
+                correta: { nome: 'Florim Húngaro (Forint)', tag: 'HUF · Fora da Zona do Euro' },
+                distratores: [
+                    { nome: 'Euro', tag: 'EUR · Adotado na Eslováquia vizinha' },
+                    { nome: 'Coroa Húngara', tag: 'Extinta nos anos 1920' },
+                    { nome: 'Leu Húngaro', tag: 'Moeda da Romênia é o Leu' }
+                ],
+                codigo: 'HUF',
+                simbolo: 'Ft',
+                regime: 'Moeda Própria na UE',
+                dica: 'Seu nome deriva da antiga cidade italiana de Florença, famosa pelo "fiorino" de ouro.',
+                explicacao: 'O forint ou florim húngaro (HUF) substituiu o pengő após a hiperinflação de 1946 (a maior registrada na história) e segue como moeda nacional da Hungria.'
+            },
+            {
+                iso2: 'cz',
+                categoria: 'EUROPA FORA DO EURO',
+                pergunta: 'Qual é a moeda oficial da {PAIS}?',
+                correta: { nome: 'Coroa Tcheca', tag: 'CZK · Koruna Česká' },
+                distratores: [
+                    { nome: 'Euro', tag: 'EUR · Adotado pela Eslováquia em 2009' },
+                    { nome: 'Złoty', tag: 'PLN · Moeda da Polônia' },
+                    { nome: 'Florim Tcheco', tag: 'Inexistente' }
+                ],
+                codigo: 'CZK',
+                simbolo: 'Kč',
+                regime: 'Moeda Própria na UE',
+                dica: 'Enquanto a Eslováquia entrou no euro em 2009, Praga manteve sua antiga "koruna".',
+                explicacao: 'Após o Divórcio de Veludo em 1993, a República Tcheca criou a coroa tcheca (CZK) no lugar da coroa tchecoslovaca, mantendo política monetária independente da Zona do Euro.'
+            },
+            {
+                iso2: 'ro',
+                categoria: 'EUROPA FORA DO EURO',
+                pergunta: 'Qual moeda circula na {PAIS}, cujo nome significa "leão" em homenagem a antigas moedas holandesas?',
+                correta: { nome: 'Leu Romeno', tag: 'RON · Plural: Lei' },
+                distratores: [
+                    { nome: 'Euro', tag: 'EUR · Ainda fora da Zona do Euro' },
+                    { nome: 'Lev Romeno', tag: 'Lev era da Bulgária' },
+                    { nome: 'Rublo Romeno', tag: 'Inexistente' }
+                ],
+                codigo: 'RON',
+                simbolo: 'lei',
+                regime: 'Moeda Própria na UE',
+                dica: 'Tem relação etimológica com a palavra "leão", gravada nos táleres holandeses do século XVII.',
+                explicacao: 'O leu romeno (RON) — plural "lei" — recebeu esse nome em referência ao leão gravado nos táleres neerlandeses que circulavam nos principados romenos no século XVII.'
+            },
+            {
+                iso2: 'rs',
+                categoria: 'EUROPA FORA DO EURO',
+                pergunta: 'Qual é a moeda oficial da {PAIS}?',
+                correta: { nome: 'Dinar Sérvio', tag: 'RSD · Herança Otomana e Iugoslava' },
+                distratores: [
+                    { nome: 'Euro', tag: 'EUR · Adotado por Montenegro e Kosovo' },
+                    { nome: 'Kuna Sérvia', tag: 'Kuna era da Croácia' },
+                    { nome: 'Marco Sérvio', tag: 'Inexistente' }
+                ],
+                codigo: 'RSD',
+                simbolo: 'дин.',
+                regime: 'Moeda Nacional Soberana',
+                dica: 'Compartilha o nome histórico "dinar" com várias nações do Oriente Médio e Norte da África.',
+                explicacao: 'Diferente dos vizinhos Croácia, Montenegro e Kosovo que utilizam o euro, a Sérvia mantém o dinar sérvio (RSD), nome derivado do denário romano e adotado na Idade Média.'
+            },
+            {
+                iso2: 'ba',
+                categoria: 'EUROPA FORA DO EURO',
+                pergunta: 'Qual moeda da {PAIS} tem paridade fixa direta com o euro desde 2002?',
+                correta: { nome: 'Marco Conversível', tag: 'BAM · Currency Board' },
+                distratores: [
+                    { nome: 'Dinar Bósnio', tag: 'Substituído em 1998' },
+                    { nome: 'Euro', tag: 'EUR · Apenas referência de lastro' },
+                    { nome: 'Kuna Bósnia', tag: 'Inexistente' }
+                ],
+                codigo: 'BAM',
+                simbolo: 'KM',
+                regime: 'Conselho Monetário (Currency Board)',
+                dica: 'Originalmente foi atrelada 1:1 ao marco alemão pelo Acordo de Dayton.',
+                explicacao: 'O marco conversível (BAM) foi criado em 1998 atrelado ao marco alemão (1:1). Quando a Alemanha adotou o euro, a paridade foi convertida para 1 EUR = 1,95583 BAM.'
+            },
+            {
+                iso2: 'al',
+                categoria: 'EUROPA FORA DO EURO',
+                pergunta: 'Qual é a moeda oficial da {PAIS}, cujo nome remete a Alexandre, o Grande?',
+                correta: { nome: 'Lek Albanês', tag: 'ALL · Introduzido em 1926' },
+                distratores: [
+                    { nome: 'Euro', tag: 'EUR · Apenas aceito informalmente' },
+                    { nome: 'Dinar Albanês', tag: 'Inexistente' },
+                    { nome: 'Dracma', tag: 'Antiga moeda grega' }
+                ],
+                codigo: 'ALL',
+                simbolo: 'L',
+                regime: 'Moeda Nacional Soberana',
+                dica: 'Seu nome é uma abreviação popular albanesa de "Leka" (Alexandre).',
+                explicacao: 'Criado em 1926, o lek albanês (ALL) homenageia Alexandre, o Grande (Leka i Madh em albanês), cujo retrato figurava nas primeiras emissões.'
+            },
+            {
+                iso2: 'ua',
+                categoria: 'EUROPA FORA DO EURO',
+                pergunta: 'Qual é a moeda oficial da {PAIS}, batizada em homenagem a um antigo peso de prata da Rússia de Kiev?',
+                correta: { nome: 'Hryvnia (Grívnia)', tag: 'UAH · Símbolo ₴' },
+                distratores: [
+                    { nome: 'Rublo Ucraniano', tag: 'Inexistente' },
+                    { nome: 'Złoty', tag: 'PLN · Polônia' },
+                    { nome: 'Leu Ucraniano', tag: 'Inexistente' }
+                ],
+                codigo: 'UAH',
+                simbolo: '₴',
+                regime: 'Moeda Nacional Soberana',
+                dica: 'Foi introduzida em 1996 para substituir o karbovanets provisório pós-soviético.',
+                explicacao: 'A hryvnia (UAH) resgatou em 1996 o nome das barras de prata usadas como unidade monetária na Rus de Kiev medieval (século XI).'
+            },
+            {
+                iso2: 'ru',
+                categoria: 'EUROPA FORA DO EURO',
+                pergunta: 'Qual é a moeda oficial da {PAIS}, cujo nome deriva do verbo "cortar" barras de prata?',
+                correta: { nome: 'Rublo Russo', tag: 'RUB · Símbolo ₽' },
+                distratores: [
+                    { nome: 'Hryvnia', tag: 'UAH · Ucrânia' },
+                    { nome: 'Tenge', tag: 'KZT · Cazaquistão' },
+                    { nome: 'Manat', tag: 'AZN / TMT · Cáucaso e Ásia Central' }
+                ],
+                codigo: 'RUB',
+                simbolo: '₽',
+                regime: 'Moeda Nacional Soberana',
+                dica: 'É também a base histórica do nome da moeda da Bielorrússia.',
+                explicacao: 'O rublo (RUB) tem origem no século XIII em Novgorod, derivado de "rubit" (cortar), referindo-se aos pedaços cortados de lingotes de prata.'
+            },
+            {
+                iso2: 'tr',
+                categoria: 'EUROPA FORA DO EURO',
+                pergunta: 'Qual é a moeda oficial da {PAIS}?',
+                correta: { nome: 'Lira Turca', tag: 'TRY · Símbolo ₺' },
+                distratores: [
+                    { nome: 'Dinar Turco', tag: 'Inexistente' },
+                    { nome: 'Rial Turco', tag: 'Inexistente' },
+                    { nome: 'Dracma Turca', tag: 'Inexistente' }
+                ],
+                codigo: 'TRY',
+                simbolo: '₺',
+                regime: 'Moeda Nacional Soberana',
+                dica: 'Em 2005, cortou seis zeros de sua cédula ao lançar a Nova Lira Turca.',
+                explicacao: 'A lira turca (TRY) foi introduzida no século XIX no Império Otomano e reformada por Atatürk na República, passando por corte de seis zeros em 2005.'
+            },
+
+            // --- BLOCOS, UNIÕES MONETÁRIAS & GOLFO ---
+            {
+                iso2: 'sn',
+                categoria: 'BLOCOS & UNIÕES',
+                pergunta: 'Qual moeda supranacional compartilhada por 8 países da África Ocidental circula no {PAIS}?',
+                correta: { nome: 'Franco CFA da África Ocidental', tag: 'XOF · União UEMOA' },
+                distratores: [
+                    { nome: 'Naira', tag: 'NGN · Moeda da Nigéria' },
+                    { nome: 'Euro Direto', tag: 'EUR · Apenas âncora cambial' },
+                    { nome: 'Escudo Senegalês', tag: 'Inexistente' }
+                ],
+                codigo: 'XOF',
+                simbolo: 'CFA',
+                regime: 'União Monetária (UEMOA)',
+                dica: 'Tem paridade fixa com o euro e sede bancária em Dacar.',
+                explicacao: 'O Senegal sedia o Banco Central dos Estados da África Ocidental (BCEAO), emissor do franco CFA (XOF), compartilhado por oito nações — incluindo a lusófona Guiné-Bissau.'
+            },
+            {
+                iso2: 'gw',
+                categoria: 'BLOCOS & UNIÕES',
+                pergunta: 'Qual moeda substituiu o antigo peso local na {PAIS} ao ingressar na união monetária regional em 1997?',
+                correta: { nome: 'Franco CFA da África Ocidental', tag: 'XOF · Único Lusófono na UEMOA' },
+                distratores: [
+                    { nome: 'Escudo da Guiné', tag: 'Extinto em 1976' },
+                    { nome: 'Kwanza', tag: 'AOA · Moeda de Angola' },
+                    { nome: 'Real Guineense', tag: 'Inexistente' }
+                ],
+                codigo: 'XOF',
+                simbolo: 'CFA',
+                regime: 'União Monetária (UEMOA)',
+                dica: 'É o único país de língua oficial portuguesa que integra essa união monetária de antigos territórios franceses.',
+                explicacao: 'Cercada por países francófonos, a Guiné-Bissau abandonou o peso guineense em 1997 para adotar o franco CFA da África Ocidental (XOF), facilitando o comércio regional.'
+            },
+            {
+                iso2: 'ci',
+                categoria: 'BLOCOS & UNIÕES',
+                pergunta: 'Qual é a moeda oficial da {PAIS}, maior economia da União Econômica e Monetária da África Ocidental?',
+                correta: { nome: 'Franco CFA da África Ocidental', tag: 'XOF · Paridade Fixa ao Euro' },
+                distratores: [
+                    { nome: 'Franco Marfinense', tag: 'Inexistente' },
+                    { nome: 'Cedi', tag: 'GHS · Moeda de Gana vizinha' },
+                    { nome: 'Franco Guineense', tag: 'GNF · Moeda da Guiné' }
+                ],
+                codigo: 'XOF',
+                simbolo: 'CFA',
+                regime: 'União Monetária (UEMOA)',
+                dica: 'Apesar de vizinha de Gana (que usa o Cedi), compartilha a mesma moeda de Senegal, Mali e Togo.',
+                explicacao: 'A Costa do Marfim responde pela maior parcela do PIB da UEMOA e utiliza o franco CFA da África Ocidental (XOF), com câmbio fixo atrelado ao euro.'
+            },
+            {
+                iso2: 'cm',
+                categoria: 'BLOCOS & UNIÕES',
+                pergunta: 'Qual moeda circula em {PAIS} e em outros cinco países da África Central?',
+                correta: { nome: 'Franco CFA da África Central', tag: 'XAF · União CEMAC' },
+                distratores: [
+                    { nome: 'Franco CFA da África Ocidental', tag: 'XOF · Bloco distinto não intercambiável na prática' },
+                    { nome: 'Naira', tag: 'NGN · Nigéria' },
+                    { nome: 'Franco Congolês', tag: 'CDF · RD Congo' }
+                ],
+                codigo: 'XAF',
+                simbolo: 'FCFA',
+                regime: 'União Monetária (CEMAC)',
+                dica: 'Sedia o banco central BEAC em Yaoundé; tem código ISO distinto do bloco da África Ocidental.',
+                explicacao: 'Embora ambos tenham paridade idêntica ao euro, o franco CFA da África Central (XAF, emitido em Yaoundé) e o da África Ocidental (XOF, em Dacar) são bancos e cédulas separados.'
+            },
+            {
+                iso2: 'gq',
+                categoria: 'BLOCOS & UNIÕES',
+                pergunta: 'Qual moeda é usada na {PAIS}, único país hispanófono da África?',
+                correta: { nome: 'Franco CFA da África Central', tag: 'XAF · Bloco CEMAC' },
+                distratores: [
+                    { nome: 'Peseta Guineense', tag: 'Ekwele substituído em 1985' },
+                    { nome: 'Euro', tag: 'EUR · Apenas lastro cambial' },
+                    { nome: 'Dobra', tag: 'STN · São Tomé e Príncipe' }
+                ],
+                codigo: 'XAF',
+                simbolo: 'FCFA',
+                regime: 'União Monetária (CEMAC)',
+                dica: 'Trocou o antigo ekwele em 1985 para integrar a mesma união monetária de Camarões e Gabão.',
+                explicacao: 'Antiga colônia espanhola, a Guiné Equatorial ingressou na CEMAC em 1985 e adotou o franco CFA da África Central (XAF), sendo o único país de língua espanhola do bloco.'
+            },
+            {
+                iso2: 'lc',
+                categoria: 'BLOCOS & UNIÕES',
+                pergunta: 'Qual moeda supranacional sediada em São Cristóvão circula em {PAIS} e em ilhas vizinhas do Caribe?',
+                correta: { nome: 'Dólar do Caribe Oriental', tag: 'XCD · Paridade Fixa ao USD' },
+                distratores: [
+                    { nome: 'Dólar de Barbados', tag: 'BBD · Apenas em Barbados' },
+                    { nome: 'Libra Caribenha', tag: 'Inexistente' },
+                    { nome: 'Florim Antilhano', tag: 'ANG · Antilhas Neerlandesas' }
+                ],
+                codigo: 'XCD',
+                simbolo: 'EC$',
+                regime: 'União Monetária (OECS)',
+                dica: 'Compartilhada por oito territórios insulares com taxa fixa de 2,70 para 1 dólar americano.',
+                explicacao: 'O dólar do Caribe Oriental (XCD) é emitido pelo Banco Central do Caribe Oriental e usado por seis países independentes (entre eles Santa Lúcia e Granada) e dois territórios britânicos.'
+            },
+            {
+                iso2: 'za',
+                categoria: 'BLOCOS & UNIÕES',
+                pergunta: 'Qual é a moeda oficial da {PAIS}, âncora da Área Monetária Comum da África Austral?',
+                correta: { nome: 'Rand Sul-Africano', tag: 'ZAR · Código derivado de Witwatersrand' },
+                distratores: [
+                    { nome: 'Libra Sul-Africana', tag: 'Substituída em 1961' },
+                    { nome: 'Pula', tag: 'BWP · Moeda de Botsuana' },
+                    { nome: 'Dólar Austral', tag: 'Inexistente' }
+                ],
+                codigo: 'ZAR',
+                simbolo: 'R',
+                regime: 'Área Monetária Comum (CMA)',
+                dica: 'Seu código ISO começa com "Z" por causa do nome em neerlandês "Zuid-Afrika".',
+                explicacao: 'O rand (ZAR) foi batizado em 1961 em referência à cordilheira de Witwatersrand (rica em ouro) e tem paridade 1:1 com as moedas de Namíbia, Lesoto e Essuatíni.'
+            },
+            {
+                iso2: 'na',
+                categoria: 'BLOCOS & UNIÕES',
+                pergunta: 'Qual é a moeda nacional da {PAIS}, atrelada 1:1 ao rand sul-africano?',
+                correta: { nome: 'Dólar Namibiano', tag: 'NAD · Paridade 1:1 com o Rand' },
+                distratores: [
+                    { nome: 'Kwanza', tag: 'AOA · Vizinho ao norte (Angola)' },
+                    { nome: 'Pula', tag: 'BWP · Vizinho a leste (Botsuana)' },
+                    { nome: 'Marco Namibiano', tag: 'Inexistente' }
+                ],
+                codigo: 'NAD',
+                simbolo: 'N$',
+                regime: 'Área Monetária Comum (CMA)',
+                dica: 'Tanto a divisa local quanto o rand da África do Sul são aceitos lado a lado no comércio.',
+                explicacao: 'Introduzido em 1993 após a independência, o dólar namibiano (NAD) mantém paridade exata de 1:1 com o rand sul-africano, que também tem curso legal na Namíbia.'
+            },
+            {
+                iso2: 'kw',
+                categoria: 'BLOCOS & UNIÕES',
+                pergunta: 'Qual é a moeda oficial do {PAIS}, a unidade monetária de maior valor facial do mundo?',
+                correta: { nome: 'Dinar Kuwaitiano', tag: 'KWD · Maior Valor Unitário' },
+                distratores: [
+                    { nome: 'Riyal Kuwaitiano', tag: 'Inexistente' },
+                    { nome: 'Dirham do Golfo', tag: 'Moeda dos Emirados Árabes é o Dirham' },
+                    { nome: 'Libra Kuwaitiana', tag: 'Inexistente' }
+                ],
+                codigo: 'KWD',
+                simbolo: 'KD',
+                regime: 'Cesta de Divisas Soberana',
+                dica: 'Uma única unidade desta moeda costuma valer mais de 3 dólares americanos.',
+                explicacao: 'Lastreado pelas imensas exportações petrolíferas e reservas soberanas, o dinar kuwaitiano (KWD) é historicamente a unidade monetária de maior cotação nominal do planeta.'
+            },
+            {
+                iso2: 'sa',
+                categoria: 'BLOCOS & UNIÕES',
+                pergunta: 'Qual é a moeda oficial da {PAIS}, atrelada ao dólar americano desde 1986?',
+                correta: { nome: 'Riyal Saudita', tag: 'SAR · Câmbio Fixo 3,75/USD' },
+                distratores: [
+                    { nome: 'Dinar Saudita', tag: 'Dinar é usado no Kuwait e Jordânia' },
+                    { nome: 'Dirham Saudita', tag: 'Dirham é usado nos Emirados e Marrocos' },
+                    { nome: 'Rial Iraniano', tag: 'IRR · Moeda do Irã' }
+                ],
+                codigo: 'SAR',
+                simbolo: 'SAR',
+                regime: 'Câmbio Fixo (Peg ao USD)',
+                dica: 'Seu nome tem a mesma origem histórica que "real", vinda das antigas moedas espanholas de prata.',
+                explicacao: 'O riyal saudita (SAR) mantém taxa fixa em torno de 3,75 por dólar desde 1986, ancorando a maior economia exportadora de petróleo do Oriente Médio.'
+            },
+            {
+                iso2: 'ae',
+                categoria: 'BLOCOS & UNIÕES',
+                pergunta: 'Qual é a moeda oficial dos {PAIS}?',
+                correta: { nome: 'Dirham dos Emirados', tag: 'AED · Atrelado ao Dólar' },
+                distratores: [
+                    { nome: 'Dinar dos Emirados', tag: 'Inexistente' },
+                    { nome: 'Riyal dos Emirados', tag: 'Moeda do Catar e Arábia Saudita' },
+                    { nome: 'Rupia do Golfo', tag: 'Extinta nos anos 1960' }
+                ],
+                codigo: 'AED',
+                simbolo: 'د.إ',
+                regime: 'Câmbio Fixo (Peg ao USD)',
+                dica: 'Substituiu o riyal de Catar-Dubai em 1973 e seu nome deriva da antiga dracma grega.',
+                explicacao: 'O dirham dos Emirados Árabes Unidos (AED) foi criado em 1973 e está fixado em 3,6725 por dólar americano desde 1997.'
+            },
+            {
+                iso2: 'qa',
+                categoria: 'BLOCOS & UNIÕES',
+                pergunta: 'Qual é a moeda oficial do {PAIS}?',
+                correta: { nome: 'Riyal Catariano', tag: 'QAR · Câmbio Fixo 3,64/USD' },
+                distratores: [
+                    { nome: 'Dinar Catariano', tag: 'Inexistente' },
+                    { nome: 'Dirham Catariano', tag: 'Dirham é dos Emirados' },
+                    { nome: 'Toman', tag: 'Unidade informal do Irã' }
+                ],
+                codigo: 'QAR',
+                simbolo: 'QR',
+                regime: 'Câmbio Fixo (Peg ao USD)',
+                dica: 'Após dividir uma moeda conjunta com Dubai até 1973, lançou sua própria versão de "riyal".',
+                explicacao: 'O riyal catariano (QAR) foi adotado em 1973 quando os Emirados Árabes criaram o dirham e é mantido em câmbio fixo frente ao dólar americano.'
+            },
+
+            // --- AMÉRICAS & LUSOFONIA ---
+            {
+                iso2: 'br',
+                categoria: 'AMÉRICAS & LUSOFONIA',
+                pergunta: 'Qual moeda do {PAIS} estabilizou a economia em 1994 após décadas de hiperinflação?',
+                correta: { nome: 'Real Brasileiro', tag: 'BRL · Plano Real (1994)' },
+                distratores: [
+                    { nome: 'Cruzeiro Real', tag: 'BRR · Moeda transitória até 1994' },
+                    { nome: 'Cruzado', tag: 'BRC · Vigente entre 1986 e 1989' },
+                    { nome: 'Escudo Brasileiro', tag: 'Inexistente' }
+                ],
+                codigo: 'BRL',
+                simbolo: 'R$',
+                regime: 'Câmbio Flutuante Soberano',
+                dica: 'Foi antecedido por uma unidade virtual de conta chamada URV antes de entrar em circulação em julho de 1994.',
+                explicacao: 'O Real (BRL) estreou em 1º de julho de 1994 após a transição pela URV, resgatando o nome da antiga moeda luso-brasileira (réis/real) dos séculos coloniais e imperiais.'
+            },
+            {
+                iso2: 'ar',
+                categoria: 'AMÉRICAS & LUSOFONIA',
+                pergunta: 'Qual é a moeda oficial da {PAIS}, reintroduzida em 1992 após o Austral?',
+                correta: { nome: 'Peso Argentino', tag: 'ARS · Símbolo $' },
+                distratores: [
+                    { nome: 'Austral Argentino', tag: 'ARA · Circulou de 1985 a 1991' },
+                    { nome: 'Sol Argentino', tag: 'Moeda do Peru' },
+                    { nome: 'Dólar Argentino', tag: 'Conversibilidade encerrada em 2002' }
+                ],
+                codigo: 'ARS',
+                simbolo: '$',
+                regime: 'Moeda Nacional Soberana',
+                dica: 'Entre 1992 e 2001 manteve lei de conversibilidade de 1 para 1 com o dólar.',
+                explicacao: 'O peso argentino (ARS) substituiu o austral em 1992 à razão de 10.000 austrais por 1 peso, inaugurando a paridade 1:1 com o dólar que durou até a crise de 2001–2002.'
+            },
+            {
+                iso2: 'pe',
+                categoria: 'AMÉRICAS & LUSOFONIA',
+                pergunta: 'Qual é a moeda oficial do {PAIS}, introduzida em 1991 e reconhecida pela estabilidade na região andina?',
+                correta: { nome: 'Sol Peruano', tag: 'PEN · Código PEN' },
+                distratores: [
+                    { nome: 'Inti Peruano', tag: 'PEI · Substituído em 1991' },
+                    { nome: 'Peso Peruano', tag: 'Inexistente' },
+                    { nome: 'Sucre', tag: 'Antiga moeda do Equador' }
+                ],
+                codigo: 'PEN',
+                simbolo: 'S/',
+                regime: 'Moeda Nacional Soberana',
+                dica: 'Uma das divisas de menor volatilidade histórica na América Latina nas últimas décadas.',
+                explicacao: 'Substituindo o hiperinflacionário "inti" em 1991, o sol (PEN) recuperou o nome da antiga moeda peruana e se destacou pela estabilidade macroeconômica andina.'
+            },
+            {
+                iso2: 'py',
+                categoria: 'AMÉRICAS & LUSOFONIA',
+                pergunta: 'Qual é a moeda mais antiga sem troca de denominação da América do Sul, usada no {PAIS}?',
+                correta: { nome: 'Guarani Paraguaio', tag: 'PYG · Em circulação desde 1944' },
+                distratores: [
+                    { nome: 'Peso Paraguaio', tag: 'Substituído em 1944' },
+                    { nome: 'Real Paraguaio', tag: 'Inexistente' },
+                    { nome: 'Boliviano', tag: 'BOB · Bolívia' }
+                ],
+                codigo: 'PYG',
+                simbolo: '₲',
+                regime: 'Moeda Nacional Soberana',
+                dica: 'Homenageia o povo indígena e a língua cooficial do país.',
+                explicacao: 'Criado em 1943 e emitido em 1944, o guarani (PYG) nunca sofreu corte de zeros nem substituição por outra moeda, sendo a divisa mais longeva em circulação contínua na América do Sul.'
+            },
+            {
+                iso2: 'bo',
+                categoria: 'AMÉRICAS & LUSOFONIA',
+                pergunta: 'Qual é a moeda oficial da {PAIS}?',
+                correta: { nome: 'Boliviano', tag: 'BOB · Símbolo Bs' },
+                distratores: [
+                    { nome: 'Peso Boliviano', tag: 'BOP · Extinto em 1987' },
+                    { nome: 'Sucre Boliviano', tag: 'Sucre era do Equador' },
+                    { nome: 'Sol', tag: 'PEN · Peru' }
+                ],
+                codigo: 'BOB',
+                simbolo: 'Bs',
+                regime: 'Câmbio Estabilizado',
+                dica: 'Em 1987, cortou seis zeros do antigo "peso boliviano" e adotou o gentílico nacional.',
+                explicacao: 'O boliviano (BOB) retornou em 1987 após o corte de seis zeros do peso boliviano, mantendo câmbio altamente estável perante o dólar por políticas cambiais do banco central.'
+            },
+            {
+                iso2: 've',
+                categoria: 'AMÉRICAS & LUSOFONIA',
+                pergunta: 'Qual é a unidade monetária oficial da {PAIS} desde o século XIX, que já passou por corte acumulado de 14 zeros?',
+                correta: { nome: 'Bolívar Venezuelano', tag: 'VES · Corte de 14 zeros acumulados' },
+                distratores: [
+                    { nome: 'Peso Venezuelano', tag: 'Substituído em 1879' },
+                    { nome: 'Sucre', tag: 'Unidade virtual da ALBA / Antigo Equador' },
+                    { nome: 'Petro', tag: 'Criptoativo estadual encerrado' }
+                ],
+                codigo: 'VES',
+                simbolo: 'Bs.D',
+                regime: 'Moeda Nacional & Dolarização Informal',
+                dica: 'Leva o sobrenome do Libertador da América nascido em Caracas.',
+                explicacao: 'Instituído em 1879, o bolívar passou por três reconversões monetárias (2008, 2018 e 2021) somando 14 zeros cortados, sob código atual VES.'
+            },
+            {
+                iso2: 'cl',
+                categoria: 'AMÉRICAS & LUSOFONIA',
+                pergunta: 'Qual é a moeda oficial do {PAIS}?',
+                correta: { nome: 'Peso Chileno', tag: 'CLP · Sem centavos na prática' },
+                distratores: [
+                    { nome: 'Escudo Chileno', tag: 'CLE · Circulou de 1960 a 1975' },
+                    { nome: 'Sol Chileno', tag: 'Inexistente' },
+                    { nome: 'Cóndor Chileno', tag: 'Antiga moeda de ouro histórica' }
+                ],
+                codigo: 'CLP',
+                simbolo: '$',
+                regime: 'Câmbio Flutuante Soberano',
+                dica: 'Retornou em 1975 para substituir o escudo e utiliza a unidade indexada UF em contratos imobiliários.',
+                explicacao: 'O peso chileno (CLP) foi restabelecido em 1975 e opera ao lado da Unidad de Fomento (UF), unidade de conta reajustada pela inflação usada em imóveis e finanças.'
+            },
+            {
+                iso2: 'co',
+                categoria: 'AMÉRICAS & LUSOFONIA',
+                pergunta: 'Qual é a moeda oficial da {PAIS}?',
+                correta: { nome: 'Peso Colombiano', tag: 'COP · Banco da República' },
+                distratores: [
+                    { nome: 'Bolívar Colombiano', tag: 'Bolívar é da Venezuela' },
+                    { nome: 'Sucre', tag: 'Antigo Equador' },
+                    { nome: 'Balboa', tag: 'PAB · Panamá' }
+                ],
+                codigo: 'COP',
+                simbolo: '$',
+                regime: 'Câmbio Flutuante Soberano',
+                dica: 'Circula desde 1810, tornando-se uma das primeiras moedas republicanas da América Espanhola.',
+                explicacao: 'Emitido pelo Banco de la República, o peso colombiano (COP) nunca sofreu redenominação por corte de zeros em tempos modernos, possuindo cédulas de até 100.000 pesos.'
+            },
+            {
+                iso2: 'mx',
+                categoria: 'AMÉRICAS & LUSOFONIA',
+                pergunta: 'Qual moeda do {PAIS} deu origem histórica ao próprio cifrão "$" usado mundialmente?',
+                correta: { nome: 'Peso Mexicano', tag: 'MXN · Divisa Emergente Mais Negociada' },
+                distratores: [
+                    { nome: 'Dólar Mexicano', tag: 'Nome informal antigo no comércio asiático' },
+                    { nome: 'Escudo Mexicano', tag: 'Moeda colonial de ouro' },
+                    { nome: 'Quetzal', tag: 'GTQ · Guatemala' }
+                ],
+                codigo: 'MXN',
+                simbolo: '$',
+                regime: 'Câmbio Flutuante Soberano',
+                dica: 'O antigo "peso de oito" espanhol cunhado no México circulou como moeda global da China aos EUA.',
+                explicacao: 'As moedas de prata cunhadas na Casa da Moeda do México serviram de padrão para o comércio mundial até o século XIX, inspirando o dólar americano e o símbolo $.'
+            },
+            {
+                iso2: 'cr',
+                categoria: 'AMÉRICAS & LUSOFONIA',
+                pergunta: 'Qual é a moeda oficial da {PAIS}, batizada em homenagem a Cristóvão Colombo?',
+                correta: { nome: 'Colón Costarriquenho', tag: 'CRC · Símbolo ₡' },
+                distratores: [
+                    { nome: 'Peso Costarriquenho', tag: 'Substituído em 1896' },
+                    { nome: 'Dólar Americano', tag: 'USD · Apenas aceito no turismo' },
+                    { nome: 'Córdoba', tag: 'NIO · Nicarágua' }
+                ],
+                codigo: 'CRC',
+                simbolo: '₡',
+                regime: 'Moeda Nacional Soberana',
+                dica: 'Enquanto El Salvador abandonou sua moeda homônima pelo dólar, este país centro-americano a preservou.',
+                explicacao: 'Adotado em 1896 em homenagem a Cristóvão Colombo (Cristóbal Colón), o colón costarriquenho (CRC) segue como a moeda única oficial da Costa Rica.'
+            },
+            {
+                iso2: 'gt',
+                categoria: 'AMÉRICAS & LUSOFONIA',
+                pergunta: 'Qual moeda da {PAIS} leva o nome de sua ave nacional sagrada?',
+                correta: { nome: 'Quetzal', tag: 'GTQ · Símbolo Q' },
+                distratores: [
+                    { nome: 'Lempira', tag: 'HNL · Moeda de Honduras' },
+                    { nome: 'Córdoba', tag: 'NIO · Moeda da Nicarágua' },
+                    { nome: 'Peso Maia', tag: 'Inexistente' }
+                ],
+                codigo: 'GTQ',
+                simbolo: 'Q',
+                regime: 'Moeda Nacional Soberana',
+                dica: 'As penas verdes da cauda desta ave já serviam de moeda de troca na civilização maia.',
+                explicacao: 'Criado em 1925 para substituir o antigo peso, o quetzal (GTQ) homenageia a ave homônima cujas penas iridescentes tinham valor monetário entre os antigos maias.'
+            },
+            {
+                iso2: 'ht',
+                categoria: 'AMÉRICAS & LUSOFONIA',
+                pergunta: 'Qual é a moeda oficial do {PAIS}, cujo nome vem de uma antiga moeda espanhola?',
+                correta: { nome: 'Gourde Haitiano', tag: 'HTG · Símbolo G' },
+                distratores: [
+                    { nome: 'Franco Haitiano', tag: 'Inexistente' },
+                    { nome: 'Peso Haitiano', tag: 'Peso é da República Dominicana' },
+                    { nome: 'Dólar Haitiano', tag: 'Informalmente usado em cotações antigas' }
+                ],
+                codigo: 'HTG',
+                simbolo: 'G',
+                regime: 'Moeda Nacional Soberana',
+                dica: 'O nome deriva do termo francês para os antigos "pesos gordos" de prata coloniais.',
+                explicacao: 'O gourde (HTG) foi adotado pelo Haiti após a independência em 1804, derivado da expressão colonial francesa "piastre gourde" para as moedas de prata espanholas.'
+            },
+            {
+                iso2: 'ao',
+                categoria: 'AMÉRICAS & LUSOFONIA',
+                pergunta: 'Qual é a moeda oficial de {PAIS}, batizada com o nome do maior rio inteiramente angolano?',
+                correta: { nome: 'Kwanza', tag: 'AOA · Banco Nacional de Angola' },
+                distratores: [
+                    { nome: 'Metical', tag: 'MZN · Moeda de Moçambique' },
+                    { nome: 'Escudo Angolano', tag: 'Substituído em 1977' },
+                    { nome: 'Dobra', tag: 'STN · São Tomé e Príncipe' }
+                ],
+                codigo: 'AOA',
+                simbolo: 'Kz',
+                regime: 'Moeda Nacional Soberana',
+                dica: 'Substituiu o escudo português em janeiro de 1977 após a independência.',
+                explicacao: 'O kwanza (AOA) entrou em circulação em 1977 em homenagem ao Rio Kwanza (Cuanza), o maior curso d’água inteiramente situado em território angolano.'
+            },
+            {
+                iso2: 'mz',
+                categoria: 'AMÉRICAS & LUSOFONIA',
+                pergunta: 'Qual é a moeda oficial de {PAIS} desde 1980?',
+                correta: { nome: 'Metical Moçambicano', tag: 'MZN · Símbolo MT' },
+                distratores: [
+                    { nome: 'Kwanza', tag: 'AOA · Angola' },
+                    { nome: 'Rand', tag: 'ZAR · África do Sul' },
+                    { nome: 'Escudo Moçambicano', tag: 'Substituído em 1980' }
+                ],
+                codigo: 'MZN',
+                simbolo: 'MT',
+                regime: 'Moeda Nacional Soberana',
+                dica: 'Seu nome vem do árabe "mithqal", antiga unidade de peso de ouro usada na costa do Índico.',
+                explicacao: 'O metical (MZN) substituiu o escudo moçambicano em 1980, resgatando o nome da medida tradicional de peso de ouro do comércio histórico no Oceano Índico.'
+            },
+            {
+                iso2: 'cv',
+                categoria: 'AMÉRICAS & LUSOFONIA',
+                pergunta: 'Qual é a moeda oficial de {PAIS}, que mantém paridade fixa com o euro?',
+                correta: { nome: 'Escudo Cabo-Verdiano', tag: 'CVE · Peg Fixo ao Euro' },
+                distratores: [
+                    { nome: 'Euro', tag: 'EUR · Apenas âncora cambial' },
+                    { nome: 'Dobra', tag: 'STN · São Tomé e Príncipe' },
+                    { nome: 'Franco CFA', tag: 'XOF · Senegal vizinho' }
+                ],
+                codigo: 'CVE',
+                simbolo: 'Esc',
+                regime: 'Acordo Cambial com Portugal/Euro',
+                dica: 'Preservou o nome da antiga moeda portuguesa anterior ao euro.',
+                explicacao: 'Cabo Verde manteve o escudo cabo-verdiano (CVE) após a independência e firmou acordo de paridade fixa cambial com Portugal em 1998, hoje convertida para 1 EUR = 110,265 CVE.'
+            },
+            {
+                iso2: 'st',
+                categoria: 'AMÉRICAS & LUSOFONIA',
+                pergunta: 'Qual é a moeda oficial de {PAIS}, também atrelada ao euro por acordo de cooperação?',
+                correta: { nome: 'Dobra', tag: 'STN · Símbolo Db' },
+                distratores: [
+                    { nome: 'Escudo', tag: 'CVE · Cabo Verde' },
+                    { nome: 'Franco CFA', tag: 'XAF · Gabão e Guiné Equatorial' },
+                    { nome: 'Kwanza', tag: 'AOA · Angola' }
+                ],
+                codigo: 'STN',
+                simbolo: 'Db',
+                regime: 'Paridade Fixa ao Euro',
+                dica: 'Homenageia as antigas moedas de ouro portuguesas chamadas "dobrões".',
+                explicacao: 'Adotada em 1977 e redenominada em 2018 (STN), a dobra mantém taxa fixa com o euro (1 EUR = 24,50 STN) graças a acordo cambial com Portugal.'
+            },
+
+            // --- ÁSIA, ORIENTE MÉDIO, ÁFRICA & OCEANIA ---
+            {
+                iso2: 'cn',
+                categoria: 'ÁSIA, ORIENTE & OCEANIA',
+                pergunta: 'Qual é a moeda oficial da {PAIS}, integrante da cesta global de reservas do FMI desde 2016?',
+                correta: { nome: 'Renminbi (Yuan)', tag: 'CNY · "Moeda do Povo"' },
+                distratores: [
+                    { nome: 'Iene', tag: 'JPY · Moeda do Japão' },
+                    { nome: 'Won', tag: 'KRW · Moeda da Coreia do Sul' },
+                    { nome: 'Dólar de Hong Kong', tag: 'HKD · Região Especial' }
+                ],
+                codigo: 'CNY',
+                simbolo: '¥',
+                regime: 'Câmbio Administrado Soberano',
+                dica: '"Renminbi" é o nome oficial da divisa e "Yuan" é a unidade de contagem nas cédulas.',
+                explicacao: 'Emitido pelo Banco Popular da China, o renminbi (RMB, código ISO CNY) significa "moeda do povo", sendo o yuan sua unidade principal e integrante da cesta de reservas do FMI.'
+            },
+            {
+                iso2: 'jp',
+                categoria: 'ÁSIA, ORIENTE & OCEANIA',
+                pergunta: 'Qual é a moeda oficial do {PAIS}, a terceira divisa mais negociada do mercado cambial global?',
+                correta: { nome: 'Iene Japonês', tag: 'JPY · Símbolo ¥' },
+                distratores: [
+                    { nome: 'Yuan', tag: 'CNY · Moeda da China' },
+                    { nome: 'Won', tag: 'KRW · Coreia do Sul' },
+                    { nome: 'Baht', tag: 'THB · Tailândia' }
+                ],
+                codigo: 'JPY',
+                simbolo: '¥',
+                regime: 'Câmbio Flutuante Global',
+                dica: 'Seu nome significa "objeto redondo" em alusão ao formato das moedas modernas cunhadas na Era Meiji.',
+                explicacao: 'Criado em 1871 na modernização Meiji para substituir o complexo sistema feudal de moedas, o iene (JPY) tornou-se uma das principais divisas de reserva e refúgio do mundo.'
+            },
+            {
+                iso2: 'kr',
+                categoria: 'ÁSIA, ORIENTE & OCEANIA',
+                pergunta: 'Qual é a moeda oficial da {PAIS}?',
+                correta: { nome: 'Won Sul-Coreano', tag: 'KRW · Símbolo ₩' },
+                distratores: [
+                    { nome: 'Iene', tag: 'JPY · Japão' },
+                    { nome: 'Yuan', tag: 'CNY · China' },
+                    { nome: 'Dong', tag: 'VND · Vietnã' }
+                ],
+                codigo: 'KRW',
+                simbolo: '₩',
+                regime: 'Câmbio Flutuante Soberano',
+                dica: 'Compartilha a mesma raiz etimológica do "yuan" chinês e do "iene" japonês.',
+                explicacao: 'O won sul-coreano (KRW) não utiliza subdivisões em centavos na prática cotidiana e é emitido pelo Banco da Coreia em Seul.'
+            },
+            {
+                iso2: 'in',
+                categoria: 'ÁSIA, ORIENTE & OCEANIA',
+                pergunta: 'Qual é a moeda oficial da {PAIS}, cujo nome vem do sânscrito para "prata cunhada"?',
+                correta: { nome: 'Rúpia Indiana', tag: 'INR · Símbolo ₹' },
+                distratores: [
+                    { nome: 'Taka', tag: 'BDT · Moeda de Bangladesh' },
+                    { nome: 'Rupia Indonésia', tag: 'IDR · Moeda da Indonésia' },
+                    { nome: 'Ngultrum', tag: 'BTN · Moeda do Butão' }
+                ],
+                codigo: 'INR',
+                simbolo: '₹',
+                regime: 'Câmbio Flutuante Administrado',
+                dica: 'Adotou em 2010 o símbolo próprio ₹ combinando a letra devanágari "Ra" com o "R" latino.',
+                explicacao: 'Derivada de "rupya" (prata trabalhada), a rúpia indiana (INR) é aceita amplamente no Nepal e no Butão, cujas divisas mantêm paridade fixa com ela.'
+            },
+            {
+                iso2: 'id',
+                categoria: 'ÁSIA, ORIENTE & OCEANIA',
+                pergunta: 'Qual é a moeda oficial da {PAIS}, o maior país arquipelágico do planeta?',
+                correta: { nome: 'Rupia Indonésia', tag: 'IDR · Símbolo Rp' },
+                distratores: [
+                    { nome: 'Ringgit', tag: 'MYR · Moeda da Malásia' },
+                    { nome: 'Peso Filipino', tag: 'PHP · Filipinas' },
+                    { nome: 'Baht', tag: 'THB · Tailândia' }
+                ],
+                codigo: 'IDR',
+                simbolo: 'Rp',
+                regime: 'Moeda Nacional Soberana',
+                dica: 'Apesar do nome próximo ao da moeda da Índia, o código ISO é IDR e possui valores nominais altos por dólar.',
+                explicacao: 'A rupia indonésia (IDR) foi adotada após a independência em 1945–1949 em substituição ao florim das Índias Orientais Neerlandesas.'
+            },
+            {
+                iso2: 'vn',
+                categoria: 'ÁSIA, ORIENTE & OCEANIA',
+                pergunta: 'Qual é a moeda oficial do {PAIS}, cujo nome significa originalmente "cobre" ou "moeda"?',
+                correta: { nome: 'Dong Vietnamita', tag: 'VND · Cédulas em Polímero' },
+                distratores: [
+                    { nome: 'Kip', tag: 'LAK · Moeda do Laos' },
+                    { nome: 'Riel', tag: 'KHR · Moeda do Camboja' },
+                    { nome: 'Baht', tag: 'THB · Tailândia' }
+                ],
+                codigo: 'VND',
+                simbolo: '₫',
+                regime: 'Câmbio Administrado Soberano',
+                dica: 'Todas as cédulas atuais de alto valor trazem o retrato de Ho Chi Minh em polímero plástico.',
+                explicacao: 'O dong (VND) tem origem nos antigos termos vietnamitas para moedas de bronze/cobre ("đồng tiền") e circula unificado em todo o país desde 1978.'
+            },
+            {
+                iso2: 'th',
+                categoria: 'ÁSIA, ORIENTE & OCEANIA',
+                pergunta: 'Qual é a moeda oficial da {PAIS}, que nasceu como unidade tradicional de peso de prata (~15g)?',
+                correta: { nome: 'Baht Tailandês', tag: 'THB · Símbolo ฿' },
+                distratores: [
+                    { nome: 'Kyat', tag: 'MMK · Mianmar' },
+                    { nome: 'Ringgit', tag: 'MYR · Malásia' },
+                    { nome: 'Dong', tag: 'VND · Vietnã' }
+                ],
+                codigo: 'THB',
+                simbolo: '฿',
+                regime: 'Moeda Nacional Soberana',
+                dica: 'Nas joalherias do país, o mesmo nome ainda é usado para medir peso de ouro.',
+                explicacao: 'O baht (THB) era originalmente uma medida tradicional de massa de prata e ouro no Reino do Sião antes de ser padronizado em sistema decimal moderno.'
+            },
+            {
+                iso2: 'my',
+                categoria: 'ÁSIA, ORIENTE & OCEANIA',
+                pergunta: 'Qual moeda da {PAIS} significa "borda serrilhada" em malaio, aludindo às antigas moedas de prata espanholas?',
+                correta: { nome: 'Ringgit Malaio', tag: 'MYR · Símbolo RM' },
+                distratores: [
+                    { nome: 'Dólar de Cingapura', tag: 'SGD · Cingapura' },
+                    { nome: 'Rupia', tag: 'IDR · Indonésia' },
+                    { nome: 'Baht', tag: 'THB · Tailândia' }
+                ],
+                codigo: 'MYR',
+                simbolo: 'RM',
+                regime: 'Moeda Nacional Soberana',
+                dica: 'Até 1975 era frequentemente chamada de "dólar malaio" em inglês.',
+                explicacao: 'O termo "ringgit" descrevia as bordas serrilhadas das moedas de prata espanholas que circulavam na Península Malaia para evitar raspagem do metal.'
+            },
+            {
+                iso2: 'ph',
+                categoria: 'ÁSIA, ORIENTE & OCEANIA',
+                pergunta: 'Qual é a moeda oficial das {PAIS}, único país asiático a adotar esta designação herdada da América Espanhola?',
+                correta: { nome: 'Peso Filipino', tag: 'PHP · Herança Espanhola na Ásia' },
+                distratores: [
+                    { nome: 'Dólar Filipino', tag: 'Inexistente' },
+                    { nome: 'Rupia Filipina', tag: 'Inexistente' },
+                    { nome: 'Ringgit', tag: 'MYR · Malásia' }
+                ],
+                codigo: 'PHP',
+                simbolo: '₱',
+                regime: 'Moeda Nacional Soberana',
+                dica: 'Herdou o nome monetário dos mais de três séculos do Galeão de Manila entre o México e a Ásia.',
+                explicacao: 'Por ter sido administrada pelo Vice-Reino da Nova Espanha (México) durante o período colonial espanhol, as Filipinas são o único país da Ásia a adotar o peso (PHP).'
+            },
+            {
+                iso2: 'bt',
+                categoria: 'ÁSIA, ORIENTE & OCEANIA',
+                pergunta: 'Qual é a moeda oficial do {PAIS}, reino do Himalaia com paridade 1:1 com a rúpia indiana?',
+                correta: { nome: 'Ngultrum Butanês', tag: 'BTN · Significa "Moeda de Prata"' },
+                distratores: [
+                    { nome: 'Rúpia Nepalesa', tag: 'NPR · Nepal' },
+                    { nome: 'Taka', tag: 'BDT · Bangladesh' },
+                    { nome: 'Tugrik', tag: 'MNT · Mongólia' }
+                ],
+                codigo: 'BTN',
+                simbolo: 'Nu.',
+                regime: 'Paridade Fixa com a Rúpia Indiana',
+                dica: 'Introduzido em 1974 com símbolo "Nu." e dividido em 100 chhertum.',
+                explicacao: 'O ngultrum (BTN) foi lançado em 1974 na modernização do Butão, mantendo câmbio fixo 1:1 com a rúpia indiana, que também circula no reino.'
+            },
+            {
+                iso2: 'mn',
+                categoria: 'ÁSIA, ORIENTE & OCEANIA',
+                pergunta: 'Qual é a moeda oficial da {PAIS}, cujo nome significa "círculo" ou "redondo"?',
+                correta: { nome: 'Tugrik Mongol (Tögrög)', tag: 'MNT · Símbolo ₮' },
+                distratores: [
+                    { nome: 'Tenge', tag: 'KZT · Cazaquistão' },
+                    { nome: 'Som', tag: 'KGS / UZS · Ásia Central' },
+                    { nome: 'Rublo Mongol', tag: 'Inexistente' }
+                ],
+                codigo: 'MNT',
+                simbolo: '₮',
+                regime: 'Moeda Nacional Soberana',
+                dica: 'Traz nas cédulas de maior valor o retrato de Genghis Khan.',
+                explicacao: 'Introduzido em 1925, o tögrög ou tugrik (MNT) substituiu antigas unidades chinesas e russas e ostenta Genghis Khan nas emissões contemporâneas.'
+            },
+            {
+                iso2: 'ir',
+                categoria: 'ÁSIA, ORIENTE & OCEANIA',
+                pergunta: 'Qual é a moeda oficial jurídica do {PAIS} (embora o povo conte preços cotidianos em "Toman")?',
+                correta: { nome: 'Rial Iraniano', tag: 'IRR · 1 Toman = 10 Rials' },
+                distratores: [
+                    { nome: 'Dinar Iraniano', tag: 'Subdivisão histórica (1/100 do rial)' },
+                    { nome: 'Dirham', tag: 'AED / MAD · Emirados e Marrocos' },
+                    { nome: 'Lira Persa', tag: 'Inexistente' }
+                ],
+                codigo: 'IRR',
+                simbolo: '﷼',
+                regime: 'Moeda Nacional Soberana',
+                dica: 'Na rua os comerciantes citam valores cortando um zero da unidade oficial.',
+                explicacao: 'No Irã, a moeda oficial é o rial (IRR), mas a população expressa preços informalmente em "toman" (equivalente a 10 rials), uma tradição herdada do antigo Império Qajar.'
+            },
+            {
+                iso2: 'il',
+                categoria: 'ÁSIA, ORIENTE & OCEANIA',
+                pergunta: 'Qual moeda de {PAIS} resgatou o nome de uma unidade bíblica de peso da Antiguidade?',
+                correta: { nome: 'Novo Shekel Israelense', tag: 'ILS · Símbolo ₪' },
+                distratores: [
+                    { nome: 'Libra Israelense', tag: 'Substituída em 1980' },
+                    { nome: 'Dinar Palestino', tag: 'Inexistente (circula o dinar jordaniano na Cisjordânia)' },
+                    { nome: 'Dracma', tag: 'Antiga moeda grega' }
+                ],
+                codigo: 'ILS',
+                simbolo: '₪',
+                regime: 'Câmbio Flutuante Soberano',
+                dica: 'Entrou em vigor em 1986 cortando três zeros do antigo shekel.',
+                explicacao: 'O Novo Shekel (ILS) sucedeu o shekel de 1980 (que havia substituído a libra israelense), resgatando o nome da medida de prata usada no antigo Levante.'
+            },
+            {
+                iso2: 'eg',
+                categoria: 'ÁSIA, ORIENTE & OCEANIA',
+                pergunta: 'Qual é a moeda oficial do {PAIS}?',
+                correta: { nome: 'Libra Egípcia', tag: 'EGP · Chamada localmente de "Gineih"' },
+                distratores: [
+                    { nome: 'Dinar Egípcio', tag: 'Inexistente' },
+                    { nome: 'Rial Egípcio', tag: 'Inexistente' },
+                    { nome: 'Dirham Egípcio', tag: 'Dirham é do Marrocos e Emirados' }
+                ],
+                codigo: 'EGP',
+                simbolo: 'E£',
+                regime: 'Moeda Nacional Soberana',
+                dica: 'Os egípcios a chamam de "gineih", palavra derivada do antigo "guinea" britânico de ouro.',
+                explicacao: 'Criada em 1834 e historicamente vinculada à libra esterlina durante a influência britânica, a libra egípcia (EGP) é dividida em 100 piastras.'
+            },
+            {
+                iso2: 'ma',
+                categoria: 'ÁSIA, ORIENTE & OCEANIA',
+                pergunta: 'Qual é a moeda oficial do {PAIS}, única nação do Magrebe com este nome monetário?',
+                correta: { nome: 'Dirham Marroquino', tag: 'MAD · Banco Al-Maghrib' },
+                distratores: [
+                    { nome: 'Dinar Marroquino', tag: 'Dinar é da Argélia, Tunísia e Líbia' },
+                    { nome: 'Franco Marroquino', tag: 'Substituído em 1960' },
+                    { nome: 'Rial Marroquino', tag: 'Unidade antiga pré-colonial' }
+                ],
+                codigo: 'MAD',
+                simbolo: 'DH',
+                regime: 'Cesta EUR/USD Administrada',
+                dica: 'Enquanto Argélia e Tunísia usam dinar, o reino ocidental do Norte da África adotou o mesmo nome monetário dos Emirados Árabes.',
+                explicacao: 'O dirham marroquino (MAD) substituiu o franco marroquino em 1960 e tem sua cotação ancorada em uma cesta ponderada de euro e dólar.'
+            },
+            {
+                iso2: 'ng',
+                categoria: 'ÁSIA, ORIENTE & OCEANIA',
+                pergunta: 'Qual é a moeda oficial da {PAIS}, a maior economia populacional da África?',
+                correta: { nome: 'Naira Nigeriana', tag: 'NGN · Símbolo ₦' },
+                distratores: [
+                    { nome: 'Cedi', tag: 'GHS · Gana' },
+                    { nome: 'Franco CFA', tag: 'XOF/XAF · Países vizinhos francófonos' },
+                    { nome: 'Xelim Nigeriano', tag: 'Inexistente' }
+                ],
+                codigo: 'NGN',
+                simbolo: '₦',
+                regime: 'Moeda Nacional Soberana',
+                dica: 'Seu nome é uma contração de "Nigeria" e sua subdivisão se chama "kobo".',
+                explicacao: 'Introduzida em 1973 para substituir a libra nigeriana e adotar o sistema decimal, a naira (NGN) foi batizada pelo então ministro das Finanças Obafemi Awolowo.'
+            },
+            {
+                iso2: 'et',
+                categoria: 'ÁSIA, ORIENTE & OCEANIA',
+                pergunta: 'Qual é a moeda oficial da {PAIS}, cujo nome significa "prata" em amárico?',
+                correta: { nome: 'Birr Etíope', tag: 'ETB · Símbolo Br' },
+                distratores: [
+                    { nome: 'Xelim Etíope', tag: 'Xelim é do Quênia, Tanzânia e Uganda' },
+                    { nome: 'Nakfa', tag: 'ERN · Moeda da Eritreia' },
+                    { nome: 'Libra Etíope', tag: 'Inexistente' }
+                ],
+                codigo: 'ETB',
+                simbolo: 'Br',
+                regime: 'Moeda Nacional Soberana',
+                dica: 'Antes de 1976 era chamada em inglês de "Ethiopian dollar", mas localmente sempre foi o "Birr".',
+                explicacao: 'O birr (ETB) era o nome local dado aos táleres de prata de Maria Teresa que circularam por séculos na Abissínia, tornando-se oficialmente a moeda etíope.'
+            },
+            {
+                iso2: 'ke',
+                categoria: 'ÁSIA, ORIENTE & OCEANIA',
+                pergunta: 'Qual é a moeda oficial do {PAIS}, que também dá nome às divisas de Tanzânia, Uganda e Somália?',
+                correta: { nome: 'Xelim Queniano', tag: 'KES · Herança da África Oriental Britânica' },
+                distratores: [
+                    { nome: 'Birr', tag: 'ETB · Etiópia' },
+                    { nome: 'Rand', tag: 'ZAR · África do Sul' },
+                    { nome: 'Kwacha', tag: 'ZMW / MWK · Zâmbia e Malaui' }
+                ],
+                codigo: 'KES',
+                simbolo: 'KSh',
+                regime: 'Moeda Nacional Soberana',
+                dica: 'Herdado do "East African Shilling" britânico e berço do pioneiro sistema móvel M-Pesa.',
+                explicacao: 'O xelim queniano (KES) sucedeu o xelim da África Oriental em 1966 e tornou-se mundialmente famoso pelo ecossistema financeiro móvel M-Pesa.'
+            },
+            {
+                iso2: 'gh',
+                categoria: 'ÁSIA, ORIENTE & OCEANIA',
+                pergunta: 'Qual moeda de {PAIS} recebeu o nome de uma pequena concha usada antigamente como dinheiro?',
+                correta: { nome: 'Cedi Ganês', tag: 'GHS · Símbolo ₵' },
+                distratores: [
+                    { nome: 'Naira', tag: 'NGN · Nigéria' },
+                    { nome: 'Franco CFA', tag: 'XOF · Costa do Marfim e Togo' },
+                    { nome: 'Leone', tag: 'SLE · Serra Leoa' }
+                ],
+                codigo: 'GHS',
+                simbolo: '₵',
+                regime: 'Moeda Nacional Soberana',
+                dica: 'No idioma akan, a palavra significa literalmente "concha de búzio".',
+                explicacao: 'Adotado em 1965 após a independência, o cedi (GHS) homenageia os búzios (conchas de cauri) utilizados por séculos como meio de troca na África Ocidental.'
+            },
+            {
+                iso2: 'au',
+                categoria: 'ÁSIA, ORIENTE & OCEANIA',
+                pergunta: 'Qual é a moeda oficial da {PAIS}, pioneira mundial em cédulas inteiramente de polímero em 1988?',
+                correta: { nome: 'Dólar Australiano', tag: 'AUD · Pioneiro em Polímero' },
+                distratores: [
+                    { nome: 'Libra Australiana', tag: 'Substituída em 1966' },
+                    { nome: 'Dólar Neozelandês', tag: 'NZD · Adotou polímero depois' },
+                    { nome: 'Kina', tag: 'PGK · Papua-Nova Guiné' }
+                ],
+                codigo: 'AUD',
+                simbolo: 'A$',
+                regime: 'Câmbio Flutuante Global',
+                dica: 'Substituiu a libra local em 1966 e hoje é uma das 6 divisas mais negociadas do mundo.',
+                explicacao: 'O Banco da Reserva da Austrália e a CSIRO criaram em 1988 as primeiras cédulas de polímero com janela transparente do planeta para o dólar australiano (AUD).'
+            },
+            {
+                iso2: 'pg',
+                categoria: 'ÁSIA, ORIENTE & OCEANIA',
+                pergunta: 'Qual é a moeda oficial de {PAIS}, batizada com o nome de uma concha tradicional das terras altas?',
+                correta: { nome: 'Kina', tag: 'PGK · Dividida em 100 Toea' },
+                distratores: [
+                    { nome: 'Dólar Australiano', tag: 'AUD · Circulou até 1975' },
+                    { nome: 'Tala', tag: 'WST · Moeda de Samoa' },
+                    { nome: 'Vatu', tag: 'VUV · Moeda de Vanuatu' }
+                ],
+                codigo: 'PGK',
+                simbolo: 'K',
+                regime: 'Moeda Nacional Soberana',
+                dica: 'Substituiu o dólar australiano na independência de 1975.',
+                explicacao: 'A kina (PGK) recebe o nome das valiosas conchas perlíferas usadas em cerimônias e trocas tradicionais nas terras altas da Papua-Nova Guiné.'
+            },
+            {
+                iso2: 'ge',
+                categoria: 'EUROPA FORA DO EURO',
+                pergunta: 'Qual é a moeda oficial da {PAIS}, no Cáucaso, cujo nome significa "tesouro" em georgiano antigo?',
+                correta: { nome: 'Lari Georgiano', tag: 'GEL · Símbolo ₾' },
+                distratores: [
+                    { nome: 'Dram', tag: 'AMD · Armênia' },
+                    { nome: 'Manat', tag: 'AZN · Azerbaijão' },
+                    { nome: 'Rublo', tag: 'RUB · Rússia' }
+                ],
+                codigo: 'GEL',
+                simbolo: '₾',
+                regime: 'Moeda Nacional Soberana',
+                dica: 'Cada um dos três países do Cáucaso Meridional adota uma moeda distinta: Lari, Dram e Manat.',
+                explicacao: 'Introduzido em 1995 após a saída da zona do rublo, o lari georgiano (GEL) tem origem em uma antiga palavra georgiana que designava tesouro ou propriedade.'
+            },
+            {
+                iso2: 'am',
+                categoria: 'EUROPA FORA DO EURO',
+                pergunta: 'Qual é a moeda oficial da {PAIS}, cujo nome tem a mesma raiz que a antiga dracma grega?',
+                correta: { nome: 'Dram Armênio', tag: 'AMD · Símbolo ֏' },
+                distratores: [
+                    { nome: 'Lari', tag: 'GEL · Geórgia' },
+                    { nome: 'Manat', tag: 'AZN · Azerbaijão' },
+                    { nome: 'Rial', tag: 'IRR · Irã' }
+                ],
+                codigo: 'AMD',
+                simbolo: '֏',
+                regime: 'Moeda Nacional Soberana',
+                dica: 'Começou a circular em novembro de 1993 após a dissolução da URSS.',
+                explicacao: 'O dram armênio (AMD) resgatou o nome das moedas medievais do Reino Armênio da Cilícia, etimologicamente ligado ao grego "drachma" e ao árabe "dirham".'
+            },
+            {
+                iso2: 'az',
+                categoria: 'ÁSIA, ORIENTE & OCEANIA',
+                pergunta: 'Qual é a moeda oficial do {PAIS}, às margens do Mar Cáspio?',
+                correta: { nome: 'Manat Azeri', tag: 'AZN · Símbolo ₼' },
+                distratores: [
+                    { nome: 'Lari', tag: 'GEL · Geórgia' },
+                    { nome: 'Dram', tag: 'AMD · Armênia' },
+                    { nome: 'Tenge', tag: 'KZT · Cazaquistão' }
+                ],
+                codigo: 'AZN',
+                simbolo: '₼',
+                regime: 'Moeda Nacional Soberana',
+                dica: 'Seu nome vem da adaptação túrquica da palavra russa "moneta" (moeda).',
+                explicacao: 'O manat azeri (AZN) comparte o nome com o manat do Turcomenistão do outro lado do Mar Cáspio e possui forte lastro energético nas exportações de petróleo e gás.'
+            },
+            {
+                iso2: 'kz',
+                categoria: 'ÁSIA, ORIENTE & OCEANIA',
+                pergunta: 'Qual é a moeda oficial do {PAIS}, cujo nome significa "equilíbrio" ou "balança" nas línguas túrquicas?',
+                correta: { nome: 'Tenge Cazaque', tag: 'KZT · Símbolo ₸' },
+                distratores: [
+                    { nome: 'Som', tag: 'UZS / KGS · Uzbequistão e Quirguistão' },
+                    { nome: 'Manat', tag: 'AZN / TMT · Cáspio' },
+                    { nome: 'Rublo', tag: 'RUB · Rússia' }
+                ],
+                codigo: 'KZT',
+                simbolo: '₸',
+                regime: 'Moeda Nacional Soberana',
+                dica: 'Originou historicamente até a palavra russa para dinheiro ("dengi").',
+                explicacao: 'Lançado em novembro de 1993, o tenge (KZT) deriva do antigo termo túrquico "teŋ-" (pesar/equilibrar), o mesmo radical que deu origem ao termo russo "dengi".'
+            },
+            {
+                iso2: 'sg',
+                categoria: 'ÁSIA, ORIENTE & OCEANIA',
+                pergunta: 'Qual moeda de {PAIS} mantém paridade fixa e intercambialidade legal 1:1 com a moeda de Brunei?',
+                correta: { nome: 'Dólar de Cingapura', tag: 'SGD · Acordo de Intercambialidade com Brunei' },
+                distratores: [
+                    { nome: 'Ringgit', tag: 'MYR · Malásia' },
+                    { nome: 'Dólar de Hong Kong', tag: 'HKD · China/Hong Kong' },
+                    { nome: 'Baht', tag: 'THB · Tailândia' }
+                ],
+                codigo: 'SGD',
+                simbolo: 'S$',
+                regime: 'Cesta Ponderada (MAS) + Paridade Brunei',
+                dica: 'Você pode pagar um táxi em Cingapura com cédulas de Brunei sem taxa de câmbio.',
+                explicacao: 'Desde 1967, o Acordo de Intercambialidade Monetária garante que o dólar de Cingapura (SGD) e o dólar de Brunei (BND) tenham curso aceito reciprocamente na proporção 1:1.'
+            },
+            {
+                iso2: 'nz',
+                categoria: 'ÁSIA, ORIENTE & OCEANIA',
+                pergunta: 'Qual é a moeda oficial da {PAIS}, apelidada no mercado financeiro pelo nome de sua ave nacional?',
+                correta: { nome: 'Dólar Neozelandês', tag: 'NZD · Apelidado de "Kiwi"' },
+                distratores: [
+                    { nome: 'Libra Neozelandesa', tag: 'Substituída em 1967' },
+                    { nome: 'Dólar Australiano', tag: 'AUD · Austrália' },
+                    { nome: 'Tala', tag: 'WST · Samoa' }
+                ],
+                codigo: 'NZD',
+                simbolo: 'NZ$',
+                regime: 'Câmbio Flutuante Global',
+                dica: 'Adotou o sistema decimal em 1967 no lugar da libra e circula também nas Ilhas Cook e Niue.',
+                explicacao: 'O dólar neozelandês (NZD), conhecido entre operadores financeiros como "Kiwi" devido à ave estampada na moeda de 1 dólar, figura entre as 10 moedas mais negociadas do planeta.'
+            },
+            {
+                iso2: 'ca',
+                categoria: 'AMÉRICAS & LUSOFONIA',
+                pergunta: 'Qual é a moeda oficial do {PAIS}, famosa pelas peças metálicas apelidadas de "Loonie" e "Toonie"?',
+                correta: { nome: 'Dólar Canadense', tag: 'CAD · Cédulas de Polímero' },
+                distratores: [
+                    { nome: 'Libra Canadense', tag: 'Substituída no século XIX' },
+                    { nome: 'Dólar Americano', tag: 'USD · Estados Unidos' },
+                    { nome: 'Franco Canadense', tag: 'Inexistente' }
+                ],
+                codigo: 'CAD',
+                simbolo: 'C$',
+                regime: 'Câmbio Flutuante Global',
+                dica: 'O apelido da moeda de 1 dólar vem da ave aquática ("loon") gravada no reverso.',
+                explicacao: 'O dólar canadense (CAD) existe desde 1858 e utiliza cédulas de polímero com retratos de personalidades canadenses e da Coroa Britânica.'
+            },
+            {
+                iso2: 'cu',
+                categoria: 'AMÉRICAS & LUSOFONIA',
+                pergunta: 'Após a unificação monetária de 2021 que extinguiu a moeda paralela de turismo, qual é a moeda oficial única de {PAIS}?',
+                correta: { nome: 'Peso Cubano', tag: 'CUP · Unificação Monetária 2021' },
+                distratores: [
+                    { nome: 'Dólar Cubano', tag: 'Inexistente' },
+                    { nome: 'Bolívar Cubano', tag: 'Inexistente' },
+                    { nome: 'Gourde', tag: 'HTG · Haiti' }
+                ],
+                codigo: 'CUP',
+                simbolo: '$',
+                regime: 'Moeda Nacional Soberana',
+                dica: 'Durante quase três décadas conviveu com uma segunda moeda paralela voltada ao turismo.',
+                explicacao: 'Em janeiro de 2021, Cuba encerrou o sistema de dupla moeda extinguindo o Peso Conversível (CUC) e mantendo apenas o Peso Cubano (CUP) como divisa oficial.'
+            },
+            {
+                iso2: 'do',
+                categoria: 'AMÉRICAS & LUSOFONIA',
+                pergunta: 'Qual é a moeda oficial da {PAIS}?',
+                correta: { nome: 'Peso Dominicano', tag: 'DOP · Símbolo RD$' },
+                distratores: [
+                    { nome: 'Gourde', tag: 'HTG · Haiti (mesma ilha)' },
+                    { nome: 'Dólar Dominicano', tag: 'Substituído no nome oficial em 2011' },
+                    { nome: 'Colón', tag: 'CRC · Costa Rica' }
+                ],
+                codigo: 'DOP',
+                simbolo: 'RD$',
+                regime: 'Moeda Nacional Soberana',
+                dica: 'Divide a ilha de Hispaniola com o Haiti, mas usa moeda e idioma completamente distintos.',
+                explicacao: 'Criado em 1947 em substituição ao dólar americano circulante na ilha, o peso dominicano (DOP) tem código RD$ e convive na mesma ilha com o gourde haitiano.'
+            },
+            {
+                iso2: 'jm',
+                categoria: 'AMÉRICAS & LUSOFONIA',
+                pergunta: 'Qual é a moeda oficial da {PAIS}?',
+                correta: { nome: 'Dólar Jamaicano', tag: 'JMD · Símbolo J$' },
+                distratores: [
+                    { nome: 'Libra Jamaicana', tag: 'Substituída em 1969' },
+                    { nome: 'Dólar do Caribe Oriental', tag: 'XCD · Ilhas menores do Caribe' },
+                    { nome: 'Peso Jamaicano', tag: 'Inexistente' }
+                ],
+                codigo: 'JMD',
+                simbolo: 'J$',
+                regime: 'Moeda Nacional Soberana',
+                dica: 'Substituiu a libra jamaicana em 1969 ao adotar o sistema decimal.',
+                explicacao: 'Apesar de integrar o Caribe anglófono, a Jamaica não usa o dólar do Caribe Oriental (XCD), mantendo sua moeda independente: o dólar jamaicano (JMD).'
+            },
+            {
+                iso2: 'bs',
+                categoria: 'AMÉRICAS & LUSOFONIA',
+                pergunta: 'Qual moeda das {PAIS} tem paridade exata 1:1 com o dólar americano e lançou a pioneira moeda digital Sand Dollar?',
+                correta: { nome: 'Dólar Bahamense', tag: 'BSD · CBDC Pioneira (Sand Dollar)' },
+                distratores: [
+                    { nome: 'Libra das Bahamas', tag: 'Substituída em 1966' },
+                    { nome: 'Dólar do Caribe Oriental', tag: 'XCD · Ilhas do Leste Caribenho' },
+                    { nome: 'Peso Bahamense', tag: 'Inexistente' }
+                ],
+                codigo: 'BSD',
+                simbolo: 'B$',
+                regime: 'Paridade 1:1 ao USD',
+                dica: 'Em 2020 tornou-se o primeiro país do mundo a lançar oficialmente uma moeda digital de banco central nacional.',
+                explicacao: 'O dólar bahamense (BSD) mantém paridade 1:1 com o dólar dos EUA e foi pioneiro global ao estrear o "Sand Dollar" digital em outubro de 2020.'
+            },
+            {
+                iso2: 'hn',
+                categoria: 'AMÉRICAS & LUSOFONIA',
+                pergunta: 'Qual moeda de {PAIS} homenageia um chefe indígena lenca que resistiu à conquista espanhola?',
+                correta: { nome: 'Lempira Hondurenha', tag: 'HNL · Símbolo L' },
+                distratores: [
+                    { nome: 'Quetzal', tag: 'GTQ · Guatemala' },
+                    { nome: 'Córdoba', tag: 'NIO · Nicarágua' },
+                    { nome: 'Colón', tag: 'CRC · Costa Rica' }
+                ],
+                codigo: 'HNL',
+                simbolo: 'L',
+                regime: 'Moeda Nacional Soberana',
+                dica: 'Substituiu o antigo peso hondurenho em 1931.',
+                explicacao: 'A lempira (HNL) homenageia o cacique Lempira (século XVI), herói nacional que liderou a resistência indígena contra os conquistadores espanhóis.'
+            },
+            {
+                iso2: 'ni',
+                categoria: 'AMÉRICAS & LUSOFONIA',
+                pergunta: 'Qual é a moeda oficial da {PAIS}?',
+                correta: { nome: 'Córdoba Nicaraguense', tag: 'NIO · Símbolo C$' },
+                distratores: [
+                    { nome: 'Lempira', tag: 'HNL · Honduras' },
+                    { nome: 'Quetzal', tag: 'GTQ · Guatemala' },
+                    { nome: 'Peso Nicaraguense', tag: 'Substituído em 1912' }
+                ],
+                codigo: 'NIO',
+                simbolo: 'C$',
+                regime: 'Moeda Nacional Soberana',
+                dica: 'Homenageia Francisco Hernández de Córdoba, fundador de Granada e León no século XVI.',
+                explicacao: 'Introduzido em 1912 para substituir o antigo peso, o córdoba (NIO) circula hoje em sua terceira geração (córdoba oro), emitida desde 1991.'
+            },
+            {
+                iso2: 'jo',
+                categoria: 'BLOCOS & UNIÕES',
+                pergunta: 'Qual é a moeda oficial da {PAIS}, que também circula amplamente na Cisjordânia?',
+                correta: { nome: 'Dinar Jordaniano', tag: 'JOD · Peg Fixo em ~1,41 USD' },
+                distratores: [
+                    { nome: 'Riyal Jordaniano', tag: 'Inexistente' },
+                    { nome: 'Libra Jordaniana', tag: 'Inexistente' },
+                    { nome: 'Dirham Jordaniano', tag: 'Inexistente' }
+                ],
+                codigo: 'JOD',
+                simbolo: 'JD',
+                regime: 'Câmbio Fixo (Peg ao USD)',
+                dica: 'Substituiu a libra palestina em 1950 e mantém uma das cotações unitárias mais altas do Oriente Médio.',
+                explicacao: 'O dinar jordaniano (JOD) mantém câmbio fixo frente ao dólar americano desde 1995 (1 JOD ≈ 1,41 USD) e tem ampla aceitação comercial na Cisjordânia.'
+            },
+            {
+                iso2: 'om',
+                categoria: 'BLOCOS & UNIÕES',
+                pergunta: 'Qual é a moeda oficial de {PAIS}, dividida em 1.000 baisa em vez de 100 centavos?',
+                correta: { nome: 'Rial Omanense', tag: 'OMR · Subdivisão Milesimal (1.000 Baisa)' },
+                distratores: [
+                    { nome: 'Dinar Omanense', tag: 'Inexistente' },
+                    { nome: 'Dirham Omanense', tag: 'Dirham é dos Emirados vizinhos' },
+                    { nome: 'Rupia do Golfo', tag: 'Substituída nos anos 1970' }
+                ],
+                codigo: 'OMR',
+                simbolo: 'RO',
+                regime: 'Câmbio Fixo (Peg ao USD)',
+                dica: 'Uma única unidade vale cerca de 2,60 dólares americanos, sendo uma das 3 moedas de maior valor facial do globo.',
+                explicacao: 'O rial omanense (OMR) é subdividido em 1.000 baisa (e não 100) e possui paridade fixa de 1 OMR = 2,60 USD desde 1986.'
+            },
+            {
+                iso2: 'bh',
+                categoria: 'BLOCOS & UNIÕES',
+                pergunta: 'Qual é a moeda oficial do arquipélago do {PAIS}, no Golfo Pérsico?',
+                correta: { nome: 'Dinar Bareinita', tag: 'BHD · 1.000 Fils' },
+                distratores: [
+                    { nome: 'Riyal Bareinita', tag: 'Inexistente' },
+                    { nome: 'Dirham Bareinita', tag: 'Inexistente' },
+                    { nome: 'Rupia Bareinita', tag: 'Substituída em 1965' }
+                ],
+                codigo: 'BHD',
+                simbolo: 'BD',
+                regime: 'Câmbio Fixo (Peg ao USD)',
+                dica: 'É a segunda moeda de maior valor unitário do mundo, atrás apenas do dinar do Kuwait.',
+                explicacao: 'Criado em 1965 para substituir a rupia do Golfo, o dinar do Bahrein (BHD) tem cotação fixa de 1 BHD ≈ 2,65 USD e é dividido em 1.000 fils.'
+            },
+            {
+                iso2: 'uy',
+                categoria: 'AMÉRICAS & LUSOFONIA',
+                pergunta: 'Qual é a moeda oficial do {PAIS} desde 1993?',
+                correta: { nome: 'Peso Uruguaio', tag: 'UYU · Símbolo $U' },
+                distratores: [
+                    { nome: 'Novo Peso Uruguaio', tag: 'UYP · Substituído em 1993' },
+                    { nome: 'Patacão Uruguaio', tag: 'Moeda histórica do séc. XIX' },
+                    { nome: 'Guarani', tag: 'PYG · Paraguai' }
+                ],
+                codigo: 'UYU',
+                simbolo: '$U',
+                regime: 'Câmbio Flutuante Soberano',
+                dica: 'Substituiu o "nuevo peso" cortando três zeros em março de 1993.',
+                explicacao: 'O peso uruguaio (UYU) entrou em vigor em 1993 à razão de 1.000 novos pesos por 1 peso uruguaio, mantendo estabilidade relativa no Cone Sul.'
+            },
+            {
+                iso2: 'pk',
+                categoria: 'ÁSIA, ORIENTE & OCEANIA',
+                pergunta: 'Qual é a moeda oficial do {PAIS}?',
+                correta: { nome: 'Rúpia Paquistanesa', tag: 'PKR · Banco Estatal do Paquistão' },
+                distratores: [
+                    { nome: 'Taka', tag: 'BDT · Bangladesh' },
+                    { nome: 'Afegane', tag: 'AFN · Afeganistão' },
+                    { nome: 'Dinar Paquistanês', tag: 'Inexistente' }
+                ],
+                codigo: 'PKR',
+                simbolo: '₨',
+                regime: 'Moeda Nacional Soberana',
+                dica: 'Entrou em circulação em 1948 após a Partição da Índia Britânica.',
+                explicacao: 'Nos primeiros meses após a independência em 1947, o Paquistão utilizou cédulas indianas carimbadas antes de emitir a rúpia paquistanesa (PKR) em 1948.'
+            },
+            {
+                iso2: 'bd',
+                categoria: 'ÁSIA, ORIENTE & OCEANIA',
+                pergunta: 'Qual moeda de {PAIS} significa literalmente "moeda" ou "dinheiro" em bengali?',
+                correta: { nome: 'Taka de Bangladesh', tag: 'BDT · Símbolo ৳' },
+                distratores: [
+                    { nome: 'Rúpia de Bangladesh', tag: 'Inexistente' },
+                    { nome: 'Ngultrum', tag: 'BTN · Butão' },
+                    { nome: 'Kyat', tag: 'MMK · Mianmar' }
+                ],
+                codigo: 'BDT',
+                simbolo: '৳',
+                regime: 'Moeda Nacional Soberana',
+                dica: 'Substituiu a rúpia paquistanesa após a guerra de independência de 1971.',
+                explicacao: 'Batizada de taka (BDT) em 1972 após a separação do Paquistão, seu nome deriva do sânscrito "tanka", antiga designação de moedas de prata estampadas em Bengala.'
+            },
+            {
+                iso2: 'mm',
+                categoria: 'ÁSIA, ORIENTE & OCEANIA',
+                pergunta: 'Qual é a moeda oficial de {PAIS}, antiga Birmânia?',
+                correta: { nome: 'Kyat Birmanês', tag: 'MMK · Símbolo K' },
+                distratores: [
+                    { nome: 'Baht', tag: 'THB · Tailândia' },
+                    { nome: 'Kip', tag: 'LAK · Laos' },
+                    { nome: 'Taka', tag: 'BDT · Bangladesh' }
+                ],
+                codigo: 'MMK',
+                simbolo: 'K',
+                regime: 'Moeda Nacional Soberana',
+                dica: 'Teve emissões famosas de cédulas em valores incomuns como 45 e 90 nos anos 1980.',
+                explicacao: 'O kyat (MMK) deriva de uma antiga unidade birmanesa de peso em prata (~16,3 g) e ficou célebre na numismática pelas cédulas de 45 e 90 kyats emitidas em 1987.'
+            },
+            {
+                iso2: 'kh',
+                categoria: 'ÁSIA, ORIENTE & OCEANIA',
+                pergunta: 'Qual é a moeda oficial do {PAIS}, que circula cotidianamente em conjunto com o dólar americano?',
+                correta: { nome: 'Riel Cambojano', tag: 'KHR · Símbolo ៛' },
+                distratores: [
+                    { nome: 'Baht', tag: 'THB · Tailândia' },
+                    { nome: 'Dong', tag: 'VND · Vietnã' },
+                    { nome: 'Kip', tag: 'LAK · Laos' }
+                ],
+                codigo: 'KHR',
+                simbolo: '៛',
+                regime: 'Economia Parcialmente Dolarizada',
+                dica: 'Em compras cotidianas, trocos abaixo de 1 dólar costumam ser devolvidos em cédulas de riel.',
+                explicacao: 'Reintroduzido em 1980 após o regime do Khmer Vermelho (que aboliu o dinheiro entre 1975 e 1979), o riel (KHR) convive hoje com ampla circulação do dólar americano.'
+            }
+        ];
+
+        const DESAFIOS_VALIDOS = DESAFIOS_MOEDAS.filter(item => paisByIso.has(item.iso2));
+
+        // --- 2. PRNG DETERMINÍSTICO (DESAFIO DIÁRIO) ---
+        function getHojeISO() {
+            const d = new Date();
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
+        }
+
+        function hashString(str) {
+            let h = 2166136261 >>> 0;
+            for (let i = 0; i < str.length; i++) {
+                h ^= str.charCodeAt(i);
+                h = Math.imul(h, 16777619);
+            }
+            return h >>> 0;
+        }
+
+        function mulberry32(a) {
+            return function() {
+                let t = a += 0x6D2B79F5;
+                t = Math.imul(t ^ (t >>> 15), t | 1);
+                t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+                return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+            };
+        }
+
+        function shuffleWithRng(arr, rng) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(rng() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        // --- 3. ÁUDIO SINTETIZADO (WEB AUDIO API) ---
+        let audioCtx = null;
+        let somAtivo = true;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (AudioCtx) audioCtx = new AudioCtx();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => {});
+            }
+        }
+
+        function playSound(tipo) {
+            if (!somAtivo) return;
+            initAudio();
+            if (!audioCtx) return;
+
+            const t = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            if (tipo === 'acerto') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, t);
+                osc.frequency.exponentialRampToValueAtTime(783.99, t + 0.12);
+                gain.gain.setValueAtTime(0.18, t);
+                gain.gain.exponentialRampToValueAtTime(0.005, t + 0.25);
+                osc.start(t);
+                osc.stop(t + 0.25);
+            } else if (tipo === 'combo') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, t);
+                osc.frequency.setValueAtTime(659.25, t + 0.08);
+                osc.frequency.setValueAtTime(783.99, t + 0.16);
+                osc.frequency.setValueAtTime(1046.50, t + 0.24);
+                gain.gain.setValueAtTime(0.22, t);
+                gain.gain.exponentialRampToValueAtTime(0.005, t + 0.48);
+                osc.start(t);
+                osc.stop(t + 0.48);
+            } else if (tipo === 'erro') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(280, t);
+                osc.frequency.exponentialRampToValueAtTime(130, t + 0.22);
+                gain.gain.setValueAtTime(0.22, t);
+                gain.gain.exponentialRampToValueAtTime(0.005, t + 0.24);
+                osc.start(t);
+                osc.stop(t + 0.24);
+            } else if (tipo === 'dica') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(440, t);
+                osc.frequency.exponentialRampToValueAtTime(587.33, t + 0.12);
+                gain.gain.setValueAtTime(0.12, t);
+                gain.gain.exponentialRampToValueAtTime(0.005, t + 0.22);
+                osc.start(t);
+                osc.stop(t + 0.22);
+            }
+        }
+
+        function alternarSom() {
+            somAtivo = !somAtivo;
+            const icon = document.getElementById('sound-icon');
+            if (somAtivo) {
+                icon.className = 'ph-bold ph-speaker-high';
+                playSound('acerto');
+            } else {
+                icon.className = 'ph-bold ph-speaker-slash text-slate-400';
+            }
+            try { localStorage.setItem('vg_som_moedas_mundo', somAtivo ? '1' : '0'); } catch (e) {}
+        }
+
+        function alternarTelaCheia() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {});
+            } else if (document.exitFullscreen) {
+                document.exitFullscreen();
+            }
+        }
+
+        // --- 4. MOTOR CARTOGRÁFICO D3 + TOPOJSON ---
+        let svgMapa, gMapa, gPaises, gPins, projecao, pathGen;
+        let featuresMundo = [];
+        let featureByIso = new Map();
+        let isoByFeature = new Map();
+        let mapaPronto = false;
+
+        const MICROESTADOS_PINS = new Set([
+            'mc', 'ad', 'sm', 'va', 'li', 'sg', 'mt', 'bh', 'mv', 'sc', 'kn', 'ag', 'dm', 'lc', 'vc', 'gd', 'bb', 'ws', 'to', 'fm', 'pw', 'mh', 'ki', 'tv', 'nr', 'st', 'cv'
+        ]);
+
+        function mapearFeaturesParaPaises(features) {
+            featureByIso.clear();
+            isoByFeature.clear();
+            const usados = new Set();
+
+            const fCyprus = features.find(f => String(f.id) === '196');
+            if (fCyprus) { featureByIso.set('cy', fCyprus); isoByFeature.set(fCyprus, 'cy'); usados.add(fCyprus); }
+            const fKosovo = features.find(f => f.properties && f.properties.name === 'Kosovo');
+            if (fKosovo) { featureByIso.set('xk', fKosovo); isoByFeature.set(fKosovo, 'xk'); usados.add(fKosovo); }
+
+            PAISES.forEach(p => {
+                const iso = p.iso2.toLowerCase();
+                if (MICROESTADOS_PINS.has(iso) || featureByIso.has(iso)) return;
+                let match = features.find(ft => !usados.has(ft) && d3.geoContains(ft, [p.lng, p.lat]));
+                if (!match) {
+                    let best = null, bestD = Infinity;
+                    features.forEach(ft => {
+                        if (usados.has(ft)) return;
+                        const c = d3.geoCentroid(ft);
+                        const d = Math.hypot(c[0] - p.lng, c[1] - p.lat);
+                        if (d < bestD) { bestD = d; best = ft; }
+                    });
+                    if (bestD < 4.5) match = best;
+                }
+                if (match) {
+                    featureByIso.set(iso, match);
+                    isoByFeature.set(match, iso);
+                    usados.add(match);
+                }
+            });
+        }
+
+        function carregarWorldAtlas() {
+            return fetch('/data/maps/countries-110m.json')
+                .then(r => {
+                    if (!r.ok) throw new Error('Local map error');
+                    return r.json();
+                })
+                .catch(() => fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(r => {
+                    if (!r.ok) throw new Error('CDN map error');
+                    return r.json();
+                }));
+        }
+
+        function inicializarMapa() {
+            const mapLoading = document.getElementById('map-loading');
+            if (typeof d3 === 'undefined' || typeof topojson === 'undefined') {
+                mapLoading.innerHTML = '<i class="ph-bold ph-compass text-2xl text-[#0A192F]"></i><span>Mapa indisponível — Jogue normalmente.</span>';
+                return;
+            }
+
+            carregarWorldAtlas()
+                .then(world => {
+                    featuresMundo = topojson.feature(world, world.objects.countries).features
+                        .filter(f => !(f.properties && f.properties.name === 'Antarctica'));
+                    mapearFeaturesParaPaises(featuresMundo);
+
+                    const svgEl = document.getElementById('svg-mapa');
+                    const w = svgEl.clientWidth || 320;
+                    const h = svgEl.clientHeight || 168;
+                    svgMapa = d3.select('#svg-mapa').attr('viewBox', `0 0 ${w} ${h}`);
+
+                    mapLoading.classList.add('hidden');
+                    mapaPronto = true;
+                    renderizarMapaEstado('neutro');
+                })
+                .catch(() => {
+                    mapLoading.innerHTML = '<i class="ph-bold ph-compass text-2xl text-[#0A192F]"></i><span>Mapa indisponível — Jogue normalmente.</span>';
+                });
+        }
+
+        function renderizarMapaEstado(estado, acertou = true) {
+            if (!mapaPronto || !svgMapa || !paisAtual) return;
+
+            const svgEl = document.getElementById('svg-mapa');
+            const w = svgEl.clientWidth || 320;
+            const h = svgEl.clientHeight || 168;
+            svgMapa.attr('viewBox', `0 0 ${w} ${h}`);
+            svgMapa.selectAll('*').remove();
+
+            const mapBox = document.getElementById('map-box');
+            const statusLabel = document.getElementById('map-status-label');
+            const badgeIcon = document.getElementById('map-badge-icon');
+
+            const isoAlvo = paisAtual.iso2.toLowerCase();
+            const featAlvo = featureByIso.get(isoAlvo);
+
+            mapBox.style.backgroundColor = '#DCE8F0';
+            if (estado === 'neutro' || estado === 'dica') {
+                badgeIcon.className = 'ph-bold ph-map-pin text-[#C8102E]';
+            } else {
+                badgeIcon.className = acertou ? 'ph-bold ph-check-circle text-emerald-700' : 'ph-bold ph-x-circle text-[#C8102E]';
+            }
+
+            const spanLng = featAlvo ? Math.max(18, Math.min(46, Math.sqrt(paisAtual.area_km2 || 50000) * 0.04)) : 18;
+            const spanLat = spanLng * 0.58;
+            const boxFeature = {
+                type: 'Feature',
+                geometry: {
+                    type: 'Polygon',
+                    coordinates: [[
+                        [paisAtual.lng - spanLng, Math.max(-78, paisAtual.lat - spanLat)],
+                        [paisAtual.lng + spanLng, Math.max(-78, paisAtual.lat - spanLat)],
+                        [paisAtual.lng + spanLng, Math.min(80, paisAtual.lat + spanLat)],
+                        [paisAtual.lng - spanLng, Math.min(80, paisAtual.lat + spanLat)],
+                        [paisAtual.lng - spanLng, Math.max(-78, paisAtual.lat - spanLat)]
+                    ]]
+                }
+            };
+
+            projecao = d3.geoMercator().fitExtent([[10, 10], [w - 10, h - 24]], featAlvo ? {
+                type: 'FeatureCollection',
+                features: [boxFeature, featAlvo]
+            } : boxFeature);
+            pathGen = d3.geoPath().projection(projecao);
+
+            gMapa = svgMapa.append('g');
+            const graticule = d3.geoGraticule().step([10, 10]);
+            gMapa.append('path')
+                .datum(graticule)
+                .attr('d', pathGen)
+                .attr('fill', 'none')
+                .attr('stroke', '#0A192F')
+                .attr('stroke-width', 0.45)
+                .attr('stroke-opacity', 0.14)
+                .attr('stroke-dasharray', '3 3');
+
+            const vizinhosSet = new Set(Array.isArray(paisAtual.fronteiras) ? paisAtual.fronteiras : []);
+
+            gPaises = gMapa.append('g');
+            gPaises.selectAll('path')
+                .data(featuresMundo)
+                .enter()
+                .append('path')
+                .attr('d', pathGen)
+                .attr('class', d => {
+                    const iso = isoByFeature.get(d);
+                    if (iso === isoAlvo) {
+                        if (estado === 'neutro' || estado === 'dica') return 'country-poly country-target-neutral';
+                        return acertou ? 'country-poly country-target-hit' : 'country-poly country-target-miss';
+                    }
+                    if (iso && vizinhosSet.has(iso)) {
+                        return 'country-poly country-neighbor';
+                    }
+                    return 'country-poly';
+                });
+
+            const xy = projecao([paisAtual.lng, paisAtual.lat]);
+            if (xy) {
+                gPins = gMapa.append('g').attr('transform', `translate(${xy[0]}, ${xy[1]})`);
+                gPins.append('circle')
+                    .attr('r', 11)
+                    .attr('fill', '#C8102E')
+                    .attr('fill-opacity', 0.20);
+                gPins.append('circle')
+                    .attr('r', 4.8)
+                    .attr('fill', '#C8102E')
+                    .attr('stroke', '#F5F2EB')
+                    .attr('stroke-width', 1.6);
+            }
+
+            statusLabel.innerText = `${paisAtual.nome} · ${paisAtual.continente}`;
+        }
+
+        // --- 5. ESTADO DO JOGO E FLUXO ---
+        let modoJogo = 'diario'; // 'diario' | 'sobrevivencia' | 'blitz'
+        let filaDiaria = [];
+        let indiceDiario = 0;
+        let filaLivre = [];
+        let indiceLivre = 0;
+        let desafioAtual = null;
+        let paisAtual = null;
+        let opcoesAtuais = [];
+        let dicaUsada = false;
+
+        let pontuacaoAtual = 0;
+        let tentativasTotais = 0;
+        let acertosTotais = 0;
+        let melhorRecorde = 0;
+        let streakDiaria = 0;
+        let vidas = 3;
+        let tempoRestante = 60;
+        let timerInterval = null;
+        let gameOverTimer = null;
+        let rodadaAtiva = false;
+        let historicoDiario = [];
+
+        try {
+            const rec = localStorage.getItem('vg_recorde_moedas_mundo');
+            if (rec) melhorRecorde = parseInt(rec, 10) || 0;
+            const somSalvo = localStorage.getItem('vg_som_moedas_mundo');
+            if (somSalvo === '0') somAtivo = false;
+            const st = localStorage.getItem('vg_streak_moedas_mundo');
+            if (st) streakDiaria = parseInt(st, 10) || 0;
+        } catch (e) {}
+
+        function formatarCoordCurta(lat, lng) {
+            const latStr = `${Math.abs(lat).toFixed(1)}°${lat >= 0 ? 'N' : 'S'}`;
+            const lngStr = `${Math.abs(lng).toFixed(1)}°${lng >= 0 ? 'E' : 'W'}`;
+            return `${latStr} ${lngStr}`;
+        }
+
+        function atualizarDisplayRecorde() {
+            document.getElementById('record-display').innerText = `Rec: ${melhorRecorde}`;
+            document.getElementById('final-record').innerText = melhorRecorde;
+            document.getElementById('daily-streak-val').innerText = `${streakDiaria}d`;
+        }
+
+        function renderizarVidas() {
+            const container = document.getElementById('vidas-container');
+            let html = '';
+            for (let i = 0; i < 3; i++) {
+                html += i < vidas
+                    ? '<i class="ph-fill ph-heart text-[#C8102E]"></i>'
+                    : '<i class="ph-bold ph-heart text-slate-300"></i>';
+            }
+            container.innerHTML = html;
+        }
+
+        function mudarModoJogo(novoModo) {
+            modoJogo = novoModo;
+            const btns = {
+                diario: document.getElementById('mode-btn-diario'),
+                sobrevivencia: document.getElementById('mode-btn-sob'),
+                blitz: document.getElementById('mode-btn-blitz')
+            };
+            Object.keys(btns).forEach(k => {
+                btns[k].className = k === modoJogo
+                    ? 'px-3 py-1.5 rounded-full text-xs font-mono font-bold transition bg-[#C8102E] text-white shadow-xs inline-flex items-center gap-1.5'
+                    : 'px-3 py-1.5 rounded-full text-xs font-mono font-medium transition bg-[#FAF8F5] text-[#53647C] hover:bg-white border border-[#0A192F]/10 inline-flex items-center gap-1.5';
+            });
+
+            const statusLives = document.getElementById('status-lives');
+            const statusTimer = document.getElementById('status-timer');
+            if (modoJogo === 'blitz') {
+                statusLives.classList.add('hidden');
+                statusTimer.classList.remove('hidden');
+                statusTimer.classList.add('flex');
+            } else {
+                statusLives.classList.remove('hidden');
+                statusTimer.classList.add('hidden');
+                statusTimer.classList.remove('flex');
+                if (timerInterval) clearInterval(timerInterval);
+            }
+            reiniciarJogo();
+        }
+
+        function gerarFilaDiaria() {
+            const rng = mulberry32(hashString('vitalegeo-moedas-do-mundo-' + getHojeISO()));
+            return shuffleWithRng(DESAFIOS_VALIDOS, rng).slice(0, 10);
+        }
+
+        function gerarFilaLivre() {
+            return shuffleWithRng(DESAFIOS_VALIDOS, Math.random);
+        }
+
+        function carregarRodada() {
+            rodadaAtiva = true;
+            dicaUsada = false;
+
+            if (modoJogo === 'diario') {
+                if (indiceDiario >= filaDiaria.length) {
+                    finalizarJogo();
+                    return;
+                }
+                desafioAtual = filaDiaria[indiceDiario];
+                document.getElementById('round-progress-badge').innerText = `RODADA ${indiceDiario + 1}/${filaDiaria.length}`;
+            } else {
+                if (indiceLivre >= filaLivre.length) {
+                    filaLivre = gerarFilaLivre();
+                    indiceLivre = 0;
+                }
+                desafioAtual = filaLivre[indiceLivre];
+                indiceLivre++;
+                document.getElementById('round-progress-badge').innerText = modoJogo === 'blitz'
+                    ? `ACERTOS: ${acertosTotais}`
+                    : `SEQUÊNCIA #${tentativasTotais + 1}`;
+            }
+
+            paisAtual = paisByIso.get(desafioAtual.iso2.toLowerCase());
+
+            const rngOp = modoJogo === 'diario'
+                ? mulberry32(hashString('op-moe-' + getHojeISO() + '-' + indiceDiario))
+                : Math.random;
+
+            const candidatos = [
+                { ...desafioAtual.correta, isCorreta: true },
+                ...desafioAtual.distratores.map(d => ({ ...d, isCorreta: false }))
+            ];
+            opcoesAtuais = shuffleWithRng(candidatos, rngOp);
+
+            // Reset UI
+            document.getElementById('reveal-panel').classList.add('hidden');
+            document.getElementById('reveal-panel').classList.remove('flex');
+            document.getElementById('hint-banner').classList.add('hidden');
+
+            const btnHint = document.getElementById('btn-hint');
+            btnHint.disabled = false;
+            btnHint.classList.remove('opacity-45', 'cursor-not-allowed');
+
+            document.getElementById('theme-badge-label').innerText = desafioAtual.categoria;
+            const nomeDestaque = `<span class="text-[#C8102E]">${paisAtual.nome}</span>`;
+            document.getElementById('question-title').innerHTML = desafioAtual.pergunta.includes('{PAIS}')
+                ? desafioAtual.pergunta.replace('{PAIS}', nomeDestaque)
+                : `${nomeDestaque}: ${desafioAtual.pergunta}`;
+
+            document.getElementById('country-flag-box').innerHTML = `<img src="https://flagcdn.com/w160/${paisAtual.iso2.toLowerCase()}.png" alt="Bandeira de ${paisAtual.nome}" class="w-full h-full object-cover" onerror="this.outerHTML='<i class=\\'ph-bold ph-flag text-lg text-[#0A192F]\\'></i>'">`;
+            document.getElementById('country-name').innerText = paisAtual.nome;
+            document.getElementById('country-region').innerText = `${paisAtual.continente} · ${paisAtual.subregiao}`;
+            document.getElementById('country-capital').innerText = paisAtual.capital;
+            document.getElementById('country-coord').innerText = formatarCoordCurta(paisAtual.lat, paisAtual.lng);
+
+            const grid = document.getElementById('options-grid');
+            grid.innerHTML = opcoesAtuais.map((opt, idx) => `
+                <button type="button" onclick="escolherOpcao(${idx})" id="opt-btn-${idx}"
+                    class="option-card bg-white hover:bg-[#FAF8F5] border-2 border-[#0A192F]/15 rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 text-left group shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E]">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-10 h-10 rounded-xl bg-[#FAF8F5] border border-[#0A192F]/12 flex items-center justify-center text-[#0A192F] group-hover:text-[#C8102E] shrink-0 transition">
+                            <i class="ph-bold ph-currency-circle-dollar text-lg"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <span class="font-heading font-extrabold text-sm sm:text-base text-[#0A192F] group-hover:text-[#C8102E] transition block leading-snug">
+                                ${opt.nome}
+                            </span>
+                            <span class="text-[11px] font-mono text-[#53647C] font-medium block truncate">
+                                ${opt.tag}
+                            </span>
+                        </div>
+                    </div>
+                    <span class="w-7 h-7 rounded-full bg-[#FAF8F5] border border-[#0A192F]/10 flex items-center justify-center text-xs font-mono text-[#53647C] font-bold shrink-0">${idx + 1}</span>
+                </button>
+            `).join('');
+
+            renderizarMapaEstado('neutro');
+        }
+
+        function revelarPista() {
+            if (!rodadaAtiva || dicaUsada || !desafioAtual) return;
+            dicaUsada = true;
+            playSound('dica');
+
+            document.getElementById('hint-text').innerText = `${desafioAtual.regime} · Símbolo ${desafioAtual.simbolo} — ${desafioAtual.dica}`;
+            document.getElementById('hint-banner').classList.remove('hidden');
+
+            const btnHint = document.getElementById('btn-hint');
+            btnHint.disabled = true;
+            btnHint.classList.add('opacity-45', 'cursor-not-allowed');
+        }
+
+        function escolherOpcao(idxEscolhido) {
+            if (!rodadaAtiva || !desafioAtual || !paisAtual) return;
+            const escolhida = opcoesAtuais[idxEscolhido];
+            if (!escolhida) return;
+
+            rodadaAtiva = false;
+            tentativasTotais += 1;
+
+            const acertou = Boolean(escolhida.isCorreta);
+            const correta = opcoesAtuais.find(o => o.isCorreta);
+
+            opcoesAtuais.forEach((opt, idx) => {
+                const btn = document.getElementById(`opt-btn-${idx}`);
+                if (!btn) return;
+                btn.disabled = true;
+
+                if (opt.isCorreta) {
+                    btn.className = 'option-card bg-emerald-50 border-2 border-emerald-600 rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 text-left shadow-sm';
+                } else if (!acertou && idx === idxEscolhido) {
+                    btn.className = 'option-card bg-red-50 border-2 border-[#C8102E] rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 text-left';
+                } else {
+                    btn.className = 'option-card bg-[#FAF8F5] border-2 border-[#0A192F]/10 opacity-60 rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 text-left';
+                }
+            });
+
+            if (modoJogo === 'diario') {
+                historicoDiario.push(acertou);
+            }
+
+            renderizarMapaEstado('reveal', acertou);
+
+            const panel = document.getElementById('reveal-panel');
+            const icon = document.getElementById('reveal-icon');
+            const title = document.getElementById('reveal-title');
+            const regimePill = document.getElementById('reveal-regime-pill');
+            const isoCodeEl = document.getElementById('reveal-iso-code');
+            const symbolShortEl = document.getElementById('reveal-symbol-short');
+            const currencyNameEl = document.getElementById('reveal-currency-name');
+            const isoMetaEl = document.getElementById('reveal-iso-meta');
+            const expEl = document.getElementById('reveal-explanation');
+            const nextLabel = document.getElementById('btn-next-label');
+
+            if (acertou) {
+                acertosTotais += 1;
+                pontuacaoAtual += 1;
+                document.getElementById('score-val').innerText = pontuacaoAtual;
+
+                if (pontuacaoAtual > melhorRecorde) {
+                    melhorRecorde = pontuacaoAtual;
+                    try { localStorage.setItem('vg_recorde_moedas_mundo', melhorRecorde.toString()); } catch (e) {}
+                    atualizarDisplayRecorde();
+                }
+
+                if (modoJogo === 'blitz') {
+                    tempoRestante = Math.min(99, tempoRestante + 2);
+                    document.getElementById('timer-val').innerText = `${tempoRestante}s`;
+                }
+
+                icon.className = 'ph-fill ph-check-circle text-emerald-700 text-xl';
+                title.innerText = `Exato! Em ${paisAtual.nome}, a moeda é ${correta.nome}.`;
+                title.className = 'font-heading font-bold text-sm text-emerald-800';
+
+                if (pontuacaoAtual % 5 === 0) {
+                    playSound('combo');
+                    if (typeof confetti === 'function') {
+                        confetti({ particleCount: 55, spread: 62, origin: { y: 0.62 } });
+                    }
+                } else {
+                    playSound('acerto');
+                }
+            } else {
+                playSound('erro');
+                const stage = document.getElementById('stage-active');
+                stage.classList.add('shake-damage');
+                setTimeout(() => stage.classList.remove('shake-damage'), 400);
+
+                icon.className = 'ph-fill ph-x-circle text-[#C8102E] text-xl';
+                title.innerText = `Não foi dessa vez! A resposta em ${paisAtual.nome} é ${correta.nome}.`;
+                title.className = 'font-heading font-bold text-sm text-[#C8102E]';
+
+                if (modoJogo === 'sobrevivencia') {
+                    pontuacaoAtual = 0;
+                    document.getElementById('score-val').innerText = '0';
+                    vidas -= 1;
+                    renderizarVidas();
+                } else if (modoJogo === 'blitz') {
+                    tempoRestante = Math.max(0, tempoRestante - 3);
+                    document.getElementById('timer-val').innerText = `${tempoRestante}s`;
+                }
+            }
+
+            regimePill.innerText = desafioAtual.regime;
+            isoCodeEl.innerText = desafioAtual.codigo;
+            symbolShortEl.innerText = desafioAtual.simbolo;
+            currencyNameEl.innerText = `${paisAtual.nome} — ${correta.nome}`;
+            isoMetaEl.innerText = `ISO 4217: ${desafioAtual.codigo}`;
+            expEl.innerText = desafioAtual.explicacao;
+
+            if (modoJogo === 'diario') {
+                nextLabel.innerText = indiceDiario + 1 >= filaDiaria.length ? 'Ver Resultado Final' : 'Próximo País';
+            } else if (modoJogo === 'sobrevivencia' && vidas <= 0) {
+                nextLabel.innerText = 'Ver Resultado Final';
+            } else {
+                nextLabel.innerText = 'Próximo País';
+            }
+
+            panel.classList.remove('hidden');
+            panel.classList.add('flex');
+
+            if (modoJogo === 'sobrevivencia' && vidas <= 0) {
+                gameOverTimer = setTimeout(finalizarJogo, 1800);
+            } else if (modoJogo === 'blitz' && tempoRestante <= 0) {
+                gameOverTimer = setTimeout(finalizarJogo, 600);
+            }
+        }
+
+        function proximaRodada() {
+            if (gameOverTimer) {
+                clearTimeout(gameOverTimer);
+                gameOverTimer = null;
+            }
+            if (modoJogo === 'sobrevivencia' && vidas <= 0) {
+                finalizarJogo();
+                return;
+            }
+            if (modoJogo === 'diario') {
+                indiceDiario++;
+            }
+            carregarRodada();
+        }
+
+        // Atalhos de teclado (1-4 para opções, H para pista, Enter/Espaço para avançar)
+        window.addEventListener('keydown', (e) => {
+            if (document.getElementById('stage-active').classList.contains('hidden')) return;
+            const k = e.key.toLowerCase();
+            if (rodadaAtiva) {
+                if (['1', '2', '3', '4'].includes(k)) {
+                    const idx = parseInt(k, 10) - 1;
+                    if (opcoesAtuais[idx]) {
+                        e.preventDefault();
+                        escolherOpcao(idx);
+                    }
+                } else if (k === 'h') {
+                    e.preventDefault();
+                    revelarPista();
+                }
+            } else if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                proximaRodada();
+            }
+        });
+
+        // --- 6. TIMER BLITZ, STREAK DIÁRIA E FIM DE JOGO ---
+        function iniciarTimerBlitz() {
+            tempoRestante = 60;
+            document.getElementById('timer-val').innerText = `${tempoRestante}s`;
+            if (timerInterval) clearInterval(timerInterval);
+
+            timerInterval = setInterval(() => {
+                tempoRestante -= 1;
+                document.getElementById('timer-val').innerText = `${tempoRestante}s`;
+                if (tempoRestante <= 0) {
+                    clearInterval(timerInterval);
+                    finalizarJogo();
+                }
+            }, 1000);
+        }
+
+        function registrarConclusaoDiaria() {
+            const hoje = getHojeISO();
+            try {
+                const ultimoDia = localStorage.getItem('vg_diario_moedas_mundo_data');
+                if (ultimoDia !== hoje) {
+                    const ontem = new Date();
+                    ontem.setDate(ontem.getDate() - 1);
+                    const ontemISO = `${ontem.getFullYear()}-${String(ontem.getMonth() + 1).padStart(2, '0')}-${String(ontem.getDate()).padStart(2, '0')}`;
+                    streakDiaria = (ultimoDia === ontemISO) ? streakDiaria + 1 : 1;
+                    localStorage.setItem('vg_diario_moedas_mundo_data', hoje);
+                    localStorage.setItem('vg_streak_moedas_mundo', streakDiaria.toString());
+                    localStorage.setItem('vg_diario_moedas_mundo', JSON.stringify({
+                        data: hoje,
+                        acertos: acertosTotais,
+                        historico: historicoDiario
+                    }));
+                    atualizarDisplayRecorde();
+                }
+            } catch (e) {}
+        }
+
+        function finalizarJogo() {
+            rodadaAtiva = false;
+            if (timerInterval) clearInterval(timerInterval);
+            if (gameOverTimer) { clearTimeout(gameOverTimer); gameOverTimer = null; }
+
+            if (modoJogo === 'diario' && historicoDiario.length === filaDiaria.length) {
+                registrarConclusaoDiaria();
+            }
+
+            document.getElementById('stage-active').classList.add('hidden');
+            const overStage = document.getElementById('stage-gameover');
+            overStage.classList.remove('hidden');
+            overStage.classList.add('flex');
+
+            const precisao = tentativasTotais > 0 ? Math.round((acertosTotais / tentativasTotais) * 100) : 0;
+            document.getElementById('final-score').innerText = acertosTotais;
+            document.getElementById('final-accuracy').innerText = `${precisao}%`;
+            document.getElementById('final-record').innerText = melhorRecorde;
+
+            const gridEl = document.getElementById('daily-summary-grid');
+            if (modoJogo === 'diario' && historicoDiario.length > 0) {
+                gridEl.innerHTML = historicoDiario.map(ok =>
+                    `<span class="w-4 h-4 rounded-sm ${ok ? 'bg-emerald-600' : 'bg-[#C8102E]'} inline-block" title="${ok ? 'Acerto' : 'Erro'}"></span>`
+                ).join('');
+                gridEl.classList.remove('hidden');
+                gridEl.classList.add('flex');
+            } else {
+                gridEl.classList.add('hidden');
+                gridEl.classList.remove('flex');
+            }
+
+            const titleEl = document.getElementById('gameover-title');
+            const subEl = document.getElementById('gameover-subtitle');
+            const btnAgainLabel = document.getElementById('btn-play-again-label');
+
+            if (modoJogo === 'diario') {
+                titleEl.innerText = `Desafio Diário · ${acertosTotais}/${filaDiaria.length}`;
+                subEl.innerText = 'Os mesmos 10 países e moedas são sorteados hoje para todos os jogadores.';
+                btnAgainLabel.innerText = 'Jogar Sobrevivência';
+            } else {
+                titleEl.innerText = 'Auditoria Monetária Concluída';
+                subEl.innerText = 'Seu desempenho sobre divisas soberanas, códigos ISO e zonas monetárias foi registrado.';
+                btnAgainLabel.innerText = 'Jogar Novamente';
+            }
+
+            const honorific = document.getElementById('honorific-title');
+            if ((modoJogo === 'diario' && acertosTotais >= 9) || acertosTotais >= 20) {
+                honorific.innerText = 'Governador de Reservas Globais (Rank S)';
+                if (typeof confetti === 'function') confetti({ particleCount: 90, spread: 75, origin: { y: 0.5 } });
+            } else if ((modoJogo === 'diario' && acertosTotais >= 7) || acertosTotais >= 12) {
+                honorific.innerText = 'Estrategista Cambial (Rank A)';
+            } else if (acertosTotais >= 5) {
+                honorific.innerText = 'Analista de Divisas (Rank B)';
+            } else {
+                honorific.innerText = 'Explorador Geoeconômico (Rank C)';
+            }
+        }
+
+        function jogarNovamentePosFim() {
+            if (modoJogo === 'diario') {
+                mudarModoJogo('sobrevivencia');
+                return;
+            }
+            reiniciarJogo();
+        }
+
+        function reiniciarJogo() {
+            if (gameOverTimer) { clearTimeout(gameOverTimer); gameOverTimer = null; }
+            if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+
+            pontuacaoAtual = 0;
+            tentativasTotais = 0;
+            acertosTotais = 0;
+            vidas = 3;
+            indiceDiario = 0;
+            historicoDiario = [];
+
+            document.getElementById('score-val').innerText = '0';
+            renderizarVidas();
+            atualizarDisplayRecorde();
+
+            document.getElementById('stage-gameover').classList.add('hidden');
+            document.getElementById('stage-gameover').classList.remove('flex');
+            document.getElementById('stage-active').classList.remove('hidden');
+
+            if (modoJogo === 'diario') {
+                filaDiaria = gerarFilaDiaria();
+            } else {
+                filaLivre = gerarFilaLivre();
+                indiceLivre = 0;
+                if (modoJogo === 'blitz') iniciarTimerBlitz();
+            }
+
+            carregarRodada();
+        }
+
+        function compartilharResultado() {
+            const precisao = tentativasTotais > 0 ? Math.round((acertosTotais / tentativasTotais) * 100) : 0;
+            let texto = '';
+            if (modoJogo === 'diario') {
+                const grade = historicoDiario.map(ok => ok ? '🟩' : '🟥').join('');
+                texto = `Moedas do Mundo — VitaleGeo (${getHojeISO()})\n${grade} (${acertosTotais}/${filaDiaria.length})\nDo dólar no Equador ao euro em Montenegro: você domina as moedas do globo?\nJogue grátis: https://www.vitalegeo.com.br/jogos/moedas-do-mundo/`;
+            } else {
+                const labelModo = modoJogo === 'blitz' ? 'Blitz 60s' : 'Sobrevivência';
+                texto = `Moedas do Mundo — VitaleGeo\nFiz ${acertosTotais} acertos (${precisao}% de precisão) no modo ${labelModo}!\nJogue grátis: https://www.vitalegeo.com.br/jogos/moedas-do-mundo/`;
+            }
+            window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(texto)}`, '_blank', 'noopener,noreferrer');
+        }
+
+        // --- 7. INICIALIZAÇÃO ---
+        window.addEventListener('DOMContentLoaded', () => {
+            if (!somAtivo) {
+                document.getElementById('sound-icon').className = 'ph-bold ph-speaker-slash text-slate-400';
+            }
+            atualizarDisplayRecorde();
+            renderizarVidas();
+            filaDiaria = gerarFilaDiaria();
+            carregarRodada();
+            inicializarMapa();
+        });
+    </script>
+</body>
+</html>
