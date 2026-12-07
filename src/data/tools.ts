@@ -308,5 +308,16 @@ export const toolsDB: ToolItem[] = [
     categoria: "Projeções & Território",
     badge: "ENCRAVADOS",
     tags: ["indice de ilhamento", "paises encravados", "duplamente encravados", "paises sem litoral", "liechtenstein", "uzbequistao", "bolivia", "paraguai", "acesso ao mar", "mar caspio"]
+  },
+  {
+    id: "fronteiras-estranhas",
+    titulo: "Fronteiras Mais Estranhas do Mundo",
+    desc: "Explore 30 anomalias fronteiriças em mapa de ruas, satélite ou planisfério global: enclaves duplos, prédios divididos ao meio, condomínios alternados e terras sem dono.",
+    icon: "ph-bold ph-map-pin-line",
+    cover: "/assets/img/ferramentas/fronteiras-estranhas.svg",
+    link: "/ferramentas/fronteiras-estranhas/",
+    categoria: "Projeções & Território",
+    badge: "ANOMALIAS",
+    tags: ["fronteiras estranhas", "enclaves", "exclaves", "baarle-nassau", "bir tawil", "ilha dos faisoes", "madha nahwa", "ilhas diomedes", "fronteira da paz", "geopolitica"]
   }
 ];

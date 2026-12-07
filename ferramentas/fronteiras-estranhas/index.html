@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth bg-[#F5F2EB]">
+<head>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="canonical" href="https://www.vitalegeo.com.br/ferramentas/fronteiras-estranhas/">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fronteiras Mais Estranhas do Mundo | VitaleGeo</title>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="alternate" type="application/rss+xml" title="VitaleGeo | Feed RSS" href="https://www.vitalegeo.com.br/rss.xml">
+    <meta name="description" content="Explore 30 fronteiras reais surpreendentes em mapa interativo e imagem de satélite: enclaves duplos, casas divididas ao meio, condomínios de soberania alternada e terras de ninguém.">
+    <meta name="keywords" content="fronteiras estranhas, enclaves, exclaves, baarle-nassau, bir tawil, ilha dos faisoes, madha nahwa, ilhas diomedes, fronteira brasil uruguai, geopolitica, vitalegeo">
+
+    <!-- Open Graph / Redes Sociais -->
+    <meta property="og:title" content="Fronteiras Mais Estranhas do Mundo | VitaleGeo">
+    <meta property="og:description" content="Viaje por 30 anomalias territoriais do planeta em aproximação local ou visão global: enclaves aninhados, prédios divididos e linhas de fronteira improváveis.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.vitalegeo.com.br/ferramentas/fronteiras-estranhas/">
+    <meta property="og:image" content="https://www.vitalegeo.com.br/assets/img/ferramentas/fronteiras-estranhas.svg">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Fronteiras Mais Estranhas do Mundo | VitaleGeo">
+    <meta name="twitter:description" content="Atlas interativo com 30 fronteiras absurdas: Baarle-Nassau, Bir Tawil, Nahwa, Ilha dos Faisões, Biblioteca Haskell e Fronteira da Paz.">
+    <meta name="twitter:image" content="https://www.vitalegeo.com.br/assets/img/ferramentas/fronteiras-estranhas.svg">
+
+    <!-- Google AdSense Oficial VitaleGeo -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6879770260785828" crossorigin="anonymous"></script>
+
+    <!-- Tailwind CSS & Estilos VitaleGeo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/assets/css/style.css">
+
+    <!-- Tipografia Oficial VitaleGeo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Leaflet CSS & JS (CDN Primário cdnjs com Fallback jsDelivr) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script>
+        if (typeof L === 'undefined') {
+            document.write('<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">');
+            document.write('<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"><\/script>');
+        }
+    </script>
+
+    <!-- D3.js v7 & TopoJSON -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://unpkg.com/topojson-client@3"></script>
+
+    <!-- Cérebro Geográfico Local -->
+    <script src="/assets/js/cerebro-geo.js"></script>
+
+    <!-- Schema.org Estruturado -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Fronteiras Mais Estranhas do Mundo",
+      "url": "https://www.vitalegeo.com.br/ferramentas/fronteiras-estranhas/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "pt-BR",
+      "description": "Atlas interativo de 30 anomalias fronteiriças reais ao redor do globo com visualização em satélite, mapa de ruas, planisfério mundial e contexto histórico.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "VitaleGeo"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      }
+    }
+    </script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'system-ui', 'sans-serif'],
+                        heading: ['Montserrat', 'system-ui', 'sans-serif'],
+                        display: ['Orbitron', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    },
+                    colors: {
+                        geoBg: '#F5F2EB',
+                        geoCard: '#FFFFFF',
+                        geoNavy: '#0A192F',
+                        geoSage: '#A8C3A6',
+                        geoRed: '#C8102E',
+                        geoSlate: '#53647C'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .dropdown-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .dropdown-scroll::-webkit-scrollbar-thumb {
+            background: rgba(10, 25, 47, 0.25);
+            border-radius: 9999px;
+        }
+        .leaflet-container {
+            background: #EAE6DC;
+            font-family: 'Montserrat', sans-serif;
+            z-index: 10;
+        }
+        .leaflet-control-attribution {
+            font-size: 9px !important;
+            background: rgba(245, 242, 235, 0.85) !important;
+            color: #53647C !important;
+        }
+        .leaflet-control-attribution a {
+            color: #0A192F !important;
+        }
+        .pin-anomaly-active {
+            width: 22px;
+            height: 22px;
+            background: #C8102E;
+            border: 3px solid #FFFFFF;
+            border-radius: 50%;
+            box-shadow: 0 3px 10px rgba(10, 25, 47, 0.45);
+        }
+        .pin-anomaly-other {
+            width: 12px;
+            height: 12px;
+            background: #0A192F;
+            border: 2px solid #FFFFFF;
+            border-radius: 50%;
+            box-shadow: 0 2px 5px rgba(10, 25, 47, 0.35);
+            opacity: 0.82;
+        }
+        .sphere-ocean {
+            fill: #EAF0F6;
+            stroke: #0A192F;
+            stroke-width: 1.2;
+            stroke-opacity: 0.28;
+        }
+        .graticule-line {
+            fill: none;
+            stroke: #0A192F;
+            stroke-width: 0.45;
+            stroke-opacity: 0.12;
+            pointer-events: none;
+        }
+        .country-poly {
+            fill: #FFFFFF;
+            stroke: #0A192F;
+            stroke-width: 0.55;
+            stroke-opacity: 0.42;
+            transition: fill 0.18s ease;
+        }
+        .country-involved {
+            fill: #A8C3A6;
+            fill-opacity: 0.72;
+            stroke: #0A192F;
+            stroke-width: 0.9;
+        }
+    </style>
+</head>
+<body class="bg-[#F5F2EB] text-[#0A192F] font-sans antialiased selection:bg-[#C8102E] selection:text-white min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+    <!-- Navegação Flutuante em Pílula -->
+    <nav class="floating-pill-nav">
+        <div class="px-4 sm:px-6 h-16 flex justify-between items-center w-full">
+            <a href="/" class="flex items-center gap-2.5 group" aria-label="VitaleGeo Início">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center text-[#0A192F] group-hover:text-[#C8102E] group-hover:scale-105 transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" class="w-full h-full" fill="none">
+                        <path stroke="currentColor" stroke-width="15" stroke-linecap="butt" stroke-linejoin="miter" d="M 193 63 A 92 92 0 1 0 220 128 L 154 128" />
+                        <rect x="123" y="14" width="10" height="20" rx="2" fill="currentColor"/>
+                        <rect x="123" y="222" width="10" height="20" rx="2" fill="currentColor"/>
+                        <rect x="14" y="123" width="20" height="10" rx="2" fill="currentColor"/>
+                        <ellipse cx="128" cy="128" rx="48" ry="92" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5" opacity="0.4"/>
+                        <line x1="128" y1="36" x2="128" y2="220" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 5" opacity="0.35"/>
+                        <line x1="36" y1="128" x2="136" y2="128" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5" opacity="0.4"/>
+                        <path fill="currentColor" d="M 74 76 L 94 76 L 118 156 L 142 76 L 162 76 L 128 180 C 124 190 112 190 108 180 Z"/>
+                    </svg>
+                </div>
+                <span class="text-base sm:text-lg font-['Orbitron',sans-serif] font-black tracking-wider leading-none text-[#0A192F] group-hover:text-[#C8102E] transition">
+                    VITALEGEO
+                </span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-1 text-xs font-medium text-[#53647C] bg-white/75 p-1 rounded-full border border-[#0A192F]/10 shadow-sm">
+                <a href="/" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Início</a>
+                <a href="/blog" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Posts</a>
+                <a href="/ferramentas" class="px-3 py-1 rounded-full text-[#0A192F] bg-white font-semibold shadow-xs">Ferramentas</a>
+                <a href="/jogos" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Jogos</a>
+                <a href="/videos" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Vídeos</a>
+            </div>
+
+            <a href="/ferramentas" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0A192F] hover:text-[#C8102E] transition px-3 min-h-[44px] sm:min-h-[36px] rounded-full bg-white border border-[#0A192F]/10 shadow-sm">
+                <i class="ph-bold ph-arrow-left"></i>
+                <span class="hidden sm:inline">Ferramentas</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Grade Desktop 3 Colunas com AdSense Lateral Não Intrusivo -->
+    <div class="w-full max-w-[1700px] mx-auto flex justify-center gap-6 px-4 pt-28 sm:pt-32 pb-12">
+
+        <!-- Skyscraper AdSense Lateral Esquerdo (Desktop xl:) -->
+        <aside class="hidden xl:flex flex-col w-[160px] 2xl:w-[200px] shrink-0 sticky top-24 h-[600px] items-center justify-center bg-white/50 rounded-xl border border-[#0A192F]/10 overflow-hidden text-center text-xs text-[#53647C]">
+            <ins class="adsbygoogle"
+                 style="display:inline-block;width:160px;height:600px"
+                 data-ad-client="ca-pub-6879770260785828"
+                 data-ad-slot="5140105675"></ins>
+            <script>
+                 try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+            </script>
+        </aside>
+
+        <!-- Área Principal da Ferramenta -->
+        <main class="max-w-5xl flex-1 w-full min-w-0">
+
+            <!-- Cabeçalho Enxuto com Popover Explicativo -->
+            <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 pb-4 border-b border-[#0A192F]/12">
+                <div>
+                    <span class="text-[11px] font-mono font-semibold uppercase tracking-[0.15em] text-[#C8102E] block mb-1">
+                        Geopolítica &amp; Anomalias Territoriais
+                    </span>
+                    <h1 class="text-2xl sm:text-3xl font-heading font-extrabold text-[#0A192F] tracking-tight">
+                        Fronteiras Mais Estranhas do Mundo
+                    </h1>
+                    <p class="text-xs sm:text-sm text-[#53647C] mt-1 max-w-2xl">
+                        Explore 30 linhas divisórias improváveis em mapa de ruas, satélite ou visão mundial: enclaves aninhados, prédios cortados ao meio, condomínios alternados e terras sem dono.
+                    </p>
+                </div>
+
+                <div class="hover-info-container self-start sm:self-end shrink-0">
+                    <button type="button" id="btnInfoPopover" class="hover-info-trigger min-h-[44px] sm:min-h-[38px]" aria-label="Critérios de classificação">
+                        <i class="ph-bold ph-info text-[#C8102E]"></i>
+                        <span>Como funciona?</span>
+                    </button>
+                    <div class="hover-info-popover">
+                        <h4 class="font-heading font-bold text-[#0A192F] text-xs uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <i class="ph-fill ph-map-pin text-[#C8102E]"></i> Tipos de Anomalias
+                        </h4>
+                        <p class="mb-2 text-[#1F334E]">
+                            Fronteiras incomuns nascem de tratados medievais ambíguos, retificações de rios, ferrovias herdadas ou disputas geométricas:
+                        </p>
+                        <ul class="space-y-1.5 text-[11px] text-[#53647C] border-t border-[#0A192F]/10 pt-2">
+                            <li><strong>Enclaves &amp; Exclaves:</strong> Porções de um país inteiramente cercadas por outro (até em 2º grau, como Nahwa).</li>
+                            <li><strong>Fronteiras Urbanas:</strong> Casas, bibliotecas, hotéis e ruas onde a linha internacional atravessa cômodos.</li>
+                            <li><strong>Soberania Alternada:</strong> Condomínios e ilhas que trocam de administração por calendário ou tratado aberto.</li>
+                            <li><strong>Terras de Ninguém:</strong> Áreas não reivindicadas por nenhum Estado por paradoxo jurídico de mapas antigos.</li>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Barra de Destaques, Busca e Filtro -->
+            <section class="bg-white p-4 sm:p-5 rounded-2xl border border-[#0A192F]/12 shadow-sm mb-5" aria-label="Seleção de anomalia fronteiriça">
+                <div class="flex flex-wrap items-center gap-1.5 pb-4 mb-4 border-b border-[#0A192F]/10">
+                    <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#53647C] mr-1 flex items-center gap-1">
+                        <i class="ph-bold ph-star text-[#C8102E]"></i> Destaques:
+                    </span>
+                    <button type="button" data-id="baarle-nassau" class="preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#C8102E] text-white text-xs font-mono font-bold transition">
+                        Baarle-Nassau (BE/NL)
+                    </button>
+                    <button type="button" data-id="madha-nahwa" class="preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                        Madha &amp; Nahwa (2×)
+                    </button>
+                    <button type="button" data-id="ilha-dos-faisoes" class="preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                        Ilha dos Faisões (6m)
+                    </button>
+                    <button type="button" data-id="biblioteca-haskell" class="preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                        Biblioteca Haskell
+                    </button>
+                    <button type="button" data-id="bir-tawil" class="preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                        Bir Tawil
+                    </button>
+                    <button type="button" data-id="ilhas-diomedes" class="preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                        Ilhas Diomedes (+21h)
+                    </button>
+                    <button type="button" data-id="santana-rivera" class="preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                        Fronteira da Paz (BR/UY)
+                    </button>
+                </div>
+
+                <!-- Seletor com Busca + Filtro por Categoria + Sortear -->
+                <div class="grid grid-cols-1 md:grid-cols-[1.35fr_1fr_auto] gap-3 items-end">
+                    <div class="relative" id="wrapSearchAnomalia">
+                        <label for="inputSearchAnomalia" class="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#0A192F] mb-1.5">
+                            Anomalia Selecionada
+                        </label>
+                        <div class="relative flex items-center">
+                            <img id="flagSelector" src="/assets/flags/nl.svg" alt="" class="w-6 h-4 object-cover rounded-[2px] border border-[#0A192F]/20 absolute left-3 pointer-events-none">
+                            <input id="inputSearchAnomalia" type="text" autocomplete="off" value="Baarle-Nassau / Baarle-Hertog" placeholder="Buscar fronteira, enclave ou país..."
+                                   class="w-full min-h-[44px] pl-11 pr-9 py-2 bg-[#F5F2EB]/65 border border-[#0A192F]/15 rounded-xl text-sm font-semibold text-[#0A192F] placeholder-[#53647C] focus:outline-none focus:ring-2 focus:ring-[#0A192F]/30 transition">
+                            <button type="button" id="btnToggleList" aria-label="Listar anomalias"
+                                    class="absolute right-2 w-8 h-8 flex items-center justify-center rounded-lg text-[#53647C] hover:text-[#0A192F] hover:bg-white transition">
+                                <i class="ph-bold ph-caret-down"></i>
+                            </button>
+                        </div>
+                        <div id="dropdownAnomaliaList" class="hidden absolute z-40 left-0 right-0 mt-1.5 max-h-72 overflow-y-auto dropdown-scroll bg-white border border-[#0A192F]/15 rounded-xl shadow-xl p-1.5"></div>
+                    </div>
+
+                    <div>
+                        <label for="selectCategoriaMapa" class="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#53647C] mb-1.5">
+                            Categoria no Atlas
+                        </label>
+                        <select id="selectCategoriaMapa"
+                                class="w-full min-h-[44px] px-3 py-2 bg-[#F5F2EB]/65 border border-[#0A192F]/15 rounded-xl text-xs sm:text-sm font-semibold text-[#0A192F] focus:outline-none focus:ring-2 focus:ring-[#0A192F]/30 transition">
+                            <option value="all" selected>Todas as Anomalias (30)</option>
+                            <option value="enclave">Enclaves &amp; Exclaves (10)</option>
+                            <option value="urbana">Fronteiras Urbanas &amp; Prédios (6)</option>
+                            <option value="soberania">Condomínios &amp; Soberania (5)</option>
+                            <option value="disputa">Terras de Ninguém &amp; Disputas (4)</option>
+                            <option value="corredor">Corredores, Rios &amp; Data (5)</option>
+                        </select>
+                    </div>
+
+                    <button type="button" id="btnAleatoria"
+                            class="min-h-[44px] px-4 py-2 rounded-xl bg-[#0A192F] hover:bg-[#C8102E] text-white font-heading font-bold text-xs inline-flex items-center justify-center gap-2 transition shadow-sm shrink-0">
+                        <i class="ph-bold ph-shuffle text-base"></i>
+                        <span>Sortear Fronteira</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Mapa Interativo + Ficha da Anomalia -->
+            <div class="grid grid-cols-1 lg:grid-cols-[1.52fr_1fr] gap-5 mb-5">
+
+                <!-- Palco Cartográfico (Leaflet Local + D3 Global) -->
+                <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm overflow-hidden flex flex-col" aria-label="Mapa interativo de fronteiras">
+                    <div class="px-4 py-3 border-b border-[#0A192F]/10 flex flex-wrap items-center justify-between gap-2 bg-[#F5F2EB]/40">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <i class="ph-bold ph-crosshair-simple text-[#C8102E] text-lg shrink-0"></i>
+                            <div class="min-w-0">
+                                <h2 class="font-heading font-bold text-sm text-[#0A192F] truncate">Observador Cartográfico</h2>
+                                <p id="lblSubtituloMapa" class="text-[11px] font-mono text-[#53647C] truncate">51.4437° N, 4.9317° E · Países Baixos / Bélgica</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <div class="inline-flex bg-white p-0.5 rounded-lg border border-[#0A192F]/12">
+                                <button type="button" data-layer="osm" class="layer-btn min-h-[34px] px-2.5 py-1 rounded-md bg-[#0A192F] text-white font-mono text-[10px] font-bold transition">Ruas</button>
+                                <button type="button" data-layer="sat" class="layer-btn min-h-[34px] px-2.5 py-1 rounded-md text-[#53647C] hover:text-[#0A192F] font-mono text-[10px] font-bold transition">Satélite</button>
+                                <button type="button" data-layer="atlas" class="layer-btn min-h-[34px] px-2.5 py-1 rounded-md text-[#53647C] hover:text-[#0A192F] font-mono text-[10px] font-bold transition">Atlas</button>
+                                <button type="button" data-layer="global" class="layer-btn min-h-[34px] px-2.5 py-1 rounded-md text-[#53647C] hover:text-[#0A192F] font-mono text-[10px] font-bold transition">Mundial</button>
+                            </div>
+
+                            <div class="inline-flex bg-white p-0.5 rounded-lg border border-[#0A192F]/12">
+                                <button type="button" id="btnZoomIn" aria-label="Aproximar" class="min-h-[34px] w-8 flex items-center justify-center rounded-md text-[#0A192F] hover:bg-[#F5F2EB] font-mono text-xs font-bold transition">+</button>
+                                <button type="button" id="btnZoomOut" aria-label="Afastar" class="min-h-[34px] w-8 flex items-center justify-center rounded-md text-[#0A192F] hover:bg-[#F5F2EB] font-mono text-xs font-bold transition">-</button>
+                                <button type="button" id="btnZoomFocus" aria-label="Centralizar na anomalia" class="min-h-[34px] px-2 flex items-center justify-center rounded-md text-[#0A192F] hover:bg-[#F5F2EB] font-mono text-[10px] font-bold transition">Focar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative w-full h-[380px] sm:h-[465px] bg-[#F5F2EB]">
+                        <!-- Mapa Leaflet (Ruas OSM / Satélite Esri / Atlas Claro Esri) -->
+                        <div id="leafletMap" class="w-full h-full"></div>
+
+                        <!-- Planisfério D3.js (/data/maps/countries-110m.json) -->
+                        <div id="globalMapWrap" class="hidden absolute inset-0 bg-[#F5F2EB] z-20">
+                            <svg id="svgGlobalMap" class="w-full h-full block"></svg>
+                            <div id="globalTooltip" class="hidden pointer-events-none absolute bottom-3 right-3 z-30 bg-[#0A192F] text-white rounded-xl px-3 py-2 shadow-lg max-w-[240px]">
+                                <div class="flex items-center gap-2">
+                                    <img id="gttFlag" src="" alt="" class="w-5 h-3.5 object-cover rounded-[2px] border border-white/20 hidden">
+                                    <span id="gttNome" class="font-heading font-bold text-xs truncate"></span>
+                                </div>
+                                <span id="gttCat" class="font-mono text-[10px] text-[#A8C3A6] block mt-0.5"></span>
+                            </div>
+                        </div>
+
+                        <!-- HUD Flutuante da Anomalia Ativa -->
+                        <div class="pointer-events-none absolute top-3 left-3 z-30 bg-white/94 backdrop-blur-sm border border-[#0A192F]/15 rounded-xl px-3 py-2 shadow-sm max-w-[250px]">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#C8102E] shrink-0"></span>
+                                <span id="hudTitle" class="font-heading font-bold text-xs text-[#0A192F] truncate">Baarle-Nassau / Baarle-Hertog</span>
+                            </div>
+                            <span id="hudMeta" class="font-mono text-[10px] text-[#53647C] block mt-0.5">Enclave · 51.4437°, 4.9317°</span>
+                        </div>
+                    </div>
+
+                    <div class="px-4 py-2.5 border-t border-[#0A192F]/10 bg-[#F5F2EB]/40 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-[#53647C]">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#C8102E] inline-block"></span> Anomalia em foco</span>
+                            <span class="inline-flex items-center gap-1"><span class="w-3.5 h-0.5 bg-[#C8102E] inline-block"></span> Traço fronteiriço</span>
+                            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#0A192F] inline-block"></span> Outros pontos</span>
+                        </div>
+                        <span id="lblInteracaoHint">Alterne entre Ruas, Satélite ou Visão Mundial</span>
+                    </div>
+                </section>
+
+                <!-- Painel Lateral: Ficha Técnica da Anomalia -->
+                <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm p-4 sm:p-5 flex flex-col justify-between gap-4" aria-label="Detalhes da anomalia fronteiriça">
+                    <div>
+                        <div class="flex items-start justify-between gap-3 pb-3 mb-3 border-b border-[#0A192F]/10">
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5 flex-wrap mb-1.5">
+                                    <span id="badgeCategoria" class="inline-block px-2 py-0.5 rounded bg-[#C8102E] text-white font-mono text-[10px] font-bold uppercase tracking-wider">ENCLAVES &amp; EXCLAVES</span>
+                                    <span id="badgeRegiao" class="inline-block px-2 py-0.5 rounded bg-[#A8C3A6]/35 text-[#0A192F] font-mono text-[10px] font-bold uppercase tracking-wider">EUROPA</span>
+                                </div>
+                                <h2 id="tituloAnomalia" class="font-heading font-extrabold text-lg text-[#0A192F] leading-snug">Baarle-Nassau / Baarle-Hertog</h2>
+                                <div id="flagsEnvolvidas" class="flex flex-wrap items-center gap-2 mt-2"></div>
+                            </div>
+
+                            <div class="flex items-center gap-1 shrink-0">
+                                <button type="button" id="btnPrevAnomalia" aria-label="Anomalia anterior" class="w-9 h-9 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] text-[#0A192F] hover:text-white border border-[#0A192F]/12 flex items-center justify-center transition">
+                                    <i class="ph-bold ph-caret-left"></i>
+                                </button>
+                                <button type="button" id="btnNextAnomalia" aria-label="Próxima anomalia" class="w-9 h-9 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] text-[#0A192F] hover:text-white border border-[#0A192F]/12 flex items-center justify-center transition">
+                                    <i class="ph-bold ph-caret-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Card Hero Azul Marinho: Dado Central -->
+                        <div class="bg-[#0A192F] text-white rounded-xl p-4 mb-3.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-mono text-[10px] uppercase tracking-widest text-[#A8C3A6]">Singularidade Cartográfica</span>
+                                <span id="badgeAnoTratado" class="font-mono font-bold text-[10px] text-[#0A192F] bg-[#A8C3A6] px-2 py-0.5 rounded">Tratado de 1843</span>
+                            </div>
+                            <div id="valDestaque" class="font-display font-black text-xl sm:text-2xl tracking-tight text-white mt-1.5">30 enclaves entrelaçados</div>
+                            <div class="flex items-center justify-between text-[11px] font-mono text-slate-300 mt-2 pt-2 border-t border-white/10 gap-2">
+                                <span id="valCoords">51.4437° N, 4.9317° E</span>
+                                <button type="button" id="btnCopiarCoords" class="text-[#A8C3A6] hover:text-white font-bold inline-flex items-center gap-1 transition shrink-0">
+                                    <i class="ph-bold ph-copy"></i>
+                                    <span id="txtCopiarCoords">WGS84</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Explicação Histórica e Efeito Prático -->
+                        <div class="space-y-3">
+                            <div class="bg-[#F5F2EB] rounded-xl p-3.5 border border-[#0A192F]/12">
+                                <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-[#53647C] block mb-1">
+                                    Por que esta fronteira existe
+                                </span>
+                                <p id="txtOrigem" class="text-xs text-[#0A192F] leading-relaxed"></p>
+                            </div>
+
+                            <p id="txtPratica" class="text-xs text-[#1F334E] leading-relaxed bg-white border-l-2 border-[#C8102E] pl-3 py-0.5"></p>
+                        </div>
+                    </div>
+
+                    <!-- Compartilhamento Viral -->
+                    <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[#0A192F]/10">
+                        <a id="btnShareWhatsApp" href="#" target="_blank" rel="noopener noreferrer"
+                           class="flex-1 min-h-[44px] px-3.5 py-2 rounded-xl bg-[#0A192F] hover:bg-[#C8102E] text-white font-heading font-bold text-xs inline-flex items-center justify-center gap-1.5 transition shadow-sm">
+                            <i class="ph-bold ph-whatsapp-logo text-base"></i>
+                            <span>Compartilhar no WhatsApp</span>
+                        </a>
+                        <button type="button" id="btnCopiarResumo"
+                                class="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F5F2EB] hover:bg-[#0A192F] text-[#0A192F] hover:text-white border border-[#0A192F]/15 font-mono font-bold text-xs inline-flex items-center justify-center gap-1.5 transition">
+                            <i class="ph-bold ph-copy"></i>
+                            <span id="txtCopiarResumo">Copiar</span>
+                        </button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- 4 Indicadores Contextuais -->
+            <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-5" aria-label="Contexto geopolítico da anomalia">
+                <div class="bg-white rounded-xl p-4 border border-[#0A192F]/12 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-[#53647C]">Estatuto Jurídico</span>
+                        <i class="ph-bold ph-scales text-[#C8102E]"></i>
+                    </div>
+                    <div id="kpiTipo" class="font-display font-black text-base text-[#0A192F] mt-1.5">Enclave Duplo</div>
+                    <span id="kpiTipoSub" class="font-mono text-[11px] text-[#53647C] block mt-1">Sub-enclaves dentro de enclaves</span>
+                </div>
+
+                <div class="bg-white rounded-xl p-4 border border-[#0A192F]/12 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-[#53647C]">Origem &amp; Marco</span>
+                        <i class="ph-bold ph-scroll text-[#0A192F]"></i>
+                    </div>
+                    <div id="kpiOrigem" class="font-display font-black text-base text-[#0A192F] mt-1.5">1843</div>
+                    <span id="kpiOrigemSub" class="font-mono text-[11px] text-[#53647C] block mt-1 truncate">Tratado de Maastricht</span>
+                </div>
+
+                <div class="bg-white rounded-xl p-4 border border-[#0A192F]/12 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-[#53647C]">Países Envolvidos</span>
+                        <i class="ph-bold ph-flag text-[#C8102E]"></i>
+                    </div>
+                    <div id="kpiPaises" class="font-display font-black text-base text-[#0A192F] mt-1.5">2 Nações</div>
+                    <span id="kpiPaisesSub" class="font-mono text-[11px] text-[#53647C] block mt-1 truncate">Países Baixos · Bélgica</span>
+                </div>
+
+                <div class="bg-white rounded-xl p-4 border border-[#0A192F]/12 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-[#53647C]">Regra no Terreno</span>
+                        <i class="ph-bold ph-signpost text-[#0A192F]"></i>
+                    </div>
+                    <div id="kpiRegra" class="font-display font-black text-base text-[#0A192F] mt-1.5">Porta da Frente</div>
+                    <span id="kpiRegraSub" class="font-mono text-[11px] text-[#53647C] block mt-1 truncate">Define a nacionalidade fiscal</span>
+                </div>
+            </section>
+
+            <!-- Diretório Completo das 30 Anomalias Fronteiriças -->
+            <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm p-4 sm:p-5 mb-6" aria-label="Catálogo das 30 anomalias fronteiriças">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-[#0A192F]/10">
+                    <div>
+                        <h2 class="font-heading font-bold text-sm sm:text-base text-[#0A192F] flex items-center gap-2">
+                            <i class="ph-bold ph-list-dashes text-[#C8102E]"></i>
+                            <span>Índice das 30 Fronteiras Anômalas</span>
+                        </h2>
+                        <p class="text-[11px] font-mono text-[#53647C] mt-0.5">Selecione qualquer linha para aproximar o mapa até o local exato</p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input id="inputFiltroTabela" type="search" placeholder="Filtrar local, país ou tratado..."
+                               class="min-h-[38px] px-3 py-1.5 bg-[#F5F2EB] border border-[#0A192F]/15 rounded-xl text-xs font-medium text-[#0A192F] placeholder-[#53647C] focus:outline-none focus:border-[#C8102E] w-48 sm:w-56">
+
+                        <select id="filtroTabelaCategoria" aria-label="Filtrar por tipo"
+                                class="min-h-[38px] px-3 py-1.5 bg-[#F5F2EB] border border-[#0A192F]/15 rounded-xl text-xs font-semibold text-[#0A192F] focus:outline-none">
+                            <option value="all" selected>Todas as Categorias</option>
+                            <option value="enclave">Enclaves &amp; Exclaves</option>
+                            <option value="urbana">Fronteiras Urbanas &amp; Prédios</option>
+                            <option value="soberania">Condomínios &amp; Soberania</option>
+                            <option value="disputa">Terras de Ninguém &amp; Disputas</option>
+                            <option value="corredor">Corredores, Rios &amp; Data</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto max-h-[440px] overflow-y-auto dropdown-scroll">
+                    <table class="w-full text-left border-collapse min-w-[680px]">
+                        <thead class="sticky top-0 bg-white z-10 shadow-[0_1px_0_rgba(10,25,47,0.12)]">
+                            <tr class="text-[10px] font-mono uppercase tracking-wider text-[#53647C]">
+                                <th class="py-2.5 pr-3">#</th>
+                                <th class="py-2.5 px-2">Localidade</th>
+                                <th class="py-2.5 px-2">Países</th>
+                                <th class="py-2.5 px-2">Categoria</th>
+                                <th class="py-2.5 px-2">Marco</th>
+                                <th class="py-2.5 pl-3">Singularidade</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbodyAnomalias" class="divide-y divide-[#0A192F]/8 text-xs"></tbody>
+                    </table>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-[#0A192F]/10 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-[#53647C]">
+                    <span>Fontes: Tratados Históricos · ONU · OpenStreetMap · CerebroGeo VitaleGeo</span>
+                    <span>Coordenadas geodésicas WGS 84 verificadas</span>
+                </div>
+            </section>
+
+            <!-- Banner AdSense Inferior Responsivo -->
+            <div class="w-full my-6 text-center min-h-[120px] sm:min-h-[250px] bg-white/50 rounded-xl border border-[#0A192F]/10 flex items-center justify-center overflow-hidden">
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-client="ca-pub-6879770260785828"
+                     data-ad-slot="5140105675"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"></ins>
+                <script>
+                     try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+                </script>
+            </div>
+
+            <!-- Box Discreto de Retenção -->
+            <div class="p-5 rounded-2xl bg-[#0A192F] text-white flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                    <h4 class="font-heading font-bold text-sm text-white">Quantas fronteiras separam quaisquer dois países a pé?</h4>
+                    <p class="text-xs text-slate-300 mt-1">Trace o menor caminho terrestre entre duas nações do globo ou descubra os países duplamente encravados.</p>
+                </div>
+                <a href="/ferramentas/graus-fronteiras/" class="min-h-[44px] px-4 py-2 rounded-xl bg-[#C8102E] hover:bg-[#A00D24] text-white font-heading font-bold text-xs inline-flex items-center gap-2 transition shadow-sm shrink-0">
+                    <i class="ph-bold ph-signpost"></i>
+                    <span>Abrir Graus de Fronteiras</span>
+                </a>
+            </div>
+
+        </main>
+
+        <!-- Skyscraper AdSense Lateral Direito (Desktop xl:) -->
+        <aside class="hidden xl:flex flex-col w-[160px] 2xl:w-[200px] shrink-0 sticky top-24 h-[600px] items-center justify-center bg-white/50 rounded-xl border border-[#0A192F]/10 overflow-hidden text-center text-xs text-[#53647C]">
+            <ins class="adsbygoogle"
+                 style="display:inline-block;width:160px;height:600px"
+                 data-ad-client="ca-pub-6879770260785828"
+                 data-ad-slot="5140105675"></ins>
+            <script>
+                 try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+            </script>
+        </aside>
+
+    </div>
+
+    <!-- Rodapé VitaleGeo -->
+    <footer class="border-t border-[#0A192F]/10 bg-white py-8 px-6 text-center text-xs text-[#53647C]">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <span class="font-mono">© 2026 VitaleGeo — Observatório &amp; Cartografia Independente</span>
+            <div class="flex items-center gap-4">
+                <a href="/sobre" class="hover:text-[#0A192F] transition">Sobre</a>
+                <a href="/politica" class="hover:text-[#0A192F] transition">Privacidade</a>
+                <a href="/ferramentas" class="hover:text-[#0A192F] transition">Ferramentas</a>
+                <a href="/jogos" class="hover:text-[#0A192F] transition">Jogos</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            const PAISES = (window.CerebroGeo && window.CerebroGeo.paises) ? window.CerebroGeo.paises : [];
+            const paisByIso = new Map(PAISES.map(p => [p.iso2.toLowerCase(), p]));
+            const norm = (s) => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+            const CAT_LABELS = {
+                enclave: 'Enclaves & Exclaves',
+                urbana: 'Fronteira Urbana',
+                soberania: 'Soberania Alternada',
+                disputa: 'Terra de Ninguém / Disputa',
+                corredor: 'Corredor, Rio & Data'
+            };
+
+            const ANOMALIAS = [
+                {
+                    id: 'baarle-nassau',
+                    nome: 'Baarle-Nassau / Baarle-Hertog',
+                    categoria: 'enclave',
+                    regiao: 'Europa',
+                    paises: ['nl', 'be'],
+                    lat: 51.4437,
+                    lng: 4.9317,
+                    zoom: 15,
+                    ano: '1843',
+                    marco: 'Tratado de Maastricht',
+                    tipoJuridico: 'Enclaves Aninhados',
+                    tipoSub: '22 enclaves BE + 8 sub-enclaves NL',
+                    destaque: '30 enclaves entrelaçados',
+                    regra: 'Porta da Frente',
+                    regraSub: 'Define a nacionalidade da casa',
+                    origem: 'Remanescente de doações medievais de terras entre os duques de Brabante e senhores feudais locais. Quando Bélgica e Países Baixos se separaram formalmente em 1843, nenhuma das duas partes aceitou simplificar o traçado agrícola retalhado.',
+                    pratica: 'Cruzes brancas pintadas nas calçadas cortam lojas, cafés e residências ao meio. Pela regra local, o país a que pertence um imóvel é definido pelo lado para onde abre a porta da frente.',
+                    overlay: {
+                        type: 'circles',
+                        points: [
+                            { lat: 51.4437, lng: 4.9317, r: 220, color: '#C8102E' },
+                            { lat: 51.4465, lng: 4.9278, r: 130, color: '#0A192F' },
+                            { lat: 51.4408, lng: 4.9355, r: 110, color: '#0A192F' },
+                            { lat: 51.4422, lng: 4.9235, r: 95, color: '#C8102E' }
+                        ]
+                    }
+                },
+                {
+                    id: 'madha-nahwa',
+                    nome: 'Madha e Nahwa',
+                    categoria: 'enclave',
+                    regiao: 'Ásia',
+                    paises: ['om', 'ae'],
+                    lat: 25.2764,
+                    lng: 56.2804,
+                    zoom: 12,
+                    ano: '1969',
+                    marco: 'Acordo Tribal do Golfo',
+                    tipoJuridico: 'Enclave de 2º Grau',
+                    tipoSub: 'Enclave dentro de enclave',
+                    destaque: 'Boneca russa territorial',
+                    regra: 'Duas Alfândegas',
+                    regraSub: 'EAU → Omã → EAU em minutos',
+                    origem: 'Na década de 1930, líderes tribais juraram lealdade ao Sultão de Omã enquanto vilarejos vizinhos aderiram aos emirados vizinhos (Fujairah e Sharjah). O vilarejo de Nahwa manteve vínculo com Sharjah, gerando o contra-enclave.',
+                    pratica: 'Para ir de Sharjah até o vilarejo de Nahwa, você sai dos Emirados Árabes, entra em território de Omã (Madha) e cruza outra fronteira invisível para pisar novamente nos Emirados.',
+                    overlay: {
+                        type: 'circles',
+                        points: [
+                            { lat: 25.2764, lng: 56.3080, r: 4200, color: '#0A192F' },
+                            { lat: 25.2764, lng: 56.2804, r: 1200, color: '#C8102E' }
+                        ]
+                    }
+                },
+                {
+                    id: 'llivia',
+                    nome: 'Llívia (Espanha na França)',
+                    categoria: 'enclave',
+                    regiao: 'Europa',
+                    paises: ['es', 'fr'],
+                    lat: 42.4633,
+                    lng: 1.9794,
+                    zoom: 13,
+                    ano: '1659',
+                    marco: 'Tratado dos Pireneus',
+                    tipoJuridico: 'Enclave Municipal',
+                    tipoSub: 'Cercada pela França',
+                    destaque: 'Salva por 1 palavra no tratado',
+                    regra: 'Status de Vila',
+                    regraSub: 'Estrada neutra até Puigcerdà',
+                    origem: 'O Tratado dos Pireneus obrigou a Espanha a ceder à França 33 "aldeias" no vale da Cerdanha. A diplomacia espanhola argumentou que Llívia possuía título real de "vila" desde Carlos V, mantendo o território espanhol.',
+                    pratica: 'Llívia fica a cerca de 1,6 km da fronteira principal espanhola, ligada por uma rodovia francesa com viadutos exclusivos para evitar cruzamentos aduaneiros.',
+                    overlay: {
+                        type: 'circles',
+                        points: [{ lat: 42.4633, lng: 1.9794, r: 1900, color: '#C8102E' }]
+                    }
+                },
+                {
+                    id: 'busingen',
+                    nome: 'Büsingen am Hochrhein',
+                    categoria: 'enclave',
+                    regiao: 'Europa',
+                    paises: ['de', 'ch'],
+                    lat: 47.6975,
+                    lng: 8.6903,
+                    zoom: 13,
+                    ano: '1770',
+                    marco: 'Venda do Condado de Nellenburg',
+                    tipoJuridico: 'Enclave Aduaneiro',
+                    tipoSub: 'União fiscal com a Suíça',
+                    destaque: '2 CEPs · Moeda suíça',
+                    regra: 'FC Büsingen',
+                    regraSub: 'Joga a liga de futebol suíça',
+                    origem: 'A venda histórica de vilarejos da região de Schaffhausen à Suíça excluiu Büsingen após disputas políticas do século XVIII, mantendo o município ligado ao Estado alemão.',
+                    pratica: 'Embora seja território da Alemanha e parte da UE política, Büsingen usa o Franco Suíço no dia a dia, possui código postal suíço e alemão simultaneamente e seu clube de futebol disputa o campeonato suíço.',
+                    overlay: {
+                        type: 'circles',
+                        points: [{ lat: 47.6975, lng: 8.6903, r: 1700, color: '#C8102E' }]
+                    }
+                },
+                {
+                    id: 'campione-ditalia',
+                    nome: "Campione d'Italia",
+                    categoria: 'enclave',
+                    regiao: 'Europa',
+                    paises: ['it', 'ch'],
+                    lat: 45.9686,
+                    lng: 8.9711,
+                    zoom: 14,
+                    ano: '1798',
+                    marco: 'República Cisalpina',
+                    tipoJuridico: 'Enclave Alpino',
+                    tipoSub: 'Às margens do Lago Lugano',
+                    destaque: 'Enclave italiano no Ticino',
+                    regra: 'Zona Aduaneira UE',
+                    regraSub: 'Desde 2020 passou ao IVA italiano',
+                    origem: 'Quando o cantão do Ticino optou por integrar a Confederação Suíça em 1798, os moradores de Campione escolheram permanecer ligados à Lombardia e à futura Itália.',
+                    pratica: 'Policiais suíços e italianos cooperam no local, placas de carro usam registro suíço e o município é famoso pelo cassino histórico às margens do lago.',
+                    overlay: {
+                        type: 'circles',
+                        points: [{ lat: 45.9686, lng: 8.9711, r: 1000, color: '#C8102E' }]
+                    }
+                },
+                {
+                    id: 'point-roberts',
+                    nome: 'Point Roberts',
+                    categoria: 'enclave',
+                    regiao: 'América do Norte',
+                    paises: ['us', 'ca'],
+                    lat: 48.9866,
+                    lng: -123.0569,
+                    zoom: 13,
+                    ano: '1846',
+                    marco: 'Tratado do Oregon',
+                    tipoJuridico: 'Pene-Exclave',
+                    tipoSub: 'Acesso terrestre só pelo Canadá',
+                    destaque: '4 fronteiras até a escola',
+                    regra: 'Paralelo 49° N',
+                    regraSub: 'Linha reta cortou a península',
+                    origem: 'Ao traçar a fronteira entre EUA e Canadá britânico ao longo do paralelo 49° Norte, os diplomatas não perceberam que uma pequena ponta da península de Tsawwassen descia abaixo dessa linha.',
+                    pratica: 'Estudantes do ensino médio residentes em Point Roberts precisam cruzar a fronteira canadense, atravessar o território do Canadá e cruzar de volta para os EUA todos os dias letivos.',
+                    overlay: {
+                        type: 'line',
+                        coords: [[49.0022, -123.095], [49.0022, -123.005]]
+                    }
+                },
+                {
+                    id: 'kaliningrado',
+                    nome: 'Oblast de Kaliningrado',
+                    categoria: 'enclave',
+                    regiao: 'Europa',
+                    paises: ['ru', 'pl', 'lt'],
+                    lat: 54.7104,
+                    lng: 20.4522,
+                    zoom: 8,
+                    ano: '1945',
+                    marco: 'Conferência de Potsdam',
+                    tipoJuridico: 'Exclave Estratégico',
+                    tipoSub: 'Porto russo livre de gelo',
+                    destaque: 'Rússia no coração do Báltico',
+                    regra: 'Brecha de Suwałki',
+                    regraSub: '65 km entre Polônia e Lituânia',
+                    origem: 'Antiga Königsberg da Prússia Oriental, a região foi anexada pela União Soviética em 1945. Com a independência da Lituânia e da Bielorrússia em 1991, tornou-se um exclave isolado da Rússia continental.',
+                    pratica: 'Abriga a Frota Russa do Báltico e é separada da Bielorrússia pela estreita faixa polonesa-lituana conhecida como Brecha de Suwałki.',
+                    overlay: {
+                        type: 'circles',
+                        points: [{ lat: 54.7104, lng: 20.4522, r: 42000, color: '#C8102E' }]
+                    }
+                },
+                {
+                    id: 'dahagram-angarpota',
+                    nome: 'Dahagram–Angarpota',
+                    categoria: 'enclave',
+                    regiao: 'Ásia',
+                    paises: ['bd', 'in'],
+                    lat: 26.3272,
+                    lng: 89.0358,
+                    zoom: 13,
+                    ano: '2015',
+                    marco: 'Acordo de Fronteira Terrestre',
+                    tipoJuridico: 'Enclave Sobrevivente',
+                    tipoSub: 'Último de 162 enclaves históricos',
+                    destaque: 'Conectado pelo Corredor Tin Bigha',
+                    regra: 'Passagem 24h',
+                    regraSub: 'Arrendamento perpétuo desde 1992',
+                    origem: 'A partição da Índia em 1947 deixou 162 enclaves (incluindo o único enclave de 3ª ordem do mundo, Dahala Khagrabari). Em 2015, Índia e Bangladesh trocaram quase todos, poupando apenas Dahagram-Angarpota.',
+                    pratica: 'Cerca de 17 mil cidadãos de Bangladesh vivem cercados pela Índia e atravessam diariamente o estreito Corredor Tin Bigha de 178 metros de comprimento.',
+                    overlay: {
+                        type: 'circles',
+                        points: [{ lat: 26.3272, lng: 89.0358, r: 2200, color: '#C8102E' }]
+                    }
+                },
+                {
+                    id: 'vennbahn',
+                    nome: 'Ferrovia Vennbahn (5 Enclaves)',
+                    categoria: 'enclave',
+                    regiao: 'Europa',
+                    paises: ['be', 'de'],
+                    lat: 50.6510,
+                    lng: 6.2080,
+                    zoom: 12,
+                    ano: '1919',
+                    marco: 'Tratado de Versalhes',
+                    tipoJuridico: 'Corredor Ferroviário',
+                    tipoSub: 'Fio belga de 125 km na Alemanha',
+                    destaque: 'Uma ciclovia belga isola 5 vilas alemãs',
+                    regra: 'Soberania no Leito',
+                    regraSub: 'Mesmo após desativar os trens',
+                    origem: 'Após a 1ª Guerra Mundial, o Tratado de Versalhes entregou à Bélgica o leito físico de uma linha férrea alemã estratégica, transformando os trilhos em território soberano belga.',
+                    pratica: 'Hoje convertida em ciclovia asfaltada, a faixa belga de poucos metros de largura continua isolando cinco enclaves alemães (como Rückschlag e Münsterbildchen) do restante da Alemanha.',
+                    overlay: {
+                        type: 'line',
+                        coords: [[50.618, 6.225], [50.651, 6.208], [50.688, 6.188], [50.715, 6.165]]
+                    }
+                },
+                {
+                    id: 'vorukh-fergana',
+                    nome: 'Vorukh e Enclaves de Fergana',
+                    categoria: 'enclave',
+                    regiao: 'Ásia',
+                    paises: ['tj', 'kg', 'uz'],
+                    lat: 39.8511,
+                    lng: 70.5797,
+                    zoom: 12,
+                    ano: '1924',
+                    marco: 'Delimitação Soviética da Ásia Central',
+                    tipoJuridico: 'Mosaico de Enclaves',
+                    tipoSub: 'Tajiquistão dentro do Quirguistão',
+                    destaque: '8 enclaves entre 3 repúblicas',
+                    regra: 'Água e Pastagens',
+                    regraSub: 'Dependência mútua de canais',
+                    origem: 'Nos anos 1920, cartógrafos soviéticos desenharam fronteiras sinuosas ao redor de povoados étnicos no fértil Vale de Fergana sem prever que as repúblicas se tornariam Estados independentes em 1991.',
+                    pratica: 'Enclaves como Vorukh (Tajiquistão) e Sokh (Uzbequistão) ficam encravados dentro do Quirguistão, exigindo corredores rodoviários especiais para abastecimento.',
+                    overlay: {
+                        type: 'circles',
+                        points: [{ lat: 39.8511, lng: 70.5797, r: 3500, color: '#C8102E' }]
+                    }
+                },
+                {
+                    id: 'biblioteca-haskell',
+                    nome: 'Biblioteca Haskell & Ópera',
+                    categoria: 'urbana',
+                    regiao: 'América do Norte',
+                    paises: ['us', 'ca'],
+                    lat: 45.0056,
+                    lng: -72.0978,
+                    zoom: 18,
+                    ano: '1904',
+                    marco: 'Construção Binacional',
+                    tipoJuridico: 'Edifício Bipartido',
+                    tipoSub: 'Linha preta no piso de leitura',
+                    destaque: 'Entrada nos EUA · Palco no Canadá',
+                    regra: 'Duas Saídas',
+                    regraSub: 'Visitantes saem pelo lado onde entraram',
+                    origem: 'Construída propositalmente sobre a fronteira entre Derby Line (Vermont) e Stanstead (Quebec) por uma família filantrópica para unir as duas comunidades.',
+                    pratica: 'Uma fita preta no assoalho marca a fronteira internacional: o balcão de empréstimo e a porta ficam nos Estados Unidos, enquanto o acervo de livros e o palco da ópera ficam no Canadá.',
+                    overlay: {
+                        type: 'line',
+                        coords: [[45.0056, -72.1010], [45.0056, -72.0945]]
+                    }
+                },
+                {
+                    id: 'hotel-arbez',
+                    nome: 'Hotel Arbez (La Cure)',
+                    categoria: 'urbana',
+                    regiao: 'Europa',
+                    paises: ['fr', 'ch'],
+                    lat: 46.4694,
+                    lng: 6.0715,
+                    zoom: 18,
+                    ano: '1862',
+                    marco: 'Tratado de Dappes',
+                    tipoJuridico: 'Hotel Bipartido',
+                    tipoSub: 'Camas cortadas pela fronteira',
+                    destaque: 'Durma com a cabeça na Suíça e pés na França',
+                    regra: 'Refúgio na 2ª Guerra',
+                    regraSub: 'Escada separava zonas ocupadas',
+                    origem: 'Antes de entrar em vigor a retificação de fronteira franco-suíça em 1862, um comerciante ergueu apressadamente uma loja exatamente sobre o novo traçado para vender dos dois lados.',
+                    pratica: 'Na 2ª Guerra Mundial, soldados alemães ocupavam o térreo francês mas não podiam subir os degraus da escada que davam acesso ao andar suíço, salvando dezenas de refugiados.',
+                    overlay: {
+                        type: 'line',
+                        coords: [[46.4687, 6.0706], [46.4701, 6.0724]]
+                    }
+                },
+                {
+                    id: 'market-island',
+                    nome: 'Ilha de Märket (Farol em S)',
+                    categoria: 'urbana',
+                    regiao: 'Europa',
+                    paises: ['fi', 'se'],
+                    lat: 60.3008,
+                    lng: 19.1314,
+                    zoom: 16,
+                    ano: '1985',
+                    marco: 'Ajuste Cartográfico em S',
+                    tipoJuridico: 'Ilha Bipartida',
+                    tipoSub: '3,3 hectares divididos em Z invertido',
+                    destaque: 'Fronteira torta para corrigir erro de farol',
+                    regra: 'Troca de Área 1:1',
+                    regraSub: 'Nenhum país perdeu litoral',
+                    origem: 'Em 1885, a Finlândia (então Grão-Ducado russo) construiu um farol sobre o ponto mais alto da rocha — que na verdade pertencia à Suécia. Um século depois, ambos os países redesenharam a fronteira.',
+                    pratica: 'A linha forma um "Z" invertido para deixar o farol em solo finlandês mantendo exatamente a mesma área e extensão costeira para cada país.',
+                    overlay: {
+                        type: 'line',
+                        coords: [
+                            [60.3022, 19.1304],
+                            [60.3013, 19.1309],
+                            [60.3012, 19.1322],
+                            [60.3004, 19.1323],
+                            [60.3003, 19.1309],
+                            [60.2995, 19.1314]
+                        ]
+                    }
+                },
+                {
+                    id: 'nicosia-linha-verde',
+                    nome: 'Nicósia (Linha Verde)',
+                    categoria: 'urbana',
+                    regiao: 'Europa',
+                    paises: ['cy'],
+                    lat: 35.1740,
+                    lng: 33.3610,
+                    zoom: 14,
+                    ano: '1974',
+                    marco: 'Zona Tampão da ONU',
+                    tipoJuridico: 'Capital Dividida',
+                    tipoSub: 'Última capital partida do planeta',
+                    destaque: 'Ruas comerciais bloqueadas por barris',
+                    regra: 'Rua Ledra',
+                    regraSub: 'Posto de controle a pé no centro',
+                    origem: 'Após conflitos intercomunitários (1964) e a intervenção militar turca de 1974, uma linha riscada com lápis verde por um oficial britânico tornou-se a zona desmilitarizada de 180 km pela ilha.',
+                    pratica: 'No centro antigo de Nicósia, prédios e vitrines dos anos 1970 permanecem congelados dentro da faixa patrulhada pelos capacetes azuis da ONU.',
+                    overlay: {
+                        type: 'line',
+                        coords: [[35.1765, 33.3480], [35.1745, 33.3610], [35.1732, 33.3740]]
+                    }
+                },
+                {
+                    id: 'ceuta-melilla',
+                    nome: 'Ceuta e Melilla',
+                    categoria: 'urbana',
+                    regiao: 'África',
+                    paises: ['es', 'ma'],
+                    lat: 35.8894,
+                    lng: -5.3213,
+                    zoom: 13,
+                    ano: '1415',
+                    marco: 'Cidades Autônomas na África',
+                    tipoJuridico: 'Exclaves Euro-Africanos',
+                    tipoSub: 'União Europeia em solo africano',
+                    destaque: 'Únicas fronteiras terrestres da UE na África',
+                    regra: 'Espaço Schengen',
+                    regraSub: 'Cercas duplas no Estreito de Gibraltar',
+                    origem: 'Conquistadas por Portugal e Espanha entre os séculos XV e XVI, permaneceram espanholas após a independência do Marrocos em 1956.',
+                    pratica: 'Formam o ponto geográfico exato onde é possível cruzar a pé da África para território da União Europeia, além de incluírem a menor fronteira internacional do mundo no rochedo de Peñón de Vélez de la Gomera (85 metros).',
+                    overlay: {
+                        type: 'circles',
+                        points: [{ lat: 35.8894, lng: -5.3213, r: 2800, color: '#C8102E' }]
+                    }
+                },
+                {
+                    id: 'santana-rivera',
+                    nome: 'Fronteira da Paz (Santana–Rivera)',
+                    categoria: 'urbana',
+                    regiao: 'América do Sul',
+                    paises: ['br', 'uy'],
+                    lat: -30.8965,
+                    lng: -55.5378,
+                    zoom: 15,
+                    ano: '1943',
+                    marco: 'Praça Internacional',
+                    tipoJuridico: 'Conurbação Aberta',
+                    tipoSub: 'Avenida sem alfândega física',
+                    destaque: 'Calçada esquerda no Brasil, direita no Uruguai',
+                    regra: 'Duas Línguas na Rua',
+                    regraSub: 'Portunhol fronteiriço e livre trânsito',
+                    origem: 'Criada para simbolizar a integração pacífica no Cone Sul, a Praça Internacional foi inaugurada em 1943 exatamente sobre o eixo divisório entre Santana do Livramento (RS) e Rivera.',
+                    pratica: 'Moradores atravessam a avenida a pé para fazer compras no free shop uruguaio ou jantar no lado brasileiro sem barreiras físicas; um obelisco marca o ponto exato do tratado.',
+                    overlay: {
+                        type: 'line',
+                        coords: [[-30.8935, -55.5425], [-30.8965, -55.5378], [-30.9005, -55.5335]]
+                    }
+                },
+                {
+                    id: 'ilha-dos-faisoes',
+                    nome: 'Ilha dos Faisões',
+                    categoria: 'soberania',
+                    regiao: 'Europa',
+                    paises: ['es', 'fr'],
+                    lat: 43.3430,
+                    lng: -1.7654,
+                    zoom: 17,
+                    ano: '1659',
+                    marco: 'Tratado dos Pireneus',
+                    tipoJuridico: 'Condomínio Alternado',
+                    tipoSub: 'Troca de soberania a cada 6 meses',
+                    destaque: 'Muda de país em 1º de fevereiro e 1º de agosto',
+                    regra: 'Acesso Restrito',
+                    regraSub: 'Menor condomínio do planeta (200 m)',
+                    origem: 'Palco das negociações do Tratado dos Pireneus e do casamento real entre Luís XIV e Maria Teresa da Espanha, a pequena ilha fluvial no Rio Bidasoa passou a ser administrada em turnos.',
+                    pratica: 'De 1º de fevereiro a 31 de julho é controlada pela Armada Espanhola (Irún); de 1º de agosto a 31 de janeiro passa para a Marinha Francesa (Hendaye), com cerimônia semestral oficial.',
+                    overlay: {
+                        type: 'circles',
+                        points: [{ lat: 43.3430, lng: -1.7654, r: 120, color: '#C8102E' }]
+                    }
+                },
+                {
+                    id: 'jungholz',
+                    nome: 'Jungholz (O Ponto Único)',
+                    categoria: 'soberania',
+                    regiao: 'Europa',
+                    paises: ['at', 'de'],
+                    lat: 47.5736,
+                    lng: 10.4461,
+                    zoom: 13,
+                    ano: '1844',
+                    marco: 'Marco 110 no Sorgschrofen',
+                    tipoJuridico: 'Quase-Enclave em Cruz',
+                    tipoSub: 'Ligado por 1 único ponto no cume',
+                    destaque: 'Conectado à Áustria por 1 metro quadrado',
+                    regra: 'Quádrupla Junção',
+                    regraSub: 'Áustria, Baviera e Jungholz se tocam',
+                    origem: 'Pequenos ajustes feudais medievais deixaram Jungholz ligado ao Tirol austríaco exclusivamente pelo vértice geométrico no pico da montanha Sorgschrofen (1.635 m).',
+                    pratica: 'Embora não seja tecnicamente um enclave por tocar a Áustria em um ponto matemático, nenhuma estrada entra sem passar pela Alemanha, e o vilarejo usa códigos postais de ambos os países.',
+                    overlay: {
+                        type: 'circles',
+                        points: [
+                            { lat: 47.5736, lng: 10.4461, r: 2200, color: '#0A192F' },
+                            { lat: 47.5608, lng: 10.4533, r: 240, color: '#C8102E' }
+                        ]
+                    }
+                },
+                {
+                    id: 'kleinwalsertal',
+                    nome: 'Vale de Kleinwalsertal',
+                    categoria: 'soberania',
+                    regiao: 'Europa',
+                    paises: ['at', 'de'],
+                    lat: 47.3414,
+                    lng: 10.1753,
+                    zoom: 12,
+                    ano: '1891',
+                    marco: 'Tratado Aduaneiro Alpino',
+                    tipoJuridico: 'Exclave Funcional',
+                    tipoSub: 'Isolado por paredões alpinos',
+                    destaque: 'Só é acessível de carro pela Alemanha',
+                    regra: 'Duplo Endereço',
+                    regraSub: 'CEP alemão e CEP austríaco',
+                    origem: 'Colonizado por migrantes Walser no século XIII, o vale permaneceu politicamente ligado a Vorarlberg (Áustria), mas picos acima de 2.200 metros bloqueiam qualquer rodovia direta para o país.',
+                    pratica: 'Antes do Euro, usava o Marco Alemão apesar de ser território austríaco; até hoje ônibus municipais de Oberstdorf (Alemanha) atendem regularmente o vale.',
+                    overlay: {
+                        type: 'circles',
+                        points: [{ lat: 47.3414, lng: 10.1753, r: 5000, color: '#C8102E' }]
+                    }
+                },
+                {
+                    id: 'andorra-coprincipado',
+                    nome: 'Andorra (Co-Principado)',
+                    categoria: 'soberania',
+                    regiao: 'Europa',
+                    paises: ['ad', 'fr', 'es'],
+                    lat: 42.5063,
+                    lng: 1.5218,
+                    zoom: 11,
+                    ano: '1278',
+                    marco: 'Paréage Medieval',
+                    tipoJuridico: 'Co-Principado Único',
+                    tipoSub: 'Dois chefes de Estado estrangeiros',
+                    destaque: 'Governada por um presidente e um bispo',
+                    regra: 'Chefia Simbólica',
+                    regraSub: 'Presidente da França + Bispo de Urgell',
+                    origem: 'Para encerrar disputas feudais no século XIII, o Conde de Foix (cujo título foi herdado pela Coroa e depois pela Presidência da França) e o Bispo de Urgell (Catalunha) concordaram em dividir a tutela.',
+                    pratica: 'O Presidente eleito da França é automaticamente Co-Príncipe soberano de um país estrangeiro independente que não integra a União Europeia.',
+                    overlay: {
+                        type: 'circles',
+                        points: [{ lat: 42.5063, lng: 1.5218, r: 9500, color: '#C8102E' }]
+                    }
+                },
+                {
+                    id: 'svalbard-tratado',
+                    nome: 'Svalbard (Zona Aberta)',
+                    categoria: 'soberania',
+                    regiao: 'Europa',
+                    paises: ['no'],
+                    lat: 78.2232,
+                    lng: 15.6267,
+                    zoom: 6,
+                    ano: '1920',
+                    marco: 'Tratado de Svalbard',
+                    tipoJuridico: 'Soberania Especial',
+                    tipoSub: 'Livre residência para +40 países',
+                    destaque: 'Sem exigência de visto para morar no Ártico',
+                    regra: 'Área Desmilitarizada',
+                    regraSub: 'Qualquer signatário pode trabalhar lá',
+                    origem: 'O Tratado de Paris de 1920 reconheceu a soberania norueguesa sobre o arquipélago ártico, mas garantiu igualdade de acesso econômico e residencial aos cidadãos de todos os países signatários.',
+                    pratica: 'Embora pertença à Noruega, Svalbard fica fora do Espaço Schengen e permite entrada e trabalho sem visto desde que a pessoa tenha meios de sustento e moradia no local.',
+                    overlay: {
+                        type: 'circles',
+                        points: [{ lat: 78.2232, lng: 15.6267, r: 65000, color: '#C8102E' }]
+                    }
+                },
+                {
+                    id: 'bir-tawil',
+                    nome: 'Bir Tawil (Terra Sem Dono)',
+                    categoria: 'disputa',
+                    regiao: 'África',
+                    paises: ['eg', 'sd'],
+                    lat: 21.8700,
+                    lng: 33.7500,
+                    zoom: 9,
+                    ano: '1902',
+                    marco: 'Divergência de Mapas Britânicos',
+                    tipoJuridico: 'Terra Nullius Moderna',
+                    tipoSub: '2.060 km² que ninguém reivindica',
+                    destaque: 'Única terra habitável sem dono reivindicado',
+                    regra: 'Paradoxo de Hala’ib',
+                    regraSub: 'Aceitar Bir Tawil = perder o litoral rico',
+                    origem: 'Em 1899, Londres traçou uma fronteira reta no paralelo 22° N. Em 1902, ajustou linhas administrativas colocando Bir Tawil no Egito e o fértil Triângulo de Hala’ib no Sudão.',
+                    pratica: 'O Egito defende o mapa de 1899 (que lhe dá Hala’ib e deixa Bir Tawil ao Sudão); o Sudão defende o de 1902 (que também lhe dá Hala’ib e deixa Bir Tawil ao Egito). Resultado: nenhum dos dois quer Bir Tawil.',
+                    overlay: {
+                        type: 'polygon',
+                        coords: [[22.0, 33.25], [22.0, 34.15], [21.72, 33.90], [21.72, 33.48]]
+                    }
+                },
+                {
+                    id: 'gornja-siga',
+                    nome: 'Gornja Siga (Margem do Danúbio)',
+                    categoria: 'disputa',
+                    regiao: 'Europa',
+                    paises: ['hr', 'rs'],
+                    lat: 45.7689,
+                    lng: 18.8717,
+                    zoom: 13,
+                    ano: '1991',
+                    marco: 'Dissolução da Iugoslávia',
+                    tipoJuridico: 'Disputa Invertida',
+                    tipoSub: '7 km² às margens do Rio Danúbio',
+                    destaque: 'Rejeitada pelos dois vizinhos',
+                    regra: 'Meandro Antigo',
+                    regraSub: 'Rio mudou de curso no século XIX',
+                    origem: 'A Sérvia adota o eixo atual do Rio Danúbio como fronteira; a Croácia exige os mapas cadastrais do século XIX antes da canalização do rio — deixando bolsões na margem oposta em impasse jurídico.',
+                    pratica: 'Por ficar na margem oeste mas pertencer historicamente à margem leste nos mapas antigos, Gornja Siga acabou não sendo reivindicada por nenhum dos dois países (motivando a micronação simbólica Liberland).',
+                    overlay: {
+                        type: 'circles',
+                        points: [{ lat: 45.7689, lng: 18.8717, r: 1200, color: '#C8102E' }]
+                    }
+                },
+                {
+                    id: 'ilha-hans',
+                    nome: 'Ilha Hans (Tartupaluk)',
+                    categoria: 'disputa',
+                    regiao: 'América do Norte',
+                    paises: ['ca', 'dk'],
+                    lat: 80.8283,
+                    lng: -66.4597,
+                    zoom: 13,
+                    ano: '2022',
+                    marco: 'Fim da Guerra do Uísque',
+                    tipoJuridico: 'Fronteira Ártica Nova',
+                    tipoSub: '1,3 km² partida ao meio',
+                    destaque: '2ª fronteira terrestre do Canadá (com a Europa)',
+                    regra: 'Acordo Pacífico',
+                    regraSub: '49 anos trocando bandeiras e garrafas',
+                    origem: 'Durante décadas, patrulhas do Canadá e da Dinamarca (pela Groenlândia) desembarcavam alternadamente na rocha desabitada do Estreito de Nares, trocavam a bandeira e deixavam uma garrafa de uísque ou schnapps.',
+                    pratica: 'Em junho de 2022, os países assinaram um tratado dividindo a ilha ao meio por uma fenda natural — dando ao Canadá uma fronteira terrestre simbólica com o Reino da Dinamarca.',
+                    overlay: {
+                        type: 'line',
+                        coords: [[80.834, -66.462], [80.822, -66.457]]
+                    }
+                },
+                {
+                    id: 'dmz-coreana',
+                    nome: 'Zona Desmilitarizada (DMZ)',
+                    categoria: 'disputa',
+                    regiao: 'Ásia',
+                    paises: ['kr', 'kp'],
+                    lat: 37.9560,
+                    lng: 126.6770,
+                    zoom: 12,
+                    ano: '1953',
+                    marco: 'Armistício de Panmunjom',
+                    tipoJuridico: 'Faixa Tampão Militar',
+                    tipoSub: '250 km × 4 km de largura',
+                    destaque: 'A fronteira mais fortificada — e santuário natural',
+                    regra: 'Salas Azuis',
+                    regraSub: 'Mesa de reunião sobre a Linha Militar',
+                    origem: 'Traçada ao fim da Guerra da Coreia em 1953, mantém uma faixa de 2 km para cada lado onde exércitos regulares não podem entrar, embora permaneçam em alerta máximo nas bordas.',
+                    pratica: 'Na vila de trégua de Panmunjom, a fronteira corta exatamente ao meio as mesas das cabines azuis da ONU. Longe dali, a ausência de humanos transformou a DMZ em refúgio de espécies ameaçadas.',
+                    overlay: {
+                        type: 'line',
+                        coords: [[37.952, 126.655], [37.956, 126.677], [37.961, 126.698]]
+                    }
+                },
+                {
+                    id: 'ilhas-diomedes',
+                    nome: 'Ilhas Diomedes (Ontem e Amanhã)',
+                    categoria: 'corredor',
+                    regiao: 'Eurásia / América',
+                    paises: ['ru', 'us'],
+                    lat: 65.7778,
+                    lng: -168.9780,
+                    zoom: 11,
+                    ano: '1867',
+                    marco: 'Compra do Alasca',
+                    tipoJuridico: 'Fronteira & Linha de Data',
+                    tipoSub: '3,8 km de distância · 21h de diferença',
+                    destaque: 'Olhe da ilha dos EUA direto para o amanhã russo',
+                    regra: 'Ponte de Gelo',
+                    regraSub: 'No inverno o mar congela entre elas',
+                    origem: 'Quando o Império Russo vendeu o Alasca aos EUA em 1867, a fronteira marítima passou exatamente entre a Diomedes Maior (Rússia) e a Diomedes Menor (EUA), coincidindo com a Linha Internacional de Data.',
+                    pratica: 'Atravessar menos de 4 km entre as duas ilhas faz você avançar ou retroceder 21 horas no calendário (no inverno o gelo chega a formar uma passarela natural congelada, mas a travessia é proibida).',
+                    overlay: {
+                        type: 'line',
+                        coords: [[65.781, -169.060], [65.758, -168.920]]
+                    }
+                },
+                {
+                    id: 'corredor-wakhan',
+                    nome: 'Corredor de Wakhan',
+                    categoria: 'corredor',
+                    regiao: 'Ásia',
+                    paises: ['af', 'cn', 'tj', 'pk'],
+                    lat: 37.0650,
+                    lng: 73.3200,
+                    zoom: 8,
+                    ano: '1895',
+                    marco: 'Grande Jogo Russo-Britânico',
+                    tipoJuridico: 'Estado-Tampão Estreito',
+                    tipoSub: '350 km de extensão no Pamir',
+                    destaque: 'Salto de +3h30 no relógio em 1 passo',
+                    regra: 'Passo Wakhjir',
+                    regraSub: 'Maior diferença horária em fronteira',
+                    origem: 'Desenhado no século XIX pelo Império Britânico e pela Rússia czarista para que os dois impérios rivais nunca tivessem uma fronteira direta nas montanhas da Ásia Central.',
+                    pratica: 'Como o Afeganistão usa UTC+4:30 e toda a China usa o horário de Pequim (UTC+8:00), cruzar os 76 km de fronteira nas geleiras de Wakhan gera o maior salto de fuso horário em uma fronteira terrestre: 3 horas e 30 minutos.',
+                    overlay: {
+                        type: 'line',
+                        coords: [[36.70, 71.90], [37.02, 72.75], [37.18, 73.70], [37.23, 74.55]]
+                    }
+                },
+                {
+                    id: 'corredor-neum',
+                    nome: 'Corredor Costeiro de Neum',
+                    categoria: 'corredor',
+                    regiao: 'Europa',
+                    paises: ['ba', 'hr'],
+                    lat: 42.9233,
+                    lng: 17.6156,
+                    zoom: 12,
+                    ano: '1699',
+                    marco: 'Tratado de Karlowitz',
+                    tipoJuridico: 'Saída Marítima Estreita',
+                    tipoSub: '20 km de costa cortam a Croácia',
+                    destaque: 'Parte a Croácia ao meio rumo a Dubrovnik',
+                    regra: 'Ponte de Pelješac',
+                    regraSub: 'Inaugurada em 2022 para contornar Neum',
+                    origem: 'Em 1699, a República de Ragusa (Dubrovnik) cedeu essa estreita faixa ao Império Otomano para não fazer fronteira terrestre direta com a rival República de Veneza.',
+                    pratica: 'Durante décadas, viajar de carro pelo litoral croata até Dubrovnik exigia cruzar dois postos alfandegários da Bósnia — até a Croácia inaugurar a Ponte de Pelješac em 2022 sobre o mar.',
+                    overlay: {
+                        type: 'circles',
+                        points: [{ lat: 42.9233, lng: 17.6156, r: 3200, color: '#C8102E' }]
+                    }
+                },
+                {
+                    id: 'kazungula',
+                    nome: 'Quase-Quádrupla de Kazungula',
+                    categoria: 'corredor',
+                    regiao: 'África',
+                    paises: ['bw', 'na', 'zm', 'zw'],
+                    lat: -17.7917,
+                    lng: 25.2636,
+                    zoom: 14,
+                    ano: '2021',
+                    marco: 'Ponte Curva de Kazungula',
+                    tipoJuridico: 'Dupla Trijunção (150 m)',
+                    tipoSub: '4 países convergem no Rio Zambeze',
+                    destaque: 'Quase uma quádrupla fronteira perfeita',
+                    regra: 'Ponte em Curva',
+                    regraSub: 'Desviou para evitar solo do Zimbábue',
+                    origem: 'Botsuana, Namíbia, Zâmbia e Zimbábue convergem na confluência dos rios Chobe e Zambeze. Dois pontos triplos ficam separados por cerca de apenas 150 metros de rio.',
+                    pratica: 'Para ligar Botsuana diretamente à Zâmbia sem entrar em águas da Namíbia ou do Zimbábue, a Ponte de Kazungula (2021) foi construída fazendo uma curva pronunciada sobre o rio.',
+                    overlay: {
+                        type: 'circles',
+                        points: [
+                            { lat: -17.7924, lng: 25.2618, r: 90, color: '#C8102E' },
+                            { lat: -17.7929, lng: 25.2633, r: 90, color: '#0A192F' }
+                        ]
+                    }
+                },
+                {
+                    id: 'triplice-fronteira-iguacu',
+                    nome: 'Tríplice Fronteira (Foz do Iguaçu)',
+                    categoria: 'corredor',
+                    regiao: 'América do Sul',
+                    paises: ['br', 'ar', 'py'],
+                    lat: -25.5928,
+                    lng: -54.5903,
+                    zoom: 14,
+                    ano: '1903',
+                    marco: 'Marcos das Três Fronteiras',
+                    tipoJuridico: 'Trijunção Fluvial Urbana',
+                    tipoSub: '3 países e 3 cidades num só encontro',
+                    destaque: 'Três obeliscos mirando um único encontro de rios',
+                    regra: 'Rios Paraná e Iguaçu',
+                    regraSub: 'Brasil, Argentina e Paraguai à vista',
+                    origem: 'A confluência do Rio Iguaçu com o Rio Paraná estabeleceu em 1903 três marcos pintados com as cores nacionais em cada margem: Foz do Iguaçu (BR), Puerto Iguazú (AR) e Presidente Franco / Ciudad del Este (PY).',
+                    pratica: 'É uma das raras trijunções do planeta cercadas por área metropolitana viva onde o visitante enxerga simultaneamente dois países vizinhos além das águas.',
+                    overlay: {
+                        type: 'circles',
+                        points: [
+                            { lat: -25.5912, lng: -54.5908, r: 160, color: '#C8102E' },
+                            { lat: -25.5955, lng: -54.5882, r: 120, color: '#0A192F' },
+                            { lat: -25.5905, lng: -54.5945, r: 120, color: '#0A192F' }
+                        ]
+                    }
+                }
+            ];
+
+            const anomaliaById = new Map(ANOMALIAS.map(a => [a.id, a]));
+            let selectedId = 'baarle-nassau';
+            let activeLayer = 'osm'; // 'osm' | 'sat' | 'atlas' | 'global'
+            let categoryFilter = 'all';
+
+            // Inicializa Mapa Leaflet com Camadas Homologadas (Zero CartoDB)
+            const map = L.map('leafletMap', {
+                zoomControl: false,
+                attributionControl: true
+            }).setView([51.4437, 4.9317], 15);
+
+            const tileLayers = {
+                osm: L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    maxZoom: 19,
+                    attribution: '&copy; OpenStreetMap contributors'
+                }),
+                sat: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+                    maxZoom: 18,
+                    attribution: 'Tiles &copy; Esri World Imagery'
+                }),
+                atlas: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+                    maxZoom: 16,
+                    attribution: 'Tiles &copy; Esri World Light Gray'
+                })
+            };
+
+            let currentTileLayer = tileLayers.osm.addTo(map);
+            const overlayGroup = L.layerGroup().addTo(map);
+            const pinsGroup = L.layerGroup().addTo(map);
+
+            // Estado D3 Planisfério Mundial (/data/maps/countries-110m.json)
+            let worldCountries = null;
+            const globalSvg = d3.select('#svgGlobalMap');
+            let globalProjection = null;
+
+            function formatCoord(lat, lng) {
+                const latStr = `${Math.abs(lat).toFixed(4)}° ${lat >= 0 ? 'N' : 'S'}`;
+                const lngStr = `${Math.abs(lng).toFixed(4)}° ${lng >= 0 ? 'E' : 'W'}`;
+                return `${latStr}, ${lngStr}`;
+            }
+
+            function buildShareText(a) {
+                const paisNomes = a.paises.map(c => (paisByIso.get(c) ? paisByIso.get(c).nome : c.toUpperCase())).join(' / ');
+                const url = `https://www.vitalegeo.com.br/ferramentas/fronteiras-estranhas/?anomalia=${a.id}`;
+                return `${a.nome} (${paisNomes})\n${a.destaque}\n${a.pratica}\nExplore no mapa: ${url}`;
+            }
+
+            function getVisibleAnomalias() {
+                if (categoryFilter === 'all') return ANOMALIAS;
+                return ANOMALIAS.filter(a => a.categoria === categoryFilter);
+            }
+
+            function renderLeafletOverlays(a) {
+                overlayGroup.clearLayers();
+                pinsGroup.clearLayers();
+
+                // Desenha geometria da anomalia ativa
+                if (a.overlay) {
+                    if (a.overlay.type === 'line') {
+                        L.polyline(a.overlay.coords, {
+                            color: '#C8102E',
+                            weight: 4,
+                            dashArray: '8, 6',
+                            opacity: 0.95
+                        }).addTo(overlayGroup);
+                    } else if (a.overlay.type === 'polygon') {
+                        L.polygon(a.overlay.coords, {
+                            color: '#C8102E',
+                            weight: 2.5,
+                            dashArray: '6, 5',
+                            fillColor: '#C8102E',
+                            fillOpacity: 0.14
+                        }).addTo(overlayGroup);
+                    } else if (a.overlay.type === 'circles') {
+                        a.overlay.points.forEach(pt => {
+                            L.circle([pt.lat, pt.lng], {
+                                radius: pt.r,
+                                color: pt.color || '#C8102E',
+                                weight: 2.5,
+                                dashArray: '6, 5',
+                                fillColor: pt.color || '#C8102E',
+                                fillOpacity: 0.10
+                            }).addTo(overlayGroup);
+                        });
+                    }
+                }
+
+                // Plota todos os pinos (permitindo navegar caso o usuário afaste o zoom)
+                getVisibleAnomalias().forEach(item => {
+                    const isSel = item.id === a.id;
+                    const icon = L.divIcon({
+                        className: '',
+                        html: `<div class="${isSel ? 'pin-anomaly-active' : 'pin-anomaly-other'}"></div>`,
+                        iconSize: isSel ? [22, 22] : [12, 12],
+                        iconAnchor: isSel ? [11, 11] : [6, 6]
+                    });
+                    const marker = L.marker([item.lat, item.lng], {
+                        icon,
+                        zIndexOffset: isSel ? 1000 : 100
+                    }).addTo(pinsGroup);
+                    marker.bindTooltip(item.nome, { direction: 'top', offset: [0, -8] });
+                    marker.on('click', () => selecionarAnomalia(item.id, true));
+                });
+            }
+
+            function drawGlobalMap() {
+                if (!worldCountries) return;
+                const container = document.getElementById('globalMapWrap');
+                const width = container.clientWidth || 720;
+                const height = container.clientHeight || 440;
+                globalSvg.selectAll('*').remove();
+
+                globalProjection = d3.geoNaturalEarth1()
+                    .fitExtent([[18, 18], [width - 18, height - 18]], { type: 'Sphere' });
+                const path = d3.geoPath(globalProjection);
+                const viewport = globalSvg.append('g');
+
+                viewport.append('path')
+                    .datum({ type: 'Sphere' })
+                    .attr('class', 'sphere-ocean')
+                    .attr('d', path);
+
+                viewport.append('path')
+                    .datum(d3.geoGraticule10())
+                    .attr('class', 'graticule-line')
+                    .attr('d', path);
+
+                const active = anomaliaById.get(selectedId);
+                const involvedSet = new Set(active ? active.paises : []);
+                const tooltip = document.getElementById('globalTooltip');
+
+                // Mapeia ISO3 -> ISO2 pelo CerebroGeo para colorir países envolvidos
+                const iso2ByNumericOrName = new Map();
+                PAISES.forEach(p => {
+                    iso2ByNumericOrName.set(norm(p.nome), p.iso2.toLowerCase());
+                });
+                const englishAliases = {
+                    'united states of america': 'us', 'canada': 'ca', 'netherlands': 'nl', 'belgium': 'be',
+                    'oman': 'om', 'united arab emirates': 'ae', 'spain': 'es', 'france': 'fr',
+                    'germany': 'de', 'switzerland': 'ch', 'italy': 'it', 'russia': 'ru',
+                    'poland': 'pl', 'lithuania': 'lt', 'bangladesh': 'bd', 'india': 'in',
+                    'tajikistan': 'tj', 'kyrgyzstan': 'kg', 'uzbekistan': 'uz', 'finland': 'fi',
+                    'sweden': 'se', 'cyprus': 'cy', 'morocco': 'ma', 'brazil': 'br', 'uruguay': 'uy',
+                    'austria': 'at', 'norway': 'no', 'egypt': 'eg', 'sudan': 'sd', 'croatia': 'hr',
+                    'serbia': 'rs', 'denmark': 'dk', 'greenland': 'dk', 'south korea': 'kr',
+                    'north korea': 'kp', 'afghanistan': 'af', 'china': 'cn', 'pakistan': 'pk',
+                    'bosnia and herz.': 'ba', 'botswana': 'bw', 'namibia': 'na', 'zambia': 'zm',
+                    'zimbabwe': 'zw', 'argentina': 'ar', 'paraguay': 'py'
+                };
+
+                viewport.selectAll('.country-poly')
+                    .data(worldCountries.features)
+                    .enter()
+                    .append('path')
+                    .attr('d', path)
+                    .attr('class', d => {
+                        const rawName = norm(d.properties && d.properties.name);
+                        const iso = englishAliases[rawName] || iso2ByNumericOrName.get(rawName);
+                        return (iso && involvedSet.has(iso)) ? 'country-poly country-involved' : 'country-poly';
+                    });
+
+                const list = getVisibleAnomalias();
+                list.forEach(item => {
+                    const pt = globalProjection([item.lng, item.lat]);
+                    if (!pt) return;
+                    const isSel = item.id === selectedId;
+
+                    const g = viewport.append('g')
+                        .attr('transform', `translate(${pt[0]}, ${pt[1]})`)
+                        .style('cursor', 'pointer')
+                        .on('mouseenter', () => {
+                            const f = document.getElementById('gttFlag');
+                            f.src = `/assets/flags/${item.paises[0]}.svg`;
+                            f.classList.remove('hidden');
+                            document.getElementById('gttNome').textContent = item.nome;
+                            document.getElementById('gttCat').textContent = `${CAT_LABELS[item.categoria]} · ${item.ano}`;
+                            tooltip.classList.remove('hidden');
+                        })
+                        .on('mouseleave', () => tooltip.classList.add('hidden'))
+                        .on('click', () => {
+                            selecionarAnomalia(item.id, false);
+                            drawGlobalMap();
+                        });
+
+                    if (isSel) {
+                        g.append('circle').attr('r', 11).attr('fill', 'rgba(200,16,46,0.22)');
+                    }
+                    g.append('circle')
+                        .attr('r', isSel ? 5.5 : 3.8)
+                        .attr('fill', isSel ? '#C8102E' : '#0A192F')
+                        .attr('stroke', '#FFFFFF')
+                        .attr('stroke-width', isSel ? 2 : 1.3);
+                });
+            }
+
+            function renderDropdown(query) {
+                const listEl = document.getElementById('dropdownAnomaliaList');
+                const q = norm(query);
+                const matches = ANOMALIAS.filter(a => {
+                    if (!q) return true;
+                    const pNames = a.paises.map(c => (paisByIso.get(c) ? paisByIso.get(c).nome : '')).join(' ');
+                    return norm(`${a.nome} ${a.regiao} ${a.marco} ${CAT_LABELS[a.categoria]} ${pNames}`).includes(q);
+                });
+
+                if (matches.length === 0) {
+                    listEl.innerHTML = '<div class="px-3 py-2 text-xs text-[#53647C] font-mono">Nenhuma anomalia encontrada.</div>';
+                    return;
+                }
+
+                listEl.innerHTML = matches.map(a => `
+                    <button type="button" data-pick="${a.id}" class="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-left hover:bg-[#F5F2EB] transition ${a.id === selectedId ? 'bg-[#F5F2EB] font-bold' : ''}">
+                        <span class="flex items-center gap-2 min-w-0">
+                            <img src="/assets/flags/${a.paises[0]}.svg" alt="" class="w-5 h-3.5 object-cover rounded-[2px] border border-[#0A192F]/15 shrink-0">
+                            <span class="text-xs text-[#0A192F] truncate">${a.nome}</span>
+                        </span>
+                        <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white border border-[#0A192F]/10 text-[#53647C] shrink-0">${a.regiao}</span>
+                    </button>
+                `).join('');
+
+                listEl.querySelectorAll('[data-pick]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        selecionarAnomalia(btn.getAttribute('data-pick'), true);
+                        listEl.classList.add('hidden');
+                    });
+                });
+            }
+
+            function renderTabela() {
+                const q = norm(document.getElementById('inputFiltroTabela').value);
+                const cat = document.getElementById('filtroTabelaCategoria').value;
+                const tbody = document.getElementById('tbodyAnomalias');
+
+                const rows = ANOMALIAS.filter(a => {
+                    if (cat !== 'all' && a.categoria !== cat) return false;
+                    if (!q) return true;
+                    const pNames = a.paises.map(c => (paisByIso.get(c) ? paisByIso.get(c).nome : '')).join(' ');
+                    return norm(`${a.nome} ${a.marco} ${a.destaque} ${a.regiao} ${pNames}`).includes(q);
+                });
+
+                if (rows.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="6" class="py-6 text-center text-xs font-mono text-[#53647C]">Nenhuma anomalia corresponde ao filtro.</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = rows.map((a, idx) => {
+                    const isSel = a.id === selectedId;
+                    const flagsHtml = a.paises.map(c => `<img src="/assets/flags/${c}.svg" alt="${c}" class="w-5 h-3.5 object-cover rounded-[2px] border border-[#0A192F]/15">`).join('');
+                    const paisesLabel = a.paises.map(c => (paisByIso.get(c) ? paisByIso.get(c).nome : c.toUpperCase())).join(' · ');
+
+                    return `
+                        <tr data-row-id="${a.id}" class="cursor-pointer transition ${isSel ? 'bg-[#C8102E]/8 font-semibold' : 'hover:bg-[#F5F2EB]/70'}">
+                            <td class="py-2.5 pr-3 font-mono text-[11px] text-[#53647C]">${idx + 1}</td>
+                            <td class="py-2.5 px-2 font-heading text-[#0A192F]">${a.nome}</td>
+                            <td class="py-2.5 px-2">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="flex items-center gap-1 shrink-0">${flagsHtml}</span>
+                                    <span class="text-[11px] text-[#53647C] truncate max-w-[160px]">${paisesLabel}</span>
+                                </div>
+                            </td>
+                            <td class="py-2.5 px-2">
+                                <span class="inline-block px-2 py-0.5 rounded bg-[#F5F2EB] border border-[#0A192F]/10 font-mono text-[10px] text-[#0A192F]">${CAT_LABELS[a.categoria]}</span>
+                            </td>
+                            <td class="py-2.5 px-2 font-mono text-[11px] text-[#53647C]">${a.ano}</td>
+                            <td class="py-2.5 pl-3 text-[11px] text-[#1F334E]">${a.destaque}</td>
+                        </tr>
+                    `;
+                }).join('');
+
+                tbody.querySelectorAll('[data-row-id]').forEach(tr => {
+                    tr.addEventListener('click', () => {
+                        selecionarAnomalia(tr.getAttribute('data-row-id'), true);
+                        window.scrollTo({ top: 140, behavior: 'smooth' });
+                    });
+                });
+            }
+
+            function atualizarUI(fly = true) {
+                const a = anomaliaById.get(selectedId) || ANOMALIAS[0];
+                const paisObjs = a.paises.map(c => paisByIso.get(c)).filter(Boolean);
+                const paisNomes = a.paises.map(c => (paisByIso.get(c) ? paisByIso.get(c).nome : c.toUpperCase()));
+
+                // URL sem recarregar
+                try {
+                    const url = new URL(window.location.href);
+                    url.searchParams.set('anomalia', a.id);
+                    window.history.replaceState({}, '', url.toString());
+                } catch {}
+
+                // Presets ativos
+                document.querySelectorAll('.preset-btn').forEach(btn => {
+                    const active = btn.getAttribute('data-id') === a.id;
+                    btn.className = active
+                        ? 'preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#C8102E] text-white text-xs font-mono font-bold transition'
+                        : 'preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition';
+                });
+
+                // Input de busca e bandeira
+                document.getElementById('flagSelector').src = `/assets/flags/${a.paises[0]}.svg`;
+                document.getElementById('inputSearchAnomalia').value = a.nome;
+
+                // Cabeçalho do painel & mapa
+                const coordsStr = formatCoord(a.lat, a.lng);
+                document.getElementById('lblSubtituloMapa').textContent = `${coordsStr} · ${paisNomes.join(' / ')}`;
+                document.getElementById('hudTitle').textContent = a.nome;
+                document.getElementById('hudMeta').textContent = `${CAT_LABELS[a.categoria]} · ${a.ano}`;
+
+                document.getElementById('badgeCategoria').textContent = CAT_LABELS[a.categoria].toUpperCase();
+                document.getElementById('badgeRegiao').textContent = a.regiao.toUpperCase();
+                document.getElementById('tituloAnomalia').textContent = a.nome;
+
+                // Flags + links com nomes do CerebroGeo
+                document.getElementById('flagsEnvolvidas').innerHTML = a.paises.map(c => {
+                    const p = paisByIso.get(c);
+                    const nome = p ? p.nome : c.toUpperCase();
+                    return `
+                        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[#F5F2EB] border border-[#0A192F]/12 text-[11px] font-semibold text-[#0A192F]">
+                            <img src="/assets/flags/${c}.svg" alt="${nome}" class="w-4 h-3 object-cover rounded-[1px]">
+                            <span>${nome}</span>
+                        </span>
+                    `;
+                }).join('');
+
+                // Hero Navy Card
+                document.getElementById('badgeAnoTratado').textContent = a.marco;
+                document.getElementById('valDestaque').textContent = a.destaque;
+                document.getElementById('valCoords').textContent = coordsStr;
+
+                // Textos
+                document.getElementById('txtOrigem').textContent = a.origem;
+                document.getElementById('txtPratica').textContent = a.pratica;
+
+                // 4 KPIs
+                document.getElementById('kpiTipo').textContent = a.tipoJuridico;
+                document.getElementById('kpiTipoSub').textContent = a.tipoSub;
+                document.getElementById('kpiOrigem').textContent = a.ano;
+                document.getElementById('kpiOrigemSub').textContent = a.marco;
+                document.getElementById('kpiPaises').textContent = a.paises.length === 1 ? '1 Nação' : `${a.paises.length} Nações`;
+                document.getElementById('kpiPaisesSub').textContent = paisNomes.join(' · ');
+                document.getElementById('kpiRegra').textContent = a.regra;
+                document.getElementById('kpiRegraSub').textContent = a.regraSub;
+
+                // Compartilhamento WhatsApp
+                const shareTxt = buildShareText(a);
+                document.getElementById('btnShareWhatsApp').href = `https://wa.me/?text=${encodeURIComponent(shareTxt)}`;
+
+                // Atualiza mapas
+                renderLeafletOverlays(a);
+                if (fly) {
+                    map.flyTo([a.lat, a.lng], a.zoom, { duration: 0.75 });
+                } else {
+                    map.setView([a.lat, a.lng], a.zoom);
+                }
+
+                if (activeLayer === 'global') drawGlobalMap();
+                renderTabela();
+            }
+
+            function selecionarAnomalia(id, fly = true) {
+                if (!anomaliaById.has(id)) return;
+                selectedId = id;
+                atualizarUI(fly);
+            }
+
+            // Troca de Camada (Ruas OSM / Satélite Esri / Atlas Esri / Mundial D3)
+            document.querySelectorAll('.layer-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const mode = btn.getAttribute('data-layer');
+                    activeLayer = mode;
+                    document.querySelectorAll('.layer-btn').forEach(b => {
+                        const isAct = b.getAttribute('data-layer') === mode;
+                        b.className = isAct
+                            ? 'layer-btn min-h-[34px] px-2.5 py-1 rounded-md bg-[#0A192F] text-white font-mono text-[10px] font-bold transition'
+                            : 'layer-btn min-h-[34px] px-2.5 py-1 rounded-md text-[#53647C] hover:text-[#0A192F] font-mono text-[10px] font-bold transition';
+                    });
+
+                    const globalWrap = document.getElementById('globalMapWrap');
+                    if (mode === 'global') {
+                        globalWrap.classList.remove('hidden');
+                        drawGlobalMap();
+                        document.getElementById('lblInteracaoHint').textContent = 'Toque em qualquer ponto do planisfério mundial';
+                    } else {
+                        globalWrap.classList.add('hidden');
+                        if (currentTileLayer) map.removeLayer(currentTileLayer);
+                        currentTileLayer = tileLayers[mode].addTo(map);
+                        setTimeout(() => map.invalidateSize(), 50);
+                        document.getElementById('lblInteracaoHint').textContent = 'Arraste ou dê zoom para inspecionar o terreno';
+                    }
+                });
+            });
+
+            // Zoom e Foco
+            document.getElementById('btnZoomIn').addEventListener('click', () => {
+                if (activeLayer !== 'global') map.zoomIn();
+            });
+            document.getElementById('btnZoomOut').addEventListener('click', () => {
+                if (activeLayer !== 'global') map.zoomOut();
+            });
+            document.getElementById('btnZoomFocus').addEventListener('click', () => {
+                const a = anomaliaById.get(selectedId);
+                if (!a) return;
+                if (activeLayer === 'global') {
+                    document.querySelector('[data-layer="osm"]').click();
+                }
+                map.flyTo([a.lat, a.lng], a.zoom, { duration: 0.6 });
+            });
+
+            // Navegação Anterior / Próxima
+            document.getElementById('btnPrevAnomalia').addEventListener('click', () => {
+                const list = getVisibleAnomalias();
+                const idx = list.findIndex(x => x.id === selectedId);
+                const prev = list[(idx - 1 + list.length) % list.length] || ANOMALIAS[0];
+                selecionarAnomalia(prev.id, true);
+            });
+            document.getElementById('btnNextAnomalia').addEventListener('click', () => {
+                const list = getVisibleAnomalias();
+                const idx = list.findIndex(x => x.id === selectedId);
+                const next = list[(idx + 1) % list.length] || ANOMALIAS[0];
+                selecionarAnomalia(next.id, true);
+            });
+
+            // Sortear
+            document.getElementById('btnAleatoria').addEventListener('click', () => {
+                const pool = getVisibleAnomalias().filter(a => a.id !== selectedId);
+                const pick = pool[Math.floor(Math.random() * pool.length)] || ANOMALIAS[0];
+                selecionarAnomalia(pick.id, true);
+            });
+
+            // Presets
+            document.querySelectorAll('.preset-btn').forEach(btn => {
+                btn.addEventListener('click', () => selecionarAnomalia(btn.getAttribute('data-id'), true));
+            });
+
+            // Filtro de categoria do mapa
+            document.getElementById('selectCategoriaMapa').addEventListener('change', (e) => {
+                categoryFilter = e.target.value;
+                const visible = getVisibleAnomalias();
+                if (visible.length && !visible.some(a => a.id === selectedId)) {
+                    selectedId = visible[0].id;
+                    atualizarUI(true);
+                } else {
+                    const a = anomaliaById.get(selectedId);
+                    if (a) renderLeafletOverlays(a);
+                    if (activeLayer === 'global') drawGlobalMap();
+                }
+            });
+
+            // Search Dropdown
+            const inputSearch = document.getElementById('inputSearchAnomalia');
+            const dropdown = document.getElementById('dropdownAnomaliaList');
+            const btnToggle = document.getElementById('btnToggleList');
+
+            inputSearch.addEventListener('focus', () => {
+                inputSearch.select();
+                renderDropdown('');
+                dropdown.classList.remove('hidden');
+            });
+            inputSearch.addEventListener('input', (e) => {
+                renderDropdown(e.target.value);
+                dropdown.classList.remove('hidden');
+            });
+            btnToggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                renderDropdown('');
+                dropdown.classList.toggle('hidden');
+            });
+            document.addEventListener('click', (e) => {
+                if (!document.getElementById('wrapSearchAnomalia').contains(e.target)) {
+                    dropdown.classList.add('hidden');
+                }
+            });
+
+            // Filtros da tabela
+            document.getElementById('inputFiltroTabela').addEventListener('input', renderTabela);
+            document.getElementById('filtroTabelaCategoria').addEventListener('change', renderTabela);
+
+            // Copiar Resumo & Coordenadas
+            document.getElementById('btnCopiarResumo').addEventListener('click', () => {
+                const a = anomaliaById.get(selectedId);
+                if (!a) return;
+                navigator.clipboard.writeText(buildShareText(a)).then(() => {
+                    const span = document.getElementById('txtCopiarResumo');
+                    span.textContent = 'Copiado';
+                    setTimeout(() => { span.textContent = 'Copiar'; }, 1800);
+                }).catch(() => {});
+            });
+
+            document.getElementById('btnCopiarCoords').addEventListener('click', () => {
+                const a = anomaliaById.get(selectedId);
+                if (!a) return;
+                navigator.clipboard.writeText(`${a.lat.toFixed(4)}, ${a.lng.toFixed(4)}`).then(() => {
+                    const span = document.getElementById('txtCopiarCoords');
+                    span.textContent = 'Copiado';
+                    setTimeout(() => { span.textContent = 'WGS84'; }, 1600);
+                }).catch(() => {});
+            });
+
+            // Popover touch fallback
+            const btnInfo = document.getElementById('btnInfoPopover');
+            const popoverContainer = btnInfo ? btnInfo.closest('.hover-info-container') : null;
+            if (btnInfo && popoverContainer) {
+                btnInfo.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    popoverContainer.classList.toggle('active');
+                });
+                document.addEventListener('click', (e) => {
+                    if (!popoverContainer.contains(e.target)) popoverContainer.classList.remove('active');
+                });
+            }
+
+            // Carrega malha local para o modo planisfério global
+            d3.json('/data/maps/countries-110m.json').then(world => {
+                const feats = topojson.feature(world, world.objects.countries).features
+                    .filter(f => !(f.properties && f.properties.name === 'Antarctica'));
+                worldCountries = { type: 'FeatureCollection', features: feats };
+                if (activeLayer === 'global') drawGlobalMap();
+            }).catch(() => {});
+
+            window.addEventListener('resize', () => {
+                if (activeLayer === 'global') drawGlobalMap();
+                else map.invalidateSize();
+            });
+
+            // Inicializa com query param se houver (?anomalia=...)
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const qId = params.get('anomalia');
+                if (qId && anomaliaById.has(qId)) selectedId = qId;
+            } catch {}
+
+            atualizarUI(false);
+        })();
+    </script>
+</body>
+</html>

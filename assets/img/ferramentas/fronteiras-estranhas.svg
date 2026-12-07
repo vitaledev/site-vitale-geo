@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" fill="none">
+  <!-- Fundo Bege Cartográfico -->
+  <rect width="1200" height="700" fill="#F5F2EB"/>
+
+  <!-- Curvas Topográficas Contínuas em Verde Sálvia -->
+  <path d="M-40 575C165 510 350 618 560 540s285-92 448-22 172 56 232 12v190H-40V575Z" fill="#A8C3A6" opacity="0.24"/>
+  <path d="M-40 126C188 78 378 174 598 108s280-52 435 22 150 48 210 14" stroke="#A8C3A6" stroke-width="2" opacity="0.55"/>
+  <path d="M-40 162C192 114 382 210 602 144s280-52 435 22 150 48 210 14" stroke="#A8C3A6" stroke-width="1.5" opacity="0.35"/>
+
+  <!-- Grade Cartográfica de Meridianos e Paralelos -->
+  <g stroke="#0A192F" stroke-width="1.5" opacity="0.10">
+    <path d="M0 110h1200M0 210h1200M0 310h1200M0 410h1200M0 510h1200M0 610h1200"/>
+    <path d="M120 0v700M240 0v700M360 0v700M480 0v700M600 0v700M720 0v700M840 0v700M960 0v700M1080 0v700"/>
+  </g>
+
+  <!-- Telemetria Superior -->
+  <text x="80" y="135" fill="#53647C" font-family="'JetBrains Mono', monospace" font-size="20" font-weight="700" letter-spacing="4">VITALEGEO · GEOPOLÍTICA &amp; TERRITÓRIO</text>
+
+  <!-- Tipografia Monumental à Esquerda -->
+  <text x="72" y="330" fill="#0A192F" font-family="'Orbitron', Arial, sans-serif" font-size="148" font-weight="900" letter-spacing="-4">30<tspan fill="#C8102E" font-size="68" dy="-58">+</tspan></text>
+  <text x="80" y="396" fill="#0A192F" font-family="'Montserrat', Arial, sans-serif" font-size="34" font-weight="800" letter-spacing="0.3">FRONTEIRAS ESTRANHAS</text>
+  <text x="80" y="438" fill="#53647C" font-family="'Montserrat', Arial, sans-serif" font-size="21" font-weight="600">Enclaves, prédios divididos e terras de ninguém</text>
+
+  <!-- Diagrama Cartográfico: Enclave Aninhado + Linha de Fronteira Cortando Estrutura -->
+  <g transform="translate(885, 345)">
+    <!-- Moldura Circular de Atlas -->
+    <circle cx="0" cy="-14" r="222" fill="#FFFFFF" stroke="#0A192F" stroke-width="2.5"/>
+    <circle cx="0" cy="-14" r="206" fill="#F5F2EB" stroke="#0A192F" stroke-width="1" stroke-dasharray="4 6" opacity="0.6"/>
+
+    <!-- Território A (Azul Marinho) à Esquerda e Território B (Verde Sálvia) à Direita -->
+    <clipPath id="atlasClip">
+      <circle cx="0" cy="-14" r="204"/>
+    </clipPath>
+    <g clip-path="url(#atlasClip)">
+      <rect x="-220" y="-230" width="220" height="440" fill="#0A192F" fill-opacity="0.08"/>
+      <rect x="0" y="-230" width="220" height="440" fill="#A8C3A6" fill-opacity="0.28"/>
+
+      <!-- Enclave Interno (estilo Madha / Baarle) -->
+      <path d="M -98 -110 C -45 -135, 18 -118, 42 -62 C 62 -14, 40 52, -14 78 C -72 104, -124 66, -128 8 C -132 -46, -130 -94, -98 -110 Z"
+            fill="#FFFFFF" stroke="#0A192F" stroke-width="2.5"/>
+
+      <!-- Sub-enclave (Enclave dentro do Enclave) -->
+      <path d="M -54 -56 C -28 -68, 4 -54, 10 -26 C 16 4, -8 32, -38 30 C -68 28, -82 -2, -74 -30 C -70 -44, -64 -52, -54 -56 Z"
+            fill="#A8C3A6" fill-opacity="0.55" stroke="#0A192F" stroke-width="2"/>
+
+      <!-- Planta Baixa de Edifício Cortado pela Fronteira (estilo Baarle-Nassau / Haskell) -->
+      <rect x="52" y="-92" width="108" height="148" rx="4" fill="#FFFFFF" stroke="#0A192F" stroke-width="2.5"/>
+      <line x1="52" y1="-34" x2="160" y2="-34" stroke="#0A192F" stroke-width="1.2" opacity="0.3"/>
+      <line x1="52" y1="16" x2="160" y2="16" stroke="#0A192F" stroke-width="1.2" opacity="0.3"/>
+
+      <!-- Linha de Fronteira Internacional em Vermelho Destaque cortando o prédio e os enclaves -->
+      <path d="M -185 110 C -115 62, -62 28, -22 -18 C 18 -64, 62 -110, 108 -155 L 108 145"
+            stroke="#C8102E" stroke-width="4" stroke-dasharray="10 7" stroke-linecap="round"/>
+
+      <!-- Cruzes de Marco Fronteiriço (+) -->
+      <g stroke="#C8102E" stroke-width="3" stroke-linecap="round">
+        <line x1="100" y1="-58" x2="116" y2="-58"/><line x1="108" y1="-66" x2="108" y2="-50"/>
+        <line x1="100" y1="36" x2="116" y2="36"/><line x1="108" y1="28" x2="108" y2="44"/>
+      </g>
+    </g>
+
+    <!-- Marcadores de Vértice -->
+    <circle cx="-22" cy="-18" r="8" fill="#C8102E" stroke="#FFFFFF" stroke-width="3"/>
+    <circle cx="108" cy="-12" r="7" fill="#0A192F" stroke="#FFFFFF" stroke-width="2.5"/>
+
+    <!-- Rótulos Internos -->
+    <rect x="-106" y="-176" width="212" height="24" rx="5" fill="#F5F2EB" stroke="#0A192F" stroke-width="1.5"/>
+    <text x="0" y="-160" fill="#0A192F" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" text-anchor="middle">ENCLAVE · LINHA DIVISÓRIA</text>
+
+    <!-- Pílula de Telemetria Inferior -->
+    <g transform="translate(-174, 166)">
+      <rect x="0" y="0" width="348" height="44" rx="10" fill="#0A192F"/>
+      <text x="174" y="27" fill="#F5F2EB" font-family="'JetBrains Mono', monospace" font-size="12.5" font-weight="700" text-anchor="middle">BAARLE · NAHWA · BIR TAWIL · DIOMEDES</text>
+    </g>
+  </g>
+
+  <!-- Bússola Minimalista Superior Direita -->
+  <g transform="translate(1105, 85)">
+    <circle cx="0" cy="0" r="26" stroke="#0A192F" stroke-width="1.5" opacity="0.35"/>
+    <polygon points="0,-20 5,0 0,20 -5,0" fill="#0A192F"/>
+    <polygon points="0,-20 5,0 -5,0" fill="#C8102E"/>
+    <text x="0" y="-26" fill="#C8102E" font-family="'Orbitron', sans-serif" font-size="11" font-weight="800" text-anchor="middle">N</text>
+  </g>
+
+  <!-- Rodapé Editorial -->
+  <text x="80" y="625" fill="#53647C" font-family="'JetBrains Mono', monospace" font-size="20" font-weight="600" letter-spacing="3">ENCLAVES · CONDOMÍNIOS · TRATADOS HISTÓRICOS</text>
+</svg>

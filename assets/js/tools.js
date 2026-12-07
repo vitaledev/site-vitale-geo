@@ -188,5 +188,12 @@ const toolsDB = [
         icon: "ph-bold ph-intersect",
         cover: "/assets/img/ferramentas/indice-ilhamento.svg",
         link: "/ferramentas/indice-ilhamento/"
+    },
+    {
+        titulo: "Fronteiras Mais Estranhas do Mundo",
+        desc: "Explore 30 anomalias fronteiriças em mapa de ruas, satélite ou planisfério global: enclaves duplos, prédios divididos ao meio, condomínios alternados e terras sem dono.",
+        icon: "ph-bold ph-map-pin-line",
+        cover: "/assets/img/ferramentas/fronteiras-estranhas.svg",
+        link: "/ferramentas/fronteiras-estranhas/"
     }
 ];

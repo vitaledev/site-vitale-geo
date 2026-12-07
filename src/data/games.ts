@@ -12,6 +12,17 @@ export interface GameItem {
 
 export const gamesDB: GameItem[] = [
   {
+    id: "moedas-do-mundo",
+    titulo: "Moedas do Mundo",
+    desc: "Do dólar no Equador ao euro em Montenegro e ao franco CFA na África Ocidental: identifique as divisas oficiais de 98 países no mapa.",
+    icon: "ph-fill ph-coins",
+    cover: "/assets/img/jogos/moedas-do-mundo.svg",
+    link: "/jogos/moedas-do-mundo/",
+    categoria: "Quiz & Geopolítica",
+    badge: "DESAFIO DIÁRIO",
+    tags: ["moedas do mundo", "divisas oficiais", "geoeconomia", "dolarizacao", "zona do euro", "franco cfa", "diario", "sobrevivencia", "blitz"]
+  },
+  {
     id: "idiomas-do-mundo",
     titulo: "Idiomas do Mundo",
     desc: "Do holandês no Suriname ao persa no Irã e ao catalão em Andorra: identifique os idiomas oficiais e escritas de 75 países no mapa.",
