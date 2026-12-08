@@ -7,7 +7,6 @@ img: "/assets/img/blog/fuso-horario-da-espanha-meridiano-greenwich-1940.png"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 <p class="lead text-xl text-slate-200">
 Olhe para um mapa mundi com meridianos verticais: Londres, Lisboa e Madri alinham-se praticamente na mesma faixa oeste da Europa. Ainda assim, quando alguém cruza a ponte sobre o Rio Minho entre Portugal e a Espanha, precisa adiantar o relógio em uma hora inteira — herança direta de uma portaria assinada em 7 de março de 1940.
 </p>

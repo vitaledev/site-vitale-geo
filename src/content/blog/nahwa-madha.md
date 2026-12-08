@@ -1,5 +1,5 @@
 ---
-titulo: "A Boneca Russa Cartográfica: O Enclave Dentro de Outro Enclave em Nahwa e Madha"
+titulo: "Como Nasceu o Enclave Dentro de Outro Enclave em Nahwa e Madha"
 resumo: "Na península de Musandam, um enclave de Omã fica nos Emirados Árabes. E dentro dele, há outro enclave dos Emirados. Conheça essa anomalia de 2ª ordem."
 categoria: "Curiosidades"
 data: "10 Out 2026"
@@ -7,15 +7,6 @@ img: "/assets/img/blog/nahwa-madha.webp"
 tempoLeitura: "10 min"
 destaque: false
 ---
-
-<!-- Imagem Principal Documental -->
-<figure class="mb-10 not-prose">
-<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Nahwa_-_Map.png/1280px-Nahwa_-_Map.png" alt="Mapa tático do contra-enclave de Nahwa pertencente aos Emirados Árabes Unidos encravado dentro do enclave de Madha pertencente a Omã" class="w-full h-auto shadow-2xl border border-white/10 rounded-2xl object-cover aspect-video">
-<figcaption class="text-center font-mono text-[11px] text-slate-500 mt-3 uppercase tracking-wider">
-FIG 01 // Mapa da anomalia concêntrica: Nahwa (EAU) dentro de Madha (Omã), inteiramente cercado pelo território dos Emirados Árabes Unidos.
-</figcaption>
-</figure>
-
 <!-- Ficha Técnica // Ficha Técnica Rápida -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-8 not-prose">
 <div class="bg-slate-900/80 border border-white/10 rounded-xl p-4 text-center">

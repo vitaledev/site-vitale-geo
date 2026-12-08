@@ -7,7 +7,6 @@ img: "/assets/img/blog/arquipelago-chagos-diego-garcia-reino-unido-mauricio-eua.
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 No meio exato do Oceano Índico, a mais de dois mil quilômetros da Índia e a quase três mil da costa africana, um atol em forma de ferradura de apenas 27 quilômetros quadrados de terra seca sustenta algumas das pistas de bombardeiros estratégicos e docas de submarinos nucleares mais importantes do planeta. Diego Garcia é a joia militar do Arquipélago de Chagos, território britânico ultramarino destacado das Ilhas Maurício às vésperas da independência em 1965. Em 22 de maio de 2025, após pressão jurídica da Corte Internacional de Justiça e da ONU, o Reino Unido assinou um tratado histórico devolvendo a soberania de Chagos a Maurício em troca do arrendamento de Diego Garcia por 99 anos. Mas entre o final de 2025 e 2026, a ratificação empacou sob fogo cruzado de parlamentares britânicos e resistências estratégicas de Washington, expondo o choque entre descolonização e poder militar oceânico.
 
 ## A manobra colonial de 1965 e a expulsão silenciosa da população chagossiana
@@ -76,4 +75,3 @@ Embora o Arquipélago de Chagos cubra uma área oceânica maior que a França co
 - [Corte Internacional de Justiça — Parecer Consultivo Chagos (2019)](https://www.icj-cij.org/case/169)
 - [Parlamento do Reino Unido — Diego Garcia Military Base and BIOT Bill](https://www.parliament.uk/)
 - [Chatham House — A Geopolítica da Base de Diego Garcia e o Impasse com os EUA](https://www.chathamhouse.org/)
-

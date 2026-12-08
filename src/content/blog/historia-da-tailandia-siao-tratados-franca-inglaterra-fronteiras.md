@@ -7,7 +7,6 @@ img: "/assets/img/blog/historia-da-tailandia-siao-tratados-franca-inglaterra-fro
 tempoLeitura: "8 min"
 destaque: true
 ---
-
 <p class="lead text-xl text-slate-200">
 Em todo o Sudeste Asiático, apenas um país nunca recebeu um governador colonial europeu: a Tailândia. O preço dessa sobrevivência está escrito nas linhas sinuosas de seus 5.673 quilômetros de fronteira terrestre — resultado direto de quatro tratados assinados sob canhoneiras francesas e pressão britânica entre 1893 e 1909.
 </p>

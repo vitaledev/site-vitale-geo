@@ -7,7 +7,6 @@ img: "/assets/img/blog/ranking-maiores-reservas-de-cobalto-do-mundo-usgs.jpg"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 <p class="lead text-xl text-slate-200">
 Poucos metais na tabela periódica apresentam uma concentração geográfica tão extrema quanto o cobalto. Segundo o relatório Mineral Commodity Summaries do Serviço Geológico dos Estados Unidos (USGS), dos 12 milhões de toneladas de reservas econômicas conhecidas no planeta, exatos 6 milhões de toneladas — metade exata do mundo — repousam no subsolo de um único país sem litoral funcional adequado para exportar: a República Democrática do Congo.
 </p>

@@ -2897,7 +2897,7 @@ const blogPosts = [
         titulo: "Quais São os Dez Maiores Países Sem Acesso ao Mar do Mundo e Quanto Custa o Isolamento?",
         categoria: "Rankings",
         data: "18 Out 2026 - 10:00",
-        img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/View_from_Bayterek_tower.jpg/1280px-View_from_Bayterek_tower.jpg",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/View_from_Bayterek_tower.jpg/1280px-View_from_Bayterek_tower.jpg",
         link: "ranking-maiores-paises-sem-mar/",
         resumo: "Do gigante Cazaquistão com seus 2,7 milhões de km² à Mongólia e Bolívia: descubra o ranking das nações encravadas e o imposto invisível que pagam sobre o comércio global."
     },
@@ -2906,7 +2906,7 @@ const blogPosts = [
         titulo: "Quais São os Dez Menores Países Soberanos da Terra e Como Suas Fronteiras Sobrevivem?",
         categoria: "Rankings",
         data: "18 Out 2026 - 10:00",
-        img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Collier%27s_1921_Vol_9_Frontispiece_--_Vatican.jpg/1280px-Collier%27s_1921_Vol_9_Frontispiece_--_Vatican.jpg",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Collier%27s_1921_Vol_9_Frontispiece_--_Vatican.jpg/1280px-Collier%27s_1921_Vol_9_Frontispiece_--_Vatican.jpg",
         link: "ranking-menores-paises-do-mundo/",
         resumo: "Do Vaticano com seus 0,49 km² a Mônaco, Nauru e San Marino: conheça o ranking oficial dos microestados que cabem dentro de bairros e fazendas mas possuem voto na ONU."
     },
@@ -2922,7 +2922,7 @@ const blogPosts = [
         titulo: "Por Que Todo Mapa Mundi Plano Mente e Qual Projeção é a Mais Precisa da Terra?",
         categoria: "Cartografia",
         data: "18 Out 2026 - 10:00",
-        img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Gall%E2%80%93Peters_projection_SW.jpg/1280px-Gall%E2%80%93Peters_projection_SW.jpg",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Gall%E2%80%93Peters_projection_SW.jpg/1280px-Gall%E2%80%93Peters_projection_SW.jpg",
         link: "distorcao-projecoes-cartograficas/",
         resumo: "Do Teorema Egregium de Gauss às projeções de Mercator, Gall-Peters, Robinson e AuthaGraph: entenda a impossibilidade matemática de achatar uma esfera sem distorcer formas ou áreas."
     },
@@ -2930,7 +2930,7 @@ const blogPosts = [
         titulo: "Por Que Brasília Foi Desenhada em Formato de Cruz e Quais São os Limites do Plano Piloto?",
         categoria: "Urbanismo",
         data: "18 Out 2026 - 10:00",
-        img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/BSB_02_2006_Esplanada_dos_Ministerios_02_2006_39.JPG/1280px-BSB_02_2006_Esplanada_dos_Ministerios_02_2006_39.JPG",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/BSB_02_2006_Esplanada_dos_Ministerios_02_2006_39.JPG/1280px-BSB_02_2006_Esplanada_dos_Ministerios_02_2006_39.JPG",
         link: "brasilia-plano-piloto-urbanismo/",
         resumo: "Projetada em 1957 por Lúcio Costa e Oscar Niemeyer, a capital federal modernista aboliu as esquinas, inventou as superquadras e enfrenta hoje o dilema da segregação metropolitana."
     },
@@ -2938,7 +2938,7 @@ const blogPosts = [
         titulo: "Como Barcelona Inventou os Superquarteirões para Tirar o Domínio dos Carros na Cidade?",
         categoria: "Urbanismo",
         data: "18 Out 2026 - 10:00",
-        img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Cerda-quadricula_eixample_compara.jpg/1280px-Cerda-quadricula_eixample_compara.jpg",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Cerda-quadricula_eixample_compara.jpg/1280px-Cerda-quadricula_eixample_compara.jpg",
         link: "barcelona-superquarteiroes-urbanismo/",
         resumo: "Desenhada por Ildefons Cerdà em 1859, a malha ortogonal do Eixample virou o laboratório das 'Superilles', devolvendo 70% das ruas aos pedestres, crianças e comércio local."
     },
@@ -2946,7 +2946,7 @@ const blogPosts = [
         titulo: "Por Que Tóquio é a Maior Metrópole do Planeta Sem Sofrer Com Engarrafamentos Gigantescos?",
         categoria: "Urbanismo",
         data: "18 Out 2026 - 10:00",
-        img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Shibuya_and_Shinjuku_from_Yebisu_Garden_Place_Tower%2C_Ebisu%2C_Tokyo%2C_Japan%2C_2024_May.jpg/1280px-Shibuya_and_Shinjuku_from_Yebisu_Garden_Place_Tower%2C_Ebisu%2C_Tokyo%2C_Japan%2C_2024_May.jpg",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Shibuya_and_Shinjuku_from_Yebisu_Garden_Place_Tower%2C_Ebisu%2C_Tokyo%2C_Japan%2C_2024_May.jpg/1280px-Shibuya_and_Shinjuku_from_Yebisu_Garden_Place_Tower%2C_Ebisu%2C_Tokyo%2C_Japan%2C_2024_May.jpg",
         link: "toquio-urbanismo-ferroviario/",
         resumo: "Com 37 milhões de habitantes na Grande Tóquio, a capital japonesa desafia as leis do tráfego urbano através do modelo ferroviário integrado e do zoneamento unificado."
     },
@@ -2954,7 +2954,7 @@ const blogPosts = [
         titulo: "Quais São as Dez Maiores Fronteiras Terrestres Contínuas do Planeta Terra?",
         categoria: "Rankings",
         data: "18 Out 2026 - 22:30",
-        img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Peace_Arch_%28Canada%E2%80%93United_States_border%29.jpg/1280px-Peace_Arch_%28Canada%E2%80%93United_States_border%29.jpg",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Peace_Arch_%28Canada%E2%80%93United_States_border%29.jpg/1280px-Peace_Arch_%28Canada%E2%80%93United_States_border%29.jpg",
         link: "ranking-maiores-fronteiras-do-mundo/",
         resumo: "Dos 8.891 km entre Estados Unidos e Canadá aos desertos gelados da Eurásia e florestas sul-americanas, conheça as maiores linhas divisórias do globo e seus segredos."
     },
@@ -2986,7 +2986,7 @@ const blogPosts = [
         titulo: "Por Que o Canal de Corinto é Uma Trincheira na Rocha Onde Navios Quase Tocam as Paredes?",
         categoria: "Curiosidades",
         data: "18 Out 2026 - 16:15",
-        img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Korinth_Canal_N_2019.jpg/1280px-Korinth_Canal_N_2019.jpg",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Korinth_Canal_N_2019.jpg/1280px-Korinth_Canal_N_2019.jpg",
         link: "canal-de-corinto-grecia/",
         resumo: "Cortado através de 6,3 km de calcário com paredes verticais de quase 90 metros e apenas 24,6 metros de largura, o canal grego transformou o Peloponeso em uma ilha."
     },
@@ -3010,7 +3010,7 @@ const blogPosts = [
         titulo: "Como o Congo Monopolizou 70% do Cobalto Mundial Sem Conseguir Enriquecer Seu Povo?",
         categoria: "Geopolítica",
         data: "18 Out 2026 - 11:00",
-        img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Artisanal_cobalt_miners_in_the_Democratic_Republic_of_Congo.jpg/1280px-Artisanal_cobalt_miners_in_the_Democratic_Republic_of_Congo.jpg",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Artisanal_cobalt_miners_in_the_Democratic_Republic_of_Congo.jpg/1280px-Artisanal_cobalt_miners_in_the_Democratic_Republic_of_Congo.jpg",
         link: "geoeconomia-da-rd-congo/",
         resumo: "No coração da África, o cinturão mineral de Katanga detém as maiores reservas de cobalto e coltan da Terra, vitais para baterias e celulares em meio à maldição dos recursos."
     },
@@ -3066,7 +3066,7 @@ const blogPosts = [
         titulo: "Por Que 18 Cabos Submarinos da Internet Mundial Cruzam a Mesma Praia no Brasil?",
         categoria: "Geopolítica",
         data: "17 Out 2026 - 16:15",
-        img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/JADEQUEIROZ_PRAIA_DO_FUTURO_FORTALEZA_CE_%2840209530245%29.jpg/1280px-JADEQUEIROZ_PRAIA_DO_FUTURO_FORTALEZA_CE_%2840209530245%29.jpg",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/JADEQUEIROZ_PRAIA_DO_FUTURO_FORTALEZA_CE_%2840209530245%29.jpg/1280px-JADEQUEIROZ_PRAIA_DO_FUTURO_FORTALEZA_CE_%2840209530245%29.jpg",
         link: "cabos-submarinos-fortaleza/",
         resumo: "A Praia do Futuro, em Fortaleza, é o maior entroncamento digital da América Latina, conectando o continente aos EUA, Europa e África sob ameaça de apagão."
     },
@@ -3074,7 +3074,7 @@ const blogPosts = [
         titulo: "Como o Couto Misto Sobreviveu 700 Anos Como um Microestado Sem Rei Entre Portugal e Espanha?",
         categoria: "História",
         data: "17 Out 2026 - 14:30",
-        img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Couto_Misto.JPG/1280px-Couto_Misto.JPG",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Couto_Misto.JPG/1280px-Couto_Misto.JPG",
         link: "couto-misto-microestado/",
         resumo: "Durante sete séculos, três aldeias entre a Galiza e Trás-os-Montes operaram como território soberano, sem pagar tributos a Madri ou Lisboa até 1864."
     },
@@ -3111,7 +3111,7 @@ const blogPosts = [
         resumo: "Do esplendor de Tenochtitlán à perda de 2 milhões de km² no Tratado de Guadalupe Hidalgo em 1848, entenda como as fronteiras mexicanas foram forjadas."
     },
     {
-        titulo: "Vennbahn: A Linha de Trem Belga Que Isolou 5 Pedaços de Território Alemão",
+        titulo: "Como a Ferrovia Belga Vennbahn Isolou Cinco Pedaços de Território Alemão",
         categoria: "Curiosidades",
         data: "16 Out 2026 - 22:30",
         img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Vennbahn_Karte.svg/1280px-Vennbahn_Karte.svg.png",
@@ -3119,7 +3119,7 @@ const blogPosts = [
         resumo: "O Tratado de Versalhes entregou o leito de uma ferrovia à Bélgica, gerando enclaves alemães separados por poucos metros de trilhos na Europa Central."
     },
     {
-        titulo: "O Menor Gigante Geopolítico: Por Que as Superpotências Disputam o Djibuti?",
+        titulo: "Por Que Todas as Superpotências Construíram Bases Militares no Pequeno Djibuti?",
         categoria: "Geopolítica",
         data: "16 Out 2026 - 21:00",
         img: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Bab-el-Mandeb_Strait%2C_Africa-Arabia_%28ASTER%29.jpg/1280px-Bab-el-Mandeb_Strait%2C_Africa-Arabia_%28ASTER%29.jpg",
@@ -3127,7 +3127,7 @@ const blogPosts = [
         resumo: "EUA, China, França, Japão e Itália dividem poucos quilômetros quadrados no Djibuti, a sentinela armada do estreito de Bab el-Mandeb."
     },
     {
-        titulo: "A Biblioteca Cortada ao Meio: Onde EUA e Canadá se Cruzam na Sala de Leitura",
+        titulo: "A Biblioteca Cortada ao Meio Onde EUA e Canadá Se Cruzam na Sala de Leitura",
         categoria: "Curiosidades",
         data: "16 Out 2026 - 19:30",
         img: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Haskell_Free_Library_and_Opera_House_2008.jpg/1280px-Haskell_Free_Library_and_Opera_House_2008.jpg",
@@ -3143,7 +3143,7 @@ const blogPosts = [
         resumo: "O Canadá abriga mais de 60% dos lagos de água doce do planeta. Entenda a herança glacial do Escudo Canadense e seu peso geoestratégico global."
     },
     {
-        titulo: "As Duas Capitais do Saara Ocidental: Por Que uma Cidade Fica Atrás de um Muro de 2.700 km?",
+        titulo: "Por Que o Saara Ocidental Tem Duas Capitais Separadas por um Muro de 2.700 km?",
         categoria: "Fronteiras",
         data: "16 Out 2026 - 16:15",
         img: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Western_Sahara_walls_en.svg/1280px-Western_Sahara_walls_en.svg.png",
@@ -3151,7 +3151,7 @@ const blogPosts = [
         resumo: "Separadas pelo Berm marroquino, El Aaiún e Tifariti simbolizam o conflito entre o controle administrativo de Marrocos e a Frente Polisário no deserto."
     },
     {
-        titulo: "Túnel do Estreito de Bering: A Megaconexão de 100 km Que Uniria a Ásia às Américas",
+        titulo: "Por Que Nunca Construíram o Túnel de 100 km Entre a Rússia e o Alasca?",
         categoria: "Cartografia",
         data: "16 Out 2026 - 14:30",
         img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Bering_Strait.jpeg/1280px-Bering_Strait.jpeg",
@@ -3159,7 +3159,7 @@ const blogPosts = [
         resumo: "Apenas 82 km separam a Sibéria do Alasca. Entenda a engenharia, os custos astronômicos e os entraves geopolíticos de conectar dois mundos por trilhos."
     },
     {
-        titulo: "O Triângulo de Ilemi: O Pedaço Esquecido da África Que Três Países Reclamam",
+        titulo: "Por Que Três Países Disputam o Triângulo de Ilemi no Leste da África?",
         categoria: "Fronteiras",
         data: "16 Out 2026 - 12:45",
         img: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Ilemi_triangle_map.png/1280px-Ilemi_triangle_map.png",
@@ -3167,7 +3167,7 @@ const blogPosts = [
         resumo: "Uma área de 14.000 km² no Chifre da África disputada por Quênia, Sudão do Sul e Etiópia desde as demarcações britânicas imprecisas do século XX."
     },
     {
-        titulo: "A Geoeconomia da Noruega: Como o Petróleo Criou o Maior Fundo Soberano da Terra",
+        titulo: "Como o Petróleo do Mar do Norte Criou na Noruega o Maior Fundo Soberano da Terra",
         categoria: "Geopolítica",
         data: "16 Out 2026 - 11:00",
         img: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Troll_A_Platform.jpg/1280px-Troll_A_Platform.jpg",
@@ -3175,7 +3175,7 @@ const blogPosts = [
         resumo: "Ao descobrir óleo no Mar do Norte em 1969, Oslo evitou a 'doença holandesa' e ergueu um fundo de US$ 1,6 trilhão que detém 1,5% de todas as ações do planeta."
     },
     {
-        titulo: "A Geopolítica da Turquia: A Sentinela dos Estreitos Entre o Oriente e o Ocidente",
+        titulo: "Como a Turquia Controla os Estreitos Estratégicos Entre o Oriente e o Ocidente",
         categoria: "Geopolítica",
         data: "16 Out 2026 - 09:15",
         img: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/The_Bosphorus_Strait%2C_Turkey_ESA418914.jpg/1280px-The_Bosphorus_Strait%2C_Turkey_ESA418914.jpg",
@@ -3183,7 +3183,7 @@ const blogPosts = [
         resumo: "Controlando o Bósforo e os Dardanelos pelo Tratado de Montreux, Ancara opera como o pivô eurasiático indispensável entre a OTAN, o Cáucaso e o Oriente Médio."
     },
     {
-        titulo: "A História Completa da Colômbia: De Eldorado e Grã-Colômbia ao País dos Três Andes",
+        titulo: "Como a Colômbia Se Formou da Grã-Colômbia ao País Cortado por Três Cordilheiras",
         categoria: "História",
         data: "16 Out 2026 - 07:30",
         img: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Gran_Colombia_in_1824.svg/1280px-Gran_Colombia_in_1824.svg.png",
@@ -3191,7 +3191,7 @@ const blogPosts = [
         resumo: "Conheça a trajetória épica da Colômbia: a lenda de Eldorado, as guerras de Bolívar, a perda do Panamá e a geografia montanhosa que moldou sua identidade."
     },
     {
-        titulo: "A Fronteira Mais Reta do Mundo: Os 1.000 km do Meridiano 25 Entre Egito e Líbia",
+        titulo: "Por Que a Fronteira Entre Egito e Líbia Segue uma Linha Reta de 1.000 km no Meridiano 25?",
         categoria: "Cartografia",
         data: "15 Out 2026 - 22:30",
         img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Egypt_Libya_Border.jpg/1280px-Egypt_Libya_Border.jpg",
@@ -3199,15 +3199,15 @@ const blogPosts = [
         resumo: "Desenhada com régua em conferências coloniais entre britânicos e italianos, a linha do Meridiano 25 rasga o Saara sem uma curva por mil quilômetros."
     },
     {
-        titulo: "O Lago Tanganica: O Segundo Mais Fundo do Mundo Onde 4 Países Dividem uma Fenda",
+        titulo: "O Segundo Lago Mais Fundo do Mundo Onde Quatro Países Dividem uma Fenda Tectônica",
         categoria: "Rankings",
         data: "15 Out 2026 - 21:00",
-        img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Lake_Tanganyika.jpg/1280px-Lake_Tanganyika.jpg",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Lake_Tanganyika.jpg/1280px-Lake_Tanganyika.jpg",
         link: "lago-tanganica-fronteiras/",
         resumo: "Com 1.470 metros de profundidade no Rift Africano, o Lago Tanganica divide 4 nações e guarda 18% da água doce de superfície do planeta."
     },
     {
-        titulo: "O Enclave de Llívia: A Ilha de Solo Espanhol Cercada pela França nos Pirineus",
+        titulo: "Como Llívia Virou uma Ilha de Solo Espanhol Cercada pela França nos Pirineus",
         categoria: "Curiosidades",
         data: "15 Out 2026 - 19:30",
         img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Llivia_aerial_view.jpg/1280px-Llivia_aerial_view.jpg",
@@ -3215,10 +3215,10 @@ const blogPosts = [
         resumo: "No Tratado dos Pirineus de 1659, a Espanha cedeu 33 vilarejos à França. Llívia foi mantida por Madri por ser classificada como cidade e virou um enclave."
     },
     {
-        titulo: "A Represa das Três Gargantas: Como a Megaconstrução da China Desacelerou a Terra",
+        titulo: "Como a Represa das Três Gargantas na China Alterou a Rotação da Terra",
         categoria: "Curiosidades",
         data: "15 Out 2026 - 18:00",
-        img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/ThreeGorgesDam-China2009.jpg/1280px-ThreeGorgesDam-China2009.jpg",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/ThreeGorgesDam-China2009.jpg/1280px-ThreeGorgesDam-China2009.jpg",
         link: "represa-tres-gargantas-impacto/",
         resumo: "Com 39 trilhões de quilos de água represados no rio Yangtze, a megaconstrução chinesa deslocou a massa planetária e alongou o dia terrestre."
     },
@@ -3231,7 +3231,7 @@ const blogPosts = [
         resumo: "Após perder 400 km de litoral para o Chile na Guerra do Pacífico (1879), a Bolívia preserva 5.000 marinheiros no Titicaca e luta por sua saída soberana ao mar."
     },
     {
-        titulo: "A Ilha de Hans: A Guerra do Uísque Que Terminou em Uma Fronteira de 1,2 km",
+        titulo: "Como a Guerra do Uísque na Ilha de Hans Terminou em uma Fronteira de 1,2 km",
         categoria: "Fronteiras",
         data: "15 Out 2026 - 14:30",
         img: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Hans_Island.jpg/1280px-Hans_Island.jpg",
@@ -3239,7 +3239,7 @@ const blogPosts = [
         resumo: "Depois de 49 anos de Guerra do Uísque, Canadá e Dinamarca assinaram a partilha de uma rocha no Ártico, criando a terceira fronteira terrestre do Canadá."
     },
     {
-        titulo: "Svalbard: O Arquipélago no Ártico Onde Qualquer Pessoa Pode Morar Sem Visto",
+        titulo: "Por Que Qualquer Pessoa do Mundo Pode Morar Sem Visto no Arquipélago Ártico de Svalbard?",
         categoria: "História",
         data: "15 Out 2026 - 12:45",
         img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Longyearbyen_2011.jpg/1280px-Longyearbyen_2011.jpg",
@@ -3247,7 +3247,7 @@ const blogPosts = [
         resumo: "Sob o Tratado de 1920, cidadãos de mais de 40 países podem morar nas ilhas norueguesas sem visto, além do território abrigar o Cofre Global de Sementes."
     },
     {
-        titulo: "O Corredor de Wakhan: O Dedo de 350 km do Afeganistão que Toca a China",
+        titulo: "Por Que o Afeganistão Tem um Corredor de 350 km Que Encosta na China?",
         categoria: "História",
         data: "15 Out 2026 - 11:00",
         img: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Wakhan_corridor.jpg/1280px-Wakhan_corridor.jpg",
@@ -3255,7 +3255,7 @@ const blogPosts = [
         resumo: "Criado no Grande Jogo como zona tampão entre impérios britânico e russo, esse corredor montanhoso tem o maior salto de fuso horário do mundo (+3h30)."
     },
     {
-        titulo: "A Linha Internacional de Data e Kiribati: O País Que 'Pulou' um Dia Inteiro",
+        titulo: "Por Que Kiribati Dobrou a Linha Internacional de Data e Pulou um Dia Inteiro?",
         categoria: "Cartografia",
         data: "15 Out 2026 - 09:15",
         img: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/International_Date_Line.png/1280px-International_Date_Line.png",
@@ -3263,10 +3263,10 @@ const blogPosts = [
         resumo: "Para não ter o território dividido em dias diferentes pela Linha de Data, Kiribati fez uma curva de 3.000 km no fuso em 1995 e virou o primeiro a ver o sol."
     },
     {
-        titulo: "Gibraltar: Por que 6 km² de Rocha no Sul da Espanha Pertencem ao Reino Unido?",
+        titulo: "Por Que 6 km² de Rocha em Gibraltar no Sul da Espanha Pertencem ao Reino Unido?",
         categoria: "História",
         data: "15 Out 2026 - 07:30",
-        img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Gibraltar_View_of_the_Rock_from_La_Linea.jpg/1280px-Gibraltar_View_of_the_Rock_from_La_Linea.jpg",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Gibraltar_View_of_the_Rock_from_La_Linea.jpg/1280px-Gibraltar_View_of_the_Rock_from_La_Linea.jpg",
         link: "gibraltar-reino-unido/",
         resumo: "Cravado na entrada do Mediterrâneo, o rochedo de Gibraltar desafia a Espanha desde o Tratado de Utrecht de 1713. Entenda seu aeroporto que corta uma avenida."
     },
@@ -3298,15 +3298,15 @@ const blogPosts = [
         titulo: "Por que o Canal do Panamá Secou e Travou os Navios do Mundo?",
         categoria: "Geopolítica",
         data: "11 Out 2026 - 19:00",
-        img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Panama_Canal_Map_EN.svg/500px-Panama_Canal_Map_EN.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Panama_Canal_Map_EN.svg/500px-Panama_Canal_Map_EN.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         link: "crise-canal-do-panama/",
         resumo: "Cada navio que cruza o Canal do Panamá consome 200 milhões de litros de água doce. A pior seca do Lago Gatún provocou leilões de US$ 4 milhões por vaga."
     },
     {
-        titulo: "A Primeira Cadeia de Ilhas: Por que o Estreito de Taiwan é o Lugar Mais Perigoso da Terra",
+        titulo: "Por Que o Estreito de Taiwan É o Gargalo Mais Perigoso da Primeira Cadeia de Ilhas?",
         categoria: "Geopolítica",
         data: "11 Out 2026 - 17:30",
-        img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/2020-04-23_Seaman_Xi_Chan_stands_lookout_on_the_flight_deck_as_USS_Barry_%28DDG_52%29_transits_the_Taiwan_Strait.jpg/1280px-2020-04-23_Seaman_Xi_Chan_stands_lookout_on_the_flight_deck_as_USS_Barry_%28DDG_52%29_transits_the_Taiwan_Strait.jpg",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/2020-04-23_Seaman_Xi_Chan_stands_lookout_on_the_flight_deck_as_USS_Barry_%28DDG_52%29_transits_the_Taiwan_Strait.jpg/1280px-2020-04-23_Seaman_Xi_Chan_stands_lookout_on_the_flight_deck_as_USS_Barry_%28DDG_52%29_transits_the_Taiwan_Strait.jpg",
         link: "estreito-de-taiwan/",
         resumo: "Separando Taiwan da China continental por 160 km, o estreito concentra a produção dos chips mais avançados do mundo e a maior frota naval do planeta."
     },
@@ -3314,7 +3314,7 @@ const blogPosts = [
         titulo: "Por que o Triângulo do Lítio Virou o Maior Alvo Geopolítico dos Andes?",
         categoria: "Geopolítica",
         data: "11 Out 2026 - 16:00",
-        img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Salar_de_Atacama%2C_Chile.jpg/1280px-Salar_de_Atacama%2C_Chile.jpg",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Salar_de_Atacama%2C_Chile.jpg/1280px-Salar_de_Atacama%2C_Chile.jpg",
         link: "triangulo-do-litio/",
         resumo: "Na fronteira entre Bolívia, Argentina e Chile estão mais de 50% das reservas mundiais de lítio, atraindo a disputa entre EUA, China e União Europeia."
     },
@@ -3322,7 +3322,7 @@ const blogPosts = [
         titulo: "Como a Turquia Trancou a Entrada do Mar Negro com a Convenção de Montreux",
         categoria: "Geopolítica",
         data: "11 Out 2026 - 14:30",
-        img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Turkish_Strait_disambig.svg/500px-Turkish_Strait_disambig.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Turkish_Strait_disambig.svg/500px-Turkish_Strait_disambig.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         link: "estreito-de-bosforo/",
         resumo: "Com apenas 700 metros no ponto mais estreito em Istambul, os Estreitos Turcos são a única chave naval para o Mar Negro sob a Convenção de Montreux."
     },
@@ -3351,7 +3351,7 @@ const blogPosts = [
         resumo: "Desde 1974, a capital do Chipre é cortada ao meio por muros, sacos de areia e uma zona tampão da ONU, separando gregos e turcos após a Operação Átila."
     },
     {
-        titulo: "The Slash: A Clareira de 6 Metros que Corta 8.891 km Entre os EUA e o Canadá",
+        titulo: "A Clareira de 6 Metros Que Corta Florestas e Montanhas Entre os EUA e o Canadá",
         categoria: "Fronteiras",
         data: "11 Out 2026 - 22:30",
         img: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/US-Canada_Border_The_Slash.jpg/1280px-US-Canada_Border_The_Slash.jpg",
@@ -3359,7 +3359,7 @@ const blogPosts = [
         resumo: "A maior fronteira desmilitarizada do planeta é mantida à base de motosserras: uma linha desmatada que rasga montanhas e florestas de costa a costa."
     },
     {
-        titulo: "Büsingen am Hochrhein: A Cidade Alemã Que Vive Sob as Leis da Suíça",
+        titulo: "A Cidade Alemã Cercada pela Suíça Que Vive Sob Dois Sistemas de Leis",
         categoria: "Curiosidades",
         data: "11 Out 2026 - 21:00",
         img: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Buesingen_am_Hochrhein_aerial.jpg/1280px-Buesingen_am_Hochrhein_aerial.jpg",
@@ -3375,7 +3375,7 @@ const blogPosts = [
         resumo: "Afundando até 25 cm por ano sob o peso de 10 milhões de habitantes, Jacarta está sendo substituída por uma megalópole planejada no meio da selva de Bornéu."
     },
     {
-        titulo: "Cabo da Boa Esperança vs Suez: Como o Mar Vermelho Redesenhou o Comércio Global",
+        titulo: "Como a Crise no Mar Vermelho Desviou o Comércio Global de Suez para o Cabo da Boa Esperança",
         categoria: "Geopolítica",
         data: "11 Out 2026 - 18:00",
         img: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Suez_Canal_and_Cape_Route.png/1280px-Suez_Canal_and_Cape_Route.png",
@@ -3383,7 +3383,7 @@ const blogPosts = [
         resumo: "Desviar dos mísseis no Estreito de Bab el-Mandeb adiciona 6.000 km e duas semanas contornando a África. Entenda o impacto nos fretes mundiais."
     },
     {
-        titulo: "O Mar de Aral: A Catástrofe Cartográfica do 4º Maior Lago que Virou Deserto",
+        titulo: "Como o Quarto Maior Lago do Mundo Desapareceu do Mapa e Virou Deserto",
         categoria: "História",
         data: "11 Out 2026 - 16:15",
         img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Aral_Sea_1989-2014.jpg/1280px-Aral_Sea_1989-2014.jpg",
@@ -3391,7 +3391,7 @@ const blogPosts = [
         resumo: "Em menos de quatro décadas, o desvio soviético dos rios encolheu um mar interior de 68.000 km² em 90%, deixando navios enferrujados na areia."
     },
     {
-        titulo: "Campione d'Italia: O Enclave Italiano Onde Quase Tudo Funciona na Suíça",
+        titulo: "O Enclave Italiano na Suíça Onde Quase Tudo Funciona em Franco Suíço",
         categoria: "Curiosidades",
         data: "11 Out 2026 - 14:30",
         img: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Campione_d%27Italia_view_from_Lugano.jpg/1280px-Campione_d%27Italia_view_from_Lugano.jpg",
@@ -3399,7 +3399,7 @@ const blogPosts = [
         resumo: "À beira do Lago de Lugano, uma cidade soberana italiana usa franco suíço, rede telefônica suíça e placas do cantão de Ticino."
     },
     {
-        titulo: "Ceuta e Melilla: Os Dois Pedaços da Europa Cravados no Norte da África",
+        titulo: "Como a Espanha Mantém Ceuta e Melilla Cravadas no Norte da África",
         categoria: "História",
         data: "11 Out 2026 - 12:45",
         img: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Plazas_de_soberan%C3%ADa_%28Espa%C3%B1a%29.svg/1280px-Plazas_de_soberan%C3%ADa_%28Espa%C3%B1a%29.svg.png",
@@ -3407,7 +3407,7 @@ const blogPosts = [
         resumo: "Cercadas por muralhas triplas e pelo território do Marrocos, Ceuta e Melilla são as únicas fronteiras terrestres diretas da UE na África."
     },
     {
-        titulo: "Cooch Behar: Onde Existiu o Único Enclave de 3ª Ordem da História Humana",
+        titulo: "Onde Existiu o Único Enclave de Terceira Ordem da História Humana",
         categoria: "História",
         data: "11 Out 2026 - 11:00",
         img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/India_Bangladesh_border_%28enclaves%29.svg/1280px-India_Bangladesh_border_%28enclaves%29.svg.png",
@@ -3415,7 +3415,7 @@ const blogPosts = [
         resumo: "Um pedaço da Índia dentro de Bangladesh, dentro da Índia, dentro de Bangladesh: conheça o quebra-cabeça de Dahala Khagrabari."
     },
     {
-        titulo: "O Corredor de Suwalki: A Faixa de 65 km que Tira o Sono da OTAN",
+        titulo: "Por Que o Corredor de Suwalki de 65 km Tira o Sono da OTAN?",
         categoria: "Geopolítica",
         data: "11 Out 2026 - 09:15",
         img: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Suwalki_Gap_in_Europe.svg/1280px-Suwalki_Gap_in_Europe.svg.png",
@@ -3423,7 +3423,7 @@ const blogPosts = [
         resumo: "Prensada entre Kaliningrado e a Bielorrússia, essa fronteira polaco-lituana é considerada o calcanhar de Aquiles militar da Europa."
     },
     {
-        titulo: "O Estreito de Ormuz: Por que 20% do Petróleo Mundial Passa por um Gargalo de 39 km?",
+        titulo: "Por Que 20% do Petróleo Mundial Passa pelo Gargalo de 39 km do Estreito de Ormuz?",
         categoria: "Geopolítica",
         data: "11 Out 2026 - 07:30",
         img: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Strait_of_hormuz_full.jpg/1280px-Strait_of_hormuz_full.jpg",
@@ -3431,7 +3431,7 @@ const blogPosts = [
         resumo: "Com apenas 39 km de largura navegável entre o Irã e Omã, o Estreito de Ormuz é o chokepoint naval mais crítico do planeta."
     },
     {
-        titulo: "A Disputa do Essequibo: Por que Dois Terços da Guiana Viraram Alvo da Venezuela?",
+        titulo: "Por Que Dois Terços da Guiana Viraram Alvo da Venezuela na Disputa do Essequibo?",
         categoria: "Geopolítica",
         data: "10 Out 2026",
         img: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Guyana_Venezuela_Locator.png/1280px-Guyana_Venezuela_Locator.png",
@@ -3439,7 +3439,7 @@ const blogPosts = [
         resumo: "A descoberta de 11 bilhões de barris de petróleo transformou a Guiana e reacendeu a ambição da Venezuela pelo Essequibo. Entenda o alerta na fronteira com o Brasil."
     },
     {
-        titulo: "A Boneca Russa Cartográfica: O Enclave Dentro de Outro Enclave em Nahwa e Madha",
+        titulo: "Como Nasceu o Enclave Dentro de Outro Enclave em Nahwa e Madha",
         categoria: "Curiosidades",
         data: "10 Out 2026",
         img: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Nahwa_-_Map.png/1280px-Nahwa_-_Map.png",
@@ -3447,7 +3447,7 @@ const blogPosts = [
         resumo: "Na península de Musandam, um enclave de Omã fica nos Emirados Árabes. E dentro dele, há outro enclave dos Emirados. Conheça essa anomalia de 2ª ordem."
     },
     {
-        titulo: "Kaliningrado: O Enclave Armado da Rússia Cravado no Coração da OTAN",
+        titulo: "Como Kaliningrado Virou o Enclave Armado da Rússia Cravado no Coração da OTAN",
         categoria: "Geopolítica",
         data: "10 Out 2026",
         img: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Kaliningrad_Oblast_within_Europe.svg/1280px-Kaliningrad_Oblast_within_Europe.svg.png",
@@ -3455,7 +3455,7 @@ const blogPosts = [
         resumo: "Cercado por Polônia e Lituânia, o enclave russo de 15.000 km² abriga a Frota do Báltico e mísseis Iskander. Entenda o perigo do Corredor de Suwalki."
     },
     {
-        titulo: "O Canal de Kra na Tailândia: O Megaprojeto de US$ 28 Bilhões que Pode Falir Cingapura",
+        titulo: "O Megaprojeto de US$ 28 Bilhões na Tailândia Que Pode Falir Cingapura",
         categoria: "Geopolítica",
         data: "10 Out 2026",
         img: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Thai_Canal_map-de.jpg/1280px-Thai_Canal_map-de.jpg",
@@ -3463,7 +3463,7 @@ const blogPosts = [
         resumo: "Cortar 100 km de terra na Tailândia encurtaria 1.200 km de mar, desviando navios do Estreito de Malaca e desafiando o império econômico de Cingapura."
     },
     {
-        titulo: "Baarle: A Cidade Onde a Fronteira Corta a Sua Sala de Estar",
+        titulo: "A Cidade Onde a Fronteira Entre Bélgica e Holanda Corta a Sua Sala de Estar",
         categoria: "Curiosidades",
         data: "10 Out 2026",
         img: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Baarle-Hertog_and_Baarle-Nassau_border.jpg/1280px-Baarle-Hertog_and_Baarle-Nassau_border.jpg",
@@ -3471,7 +3471,7 @@ const blogPosts = [
         resumo: "Com 22 enclaves belgas e 8 contra-enclaves holandeses, Baarle é o quebra-cabeça cartográfico mais surreal do planeta. Entenda a Regra da Porta da Frente."
     },
     {
-        titulo: "O Megaporto de Chancay: Como a China Está Redesenhando o Comércio da América do Sul",
+        titulo: "Como o Megaporto Chinês de Chancay Está Redesenhando o Comércio da América do Sul",
         categoria: "Urbanismo",
         data: "10 Out 2026",
         img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Juan_Brignardello_Vela_en_el_Puerto_de_Chancay_Al_Culminar_las_Obras-cut.jpg/1280px-Juan_Brignardello_Vela_en_el_Puerto_de_Chancay_Al_Culminar_las_Obras-cut.jpg",
@@ -3479,7 +3479,7 @@ const blogPosts = [
         resumo: "A 80 km de Lima, o megaporto de Chancay corta 15 dias de navio até a Ásia, conecta a Ferrovia Bioceânica ao Brasil e desafia a hegemonia no Pacífico."
     },
     {
-        titulo: "O Gigante Encurralado: Por que a Etiópia Busca Desesperadamente o Mar?",
+        titulo: "Por Que a Etiópia, com Mais de 120 Milhões de Habitantes, Busca Desesperadamente o Mar?",
         categoria: "Geopolítica",
         data: "10 Out 2026",
         img: "/assets/img/blog/etiopia-sem-mar.jpg",
@@ -3487,7 +3487,7 @@ const blogPosts = [
         resumo: "Com mais de 125 milhões de habitantes, a Etiópia é o país sem litoral mais populoso do mundo. Entenda a crise que ameaça o Chifre da África."
     },
     {
-        titulo: "O Círculo de Valeriepieris: Onde Vive Metade da Humanidade",
+        titulo: "O Círculo na Ásia Onde Vive Mais da Metade de Toda a Humanidade",
         categoria: "Cartografia",
         data: "14 Fev 2026",
         img: "https://upload.wikimedia.org/wikipedia/commons/a/a3/Valeriepieris_Circle.jpg",
@@ -3503,7 +3503,7 @@ const blogPosts = [
         resumo: "Entenda por que a Rússia tem 11 fusos horários e como isso impacta política, logística e o cotidiano."
     },
     {
-        titulo: "A Fronteira Mais Curta do Mundo: 85 Metros",
+        titulo: "A Fronteira Terrestre Mais Curta do Mundo Tem Apenas 85 Metros de Largura",
         categoria: "Curiosidades",
         data: "05 Abr 2026",
         img: "https://mega.ibxk.com.br/2024/04/10/10181558422191.jpg",
@@ -3511,7 +3511,7 @@ const blogPosts = [
         resumo: "Ela é menor que um campo de futebol, separa dois continentes e foi criada por um 'acidente' meteorológico."
     },
     {
-        titulo: "A Guerra do Uísque: Canadá vs Dinamarca",
+        titulo: "A Guerra do Uísque Entre Canadá e Dinamarca Que Durou Quase Meio Século",
         categoria: "História",
         data: "30 Mar 2026",
         img: "https://mega.ibxk.com.br/2018/01/24/24174917163561.jpg",
@@ -3519,7 +3519,7 @@ const blogPosts = [
         resumo: "Durante décadas, duas nações disputaram uma ilha deixando garrafas de uísque e schnapps para os 'invasores'."
     },
     {
-        titulo: "Os Prisioneiros Geográficos: Países dentro de Países",
+        titulo: "Como Funcionam os Enclaves e os Países Inteiramente Cercados por Outro País",
         categoria: "Fronteiras",
         data: "25 Mar 2026",
         img: "https://cdn.britannica.com/47/19747-050-02FEF79F/Vatican-City.jpg",
@@ -3527,7 +3527,7 @@ const blogPosts = [
         resumo: "Existem apenas três países no mundo inteiramente cercados por um único vizinho. Conheça Lesoto, San Marino e Vaticano."
     },
     {
-        titulo: "Point Roberts: A Cidade Americana Presa no Canadá",
+        titulo: "Por Que os Moradores de Point Roberts Precisam Cruzar o Canadá para Ir à Escola nos EUA?",
         categoria: "Curiosidades",
         data: "20 Mar 2026",
         img: "https://quirkytravelguy.com/wp-content/uploads/2024/08/point-roberts-map.jpg",
@@ -3535,7 +3535,7 @@ const blogPosts = [
         resumo: "Para ir à escola ou ao mercado, os moradores precisam cruzar duas fronteiras internacionais. Conheça o erro do Paralelo 49."
     },
     {
-        titulo: "A Ilha que Troca de Dono: Ilha dos Faisões",
+        titulo: "A Ilha dos Faisões Que Troca de País Entre França e Espanha a Cada Seis Meses",
         categoria: "História",
         data: "10 Mar 2026",
         img: "https://conteudo.imguol.com.br/blogsbol/2/2022/12/ilha-2-300x225.png",
@@ -3543,7 +3543,7 @@ const blogPosts = [
         resumo: "Seis meses é da França, seis meses é da Espanha. Conheça o condomínio internacional mais antigo do mundo."
     },
     {
-        titulo: "O Reino da Areia: A História de Bir Tawil",
+        titulo: "Por Que Nenhum País no Mundo Aceita Ser Dono de Bir Tawil?",
         categoria: "Curiosidades",
         data: "18 Fev 2026",
         img: "https://i.guim.co.uk/img/media/5ebf8e25c9fd8c7cdbf46e9d9aa89b05617a1f7f/0_145_4072_2445/master/4072.jpg?width=700&quality=85&auto=format&fit=max&s=387582e0008572dc062ebcf9729511c5",
@@ -3551,7 +3551,7 @@ const blogPosts = [
         resumo: "Um lugar de 2.000 km² sem dono, sem leis e sem governo. Conheça a anomalia geográfica que desafia a lógica moderna."
     },
     {
-        titulo: "Cidades-Esponja: O Fim das Enchentes?",
+        titulo: "Como as Cidades-Esponja Estão Redesenhando Metrópoles para Vencer as Enchentes",
         categoria: "Urbanismo",
         data: "15 Jan 2026",
         img: "https://images.pexels.com/photos/13170267/pexels-photo-13170267.jpeg",
@@ -3568,7 +3568,7 @@ const blogPosts = [
     },
     
     {
-        titulo: "Principado de Sealand: A Menor Nação",
+        titulo: "A Plataforma Militar no Mar do Norte Que Se Declarou o Principado de Sealand",
         categoria: "Curiosidades",
         data: "15 Fev 2026",
         img: "https://upload.wikimedia.org/wikipedia/commons/f/f9/Sealand_fortress.jpg",
@@ -3576,7 +3576,7 @@ const blogPosts = [
         resumo: "Conheça a plataforma de petróleo que virou um país, emitiu passaportes e travou uma guerra contra helicópteros."
     },  
     {
-        titulo: "Whittier: A Cidade de Um Prédio Só",
+        titulo: "Whittier, a Cidade do Alasca Onde Quase Toda a População Vive no Mesmo Prédio",
         categoria: "Urbanismo",
         data: "20 Fev 2026",
         img: "https://upload.wikimedia.org/wikipedia/commons/7/71/Back_to_Whittier...Sun_is_out...Water_is_Rough_%282571032531%29.jpg",
@@ -3592,7 +3592,7 @@ const blogPosts = [
         resumo: "Por que a Groenlândia parece maior que a África? Entenda a distorção matemática dos mapas."
     },
     {
-    titulo: "Ponto Nemo: O lugar mais solitário da Terra",
+    titulo: "Por Que o Ponto Nemo É o Lugar Mais Solitário e Difícil de Alcançar da Terra?",
     categoria: "Cartografia",
     data: "22 Jan 2026",
     img: "https://upload.wikimedia.org/wikipedia/commons/f/fd/Oceanic_pole_of_inaccessibility.png",
@@ -3600,7 +3600,7 @@ const blogPosts = [
     resumo: "No Ponto Nemo, os humanos mais próximos de você não estão na Terra, mas no espaço. Conheça o cemitério de naves."
     },
     {
-        titulo: "Ilhas Diomedes: A Fronteira do Tempo",
+        titulo: "As Duas Ilhas Separadas por 4 km Onde Você Enxerga o Dia de Amanhã",
         categoria: "Curiosidades",
         data: "28 Jan 2026",
         img: "https://upload.wikimedia.org/wikipedia/commons/0/0e/BeringSt-close-VE.jpg",
@@ -3608,7 +3608,7 @@ const blogPosts = [
         resumo: "A apenas 3,8 km de distância, estas ilhas separam os EUA da Rússia e o Hoje do Amanhã. Uma viagem onde é possível ver o futuro a olho nu."
     },
     {
-        titulo: "Arquivo Confidencial: Área 51",
+        titulo: "O Que a CIA Realmente Escondeu na Área 51 Durante a Guerra Fria",
         categoria: "Curiosidades",
         data: "01 Fev 2026",
         img: "https://upload.wikimedia.org/wikipedia/commons/3/3e/Area_51_Main_Gate_%28cropped%29.jpg",

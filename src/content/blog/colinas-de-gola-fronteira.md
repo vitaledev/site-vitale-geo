@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Golan_Heights_Ma
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Na guerra moderna, nenhuma tecnologia substitui a lei mais antiga da tática militar: quem ocupa o terreno mais alto domina o campo de batalha. Na fronteira entre <strong>Israel e Síria</strong>, essa máxima ganha forma física em um planalto rochoso de basalto vulcânico de apenas <strong>1.800 quilômetros quadrados</strong> chamado <strong>Colinas de Golã</strong>. Erguendo-se como um paredão vertical de 600 a 2.800 metros de altitude sobre a depressão do Vale do Jordão e o Mar da Galileia, Golã funciona simultaneamente como a caixa-d'água doce da região, a maior torre natural de radar eletrônico do Levante e uma rampa de tanques situada a meros <strong>60 quilômetros do palácio presidencial de Damasco</strong>.
 
 

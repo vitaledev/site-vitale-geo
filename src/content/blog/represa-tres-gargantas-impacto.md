@@ -1,5 +1,5 @@
 ---
-titulo: "A Represa das Três Gargantas: Como a Megaconstrução da China Desacelerou a Terra"
+titulo: "Como a Represa das Três Gargantas na China Alterou a Rotação da Terra"
 resumo: "Com 39 trilhões de quilos de água represados no rio Yangtze, a megaconstrução chinesa deslocou a massa planetária e alongou o dia terrestre."
 categoria: "Curiosidades"
 data: "15 Out 2026 - 18:00"
@@ -7,9 +7,6 @@ img: "/assets/img/blog/represa-tres-gargantas-impacto.jpg"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
-<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/ThreeGorgesDam-China2009.jpg/1280px-ThreeGorgesDam-China2009.jpg" alt="A gigantesca Represa das Três Gargantas no rio Yangtze na província de Hubei na China" class="w-full h-auto mb-10 shadow-2xl border border-white/10 rounded-xl object-cover aspect-video">
-
 <p class="lead text-xl text-slate-200">
 Erguida no curso do poderoso Rio Yangtze, na província de Hubei, a <strong>Usina Hidrelétrica das Três Gargantas</strong> é a maior usina de geração de energia e a maior estrutura de concreto armado já fabricada pela humanidade.
 </p>

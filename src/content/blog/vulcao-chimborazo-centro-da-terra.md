@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/9/9c/Chimborazo_04.jpg"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Nas salas de aula de geografia do mundo inteiro, ensina-se como verdade indiscutível que o Monte Everest, no Himalaia, é o ponto mais alto do planeta Terra com seus monumentais 8.848 metros de altitude. No entanto, se o critério for a distância física real até o centro geocêntrico da Terra ou o ponto da crosta que está mais próximo da Lua, dos satélites em órbita e do espaço sideral, o Everest perde a liderança por uma margem de mais de dois quilômetros para um vulcão adormecido na América do Sul: o imponente Chimborazo, no Equador. Conheça a fascinante ciência geodésica do elipsoide terrestre que desbanca a ilusão do nível do mar.
 
 
@@ -89,4 +88,3 @@ Sim. A aceleração da gravidade no topo do Chimborazo é de cerca de 9,767 m/s�
 **O Chimborazo ainda é um vulcão ativo?**
 
 O Chimborazo é classificado como um estratovulcão potencialmente ativo, mas atualmente adormecido. Sua última erupção confirmada pelos registros tefrocronológicos ocorreu por volta do ano 550 d.C.
-

@@ -7,7 +7,6 @@ img: "/assets/img/blog/geopolitica-do-canada-artico-passagem-noroeste-norad.png"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Com 9.984.670 km² e o maior litoral do planeta — 243.042 quilômetros recortados por 36.563 ilhas árticas —, o Canadá ocupa uma posição paradoxal no mapa global. Protegido por três oceanos e ligado ao mercado americano por uma divisa de 8.891 quilômetros, o país vê sua principal barreira defensiva, o gelo polar, derreter e abrir uma nova frente naval.
 
 ## O dilema jurídico da Passagem do Noroeste contra os aliados

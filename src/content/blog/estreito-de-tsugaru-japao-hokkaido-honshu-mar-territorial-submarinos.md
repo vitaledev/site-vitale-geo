@@ -7,7 +7,6 @@ img: "/assets/img/blog/estreito-de-tsugaru-japao-hokkaido-honshu-mar-territorial
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Pelas normas consolidadas da Convenção das Nações Unidas sobre o Direito do Mar (UNCLOS), qualquer nação costeira tem o direito internacional de estender seu mar territorial soberano até doze milhas náuticas (cerca de 22,2 quilômetros) a partir de suas linhas de costa. Caso o Japão tivesse aplicado essa regra elementar, o Estreito de Tsugaru — a garganta marítima que separa a ilha principal de Honshu da ilha setentrional de Hokkaido por meros 19,5 quilômetros — seria inteiramente composto por águas territoriais sob soberania japonesa irrestrita. Contudo, ao aprovar a Lei Provisória do Mar Territorial em 1977, o parlamento de Tóquio tomou uma decisão aparentemente contraditória: limitou suas águas a apenas três milhas náuticas em Tsugaru e em outros quatro estreitos estratégicos, criando deliberadamente uma fita contínua de alto-mar bem no centro do arquipélago para permitir que submarinos e navios com ogivas nucleares da Marinha dos Estados Unidos navegassem livremente sem violar a constituição pacifista japonesa.
 
 ## A Lei do Mar Territorial de 1977 e a brecha jurídica dos cinco estreitos

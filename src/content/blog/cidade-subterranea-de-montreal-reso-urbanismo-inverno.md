@@ -7,17 +7,16 @@ img: "https://upload.wikimedia.org/wikipedia/commons/c/cd/Place_des_Arts_-_m%C3%
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Durante os meses de dezembro a março, a metrópole de Montreal, na província de Quebec no Canadá, enfrenta um dos invernos mais severos de qualquer grande centro urbano ocidental: as temperaturas despencam rotineiramente para vinte e até trinta graus Celsius negativos, acompanhadas por nevascas violentas (*blizzards*) que acumulam mais de dois metros e meio de neve acumulada a cada temporada. Em vez de hibernar ou render-se ao isolamento doméstico, os moradores de Montreal realizam suas vidas cotidianas sem sequer calçar casacos pesados ou botas de gelo. Eles circulam pelo <strong>RÉSO</strong> (acrônimo para *Réseau Souterrain de Montréal*, ou simplesmente *La Ville Souterraine*): a maior e mais complexa rede de passagens subterrâneas climatizadas interconectadas do planeta, estendendo-se por mais de <strong>trinta e três quilômetros de galerias</strong> escavadas sob o centro financeiro da cidade.
 
 <div class="my-8 p-6 bg-white rounded-xl border border-[#0A192F]/10 shadow-sm not-prose">
-  <div class="text-xs font-mono font-semibold text-[#C8102E] uppercase tracking-wider mb-2">Ficha Técnica Urbanística // O RÉSO de Montreal</div>
-  <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm font-mono text-[#0A192F]">
-    <div><span class="text-[#53647C] block text-xs">Extensão de Galerias</span>33 km de túneis</div>
-    <div><span class="text-[#53647C] block text-xs">Área Coberta</span>3,6 km² de superfície</div>
-    <div><span class="text-[#53647C] block text-xs">Conexões de Metrô</span>10 estações subterrâneas</div>
-    <div><span class="text-[#53647C] block text-xs">Fluxo Diário no Inverno</span>Mais de 500.000 pessoas</div>
-  </div>
+<div class="text-xs font-mono font-semibold text-[#C8102E] uppercase tracking-wider mb-2">Ficha Técnica Urbanística // O RÉSO de Montreal</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm font-mono text-[#0A192F]">
+<div><span class="text-[#53647C] block text-xs">Extensão de Galerias</span>33 km de túneis</div>
+<div><span class="text-[#53647C] block text-xs">Área Coberta</span>3,6 km² de superfície</div>
+<div><span class="text-[#53647C] block text-xs">Conexões de Metrô</span>10 estações subterrâneas</div>
+<div><span class="text-[#53647C] block text-xs">Fluxo Diário no Inverno</span>Mais de 500.000 pessoas</div>
+</div>
 </div>
 
 ## A Gênese com a Place Ville Marie e o Metrô de 1966
@@ -73,12 +72,12 @@ Além do evidente conforto térmico para o pedestre, a cidade subterrânea opera
 O sistema também alivia a superfície urbana: ao transferir meio milhão de viagens diárias de pedestres para os níveis subterrâneos durante os temporais de gelo, as calçadas de superfície exigem menos produtos químicos descongelantes (sal-gema), reduzindo a corrosão da infraestrutura viária e preservando a qualidade das águas do Rio São Lourenço.
 
 <div class="my-8 p-5 bg-[#0A192F] text-white rounded-xl not-prose border border-white/10">
-  <div class="flex items-center gap-2 text-amber-400 font-mono text-xs uppercase mb-2">
-    <i class="ph-bold ph-snowflake"></i> Adaptação Urbana // O Clima de Quebec
-  </div>
-  <p class="text-sm text-slate-300 leading-relaxed">
-    Durante a tempestade de gelo histórica de janeiro de 1998, que congelou a rede de transmissão elétrica e paralisou o leste do Canadá por semanas, os setores subterrâneos do RÉSO serviram de abrigo aquecido e ponto de distribuição de suprimentos emergenciais para milhares de cidadãos sem aquecimento em suas residências.
-  </p>
+<div class="flex items-center gap-2 text-amber-400 font-mono text-xs uppercase mb-2">
+<i class="ph-bold ph-snowflake"></i> Adaptação Urbana // O Clima de Quebec
+</div>
+<p class="text-sm text-slate-300 leading-relaxed">
+Durante a tempestade de gelo histórica de janeiro de 1998, que congelou a rede de transmissão elétrica e paralisou o leste do Canadá por semanas, os setores subterrâneos do RÉSO serviram de abrigo aquecido e ponto de distribuição de suprimentos emergenciais para milhares de cidadãos sem aquecimento em suas residências.
+</p>
 </div>
 
 ### Conecte Este Estudo às Nossas Ferramentas

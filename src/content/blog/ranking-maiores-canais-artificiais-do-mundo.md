@@ -7,7 +7,6 @@ img: "/assets/img/blog/ranking-maiores-canais-artificiais-do-mundo.jpg"
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Ao longo de milhares de anos de história civilizatória, rios naturais ditaram o nascimento de impérios e a localização de quase todas as grandes cidades do mundo. Porém, quando as barreiras da topografia terrestre barraram a expansão de frotas mercantes, exércitos imperiais e o abastecimento de água doce, a engenharia humana realizou prodígios descomunais escavando canais artificiais através de montanhas, desertos inóspitos e istmos rochosos. De imperadores da dinastia Sui, que mobilizaram milhões de trabalhadores na China do século VI para rasgar quase mil e oitocentos quilômetros de terra e unir as bacias do Rio Amarelo e do Rio Yangtzé, aos engenheiros do século XIX e XX que dinamitaram o deserto do Sinai e a selva centro-americana para unir oceanos, as hidrovias artificiais redesenharam o mapa físico do planeta e permanecem como artérias indispensáveis da navegação global.
 
 ## A engenharia de corte continental: de canais fluviais a estreitos marítimos

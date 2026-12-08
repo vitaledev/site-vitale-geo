@@ -7,7 +7,6 @@ img: "/assets/img/blog/ranking-maiores-reservas-de-ouro-do-mundo.jpg"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Em uma era dominada por transações eletrônicas instantâneas, moedas fiduciárias digitais e redes criptográficas descentralizadas, o metal amarelo mais antigo da história humana recusa-se a perder seu trono geopolítico. Nos cofres subterrâneos blindados a dezenas de metros de profundidade em Fort Knox, no leito rochoso de Manhattan, nos subsolos de Frankfurt e nos bunkers de Moscou e Pequim, os bancos centrais de todo o planeta guardam com vigilância militar permanente mais de trinta e seis mil toneladas métricas de barras de ouro puro padrão Good Delivery. Longe de ser uma relíquia bárbara do passado, o ouro é o único ativo de reserva soberano livre de risco de contraparte: ele não pode ser desvalorizado pela impressão inflacionária de nenhum governo, não depende da solvência de nenhum banco e não pode ser congelado com um clique por sanções internacionais de potências rivais.
 
 ## O ouro como âncora de segurança geopolítica em tempos de guerra e sanções
@@ -78,4 +77,3 @@ O ouro continua sendo a linguagem universal da confiança entre nações soberan
 
 > [!NOTE] A Operação Secreta de Repatriação do Ouro Alemão
 > Entre 2013 e 2017, o Banco Central da Alemanha (Bundesbank) realizou uma das operações logísticas mais delicadas e sigilosas da história econômica contemporânea. Temendo crises sistêmicas internacionais e pressões públicas do parlamento, a Alemanha transportou em segredo absoluto seiscentas e setenta e quatro toneladas métricas de ouro puro — avaliadas em mais de trinta bilhões de euros — de volta dos cofres de Nova York e Paris para sua sede em Frankfurt a bordo de comboios aéreos e terrestres fortemente vigiados por forças especiais, comprovando que nada substitui ter o ouro fisicamente em casa.
-

@@ -7,17 +7,16 @@ img: "https://upload.wikimedia.org/wikipedia/commons/0/0e/Tissot_world_from_spac
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Desde que os antigos filósofos gregos como Pitágoras e Eratóstenes comprovaram a esfericidade do planeta Terra há mais de dois mil e duzentos anos, a humanidade debate-se contra um dilema geométrico intransponível: como transferir a superfície curva tridimensional de uma esfera (ou elipsoide) para uma folha de papel ou tela digital plana bidimensional sem distorcer a realidade? A resposta matemática definitiva foi formulada pelo genial matemático Carl Friedrich Gauss em seu célebre *Theorema Egregium* ("Teorema Notável") de 1828: é fisicamente e matematicamente impossível aplanar uma esfera com curvatura gaussiana positiva para uma superfície plana sem rasgar, esticar ou comprimir o terreno. Mas foi em 1859 que o engenheiro e matemático francês <strong>Nicolas Auguste Tissot</strong> desenvolveu a ferramenta visual e analítica que revolucionou a cartografia para sempre: a <strong>Indicatriz de Deformação de Tissot</strong>. Ao desenhar círculos infinitesimais idênticos sobre o globo e observar como eles se transformam em elipses no mapa plano, Tissot expôs a verdade nua de todas as projeções cartográficas existentes.
 
 <div class="my-8 p-6 bg-white rounded-xl border border-[#0A192F]/10 shadow-sm not-prose">
-  <div class="text-xs font-mono font-semibold text-[#C8102E] uppercase tracking-wider mb-2">Ficha Técnica Matemática // Indicatriz de Tissot</div>
-  <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm font-mono text-[#0A192F]">
-    <div><span class="text-[#53647C] block text-xs">Ano de Publicação</span>1859 (Académie des Sciences)</div>
-    <div><span class="text-[#53647C] block text-xs">Fundamento Teórico</span>Curvatura Gaussiana e Elipses</div>
-    <div><span class="text-[#53647C] block text-xs">Parâmetros Medidos</span>Área (s), Ângulo (ω), Escala (a, b)</div>
-    <div><span class="text-[#53647C] block text-xs">Aplicação Central</span>Auditoria de Projeções Cartográficas</div>
-  </div>
+<div class="text-xs font-mono font-semibold text-[#C8102E] uppercase tracking-wider mb-2">Ficha Técnica Matemática // Indicatriz de Tissot</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm font-mono text-[#0A192F]">
+<div><span class="text-[#53647C] block text-xs">Ano de Publicação</span>1859 (Académie des Sciences)</div>
+<div><span class="text-[#53647C] block text-xs">Fundamento Teórico</span>Curvatura Gaussiana e Elipses</div>
+<div><span class="text-[#53647C] block text-xs">Parâmetros Medidos</span>Área (s), Ângulo (ω), Escala (a, b)</div>
+<div><span class="text-[#53647C] block text-xs">Aplicação Central</span>Auditoria de Projeções Cartográficas</div>
+</div>
 </div>
 
 ## O Experimento Mental: A Casca da Laranja e o Teorema de Gauss
@@ -85,12 +84,12 @@ Quando um agrimensor ou geógrafo calcula a área de uma propriedade rural para 
 A indicatriz de Tissot lembra a todo estudante e cientista que não existe um "mapa neutro": todo mapa plano é uma decisão política e matemática entre o que é dito com fidelidade e o que é inevitavelmente sacrificado.
 
 <div class="my-8 p-5 bg-[#0A192F] text-white rounded-xl not-prose border border-white/10">
-  <div class="flex items-center gap-2 text-amber-400 font-mono text-xs uppercase mb-2">
-    <i class="ph-bold ph-circle"></i> O Teorema Matemático // A Equação de Tissot
-  </div>
-  <p class="text-sm text-slate-300 leading-relaxed">
-    A deformação angular máxima de uma projeção em um ponto é dada formalmente pela equação $\sin(\frac{\omega}{2}) = \frac{a - b}{a + b}$, onde $\omega$ representa o desvio angular sofrido por linhas originalmente perpendiculares no globo. Em projeções conformes como Mercator, como $a = b$, o desvio é rigorosamente zero em todos os pontos.
-  </p>
+<div class="flex items-center gap-2 text-amber-400 font-mono text-xs uppercase mb-2">
+<i class="ph-bold ph-circle"></i> O Teorema Matemático // A Equação de Tissot
+</div>
+<p class="text-sm text-slate-300 leading-relaxed">
+A deformação angular máxima de uma projeção em um ponto é dada formalmente pela equação $\sin(\frac{\omega}{2}) = \frac{a - b}{a + b}$, onde $\omega$ representa o desvio angular sofrido por linhas originalmente perpendiculares no globo. Em projeções conformes como Mercator, como $a = b$, o desvio é rigorosamente zero em todos os pontos.
+</p>
 </div>
 
 ### Explore Nossas Ferramentas de Projeção

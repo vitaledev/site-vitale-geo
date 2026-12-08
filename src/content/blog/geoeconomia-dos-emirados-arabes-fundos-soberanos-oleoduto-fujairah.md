@@ -7,7 +7,6 @@ img: "/assets/img/blog/geoeconomia-dos-emirados-arabes-fundos-soberanos-oleoduto
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Poucos países de 83.600 quilômetros quadrados — área menor que o estado de Pernambuco — exercem influência proporcional à dos Emirados Árabes Unidos sobre o comércio marítimo, os mercados financeiros e a segurança energética do planeta. Enquanto a maioria dos exportadores do Golfo Pérsico fica encurralada atrás dos 39 quilômetros de largura do Estreito de Ormuz, Abu Dhabi construiu uma saída física pelo deserto até o Oceano Índico. O oleoduto Habshan–Fujairah bombeia até 1,8 milhão de barris diários diretamente para o Golfo de Omã, escapando do gargalo iraniano. Ao mesmo tempo, o país converteu a renda do petróleo em mais de 1,7 trilhão de dólares distribuídos entre fundos soberanos como ADIA e Mubadala, além de transformar a operadora DP World e o megaporto de Jebel Ali em engrenagens centrais da logística entre a China, a África e a Europa.
 
 ## A arquitetura federativa de sete emirados e a concentração de petróleo em Abu Dhabi
@@ -78,4 +77,3 @@ Justamente na região montanhosa de Musandam que separa a costa do Golfo Pérsic
 - [Port of Fujairah — Infraestrutura Petrolífera e Oleoduto ADCOP](https://www.fujairahport.ae/)
 - [Global SWF — Ranking Global de Fundos Soberanos (ADIA e Mubadala)](https://globalswf.com/)
 - [EIA — Análise Energética dos Emirados Árabes Unidos](https://www.eia.gov/international/analysis/country/ARE)
-

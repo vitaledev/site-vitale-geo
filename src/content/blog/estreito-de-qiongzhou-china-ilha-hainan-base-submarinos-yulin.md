@@ -7,7 +7,6 @@ img: "/assets/img/blog/estreito-de-qiongzhou-china-ilha-hainan-base-submarinos-y
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 <p class="lead text-xl text-slate-200">
 A China construiu a maior rede de pontes marítimas e trens de alta velocidade do planeta, mas uma faixa de apenas 30 quilômetros de mar ainda obriga composições ferroviárias inteiras a serem fatiadas e embarcar em balsas. O Estreito de Qiongzhou separa a província de Guangdong da Ilha de Hainan — onde ficam tanto o porto livre comercial de Pequim quanto a base subterrânea de submarinos nucleares de Yulin.
 </p>

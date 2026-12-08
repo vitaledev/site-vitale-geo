@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/2/2f/Wakhan.png"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Se você percorrer o mapa do Afeganistão no sentido nordeste, notará uma protuberância territorial surreal: uma faixa estreita e pontiaguda de montanhas que se estende por mais de <strong>350 quilômetros</strong> através das cordilheiras do Pamir e do Hindu Kush, espremida entre o Tadjiquistão ao norte e o Paquistão ao sul, até colidir com a fronteira ocidental da China. Esta anomalia cartográfica é o <strong>Corredor de Wakhan</strong>. Ele não foi criado por afinidade étnica, geografia econômica ou desejo dos povos locais. O corredor é um monumento vivo da diplomacia imperial do século XIX: uma barreira física forjada com tinta em um mapa por diplomatas britânicos e russos com o objetivo único de impedir que as duas maiores potências do mundo compartilhassem uma fronteira terrestre e iniciassem uma guerra nuclear antes mesmo da invenção do átomo.
 
 ## O Grande Jogo e o pesadelo britânico na Ásia Central
@@ -65,20 +64,21 @@ No século XXI, contudo, o corredor voltou ao radar da alta geopolítica global.
 | População Estimada | ~14.000 habitantes | Minorias Wakhi (ismaelitas) e Quirguizes nômades | Zero centros urbanos ou estradas asfaltadas |
 
 <div class="my-8 p-6 bg-slate-800/60 border border-amber-400/20 rounded-xl not-prose">
-    <h4 class="text-amber-400 font-mono uppercase text-xs tracking-wider mb-2 flex items-center gap-2">
-        <i class="ph-bold ph-compass"></i> A Linha Durand e a herança de fronteiras coloniais
-    </h4>
-    <p class="text-sm text-slate-300 leading-relaxed">
-        A borda sul do Corredor de Wakhan é delimitada pela infame Linha Durand, desenhada em 1893 por Sir Mortimer Durand para fixar o limite norte da Índia Britânica. Ao cortar as terras altas habitadas pelas tribos pashtuns, a linha dividiu famílias e clãs em dois países. Até hoje, nenhum governo afegão (monarquista, comunista, republicano ou talibã) reconheceu formalmente a legitimidade jurídica da Linha Durand como fronteira internacional permanente com o Paquistão, transformando a região vizinha em um foco perene de atrito militar.
-    </p>
+<h4 class="text-amber-400 font-mono uppercase text-xs tracking-wider mb-2 flex items-center gap-2">
+<i class="ph-bold ph-compass"></i> A Linha Durand e a herança de fronteiras coloniais
+</h4>
+<p class="text-sm text-slate-300 leading-relaxed">
+A borda sul do Corredor de Wakhan é delimitada pela infame Linha Durand, desenhada em 1893 por Sir Mortimer Durand para fixar o limite norte da Índia Britânica. Ao cortar as terras altas habitadas pelas tribos pashtuns, a linha dividiu famílias e clãs em dois países. Até hoje, nenhum governo afegão (monarquista, comunista, republicano ou talibã) reconheceu formalmente a legitimidade jurídica da Linha Durand como fronteira internacional permanente com o Paquistão, transformando a região vizinha em um foco perene de atrito militar.
+</p>
 </div>
 <div class="my-8 p-6 bg-slate-900 border border-white/10 rounded-2xl not-prose text-center">
-    <h4 class="text-white font-heading font-bold text-base mb-1">Exploração Interativa VitaleGeo</h4>
-    <p class="text-xs text-slate-400 mb-4 max-w-md mx-auto">Veja como a geografia do Afeganistão se compara com outros países do continente no nosso comparador interativo:</p>
-    <a href="/ferramentas/comparador-paises/" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black bg-amber-400 px-5 py-2.5 rounded-full hover:bg-white transition shadow-lg shadow-amber-400/10">
-        <i class="ph-bold ph-arrow-up-right"></i> Ver Mapa do Afeganistão em Escala Real
-    </a>
+<h4 class="text-white font-heading font-bold text-base mb-1">Exploração Interativa VitaleGeo</h4>
+<p class="text-xs text-slate-400 mb-4 max-w-md mx-auto">Veja como a geografia do Afeganistão se compara com outros países do continente no nosso comparador interativo:</p>
+<a href="/ferramentas/comparador-paises/" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black bg-amber-400 px-5 py-2.5 rounded-full hover:bg-white transition shadow-lg shadow-amber-400/10">
+<i class="ph-bold ph-arrow-up-right"></i> Ver Mapa do Afeganistão em Escala Real
+</a>
 </div>
+
 ### Perguntas Frequentes (FAQ)
 
 **Por que o Afeganistão faz fronteira com a China?**

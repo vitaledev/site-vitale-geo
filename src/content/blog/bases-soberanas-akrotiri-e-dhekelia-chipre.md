@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/8/82/Akrotiri_and_Dhekelia_
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 No coração do Mediterrâneo Oriental, a apenas duzentos quilômetros das costas conturbadas da Síria e do Líbano, a ilha de <strong>Chipre</strong> abriga uma das anomalias territoriais mais fascinantes da cartografia pós-colonial. Quando a colônia britânica conquistou sua independência em 1960, o Império Britânico não se retirou por completo: impôs a retenção perpétua de duzentos e cinquenta e quatro quilômetros quadrados de território continental em duas bases soberanas autônomas: <strong>Akrotiri</strong> e <strong>Dhekelia</strong>. Não se trata de concessões de arrendamento temporário como Guantánamo ou bases cedidas à OTAN, mas de pedaços soberanos do Reino Unido, com leis britânicas, postos de escuta ultrassecretos do GCHQ e pistas de caças bombardeiros que influenciam as operações militares em todo o Oriente Médio.
 
 ## O Tratado de Estabelecimento de 1960 e o Nascimento das Áreas de Base Soberana
@@ -96,4 +95,3 @@ Dhekelia faz fronteira com a República de Chipre, com a autodeclarada Repúblic
 **Qual moeda circula nas bases britânicas em Chipre?**
 
 A moeda oficial em circulação é o Euro (€), adotado por tratado especial em 2008 para facilitar a circulação diária com a República de Chipre, mesmo após a saída do Reino Unido da União Europeia.
-

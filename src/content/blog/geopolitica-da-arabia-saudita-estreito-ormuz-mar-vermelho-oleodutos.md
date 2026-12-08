@@ -7,7 +7,6 @@ img: "/assets/img/blog/geopolitica-da-arabia-saudita-estreito-ormuz-mar-vermelho
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Toda a riqueza energética da Arábia Saudita repousa sobre uma armadilha geográfica implacável. Suas maiores jazidas de petróleo — como Ghawar e Safaniya — concentram-se na Província Oriental, às margens do Golfo Pérsico, uma bacia rasa cuja única saída para o oceano aberto passa pelo estreito corredor de Ormuz.
 
 ## A armadilha dupla entre Ormuz e o Mar Vermelho

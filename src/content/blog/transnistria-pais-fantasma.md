@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/9/96/Moldova_Transnistria_L
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 A apenas 70 quilômetros a leste de Chisinau, capital da Moldávia, quem cruza a ponte sobre o <strong>Rio Dniester</strong> encontra barreiras blindadas, soldados com capacetes russos e uma bandeira vermelha e verde ostentando orgulhosamente a <strong>foice e o martelo comunistas</strong>. Bem-vindo à <strong>República Moldava Pridnestroviana</strong>, mundialmente conhecida como <strong>Transnístria</strong>: uma fita estreita de terra de 400 quilômetros de comprimento e apenas 10 a 25 quilômetros de largura, espremida entre o leste da Moldávia e o sudoeste da Ucrânia. Embora tenha presidente próprio, exército, polícia, passaporte e até moedas feitas de plástico colorido, a Transnístria <strong>não é reconhecida como país por nenhum Estado-membro da ONU</strong> — nem mesmo pela Rússia, que mantém 1.500 soldados estacionados em seu solo há mais de três décadas.
 
 

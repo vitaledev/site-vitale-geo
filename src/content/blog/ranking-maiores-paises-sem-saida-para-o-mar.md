@@ -7,7 +7,6 @@ img: "/assets/img/blog/ranking-maiores-paises-sem-saida-para-o-mar.jpg"
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Desde que os primeiros barcos fenícios e caravelas portuguesas lançaram-se às águas oceânicas, o acesso direto e soberano ao mar aberto tem sido a alavanca suprema de acumulação de riqueza, poder geopolítico e desenvolvimento econômico da civilização humana. Os oceanos são a única rodovia global 100% gratuita, onde o direito internacional consagra o princípio de que ninguém pode cobrar pedágio pela navegação em águas internacionais.
 
 ## A maldição orográfica do isolamento oceânico
@@ -82,4 +81,3 @@ A Convenção das Nações Unidas sobre o Direito do Mar (UNCLOS / Convenção d
 
 **O que são países duplamente sem saída para o mar (doubly landlocked)?**
 São nações sem litoral cercadas exclusivamente por outros países que também não têm saída para o mar. Existem apenas dois casos no mundo: o principado de Liechtenstein na Europa (cercado pela Suíça e Áustria) e a República do Uzbequistão na Ásia Central (cercado por Afeganistão, Cazaquistão, Quirguistão, Tajiquistão e Turcomenistão).
-

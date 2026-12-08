@@ -1,5 +1,5 @@
 ---
-titulo: "Cooch Behar: Onde Existiu o Único Enclave de 3ª Ordem da História Humana"
+titulo: "Onde Existiu o Único Enclave de Terceira Ordem da História Humana"
 resumo: "Um pedaço da Índia dentro de Bangladesh, dentro da Índia, dentro de Bangladesh: conheça o quebra-cabeça de Dahala Khagrabari."
 categoria: "História"
 data: "11 Out 2026 - 11:00"
@@ -7,15 +7,6 @@ img: "/assets/img/blog/cooch-behar-enclaves.webp"
 tempoLeitura: "10 min"
 destaque: false
 ---
-
-<!-- Imagem Principal Documental -->
-<figure class="mb-10 not-prose">
-<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/India_Bangladesh_border_%28enclaves%29.svg/1280px-India_Bangladesh_border_%28enclaves%29.svg.png" alt="Mapa tático do complexo de enclaves de Cooch Behar mostrando as centenas de bolsões territoriais entre Índia e Bangladesh" class="w-full h-auto shadow-2xl border border-white/10 rounded-2xl object-cover aspect-video">
-<figcaption class="text-center font-mono text-[11px] text-slate-500 mt-3 uppercase tracking-wider">
-FIG 01 // O labirinto cartográfico de Cooch Behar: um quebra-cabeça de quase 200 enclaves que desafiou diplomatas por séculos.
-</figcaption>
-</figure>
-
 <!-- Ficha Técnica // Ficha Técnica Rápida -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-8 not-prose">
 <div class="bg-slate-900/80 border border-white/10 rounded-xl p-4 text-center">

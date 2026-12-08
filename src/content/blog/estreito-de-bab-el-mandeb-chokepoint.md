@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/1/1f/Bab-el-Mandeb_And_Red_
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 No extremo sul do Mar Vermelho, onde a ponta da Península Arábica quase toca a costa montanhosa do Chifre da África, repousa um dos estrangulamentos navais mais cruciais e perigosos do planeta: o <strong>Estreito de Bab el-Mandeb</strong>. Cujo nome em árabe significa literalmente 'A Porta das Lágrimas' devido aos antigos naufrágios provocados por correntes traiçoeiras e recifes de corais, esta garganta de apenas vinte e seis quilômetros de largura separa o Iêmen do Djibuti e da Eritreia. Funcionando como a portaria obrigatória para qualquer navio que queira atravessar o Canal de Suez em direção à Europa, o estreito tornou-se o palco de uma das mais severas crises logísticas da história moderna, forçando petroleiros e cargueiros gigantes a abandonar a rota mais curta do mundo para contornar todo o continente africano.
 
 

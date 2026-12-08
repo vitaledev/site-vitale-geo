@@ -7,7 +7,6 @@ img: "/assets/img/blog/estreito-de-balabac-mar-do-sul-da-china-filipinas-malasia
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 <p class="lead text-xl text-slate-200">
 Quase toda análise sobre o Indo-Pacífico aponta para Malaca, Taiwan ou Luzon. Mas a 7°49' de latitude norte, entre a ponta sul da província filipina de Palawan e a ilha de Banggi, em Sabah na Malásia, uma fenda de 50 quilômetros chamada Estreito de Balabac liga diretamente o Mar do Sul da China às águas profundas do Mar de Sulu — e acaba de receber uma pista aérea militar estratégica de três quilômetros.
 </p>

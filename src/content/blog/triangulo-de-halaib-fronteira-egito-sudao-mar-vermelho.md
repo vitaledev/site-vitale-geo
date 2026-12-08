@@ -7,7 +7,6 @@ img: "/assets/img/blog/triangulo-de-halaib-fronteira-egito-sudao-mar-vermelho.pn
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Quase todo mapa de curiosidades aponta para o trapézio vazio de Bir Tawil, o único pedaço habitável fora da Antártida que nenhum país quer assumir. Basta mover o olhar poucos quilômetros para leste, contudo, para encontrar o motivo real dessa rejeição: o Triângulo de Halaib.
 
 ## O lado cobiçado da anomalia cartográfica entre Cairo e Cartum

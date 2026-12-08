@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/0/0c/BlickAufJungholz.jpg"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Nas dobras alpinas onde o estado austríaco do Tirol encontra a Baviera alemã, existe uma das anomalias geométricas mais singulares da geografia política mundial: o vilarejo de <strong>Jungholz</strong>. Com uma área de cerca de sete quilômetros quadrados e aproximadamente trezentos moradores permanentes, Jungholz é um território soberano da Áustria completamente cercado por terras da Alemanha por todos os lados com uma única exceção quase invisível: a cidade está conectada fisicamente ao restante do território austríaco por <strong>um único ponto matemático sem extensão — uma rocha no cume do Monte Sorgschrofen</strong> onde quatro linhas de fronteira se cruzam em formato de cruz perfeita (quadripoint).
 
 

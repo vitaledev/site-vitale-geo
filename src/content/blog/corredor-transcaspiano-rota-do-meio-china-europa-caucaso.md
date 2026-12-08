@@ -7,7 +7,6 @@ img: "/assets/img/blog/corredor-transcaspiano-rota-do-meio-china-europa-caucaso.
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Durante décadas, enviar um contêiner por trem entre a costa chinesa e a Alemanha significava escolher um único trilho: o Corredor Norte pela Ferrovia Transiberiana através da Rússia e da Bielorrússia. Em 2022, as sanções ocidentais contra Moscou e, logo em seguida, os ataques a navios comerciais no Mar Vermelho partiram essa engrenagem ao meio. De uma rota secundária pouco usada, o Corredor Transcaspiano — oficialmente chamado de Rota Internacional de Transporte Transcaspiana (TITR) ou "Corredor do Meio" — saltou para o centro da geoeconomia da Eurásia. Ligando a China ao Cazaquistão, cruzando as águas fechadas do Mar Cáspio de navio até o Azerbaijão e seguindo por trilhos através da Geórgia e da Turquia até a União Europeia, a rota já movimentou mais de quatro milhões de toneladas anuais e comprimiu o tempo de entrega entre a fronteira chinesa e portos europeus para treze a vinte dias.
 
 ## O mapa da travessia multimodal entre Khorgos e o Mar Negro
@@ -74,4 +73,3 @@ Para sair da fábrica na China e chegar a Istambul sem passar pela Rússia, um c
 - [Banco Mundial — Trans-Caspian Transport Corridor Report (2026)](https://www.worldbank.org/)
 - [The Astana Times — Estatísticas TITR e Tráfego de Contêineres (2026)](https://astanatimes.com/)
 - [Comissão Europeia — Global Gateway Central Asia Connectivity](https://international-partnerships.ec.europa.eu/)
-

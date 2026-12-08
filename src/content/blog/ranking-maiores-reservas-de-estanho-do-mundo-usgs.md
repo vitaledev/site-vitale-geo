@@ -7,7 +7,6 @@ img: "/assets/img/blog/ranking-maiores-reservas-de-estanho-do-mundo-usgs.jpg"
 tempoLeitura: "8 min"
 destaque: true
 ---
-
 <p class="lead text-xl text-slate-200">
 Sem estanho não existe placa de circuito impresso, celular, carro elétrico nem máquina de litografia EUV. Mais de metade de todo o estanho refinado do planeta derrete na forma de solda eletrônica que liga chips a placas — e mais de 85% das reservas mundiais acima de 6 milhões de toneladas concentram-se em apenas dez países.
 </p>

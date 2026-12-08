@@ -7,7 +7,6 @@ img: "/assets/img/blog/ranking-paises-com-maiores-florestas-do-mundo-fao.png"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 As florestas cobrem pouco mais de quatro bilhões de hectares da superfície terrestre, mas estão distribuídas de forma radicalmente desigual pelo mapa político. Segundo a Avaliação Global de Recursos Florestais (FRA 2025) da FAO, apenas cinco países abrigam cinquenta e quatro por cento de todas as árvores em área florestal do planeta.
 
 ## Rússia e Brasil dominam quase um terço da cobertura florestal da Terra

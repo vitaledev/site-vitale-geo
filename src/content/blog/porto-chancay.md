@@ -1,5 +1,5 @@
 ---
-titulo: "O Megaporto de Chancay: Como a China Está Redesenhando o Comércio da América do Sul"
+titulo: "Como o Megaporto Chinês de Chancay Está Redesenhando o Comércio da América do Sul"
 resumo: "A 80 km de Lima, o megaporto de Chancay corta 15 dias de navio até a Ásia, conecta a Ferrovia Bioceânica ao Brasil e desafia a hegemonia no Pacífico."
 categoria: "Urbanismo"
 data: "10 Out 2026"
@@ -7,14 +7,7 @@ img: "/assets/img/blog/porto-chancay.jpg"
 tempoLeitura: "10 min"
 destaque: false
 ---
-
-<!-- Imagem Principal Documental -->
-<figure class="mb-10 not-prose">
-<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Juan_Brignardello_Vela_en_el_Puerto_de_Chancay_Al_Culminar_las_Obras-cut.jpg/1280px-Juan_Brignardello_Vela_en_el_Puerto_de_Chancay_Al_Culminar_las_Obras-cut.jpg" alt="Megaporto de Chancay no litoral central do Peru" class="w-full h-auto shadow-2xl border border-white/10 rounded-2xl object-cover aspect-video">
-<figcaption class="text-center font-mono text-[11px] text-slate-500 mt-3 uppercase tracking-wider">
-Vista aérea dos quebra-mares e guindastes pórticos automatizados do Megaporto de Chancay, no Peru, operado pela Cosco Shipping Ports.
-</figcaption>
-</figure>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-8 not-prose">
 <div class="bg-slate-900/80 border border-white/10 rounded-xl p-4 text-center">
 <i class="ph-bold ph-anchor-simple text-amber-400 text-lg mb-1 inline-block"></i>
 <span class="block text-[10px] font-mono uppercase tracking-wider text-slate-400">Calado Máximo</span>

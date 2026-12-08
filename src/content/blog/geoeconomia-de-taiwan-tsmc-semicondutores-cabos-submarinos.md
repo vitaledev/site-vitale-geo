@@ -7,7 +7,6 @@ img: "/assets/img/blog/geoeconomia-de-taiwan-tsmc-semicondutores-cabos-submarino
 tempoLeitura: "8 min"
 destaque: true
 ---
-
 <p class="lead text-xl text-slate-200">
 Com apenas 36.197 km² — pouco menor que o estado do Rio de Janeiro — e quase nenhum petróleo, gás natural ou minério metálico comercial, Taiwan transformou um parque industrial ao sul de Taipé no ponto único de falha da economia digital humana. Mais de 90% de todos os processadores abaixo de 7 nanômetros que treinam modelos de inteligência artificial e equipam smartphones saem das fábricas da ilha.
 </p>

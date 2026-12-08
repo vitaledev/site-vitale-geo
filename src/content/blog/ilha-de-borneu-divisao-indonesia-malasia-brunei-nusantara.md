@@ -7,7 +7,6 @@ img: "/assets/img/blog/ilha-de-borneu-divisao-indonesia-malasia-brunei-nusantara
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Cortada exatamente ao meio pela linha do Equador e abrigando uma das florestas tropicais mais antigas do planeta, com mais de cento e trinta milhões de anos, a Ilha de Bornéu é um dos palcos geográficos e cartográficos mais singulares da Terra. Com impressionantes 743.330 quilômetros quadrados de superfície — quase três vezes a área do Reino Unido —, Bornéu é a única ilha do mundo cujo território terrestre contínuo é administrado simultaneamente por três Estados soberanos distintos: a República da Indonésia, que controla setenta e três por cento de sua massa (as províncias de Kalimantan); a Federação da Malásia, que retém vinte e seis por cento (os estados de Sabah e Sarawak); e o minúsculo, mas hiper-rico Sultanato de Brunei, que ocupa apenas um por cento da costa setentrional. Essa partilha foi traçada a régua por impérios coloniais europeus no século XIX e hoje vive sua maior revolução geopolítica com a construção de Nusantara, a megalópole futurista para onde a Indonésia está transferindo sua capital nacional.
 
 ## A partilha imperial: o Tratado Anglo-Holandês de 1824 e a Convenção de Londres de 1891

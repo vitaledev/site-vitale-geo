@@ -3,31 +3,30 @@ titulo: "Quais São os Dez Maiores Países Sem Acesso ao Mar do Mundo e Quanto C
 resumo: "Do gigante Cazaquistão com seus 2,7 milhões de km² à Mongólia e Bolívia: descubra o ranking das nações encravadas e o imposto invisível que pagam sobre o comércio global."
 categoria: "Rankings"
 data: "18 Out 2026 - 10:00"
-img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/View_from_Bayterek_tower.jpg/1280px-View_from_Bayterek_tower.jpg"
+img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/View_from_Bayterek_tower.jpg/1280px-View_from_Bayterek_tower.jpg"
 tempoLeitura: "8 min"
 ---
-
 <p class="lead text-lg sm:text-xl text-slate-200 leading-relaxed font-normal mb-8">
 No comércio internacional contemporâneo, onde mais de 80% de todas as mercadorias consumidas no planeta viajam em contêineres a bordo de navios mercantes pelo oceano, não ter litoral marítimo próprio é uma das maiores desvantagens econômicas que a geografia pode impor a um Estado soberano. Os chamados Países Sem Litoral (Landlocked Developing Countries) enfrentam tarifas alfandegárias de trânsito, dependência política de governos vizinhos para escoar seus produtos e custos de frete até 45% mais caros do que nações com portos de águas profundas. Ainda assim, alguns desses gigantes continentais acumulam riquezas monumentais no subsolo e desafiam a tirania do mapa.
 </p>
 
 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-8 not-prose">
-  <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
-    <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Maior País Sem Mar</span>
-    <span class="text-sm sm:text-base font-semibold text-white">Cazaquistão (2.724.900 km²)</span>
-  </div>
-  <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
-    <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Segundo Maior</span>
-    <span class="text-sm sm:text-base font-semibold text-amber-400">Mongólia (1.564.116 km²)</span>
-  </div>
-  <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
-    <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Custo Logístico Extra</span>
-    <span class="text-sm sm:text-base font-semibold text-white">+30% a +45% no Frete</span>
-  </div>
-  <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
-    <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Países Sem Mar no Mundo</span>
-    <span class="text-sm sm:text-base font-semibold text-sky-400">44 nações soberanas</span>
-  </div>
+<div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+<span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Maior País Sem Mar</span>
+<span class="text-sm sm:text-base font-semibold text-white">Cazaquistão (2.724.900 km²)</span>
+</div>
+<div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+<span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Segundo Maior</span>
+<span class="text-sm sm:text-base font-semibold text-amber-400">Mongólia (1.564.116 km²)</span>
+</div>
+<div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+<span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Custo Logístico Extra</span>
+<span class="text-sm sm:text-base font-semibold text-white">+30% a +45% no Frete</span>
+</div>
+<div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+<span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Países Sem Mar no Mundo</span>
+<span class="text-sm sm:text-base font-semibold text-sky-400">44 nações soberanas</span>
+</div>
 </div>
 
 
@@ -57,36 +56,36 @@ Nas Américas, apenas dois países não possuem saída soberana para o mar. A Bo
 
 | Posição | País Soberano | Área Territorial (km²) | Continente | Porto Principal Utilizado |
 | --- | --- | --- | --- | --- |
-| 1º | Cazaquistão | 2.724.900 km² | Ásia | Novorossiysk (Rússia / Mar Negro)
-2º | Mongólia | 1.564.116 km² | Ásia | Tianjin (China / Mar Amarelo)
-3º | Chade | 1.284.000 km² | África | Douala (Camarões / Atlântico)
-4º | Níger | 1.267.000 km² | África | Cotonou (Benin / Atlântico)
-5º | Mali | 1.240.192 km² | África | Dakar (Senegal / Atlântico)
-6º | Etiópia | 1.104.300 km² | África | Porto de Djibuti (Golfo de Áden)
-7º | Bolívia | 1.098.581 km² | América do Sul | Arica / Antofagasta (Chile)
-8º | Zâmbia | 752.618 km² | África | Porto de Lobito (Angola) / Dar es Salaam
-9º | Afeganistão | 652.864 km² | Ásia | Karachi (Paquistão / Índico)
-10º | Rep. Centro-Africana | 622.984 km² | África | Douala (Camarões / Atlântico) |
+| 1º | Cazaquistão | 2.724.900 km² | Ásia | Novorossiysk (Rússia / Mar Negro) |
+| 2º | Mongólia | 1.564.116 km² | Ásia | Tianjin (China / Mar Amarelo) |
+| 3º | Chade | 1.284.000 km² | África | Douala (Camarões / Atlântico) |
+| 4º | Níger | 1.267.000 km² | África | Cotonou (Benin / Atlântico) |
+| 5º | Mali | 1.240.192 km² | África | Dakar (Senegal / Atlântico) |
+| 6º | Etiópia | 1.104.300 km² | África | Porto de Djibuti (Golfo de Áden) |
+| 7º | Bolívia | 1.098.581 km² | América do Sul | Arica / Antofagasta (Chile) |
+| 8º | Zâmbia | 752.618 km² | África | Porto de Lobito (Angola) / Dar es Salaam |
+| 9º | Afeganistão | 652.864 km² | Ásia | Karachi (Paquistão / Índico) |
+| 10º | Rep. Centro-Africana | 622.984 km² | África | Douala (Camarões / Atlântico) |
 
 <div class="my-8 p-6 rounded-2xl bg-[#0f172a]/70 border border-white/10 not-prose">
-  <div class="flex items-center gap-2 text-amber-400 font-semibold text-sm mb-2">
-    <i class="ph-bold ph-compass"></i>
-    <span>Investigação Cartográfica: O Caso Único dos Países Duplamente Sem Litoral</span>
-  </div>
-  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-    No mundo inteiro existem apenas dois países 'duplamente sem litoral' (doubly landlocked): Liechtenstein e Uzbequistão. Isso significa que para alcançar o oceano, um cidadão dessas nações precisa cruzar pelo menos dois países soberanos vizinhos consecutivos.
-  </p>
+<div class="flex items-center gap-2 text-amber-400 font-semibold text-sm mb-2">
+<i class="ph-bold ph-compass"></i>
+<span>Investigação Cartográfica: O Caso Único dos Países Duplamente Sem Litoral</span>
+</div>
+<p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+No mundo inteiro existem apenas dois países 'duplamente sem litoral' (doubly landlocked): Liechtenstein e Uzbequistão. Isso significa que para alcançar o oceano, um cidadão dessas nações precisa cruzar pelo menos dois países soberanos vizinhos consecutivos.
+</p>
 </div>
 
 <div class="my-8 p-6 rounded-2xl bg-gradient-to-r from-amber-500/10 via-sky-500/10 to-transparent border border-white/10 not-prose flex flex-col sm:flex-row items-center justify-between gap-4">
-  <div>
-    <span class="text-xs font-mono text-amber-400 uppercase tracking-wider block mb-1">Simulação Interativa</span>
-    <h3 class="text-base font-heading font-semibold text-white">Simulador Territorial de Países Sem Mar</h3>
-    <p class="text-xs text-slate-400 mt-1">Explore os cálculos no laboratório cartográfico do VitaleGeo.</p>
-  </div>
-  <a href="/ferramentas/comparador-paises/" class="btn-clean-primary whitespace-nowrap text-xs">
-    Acessar Simulador <i class="ph-bold ph-arrow-right text-xs"></i>
-  </a>
+<div>
+<span class="text-xs font-mono text-amber-400 uppercase tracking-wider block mb-1">Simulação Interativa</span>
+<h3 class="text-base font-heading font-semibold text-white">Simulador Territorial de Países Sem Mar</h3>
+<p class="text-xs text-slate-400 mt-1">Explore os cálculos no laboratório cartográfico do VitaleGeo.</p>
+</div>
+<a href="/ferramentas/comparador-paises/" class="btn-clean-primary whitespace-nowrap text-xs">
+Acessar Simulador <i class="ph-bold ph-arrow-right text-xs"></i>
+</a>
 </div>
 
 ## Perguntas Frequentes
@@ -100,32 +99,3 @@ A Bolívia mantém uma força naval com mais de 5.000 marinheiros e embarcaçõe
 
 ### Quantos países sem litoral existem na Europa?
 A Europa possui 16 países sem litoral, incluindo Suíça, Áustria, República Tcheca, Hungria, Eslováquia e Luxemburgo, que superaram o isolamento com ferrovias e integração da UE.
-
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "Quais São os Dez Maiores Países Sem Acesso ao Mar do Mundo e Quanto Custa o Isolamento?",
-  "description": "Do gigante Cazaquistão com seus 2,7 milhões de km² à Mongólia e Bolívia: descubra o ranking das nações encravadas e o imposto invisível que pagam sobre o comércio global.",
-  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/View_from_Bayterek_tower.jpg/1280px-View_from_Bayterek_tower.jpg",
-  "author": {
-    "@type": "Person",
-    "name": "VitaleGeo",
-    "url": "https://www.vitalegeo.com.br/sobre/"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "VitaleGeo",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://www.vitalegeo.com.br/assets/icons/favicon.svg"
-    }
-  },
-  "datePublished": "2026-10-18",
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "https://www.vitalegeo.com.br/blog/ranking-maiores-paises-sem-mar/"
-  }
-}
-</script>

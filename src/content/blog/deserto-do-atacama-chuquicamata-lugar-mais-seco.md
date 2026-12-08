@@ -7,17 +7,16 @@ img: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Mina_de_Chuquica
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 No norte do Chile, espremido entre a Cordilheira dos Andes a leste e a Cordilheira da Costa a oeste, estende-se uma faixa de terra hiperárida de mais de 105.000 quilômetros quadrados que desafia as leis biológicas básicas: o <strong>Deserto do Atacama</strong>. Em setores centrais do deserto, como a bacia de Yungay, pluviômetros científicos operados pela NASA e por universidades internacionais registraram exatamente zero milímetros de precipitação ao longo de décadas consecutivas — e estimativas paleoclimáticas apontam que leitos de rios secos locais não veem água corrente há mais de cento e vinte mil anos. No entanto, é exatamente no epicentro desse vazio biológico que a engenharia humana realizou a maior remoção de rocha a céu aberto da história terrestre: a colossal cratera de <strong>Chuquicamata</strong>, operada pela estatal chilena Codelco.
 
 <div class="my-8 p-6 bg-white rounded-xl border border-[#0A192F]/10 shadow-sm not-prose">
-  <div class="text-xs font-mono font-semibold text-[#C8102E] uppercase tracking-wider mb-2">Ficha Técnica Geográfica // Atacama & Chuquicamata</div>
-  <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm font-mono text-[#0A192F]">
-    <div><span class="text-[#53647C] block text-xs">Altitude da Mina</span>2.870 m</div>
-    <div><span class="text-[#53647C] block text-xs">Profundidade da Cova</span>1.250 m</div>
-    <div><span class="text-[#53647C] block text-xs">Dimensões da Cova</span>4,3 km x 3,0 km</div>
-    <div><span class="text-[#53647C] block text-xs">Precipitação Média</span>0,5 mm / ano</div>
-  </div>
+<div class="text-xs font-mono font-semibold text-[#C8102E] uppercase tracking-wider mb-2">Ficha Técnica Geográfica // Atacama & Chuquicamata</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm font-mono text-[#0A192F]">
+<div><span class="text-[#53647C] block text-xs">Altitude da Mina</span>2.870 m</div>
+<div><span class="text-[#53647C] block text-xs">Profundidade da Cova</span>1.250 m</div>
+<div><span class="text-[#53647C] block text-xs">Dimensões da Cova</span>4,3 km x 3,0 km</div>
+<div><span class="text-[#53647C] block text-xs">Precipitação Média</span>0,5 mm / ano</div>
+</div>
 </div>
 
 ## A Dupla Sombra de Chuva e a Mecânica do Deserto Hiperárido
@@ -66,12 +65,12 @@ Contudo, nas décadas de 1990 e 2000, o avanço implacável das pilhas de estér
 A sobrevivência humana na região depende de adutoras industriais que bombeiam água dessalinizada diretamente da costa de Antofagasta e Mejillones, elevando a água do mar por mais de dois mil metros de desnível através de tubulações de alta pressão que cruzam o deserto para alimentar a moagem de rochas e o consumo dos trabalhadores.
 
 <div class="my-8 p-5 bg-[#0A192F] text-white rounded-xl not-prose border border-white/10">
-  <div class="flex items-center gap-2 text-amber-400 font-mono text-xs uppercase mb-2">
-    <i class="ph-bold ph-globe-stand"></i> Curiosidade Cartográfica // O Solo Marciano na Terra
-  </div>
-  <p class="text-sm text-slate-300 leading-relaxed">
-    A hiperaridez e os níveis de radiação ultravioleta do Atacama central são tão severos que a NASA utiliza a região de Yungay e o vale de Las Parinas como análogo biológico de Marte. Instrumentos científicos enviados nas sondas Viking, Curiosity e Perseverance foram calibrados diretamente no solo atacamenho para testar os limites de detecção de vida microbiana extremófila.
-  </p>
+<div class="flex items-center gap-2 text-amber-400 font-mono text-xs uppercase mb-2">
+<i class="ph-bold ph-globe-stand"></i> Curiosidade Cartográfica // O Solo Marciano na Terra
+</div>
+<p class="text-sm text-slate-300 leading-relaxed">
+A hiperaridez e os níveis de radiação ultravioleta do Atacama central são tão severos que a NASA utiliza a região de Yungay e o vale de Las Parinas como análogo biológico de Marte. Instrumentos científicos enviados nas sondas Viking, Curiosity e Perseverance foram calibrados diretamente no solo atacamenho para testar os limites de detecção de vida microbiana extremófila.
+</p>
 </div>
 
 ### Explore Nossas Ferramentas Cartográficas

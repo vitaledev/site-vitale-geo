@@ -7,7 +7,6 @@ img: "/assets/img/blog/ranking-maiores-frotas-mercantes-do-mundo.jpg"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Mais de 90% de tudo o que a humanidade consome — de minério de ferro e grãos a eletrônicos, medicamentos e combustíveis — viaja em algum momento pelo oceano a bordo de cerca de cem mil navios comerciais mercantes. Segundo os relatórios oficiais de transporte marítimo da UNCTAD (Conferência das Nações Unidas sobre Comércio e Desenvolvimento), a frota mercante mundial ultrapassa 2,2 bilhões de toneladas de porte bruto (Deadweight Tonnage - DWT). No entanto, o mapa das frotas oceânicas esconde uma dualidade fascinante entre quem é dono dos navios e qual bandeira está hasteada na popa: enquanto armadores gregos, chineses e japoneses possuem o capital proprietário da maior parte da tonelagem global, mais da metade dos navios navega registrada sob "bandeiras de conveniência" de pequenos Estados caribenhos, africanos e do Pacífico.
 
 ## A dicotomia entre país proprietário e bandeiras de registro
@@ -64,4 +63,3 @@ As Ilhas Marshall figuram em terceiro lugar de registro, administradas comercial
 ### Por Que o Panamá e a Libéria Dominam as Bandeiras do Mar?
 
 O registro panamenho nasceu em 1919 para ajudar petroleiros norte-americanos da Standard Oil a escapar da legislação restritiva dos EUA e evitar as leis da Lei Seca em navios de passageiros. Já o registro da Libéria foi criado em 1948 com apoio de diplomatas norte-americanos e do magnata Edward Stettinius, oferecendo uma administração corporativa profissional privada operada a partir dos Estados Unidos com tributação territorial zero.
-

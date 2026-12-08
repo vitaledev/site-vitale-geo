@@ -1,5 +1,5 @@
 ---
-titulo: "O Reino da Areia: A História de Bir Tawil"
+titulo: "Por Que Nenhum País no Mundo Aceita Ser Dono de Bir Tawil?"
 resumo: "Um lugar de 2.000 km² sem dono, sem leis e sem governo. Conheça a anomalia geográfica que desafia a lógica moderna."
 categoria: "Curiosidades"
 data: "18 Fev 2026"
@@ -7,14 +7,7 @@ img: "/assets/img/blog/bir-tawil.jpg"
 tempoLeitura: "10 min"
 destaque: false
 ---
-
-<!-- Imagem Principal Documental -->
-<figure class="mb-10 not-prose">
-<img src="https://i.guim.co.uk/img/media/5ebf8e25c9fd8c7cdbf46e9d9aa89b05617a1f7f/0_145_4072_2445/master/4072.jpg?width=700&quality=85&auto=format&fit=max&s=387582e0008572dc062ebcf9729511c5" alt="Deserto rochoso de Bir Tawil entre Egito e Sudão" class="w-full h-auto shadow-2xl border border-white/10 rounded-2xl object-cover aspect-video">
-<figcaption class="text-center font-mono text-[11px] text-slate-500 mt-3 uppercase tracking-wider">
-A imensidão desértica de Bir Tawil: 2.060 km² de cânions de areia e montanhas áridas que nenhum Estado soberano aceita incorporar.
-</figcaption>
-</figure>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-8 not-prose">
 <div class="bg-slate-900/80 border border-white/10 rounded-xl p-4 text-center">
 <i class="ph-bold ph-scales text-amber-400 text-lg mb-1 inline-block"></i>
 <span class="block text-[10px] font-mono uppercase tracking-wider text-slate-400">Status Jurídico</span>

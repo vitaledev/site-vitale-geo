@@ -7,23 +7,13 @@ img: "/assets/img/blog/hipercidades-2100.jpg"
 tempoLeitura: "10 min"
 destaque: false
 ---
-
-<!-- Imagem Principal Documental -->
-<figure class="my-8 not-prose">
-<img src="https://images.pexels.com/photos/373912/pexels-photo-373912.jpeg" 
-alt="Panorama noturno de arranha-céus e densidade urbana monumental de uma megalópole contemporânea" 
-class="w-full h-auto rounded-xl border border-white/10 shadow-2xl">
-<figcaption class="text-xs text-slate-500 mt-2 text-center font-mono">
-Redes urbanas integradas: em 2100, o centro de gravidade demográfico mundial terá migrado em definitivo para a África Subsaariana e o Sul da Ásia.
-</figcaption>
-</figure>
-
 <!-- Lead Investigativo -->
 <p class="lead text-xl text-slate-200 font-medium leading-relaxed">
 Se pudéssemos observar a Terra a partir de uma órbita geoestacionária no réveillon do ano 2100, os mapas políticos desenhados nos gabinetes diplomáticos do século XX pareceriam relíquias arqueológicas sem qualquer valor prático. Em vez de divisões estatais bem delimitadas por tratados e arame farpado, a superfície continental do planeta estará dominada por imensas manchas contínuas de asfalto, aço, sensores ópticos e luz artificial: as chamadas <strong>hipercidades</strong> ou nós da <strong>ecumenópole</strong> global.
 </p>
 
 <!-- Grade Tática de Métricas -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-8 not-prose">
 <div class="bg-slate-900/60 border border-white/10 rounded-lg p-3 text-center">
 <span class="block text-[10px] uppercase font-mono text-slate-500 tracking-wider">Kinshasa (2100)</span>
 <strong class="text-base sm:text-lg text-white font-mono">~83 Milhões</strong>

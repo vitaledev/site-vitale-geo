@@ -7,7 +7,6 @@ img: "/assets/img/blog/geoeconomia-da-coreia-do-sul-semicondutores-estaleiros-ro
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Geograficamente, a Coreia do Sul é uma península que funciona na prática como uma ilha. Desde o armistício da Guerra da Coreia em 27 de julho de 1953, a Zona Desmilitarizada no Paralelo 38° fechou toda ligação terrestre com o continente asiático, impedindo ferrovias ou oleodutos rumo à China, à Rússia ou à Europa.
 
 ## A economia de ilha bloqueada pela Zona Desmilitarizada

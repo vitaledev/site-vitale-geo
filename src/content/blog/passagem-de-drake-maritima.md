@@ -7,7 +7,6 @@ img: "/assets/img/blog/passagem-de-drake-maritima.jpg"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 No extremo austral do planeta Terra, onde a ponta rochosa do Cabo Horn na América do Sul se depara com os primeiros paredões de gelo da Península Antártica, abre-se o trecho de água oceânica mais violento, isolado e temido da história da navegação humana: a <strong>Passagem de Drake</strong>. Com cerca de <strong>800 quilômetros de largura</strong>, esse gargalo marítimo comprime a poderosa Corrente Circumpolar Antártica com um fluxo colossal de até <strong>150 milhões de metros cúbicos de água por segundo</strong> — mais de seiscentas vezes a vazão de todos os rios da Terra combinados. O choque entre as massas d'água do Oceano Pacífico e do Oceano Atlântico gera frentes de baixa pressão furiosas e ondas errantes de mais de vinte metros capazes de desafiar a resistência de navios de guerra modernos.
 
 

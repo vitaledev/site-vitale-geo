@@ -1,5 +1,5 @@
 ---
-titulo: "O Mar de Aral: A Catástrofe Cartográfica do 4º Maior Lago que Virou Deserto"
+titulo: "Como o Quarto Maior Lago do Mundo Desapareceu do Mapa e Virou Deserto"
 resumo: "Em menos de quatro décadas, o desvio soviético dos rios encolheu um mar interior de 68.000 km² em 90%, deixando navios enferrujados na areia."
 categoria: "História"
 data: "11 Out 2026 - 16:15"
@@ -7,15 +7,6 @@ img: "/assets/img/blog/desaparecimento-mar-de-aral.webp"
 tempoLeitura: "10 min"
 destaque: false
 ---
-
-<!-- Imagem Principal Documental -->
-<figure class="mb-10 not-prose">
-<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Aral_Sea_1989-2014.jpg/1280px-Aral_Sea_1989-2014.jpg" alt="Montagem comparativa de imagens de satélite da NASA mostrando a retração dramática do Mar de Aral entre 1989 e 2014 até o quase desaparecimento total" class="w-full h-auto shadow-2xl border border-white/10 rounded-2xl object-cover aspect-video">
-<figcaption class="text-center font-mono text-[11px] text-slate-500 mt-3 uppercase tracking-wider">
-FIG 01 // Registro orbital multitemporal da NASA: o colossal encolhimento de 68.000 km² de água substituídos pelo deserto tóxico de Aralkum.
-</figcaption>
-</figure>
-
 <!-- Ficha Técnica // Ficha Técnica Rápida -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-8 not-prose">
 <div class="bg-slate-900/80 border border-white/10 rounded-xl p-4 text-center">

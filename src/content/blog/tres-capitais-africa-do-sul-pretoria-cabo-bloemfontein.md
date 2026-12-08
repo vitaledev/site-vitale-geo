@@ -7,7 +7,6 @@ img: "/assets/img/blog/tres-capitais-africa-do-sul-pretoria-cabo-bloemfontein.pn
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Todo estudante de geografia aprende que cada país tem uma capital — ou, no máximo, duas como a Bolívia entre Sucre e La Paz. A África do Sul quebrou essa regra em 31 de maio de 1910 ao espalhar presidente, parlamento e suprema corte por três cidades diferentes separadas por até 1.460 quilômetros de estradas.
 
 ## A guerra que obrigou quatro colônias rivais a dividir o poder

@@ -7,7 +7,6 @@ img: "/assets/img/blog/geopolitica-da-india-oceano-indico-cadeia-perolas-himalai
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 A República da Índia ocupa o epicentro geográfico incontestável do terceiro maior oceano do planeta, uma hidrovia que transporta sessenta e quatro por cento de todo o petróleo bruto e metade do tráfego mundial de contêineres. Contudo, essa posição geográfica privilegiada tornou-se uma vulnerabilidade estratégica de proporções monumentais. Ao norte, o país enfrenta a muralha congelada do Himalaia ao longo de 3.488 quilômetros da Linha de Controle Real (LAC), onde tropas indianas e chinesas mantêm atrito constante sem armas de fogo em altitudes superiores a quatro mil metros. Ao mesmo tempo, no mar, Pequim teceu a chamada "Cadeia de Pérolas", cercando a península indiana com portos de águas profundas e bases logísticas no Paquistão, Sri Lanka, Djibuti e Mianmar, forçando Nova Délhi a transformar as remotas Ilhas Andaman e Nicobar em uma sentinela armada voltada para o gargalo de Malaca.
 
 ## A geografia peninsular indiana como porta-aviões natural no Oceano Índico
@@ -68,4 +67,3 @@ Equilibrando sua presença no grupo ampliado dos BRICS e sua aliança de intelig
 ### O Tratado dos Bastões de Ferro: Por Que Tropas Não Usam Armas no Himalaia
 
 Ao longo dos 3.488 km da Linha de Controle Real (LAC), soldados indianos e chineses realizam patrulhas frente a frente sob as regras do Acordo de Medidas de Confiança de 1996. O artigo 6º proíbe explicitamente o disparo de armas de fogo, uso de explosivos ou caça a menos de dois quilômetros da linha de demarcação. Por essa razão, os violentos combates no Vale de Galwan em 2020 foram travados com porretes envoltos em arame farpado e barras de metal artesanais para evitar uma escalada que levasse a uma guerra nuclear aberta.
-

@@ -7,7 +7,6 @@ img: "/assets/img/blog/historia-da-romenia-valaquia-moldavia-transilvania-triano
 tempoLeitura: "8 min"
 destaque: true
 ---
-
 <p class="lead text-xl text-slate-200">
 Poucos Estados europeus dobraram de tamanho em dois anos e perderam um terço de suas terras em um único verão. Entre a eleição dupla de 1859 e os Tratados de Paris de 1947, a Romênia costurou principados otomanos, províncias dos Habsburgos e planícies russas até fixar seus atuais 238.397 quilômetros quadrados entre os Cárpatos, o Danúbio e o Mar Negro.
 </p>

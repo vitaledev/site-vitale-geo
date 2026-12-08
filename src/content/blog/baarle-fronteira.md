@@ -1,5 +1,5 @@
 ---
-titulo: "Baarle: A Cidade Onde a Fronteira Corta a Sua Sala de Estar"
+titulo: "A Cidade Onde a Fronteira Entre Bélgica e Holanda Corta a Sua Sala de Estar"
 resumo: "Com 22 enclaves belgas e 8 contra-enclaves holandeses, Baarle é o quebra-cabeça cartográfico mais surreal do planeta. Entenda a Regra da Porta da Frente."
 categoria: "Curiosidades"
 data: "10 Out 2026"
@@ -7,14 +7,7 @@ img: "/assets/img/blog/baarle-fronteira.jpg"
 tempoLeitura: "10 min"
 destaque: false
 ---
-
-<!-- Imagem Principal Documental -->
-<figure class="mb-10 not-prose">
-<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Baarle-Hertog_and_Baarle-Nassau_border.jpg/1280px-Baarle-Hertog_and_Baarle-Nassau_border.jpg" alt="Marcação de fronteira entre Bélgica e Holanda no chão de Baarle" class="w-full h-auto shadow-2xl border border-white/10 rounded-2xl object-cover aspect-video">
-<figcaption class="text-center font-mono text-[11px] text-slate-500 mt-3 uppercase tracking-wider">
-Marcações em cruzes brancas de ferro e paralelepípedos identificando a soberania 'B' (Bélgica) e 'NL' (Holanda) sobre a calçada de Baarle.
-</figcaption>
-</figure>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-8 not-prose">
 <div class="bg-slate-900/80 border border-white/10 rounded-xl p-4 text-center">
 <i class="ph-bold ph-arrows-merge text-amber-400 text-lg mb-1 inline-block"></i>
 <span class="block text-[10px] font-mono uppercase tracking-wider text-slate-400">Contra-Enclaves NL</span>

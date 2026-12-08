@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/3/3c/Satellite_View_of_Japa
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Espalhado ao longo de quase 3.000 quilômetros no Círculo de Fogo do Pacífico, o arquipélago do Japão apresenta uma das trajetórias territoriais mais singulares e radicais da história da civilização humana. Durante mais de dois séculos ininterruptos, o país trancou hermeticamente suas fronteiras marítimas ao resto do planeta por decreto imperial, banindo estrangeiros sob pena de morte e construindo uma identidade insular quase impenetrável. No entanto, quando quatro navios a vapor da Marinha dos Estados Unidos ancoraram na Baía de Edo em 1853 armados com canhões Paixhans, o Japão foi arrancado do feudalismo para protagonizar uma das mais velozes e vorazes modernizações geopolíticas do mundo moderno, redefinindo o mapa da Ásia Oriental e deixando disputas de fronteira que perduram até os dias de hoje.
 
 

@@ -7,7 +7,6 @@ img: "/assets/img/blog/geopolitica-do-ira.jpg"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Com 1,64 milhão de quilômetros quadrados — extensão territorial equivalente à soma de França, Alemanha, Espanha e Reino Unido —, o Irã é reconhecido por estrategistas militares e acadêmicos de geopolítica como uma das fortalezas físicas mais inexpugnáveis do planeta. Longe de ser uma extensão de dunas planas como as monarquias petrolíferas do Golfo, o solo persa é uma gigantesca cidadela natural: um platô central elevado a mais de mil metros de altitude, cercado por paredões montanhosos verticais de calcário que superam quatro mil metros e desertos salinos impenetráveis.
 
 

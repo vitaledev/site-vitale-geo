@@ -1,5 +1,5 @@
 ---
-titulo: "Whittier: A Cidade de Um Prédio Só"
+titulo: "Whittier, a Cidade do Alasca Onde Quase Toda a População Vive no Mesmo Prédio"
 resumo: "Conheça a cidade no Alasca onde toda a população mora no mesmo edifício e o único acesso é um túnel que fecha à noite."
 categoria: "Urbanismo"
 data: "20 Fev 2026"
@@ -7,14 +7,7 @@ img: "/assets/img/blog/whittier.webp"
 tempoLeitura: "10 min"
 destaque: false
 ---
-
-<!-- Imagem Principal Documental -->
-<figure class="mb-10 not-prose">
-<img src="https://upload.wikimedia.org/wikipedia/commons/7/71/Back_to_Whittier...Sun_is_out...Water_is_Rough_%282571032531%29.jpg" alt="Edifício Begich Towers em Whittier cercado por montanhas nevadas no Alasca" class="w-full h-auto shadow-2xl border border-white/10 rounded-2xl object-cover aspect-video">
-<figcaption class="text-center font-mono text-[11px] text-slate-500 mt-3 uppercase tracking-wider">
-Begich Towers: o complexo residencial de 14 andares que abriga cerca de 85% de toda a população de Whittier, no Alasca.
-</figcaption>
-</figure>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-8 not-prose">
 <div class="bg-slate-900/80 border border-white/10 rounded-xl p-4 text-center">
 <i class="ph-bold ph-users-three text-amber-400 text-lg mb-1 inline-block"></i>
 <span class="block text-[10px] font-mono uppercase tracking-wider text-slate-400">População Total</span>

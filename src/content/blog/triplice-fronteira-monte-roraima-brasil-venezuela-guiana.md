@@ -7,7 +7,6 @@ img: "/assets/img/blog/triplice-fronteira-monte-roraima-brasil-venezuela-guiana.
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Erigindo-se abruptamente acima das savanas ensolaradas da Gran Sabana venezuelana e das densas florestas tropicais de Roraima, o Monte Roraima parece uma monumental fortaleza de titãs esculpida em pedra escura. Suas falésias monolíticas e perfeitamente verticais despencam entre quatrocentos e oitocentos metros de desnível contínuo, isolando um platô superior de trinta e um quilômetros quadrados envolto em neblina perpétua, tempestades elétricas ferozes e campos de cristais de quartzo. No coração desse labirinto geológico de rochas de dois bilhões de anos, repousa uma pirâmide de cimento e ferro fincada no chão: o marco tríplice BV-0, onde os limites territoriais soberanos do Brasil, da Venezuela e da República Cooperativa da Guiana se encontram no teto do continente.
 
 ## Uma ilha nas nuvens: a geologia precambriana dos tepuis do Escudo das Guianas
@@ -74,4 +73,3 @@ Para evitar que o norte do país fosse arrastado para um conflito militar entre 
 
 > [!NOTE] O Ponto Maverick e a Tríplice Bacia Hidrográfica Continental
 > O ponto mais alto de toda a montanha é o Ponto Maverick, uma formação rochosa escura a 2.810 metros de altitude batizada por exploradores venezuelanos devido ao seu formato lembrar a silhueta do lendário automóvel Ford Maverick da década de 1970. Do topo do platô despencam centenas de cascatas que se dividem entre a bacia do Amazonas (rio Branco/Cotingo), a bacia do Orinoco (rio Caroni) e a bacia do Essequibo (rio Mazaruni), tornando o Monte Roraima o único marco orográfico do planeta que alimenta três grandes sistemas fluviais oceânicos ao mesmo tempo.
-

@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/7/70/The_Blue_Marble%2C_AS1
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 A superfície sólida emersa do planeta Terra totaliza aproximadamente 148,9 milhões de quilômetros quadrados, divididos entre quase duzentos países soberanos reconhecidos pela ONU. No entanto, a distribuição desse espaço geográfico é brutalmente desigual: apenas dez nações soberanas concentram sob suas fronteiras quase metade de toda a terra seca do mundo (cerca de 73,4 milhões de quilômetros quadrados). Da estepe infinita que atravessa onze fusos horários na Eurásia aos desertos minerais da Austrália e as florestas e bacias fluviais do Brasil, compare com dados exatos e auditados o <strong>Top 10 dos maiores países do planeta por extensão territorial total</strong>.
 
 

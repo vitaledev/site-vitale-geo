@@ -7,15 +7,9 @@ img: "/assets/img/blog/fronteira-mais-louca.jpg"
 tempoLeitura: "5 min"
 destaque: false
 ---
-
 <p class="lead text-xl text-slate-200">
 Imagine que você está sentado no sofá da sua sala assistindo TV na <strong>Bélgica</strong>, mas quando levanta para ir à cozinha pegar um copo d'água, você acabou de entrar na <strong>Holanda</strong>. Bem-vindo a Baarle, a cidade com a fronteira mais complexa do planeta.
 </p>
-
-<figure>
-<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Baarle-Nassau_fronti%C3%A8re.jpg/1200px-Baarle-Nassau_fronti%C3%A8re.jpg" alt="Linha de fronteira no chão de Baarle" class="rounded-xl shadow-2xl border border-white/10 w-full">
-<figcaption class="text-center text-sm text-slate-500 mt-2">As cruzes brancas marcam a fronteira: NL (Holanda) à esquerda, B (Bélgica) à direita.</figcaption>
-</figure>
 
 <h2>O Queijo Suíço Geográfico</h2>
 <p>

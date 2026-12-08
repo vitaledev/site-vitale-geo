@@ -7,7 +7,6 @@ img: "/assets/img/blog/historia-da-suica-neutralidade-fronteiras-alpes-congresso
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Encravada no coração da Europa Ocidental e cercada por superpotências que se massacraram em dezenas de guerras continentais, a Suíça ostenta uma das fronteiras mais estáveis, inexpugnáveis e antigas do planeta. Nenhum exército invasor conseguiu redesenhar o mapa suíço desde a queda de Napoleão Bonaparte em 1815. O segredo dessa sobrevivência cartográfica milenar não reside na diplomacia pacifista desarmada, mas em uma combinação cirúrgica de geografia física hostil dominada pelos Alpes, fortalezas subterrâneas e uma tradição de defesa militar que começou no século XIII. Do Juramento de Rütli entre os três cantões florestais primitivos e da independência formal arrancada do Sacro Império Romano-Germânico na Paz de Vestfália de 1648 ao reconhecimento da neutralidade perpétua armada no Congresso de Viena de 1815: esta é a forja territorial dos 41.285 quilômetros quadrados da Confederação Helvética.
 
 ## O Juramento de Rütli de 1291 e o Pacto Federal dos Três Cantões Florestais
@@ -79,4 +78,3 @@ Dentro das montanhas, engenheiros militares escavaram uma colossal rede de forta
 
 > [!NOTE] A Doutrina do Reduto Nacional e os Túneis Dinamitados nos Alpes
 > Durante a Guerra Fria e a Segunda Guerra Mundial, o governo de Berna instalou cargas de demolição permanentes em mais de duas mil pontes, viadutos, túneis e desfiladeiros estratégicos em todo o território nacional. No caso de um ataque soviético ou nazista, todo o trânsito transalpino entre o norte e o sul da Europa seria obliterado em minutos. A Suíça também aprovou leis obrigando cada residência construída no país a ter um abrigo antiatômico reforçado ou pagar taxas para vagas em bunkers comunitários, garantindo abrigo nuclear para mais de cem por cento de sua população.
-

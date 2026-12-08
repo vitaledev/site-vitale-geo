@@ -7,7 +7,6 @@ img: "/assets/img/blog/triplice-fronteira-brasil-argentina-paraguai-iguacu-itaip
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 No ponto exato onde as águas barrentas do rio Iguaçu despencam sobre o leito caudaloso do rio Paraná, a geografia sul-americana esculpiu um dos cruzamentos territoriais mais singulares e vibrantes do planeta. Em um raio de menos de quinze quilômetros, três países soberanos (Brasil, Argentina e Paraguai) e três cidades populosas (Foz do Iguaçu, Puerto Iguazú e Ciudad del Este) convivem em simbiose diária através de pontes internacionais, usinas hidrelétricas gigantescas, parques nacionais ecológicos e o maior polo de comércio de importação da América Latina. O que começou no século XIX como um posto de vigia militar deserto em meio à mata atlântica converteu-se em um mosaico geopolítico de oitocentos mil habitantes onde circulam bilhões de dólares e dezenas de etnias globais.
 
 ## A hidrografia dos rios Paraná e Iguaçu como divisores de soberania
@@ -75,4 +74,3 @@ Assim, a Tríplice Fronteira do Iguaçu deixa de ser apenas um ponto de encontro
 
 > [!NOTE] O Fenômeno dos Brasiguaios e o Agronegócio na Fronteira
 > A partir da década de 1970, incentivados pelas terras baratas do leste paraguaio, centenas de milhares de agricultores brasileiros emigraram para o território vizinho, estabelecendo colônias agrícolas que hoje produzem a maior parte da soja, trigo e milho do Paraguai. Conhecidos como brasiguaios, essa comunidade mantém a língua portuguesa nas escolas e no comércio, fortalecendo ainda mais os laços humanos e econômicos que transcendem a linha formal da fronteira.
-

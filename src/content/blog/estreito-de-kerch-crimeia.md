@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/c/c9/Kerch_Strait%2C_Ukrain
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Com <strong>19 quilômetros de extensão</strong> cruzando as correntes rasas e lamacentas que separam a Península de Taman (na Rússia continental) da Península de Kerch (na Crimeia ocupada), a <strong>Ponte da Crimeia (Ponte do Estreito de Kerch)</strong> é a ponte mais longa já construída na Europa e o símbolo máximo da anexação de 2014 conduzida pelo presidente Vladimir Putin. Mais do que uma façanha colossal de engenharia civil de US$ 3,7 bilhões de dólares, essa estrutura rodoferroviária funciona como a artéria logística vital para o abastecimento das tropas russas no sul da Ucrânia e como um torniquete naval que estrangula o acesso de navios ao <strong>Mar de Azov</strong>, convertendo o estreito no alvo mais cobiçado de mísseis ocidentais e drones navais da guerra contemporânea.
 
 

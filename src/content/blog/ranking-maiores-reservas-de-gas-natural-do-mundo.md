@@ -7,7 +7,6 @@ img: "/assets/img/blog/ranking-maiores-reservas-de-gas-natural-do-mundo.jpg"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 O gás natural consolidou-se como o combustível fóssil mais disputado e geopoliticamente sensível do século XXI. Atuando como hidrocarboneto de transição para a geração termoelétrica e como matéria-prima insubstituível para fertilizantes nitrogenados e complexos petroquímicos, as reservas mundiais comprovadas somam aproximadamente duzentos e cinco trilhões de metros cúbicos. Contudo, esse tesouro subterrâneo não está distribuído uniformemente pela crosta: quase metade de todo o gás existente no planeta está concentrado sob o solo de apenas três nações da Eurásia e do Oriente Médio, enquanto o avanço do gás liquefeito (GNL) e as técnicas de fraturamento hidráulico transformaram países importadores em superpotências exportadoras em tempo recorde.
 
 ## A tríade dominante do gás mundial: Rússia, Irã e Catar
@@ -72,4 +71,3 @@ Ao transformar o gás de uma rede fixa de dutos em uma commodity marítima flex�
 ### O Megacampo de South Pars / North Dome: O Coração Gasífero do Planeta
 
 Localizado no meio do Golfo Pérsico cobrindo uma área contínua de 9.700 km² (maior que a ilha de Porto Rico), o campo de South Pars / North Dome contém mais de 50 trilhões de metros cúbicos de gás in situ e cinquenta bilhões de barris de condensados. Ele é dividido exatamente sobre a linha divisória marítima entre o Catar e o Irã, sendo a fonte de quase toda a riqueza do emirado catari e a âncora energética da economia iraniana.
-

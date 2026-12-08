@@ -7,7 +7,6 @@ img: "/assets/img/blog/ranking-maiores-reservas-de-grafite-do-mundo-usgs.jpg"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 <p class="lead text-xl text-slate-200">
 Todo mundo fala de lítio quando discute carros elétricos, mas uma bateria de íon-lítio leva até dez vezes mais grafite do que lítio em peso. Segundo o relatório <em>Mineral Commodity Summaries</em> do Serviço Geológico dos Estados Unidos (USGS), apenas dois países — China e Brasil — concentram mais da metade de todas as 310 milhões de toneladas de reservas econômicas de grafite natural da Terra.
 </p>

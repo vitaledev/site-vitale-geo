@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/e/ea/Afghanistan-Pakistan_b
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Em 12 de novembro de 1893, na cidade de Cabul, o diplomata britânico Sir Henry Mortimer Durand e o Emir Abdur Rahman Khan assinaram um documento de apenas uma página e meia acompanhado de um mapa desenhado à mão. O objetivo do Império Britânico era simples: criar uma zona de amortecimento para proteger as ricas colônias da Índia britânica do avanço do Império Russo no 'Grande Jogo'. O resultado prático foi uma das fronteiras mais artificiais e conflagradas da história moderna: a Linha Durand. Cortando de forma arbitrária montanhas inóspitas do Hindu Kush e desertos de Baluchistão por 2.670 quilômetros, a linha partiu ao meio o território ancestral da etnia pashtun, plantando sementes de guerra civil, refúgio de insurgentes e tensões geopolíticas que nenhum governo afegão aceita até hoje.
 
 

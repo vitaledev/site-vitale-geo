@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/0/00/101.portrait.altonthom
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 A apenas cento e sessenta quilômetros da costa oriental da China continental ergue-se uma ilha montanhosa de trinta e seis mil quilômetros quadrados que se tornou o epicentro absoluto da geopolítica mundial no século XXI: <strong>Taiwan</strong> (oficialmente República da China). Encarada por Pequim como uma província rebelde inegociável destinada à 'reunificação histórica' e pelos Estados Unidos e seus aliados asiáticos como a âncora indispensável da Primeira Cadeia de Ilhas, Taiwan combina uma geografia física de fortaleza natural inexpugnável com o ativo econômico mais estratégico da era moderna: o monopólio quase total da fabricação dos microprocessadores mais avançados do planeta, conhecido como o 'Escudo de Silício'.
 
 

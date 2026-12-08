@@ -7,7 +7,6 @@ img: "/assets/img/blog/fronteira-ira-turquia-tratado-qasr-e-shirin-1639-monte-ar
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 <p class="lead text-xl text-slate-200">
 Quase todo o mapa do Oriente Médio foi desenhado às pressas no século XX por diplomatas britânicos e franceses com réguas sobre o deserto. Existe, porém, uma exceção monumental de 534 quilômetros entre a Turquia e o Irã: sua espinha dorsal nasceu ainda em 17 de maio de 1639, nove anos antes da Paz de Vestfália na Europa, e sobreviveu à queda de quatro impérios.
 </p>

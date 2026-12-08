@@ -7,7 +7,6 @@ img: "/assets/img/blog/linha-verde-chipre-nicosia-zona-tampao-onu-fronteira.png"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 <p class="lead text-xl text-slate-200">
 Em dezembro de 1963, um oficial britânico pegou um lápis de cera verde sobre o mapa de Nicósia para improvisar uma linha de cessar-fogo por alguns dias. Mais de sessenta anos depois, aquele risco provisório estendeu-se por 180 quilômetros de costa a costa em Chipre, congelou o antigo aeroporto internacional da ilha e manteve Nicósia como a última capital dividida da Europa.
 </p>

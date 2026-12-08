@@ -7,7 +7,6 @@ img: "/assets/img/blog/estreito-de-gibraltar-geopolitica-chokepoint-espanha-marr
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Em seu ponto mais estreito, meros quatorze vírgula três quilômetros de águas azuis profundas separam a Europa continental do norte da África. Essa garganta líquida é o Estreito de Gibraltar, a única conexão natural entre a vastidão aberta do Oceano Atlântico e a bacia fechada do Mar Mediterrâneo. Por essa fissura geológica aberta há cinco milhões de anos durante a inundação Zancleana, transitam mais de cem mil navios comerciais todos os anos, transportando um quinto de todo o petróleo e combustíveis refinados do planeta. Ao contrário de outros chokepoints navais administrados por um único Estado soberano, as margens de Gibraltar abrigam uma intricada colisão de três soberanias: o território ultramarino britânico de Gibraltar cravado no sul da Península Ibérica, a Espanha continental e as possessões militares espanholas de Ceuta e Melilla na costa norte-africana do Marrocos.
 
 ## A formação geológica e a hidrodinâmica extrema de duas correntes sobrepostas
@@ -66,4 +65,3 @@ Além disso, o Porto de Algeciras na Espanha e o megacomplexo portuário de Tân
 ### A Crise da Ilha de Perejil de 2002: O Conflito da Ilhota Rochosa
 
 Em julho de 2002, o Estreito de Gibraltar esteve à beira de um confronto militar real entre Espanha e Marrocos por causa da Ilha de Perejil (Leila), um rochedo desabitado do tamanho de um campo de futebol situado a apenas duzentos metros da costa marroquina. Doze gendarmes marroquinos ocuparam o rochedo e hastearam sua bandeira. Em resposta, o governo espanhol acionou a "Operação Romeo Sierra": helicópteros de forças especiais, fragatas da marinha e caças F-18 recapturaram a ilhota sem derramamento de sangue, até que a mediação do secretário de Estado dos EUA Colin Powell restabeleceu o status quo de desmilitarização.
-

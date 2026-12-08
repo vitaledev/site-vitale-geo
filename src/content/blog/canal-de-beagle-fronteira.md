@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/4/44/Ushuaia_-_Costa_del_Ca
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Em 22 de dezembro de 1978, a América do Sul esteve a menos de seis horas de mergulhar no maior conflito armado entre nações soberanas do século XX. No extremo sul do continente americano, nas águas gélidas e batidas por tempestades subantárticas do Canal de Beagle, esquadras de couraçados, contratorpedeiros e caças bombardeiros da Argentina e do Chile receberam ordem de combate para abrir fogo. O motivo da mobilização de centenas de milhares de soldados não era petróleo nem cidades povoadas, mas três ilhas rochosas e inóspitas com vegetação rasteira: Picton, Lennox e Nueva. Conheça a investigação de tratados, cartografia imperial e bastidores diplomáticos que salvaram o continente de uma tragédia fratricida.
 
 
@@ -88,4 +87,3 @@ Foi o plano militar secreto de invasão das ilhas e ataque terrestre e naval con
 **Qual foi o papel do Cardeal Antonio Samorè no acordo de paz?**
 
 O Cardeal Samorè foi o enviado especial do Papa João Paulo II que viajou incansavelmente entre Buenos Aires e Santiago em janeiro de 1979, negociando o cessar-fogo de Montevidéu e conduzindo cinco anos de conversas técnicas no Vaticano até o Tratado de Paz e Amizade de 1984.
-

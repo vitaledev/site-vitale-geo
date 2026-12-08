@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/0/09/Peace_Arch_%28Canada%E
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 No mapa-múndi, as fronteiras internacionais parecem traços delicados de nanquim preto deslizando suavemente sobre o papel. Na geografia física real, no entanto, essas linhas representam cicatrizes geopolíticas colossais que cruzam montanhas glaciares, desertos escaldantes, florestas tropicais impenetráveis e estepes sem fim. Enquanto algumas nações vizinhas dividem fronteiras de poucas dezenas de metros (como a Espanha e o Marrocos no rochedo de Vélez de la Gomera com seus 85 metros), outras compartilham divisas que se estendem por milhares de quilômetros ininterruptos, exigindo milhares de marcos geodésicos e tratados diplomáticos centenários. Conheça agora a <strong>investigação quantitativa das dez maiores fronteiras terrestres internacionais do planeta Terra</strong>.
 
 ## 1º Lugar — Canadá e Estados Unidos: 8.891 quilômetros de linha desmilitarizada
@@ -70,20 +69,21 @@ O <strong>7º Lugar</strong> é ocupado pela divisa entre <strong>Mongólia e R�
 | 10º Lugar | Estados Unidos — México | 3.145 km | América do Norte | Tratado de Guadalupe Hidalgo (1848) e Gadsden (1853) |
 
 <div class="my-8 p-6 bg-slate-800/60 border border-amber-400/20 rounded-xl not-prose">
-    <h4 class="text-amber-400 font-mono uppercase text-xs tracking-wider mb-2 flex items-center gap-2">
-        <i class="ph-bold ph-compass"></i> As fronteiras continentais do Brasil: O 3º maior país em fronteiras terrestres
-    </h4>
-    <p class="text-sm text-slate-300 leading-relaxed">
-        O Brasil possui a terceira maior extensão combinada de fronteiras terrestres do mundo (atrás apenas da China e da Rússia), somando colossais 16.885 quilômetros de linhas limítrofes com dez vizinhos sul-americanos (todos os países do continente, exceto Chile e Equador). O mérito histórico de ter delimitado quase todas essas fronteiras pacíficamente, sem guerras de anexação no século XX, é a maior conquista diplomática da história das Américas, imortalizada na obra do Barão do Rio Branco no Itamaraty.
-    </p>
+<h4 class="text-amber-400 font-mono uppercase text-xs tracking-wider mb-2 flex items-center gap-2">
+<i class="ph-bold ph-compass"></i> As fronteiras continentais do Brasil: O 3º maior país em fronteiras terrestres
+</h4>
+<p class="text-sm text-slate-300 leading-relaxed">
+O Brasil possui a terceira maior extensão combinada de fronteiras terrestres do mundo (atrás apenas da China e da Rússia), somando colossais 16.885 quilômetros de linhas limítrofes com dez vizinhos sul-americanos (todos os países do continente, exceto Chile e Equador). O mérito histórico de ter delimitado quase todas essas fronteiras pacíficamente, sem guerras de anexação no século XX, é a maior conquista diplomática da história das Américas, imortalizada na obra do Barão do Rio Branco no Itamaraty.
+</p>
 </div>
 <div class="my-8 p-6 bg-slate-900 border border-white/10 rounded-2xl not-prose text-center">
-    <h4 class="text-white font-heading font-bold text-base mb-1">Exploração Interativa VitaleGeo</h4>
-    <p class="text-xs text-slate-400 mb-4 max-w-md mx-auto">Você consegue adivinhar os países que dividem as maiores fronteiras do mundo? Teste sua memória cartográfica no nosso jogo:</p>
-    <a href="/jogos/bandeiras/" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black bg-amber-400 px-5 py-2.5 rounded-full hover:bg-white transition shadow-lg shadow-amber-400/10">
-        <i class="ph-bold ph-arrow-up-right"></i> Jogar Quiz de Fronteiras e Bandeiras
-    </a>
+<h4 class="text-white font-heading font-bold text-base mb-1">Exploração Interativa VitaleGeo</h4>
+<p class="text-xs text-slate-400 mb-4 max-w-md mx-auto">Você consegue adivinhar os países que dividem as maiores fronteiras do mundo? Teste sua memória cartográfica no nosso jogo:</p>
+<a href="/jogos/bandeiras/" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black bg-amber-400 px-5 py-2.5 rounded-full hover:bg-white transition shadow-lg shadow-amber-400/10">
+<i class="ph-bold ph-arrow-up-right"></i> Jogar Quiz de Fronteiras e Bandeiras
+</a>
 </div>
+
 ### Perguntas Frequentes (FAQ)
 
 **Qual é a maior fronteira terrestre contínua sem quebras do mundo?**

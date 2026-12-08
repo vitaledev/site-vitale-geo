@@ -7,7 +7,6 @@ img: "/assets/img/blog/geopolitica-da-noruega-estreito-do-urso-otan-artico-gas.j
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Com apenas 5,5 milhões de habitantes, a Noruega guarda duas chaves capazes de paralisar a Europa Ocidental ou conter a maior concentração de ogivas nucleares navais da Rússia. No subsolo do Mar do Norte e do Mar da Noruega, uma teia de mais de 8.800 quilômetros de gasodutos submarinos entrega hoje cerca de trinta por cento de todo o gás consumido pela União Europeia e pelo Reino Unido, ocupando o vácuo deixado pelos dutos russos após 2022. No extremo norte, acima do Círculo Polar Ártico, os 198 quilômetros da fronteira norueguesa em Finnmark encostam diretamente na Península de Kola, base da Frota do Norte russa. Entre a costa continental, a Ilha do Urso e o arquipélago de Svalbard forma-se o Bear Gap, o gargalo oceânico pelo qual os submarinos estratégicos de Moscou precisam passar para alcançar o Atlântico Norte.
 
 ## A fronteira de 198 quilômetros vizinha aos submarinos nucleares da Península de Kola
@@ -82,4 +81,3 @@ O Tratado de Svalbard de 1920 torna o arquipélago uma zona livre de vistos sob 
 - [Gassco — Relatórios de Transporte de Gás Norueguês para a Europa](https://www.gassco.no/)
 - [Universidade de Oslo — Texto Integral do Tratado de Svalbard (1920)](https://www.jus.uio.no/english/services/library/treaties/01/1-11/svalbard-treaty.html)
 - [The Arctic Institute — Segurança no Bear Gap e no Extremo Norte](https://www.thearcticinstitute.org/)
-

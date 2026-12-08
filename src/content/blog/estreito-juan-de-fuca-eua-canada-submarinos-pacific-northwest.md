@@ -7,7 +7,6 @@ img: "/assets/img/blog/estreito-juan-de-fuca-eua-canada-submarinos-pacific-north
 tempoLeitura: "8 min"
 destaque: true
 ---
-
 <p class="lead text-xl text-slate-200">
 Entre a Península Olímpica do estado de Washington e a costa sul da Ilha de Vancouver, no Canadá, abre-se um corredor marítimo de 154 quilômetros que pouca gente lembra nos mapas globais. Sem o Estreito de Juan de Fuca, os Estados Unidos perderiam o acesso naval da base que abriga seus submarinos nucleares Trident no Pacífico — e o Canadá perderia o caminho comercial do Porto de Vancouver.
 </p>

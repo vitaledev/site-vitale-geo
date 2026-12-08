@@ -7,7 +7,6 @@ img: "/assets/img/blog/mar-do-sul-da-china.jpg"
 tempoLeitura: "10 min"
 destaque: false
 ---
-
 <!-- Lead Investigativo -->
 <p class="text-xl sm:text-2xl text-slate-200 font-sans leading-relaxed mb-8 border-l-2 border-amber-400/60 pl-6 not-italic font-normal">
 A mais de mil quilômetros da costa continental da China, no coração de um dos mares mais disputados do planeta, caças stealth e baterias de mísseis antinavio repousam sobre pistas de pouso militares construídas sobre atóis de coral que não existiam há uma década. Esta é a realidade militarizada da <strong>Linha dos Nove Traços (Nine-Dash Line)</strong>, a demarcação cartográfica unilateral pela qual a República Popular da China reivindica soberania sobre aproximadamente <strong>90% de todo o Mar do Sul da China</strong>, desafiando tratados internacionais e a soberania de cinco nações vizinhas.

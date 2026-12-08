@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/d/d9/Rinconadapuno.JPG"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Acima de três mil metros de altitude em relação ao nível do mar, o corpo humano ingressa no que a medicina espacial e hiperbárica classifica como zona de hipóxia crônica. A pressão barométrica despenca, a concentração efetiva de moléculas de oxigênio por inalação cai drasticamente e as temperaturas médias anuais permanecem próximas de zero. No entanto, desafiando as barreiras biológicas da espécie humana, civilizações milenares e assentamentos econômicos modernos ergueram cidades inteiras nos pontos mais elevados da Cordilheira dos Andes e do Planalto Tibetano, onde centenas de milhares de habitantes trabalham, estudam e constroem suas vidas a altitudes em que a maioria dos aviões executivos já acionaria máscaras de emergência.
 
 ## La Rinconada e a corrida do ouro sobre a geleira a 5.100 metros (1º lugar)
@@ -74,4 +73,3 @@ Na arquitetura moderna, cidades como El Alto desenvolveram os famosos 'Cholets':
 ### O Mal Agudo da Montanha (Soroche) e a Linha de Morte da Hipóxia
 
 Turistas ou pesquisadores que viajam de avião diretamente do nível do mar para cidades como La Paz, Cusco ou Lhasa enfrentam quase invariavelmente o 'Soroche' (mal agudo da montanha), caracterizado por cefaleia latejante, náuseas, insônia e fadiga extrema decorrentes da queda da saturação de oxigênio no sangue de 98% para menos de 80%. Para atenuar o choque, hotéis nas cidades altas oferecem cilindros de oxigênio suplementar em quartos pressurizados e chá tradicional de folhas de coca (mate de coca), cujo consumo milenar pelos povos andinos promove a vasodilatação dos vasos pulmonares.
-

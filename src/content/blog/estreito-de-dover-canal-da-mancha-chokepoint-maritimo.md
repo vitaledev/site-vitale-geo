@@ -7,7 +7,6 @@ img: "/assets/img/blog/estreito-de-dover-canal-da-mancha-chokepoint-maritimo.jpg
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 O Estreito de Dover — conhecido pelos franceses como Pas-de-Calais — é a garganta marítima mais congestionada, tecnologicamente vigiada e estrategicamente sensível de todo o Oceano Atlântico. Com uma largura mínima de apenas 33,8 quilômetros separando as famosas falésias brancas de Dover no sudeste da Inglaterra do Cabo Gris-Nez no departamento de Pas-de-Calais na França, o estreito constitui a soleira hidrográfico onde as águas do Canal da Mancha desembocam no Mar do Norte.
 
 ## O funil geográfico que alimenta o coração industrial europeu
@@ -78,4 +77,3 @@ Em 1967, o Estreito de Dover tornou-se o pioneiro na implantação do Esquema de
 
 **Existe conexão terrestre permanente cruzando o estreito?**
 Sim. Sob o leito marinho opera o Eurotúnel (Channel Tunnel), inaugurado em 1994. Com 50,4 km de extensão (sendo 37,9 km submersos sob o fundo de giz marinho), é a ferrovia submarina mais longa do mundo, transportando trens de passageiros Eurostar e vagões de carga pesada que ligam Folkestone a Coquelles.
-

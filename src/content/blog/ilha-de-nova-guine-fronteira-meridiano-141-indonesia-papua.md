@@ -7,7 +7,6 @@ img: "/assets/img/blog/ilha-de-nova-guine-fronteira-meridiano-141-indonesia-papu
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Com setecentos e oitenta e cinco mil quilômetros quadrados de extensão — superada em dimensão territorial apenas pela gelada Groenlândia —, a ilha de Nova Guiné é o maior labirinto de biodiversidade e diversidade etnolinguística da Terra. Mais de mil povos indígenas vivem isolados em seus vales profundos, falando um quinto de todas as línguas humanas conhecidas no globo. No entanto, quem observa o mapa político da ilha depara-se com uma cicatriz cartográfica desconcertante: uma linha reta quase perfeita de oitocentos e vinte quilômetros que rasga selvas inexploradas, picos nevados com geleiras equatoriais e pântanos de manguezais, dividindo a massa de terra entre a República da Indonésia a oeste e a Papua-Nova Guiné a leste.
 
 ## A partilha colonial imperialista entre holandeses, britânicos e alemães
@@ -67,4 +66,3 @@ Sem estradas transfronteiriças, com apenas um posto alfandegário oficial coste
 
 > [!NOTE] O Desaparecimento das Geleiras Tropicais de Puncak Jaya
 > A poucos quilômetros a oeste da fronteira, no topo de Puncak Jaya, ficam as últimas geleiras glaciais equatoriais remanescentes de toda a Ásia-Pacífico. Documentadas pelo explorador Jan Carstenszoon em 1623 — que foi ridicularizado na Europa por afirmar ter visto neve sob a linha do Equador —, as geleiras perderam mais de 90% de sua massa nas últimas quatro décadas e cientistas climáticos estimam sua extinção completa antes de 2030.
-

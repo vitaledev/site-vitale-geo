@@ -3,31 +3,30 @@ titulo: "Como Barcelona Inventou os Superquarteirões para Tirar o Domínio dos 
 resumo: "Desenhada por Ildefons Cerdà em 1859, a malha ortogonal do Eixample virou o laboratório das 'Superilles', devolvendo 70% das ruas aos pedestres, crianças e comércio local."
 categoria: "Urbanismo"
 data: "18 Out 2026 - 10:00"
-img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Cerda-quadricula_eixample_compara.jpg/1280px-Cerda-quadricula_eixample_compara.jpg"
+img: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Cerda-quadricula_eixample_compara.jpg/1280px-Cerda-quadricula_eixample_compara.jpg"
 tempoLeitura: "8 min"
 ---
-
 <p class="lead text-lg sm:text-xl text-slate-200 leading-relaxed font-normal mb-8">
 No meio do século XIX, quando a cidade murada de Barcelona sufocava sob epidemias de cólera e densidade desumana, um engenheiro visionário chamado Ildefons Cerdà desenhou um plano revolucionário: uma grade infinita de quadras quadradas com cantos chanfrados a 45 graus, garantindo luz solar, ventilação e vegetação para todas as classes sociais. Mais de 150 anos depois, esse mesmo traçado tornou-se a base da maior revolução urbana da Europa contemporânea: os Superquarteirões (Superilles), um modelo que agrupou blocos de 3x3 quadras para banir o tráfego de passagem e transformar o asfalto em praças arborizadas.
 </p>
 
 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-8 not-prose">
-  <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
-    <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Malha de Cerdà</span>
-    <span class="text-sm sm:text-base font-semibold text-white">Quadras de 113 metros</span>
-  </div>
-  <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
-    <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Superilles Criadas</span>
-    <span class="text-sm sm:text-base font-semibold text-amber-400">Mais de 20 blocos</span>
-  </div>
-  <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
-    <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Redução de Ruído</span>
-    <span class="text-sm sm:text-base font-semibold text-white">Até 5 decibéis a menos</span>
-  </div>
-  <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
-    <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Espaço Pedonal Ganho</span>
-    <span class="text-sm sm:text-base font-semibold text-sky-400">+33.000 m² de lazer</span>
-  </div>
+<div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+<span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Malha de Cerdà</span>
+<span class="text-sm sm:text-base font-semibold text-white">Quadras de 113 metros</span>
+</div>
+<div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+<span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Superilles Criadas</span>
+<span class="text-sm sm:text-base font-semibold text-amber-400">Mais de 20 blocos</span>
+</div>
+<div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+<span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Redução de Ruído</span>
+<span class="text-sm sm:text-base font-semibold text-white">Até 5 decibéis a menos</span>
+</div>
+<div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+<span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Espaço Pedonal Ganho</span>
+<span class="text-sm sm:text-base font-semibold text-sky-400">+33.000 m² de lazer</span>
+</div>
 </div>
 
 
@@ -57,31 +56,31 @@ A transição não ocorreu sem resistências acaloradas. Associações de comerc
 
 | Indicador | Antes da Superilla | Após a Superilla | Impacto Real |
 | --- | --- | --- | --- |
-| Tráfego de Veículos de Passagem | 100% | Reduzido em 82% | Ruas pacificadas
-Espaço Dedicado ao Pedestre | 24% | 74% | +50% de espaço livre
-Poluição do Ar (NO2) | 48 µg/m³ | 36 µg/m³ | -25% de toxinas
-Ruído Urbano Diurno | 72 dB | 66 dB | Queda perceptível
-Área Verde e Jardins | 2.100 m² | 8.900 m² | +320% de vegetação |
+| Tráfego de Veículos de Passagem | 100% | Reduzido em 82% | Ruas pacificadas |
+| Espaço Dedicado ao Pedestre | 24% | 74% | +50% de espaço livre |
+| Poluição do Ar (NO2) | 48 µg/m³ | 36 µg/m³ | -25% de toxinas |
+| Ruído Urbano Diurno | 72 dB | 66 dB | Queda perceptível |
+| Área Verde e Jardins | 2.100 m² | 8.900 m² | +320% de vegetação |
 
 <div class="my-8 p-6 rounded-2xl bg-[#0f172a]/70 border border-white/10 not-prose">
-  <div class="flex items-center gap-2 text-amber-400 font-semibold text-sm mb-2">
-    <i class="ph-bold ph-compass"></i>
-    <span>Investigação Cartográfica: O Chanfro das Esquinas: De Curva de Trem a Praça de Bairro</span>
-  </div>
-  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-    Os cantos chanfrados de Cerdà criam pequenas praças octogonais em cada cruzamento. Com o fechamento do tráfego interno, esses cruzamentos viraram parques de bolso infantis, mesas de xadrez comunitárias e feiras de produtores locais, redefinindo a vida social dos bairros de Barcelona.
-  </p>
+<div class="flex items-center gap-2 text-amber-400 font-semibold text-sm mb-2">
+<i class="ph-bold ph-compass"></i>
+<span>Investigação Cartográfica: O Chanfro das Esquinas: De Curva de Trem a Praça de Bairro</span>
+</div>
+<p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+Os cantos chanfrados de Cerdà criam pequenas praças octogonais em cada cruzamento. Com o fechamento do tráfego interno, esses cruzamentos viraram parques de bolso infantis, mesas de xadrez comunitárias e feiras de produtores locais, redefinindo a vida social dos bairros de Barcelona.
+</p>
 </div>
 
 <div class="my-8 p-6 rounded-2xl bg-gradient-to-r from-amber-500/10 via-sky-500/10 to-transparent border border-white/10 not-prose flex flex-col sm:flex-row items-center justify-between gap-4">
-  <div>
-    <span class="text-xs font-mono text-amber-400 uppercase tracking-wider block mb-1">Simulação Interativa</span>
-    <h3 class="text-base font-heading font-semibold text-white">Comparador de Escala Real de Cidades e Países</h3>
-    <p class="text-xs text-slate-400 mt-1">Explore os cálculos no laboratório cartográfico do VitaleGeo.</p>
-  </div>
-  <a href="/ferramentas/comparador-paises/" class="btn-clean-primary whitespace-nowrap text-xs">
-    Acessar Simulador <i class="ph-bold ph-arrow-right text-xs"></i>
-  </a>
+<div>
+<span class="text-xs font-mono text-amber-400 uppercase tracking-wider block mb-1">Simulação Interativa</span>
+<h3 class="text-base font-heading font-semibold text-white">Comparador de Escala Real de Cidades e Países</h3>
+<p class="text-xs text-slate-400 mt-1">Explore os cálculos no laboratório cartográfico do VitaleGeo.</p>
+</div>
+<a href="/ferramentas/comparador-paises/" class="btn-clean-primary whitespace-nowrap text-xs">
+Acessar Simulador <i class="ph-bold ph-arrow-right text-xs"></i>
+</a>
 </div>
 
 ## Perguntas Frequentes
@@ -95,32 +94,3 @@ Sim. Moradores, veículos de coleta, ambulâncias e entregas possuem acesso irre
 
 ### Quanto custa implementar um superquarteirão?
 O modelo inicial utiliza 'urbanismo tático' de baixíssimo custo: pintura no asfalto, vasos de plantas e bancos de madeira, antes de obras estruturais pesadas.
-
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "Como Barcelona Inventou os Superquarteirões para Tirar o Domínio dos Carros na Cidade?",
-  "description": "Desenhada por Ildefons Cerdà em 1859, a malha ortogonal do Eixample virou o laboratório das 'Superilles', devolvendo 70% das ruas aos pedestres, crianças e comércio local.",
-  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Cerda-quadricula_eixample_compara.jpg/1280px-Cerda-quadricula_eixample_compara.jpg",
-  "author": {
-    "@type": "Person",
-    "name": "VitaleGeo",
-    "url": "https://www.vitalegeo.com.br/sobre/"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "VitaleGeo",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://www.vitalegeo.com.br/assets/icons/favicon.svg"
-    }
-  },
-  "datePublished": "2026-10-18",
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "https://www.vitalegeo.com.br/blog/barcelona-superquarteiroes-urbanismo/"
-  }
-}
-</script>

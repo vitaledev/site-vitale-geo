@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/9/95/World_Time_Zones_Map%2
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Se você perguntar a qualquer pessoa qual é o país com o maior número de fusos horários do planeta Terra, a resposta quase unânime e intuitiva será a Rússia, o maior país do mundo em área territorial contínua, que se estende por mais de nove mil quilômetros de Kaliningrado ao Estreito de Bering. Essa resposta, porém, está errada. O país que detém o recorde mundial absoluto de fusos horários na era moderna é a França, com doze fusos horários oficiais cobrindo desde o Pacífico Sul até o Caribe e o Oceano Índico. Conheça a investigação cartográfica e geopolítica por trás do ranking dos dez países com mais fusos horários do globo.
 
 
@@ -95,4 +94,3 @@ O Brasil tem 4 fusos horários oficiais regulamentados por lei: UTC-2 (arquipél
 **O que é o Meridiano de Greenwich?**
 
 É o meridiano de longitude zero grau que passa pelo Observatório Real de Greenwich em Londres, estabelecido na Conferência Internacional de 1884 como a linha de referência planetária para calcular as horas mundiais (GMT/UTC).
-

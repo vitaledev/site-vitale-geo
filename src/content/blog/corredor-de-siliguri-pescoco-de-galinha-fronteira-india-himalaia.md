@@ -7,7 +7,6 @@ img: "/assets/img/blog/corredor-de-siliguri-pescoco-de-galinha-fronteira-india-h
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Se você observar o mapa da Índia com atenção, notará uma protuberância continental aparentemente desligada do restante do país, conectada apenas por um istmo de terra assustadoramente estreito. Trata-se do Corredor de Siliguri, popularmente batizado pelos militares de "Pescoço de Galinha" (Chicken's Neck). Em seu ponto mais estrangulado, essa faixa territorial pertencente ao estado indiano de Bengala Ocidental mede apenas vinte e dois quilômetros de largura. Sobre esse estreito funil de planície repousam todas as ferrovias, rodovias de quatro pistas, cabos de fibra óptica, oleodutos e linhas de alta tensão que mantêm integrados à Federação Indiana os chamados "Oito Estados Irmãos" do Nordeste, uma região com quarenta e cinco milhões de habitantes e duzentos e sessenta e dois mil quilômetros quadrados cercada por quatro países soberanos.
 
 ## A Partilha da Índia de 1947 e a criação acidental de um estrangulamento
@@ -62,4 +61,3 @@ Embora essas rotas reduzam a dependência comercial, militarmente Siliguri perma
 ### A Crise de Doklam de 2017: Setenta e Três Dias no Limiar da Guerra
 
 Durante mais de dois meses em 2017, tropas do Exército Indiano e do Exército Chinês encararam-se desarmadas a poucos metros de distância no planalto montanhoso de Doklam. O envio de tropas indianas ocorreu porque o Butão solicitou assistência formal contra a construção da estrada chinesa. O impasse terminou com um recuo negociado das máquinas de pavimentação, preservando o status quo no topo da cordilheira.
-

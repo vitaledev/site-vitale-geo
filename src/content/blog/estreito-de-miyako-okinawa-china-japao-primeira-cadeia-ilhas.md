@@ -7,7 +7,6 @@ img: "/assets/img/blog/estreito-de-miyako-okinawa-china-japao-primeira-cadeia-il
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Olhando para o mapa da Ásia Oriental, a costa da China parece fechada por um muro contínuo de arquipélagos aliados aos Estados Unidos que vai do Japão às Filipinas. Entre Okinawa e a pequena ilha de Miyako-jima, porém, abre-se uma brecha de 250 quilômetros por onde porta-aviões chineses saem diretamente para o Oceano Pacífico aberto.
 
 ## A barreira geográfica da Primeira Cadeia de Ilhas

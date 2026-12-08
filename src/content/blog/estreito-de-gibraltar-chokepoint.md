@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/e/e8/STS059-238-074_Strait_
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Para os marinheiros da Grécia Antiga, os dois paredões rochosos que se erguem frente a frente no encontro do Mar Mediterrâneo com o Oceano Atlântico — o Rochedo de Gibraltar na Europa e o Monte Jebel Musa na África — eram as míticas <strong>Colunas de Hércules</strong>, gravadas com o aviso <em>Non Plus Ultra</em> ("Nada Mais Além"), marcando o fim do mundo conhecido. Hoje, os exatos <strong>14,3 quilômetros de água</strong> que separam a Punta de Tarifa (na Espanha) da Punta Cires (no Marrocos) constituem um dos chokepoints marítimos mais vigiados da Terra. Por esse funil natural navegam mais de <strong>110 mil embarcações por ano</strong> — um navio a cada cinco minutos — sob os olhos de três soberanias distintas que disputam cada metro de costa, rochedo e espaço aéreo.
 
 

@@ -7,17 +7,16 @@ img: "https://upload.wikimedia.org/wikipedia/commons/4/4d/Ilha_da_Queimada_Grand
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 A cerca de trinta e cinco quilômetros da costa de Itanhaém e Peruíbe, no litoral sul do estado de São Paulo, ergue-se do Oceano Atlântico um rochedo íngreme de mata densa e encostas escarpadas com pouco mais de quarenta e três hectares de área: a <strong>Ilha da Queimada Grande</strong>. Conhecida popularmente pelo epíteto assustador de "Ilha das Cobras", esse fragmento de terra desabitado é considerado por biólogos e herpetólogos mundiais como o local de maior concentração de serpentes peçonhentas da Terra. O território abriga a lendária <em>Bothrops insularis</em> (jararaca-ilhoa), uma espécie de réptil cujo veneno evoluiu para ser até cinco vezes mais potente e de ação mais rápida que o das jararacas continentais. Por determinação estrita da Marinha do Brasil e do Instituto Chico Mendes de Conservação da Biodiversidade (ICMBio), o acesso civil à ilha é terminantemente proibido por lei federal sob pena de processo criminal.
 
 <div class="my-8 p-6 bg-white rounded-xl border border-[#0A192F]/10 shadow-sm not-prose">
-  <div class="text-xs font-mono font-semibold text-[#C8102E] uppercase tracking-wider mb-2">Ficha Técnica Geográfica // Ilha da Queimada Grande</div>
-  <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm font-mono text-[#0A192F]">
-    <div><span class="text-[#53647C] block text-xs">Área Superficial</span>0,43 km² (43 ha)</div>
-    <div><span class="text-[#53647C] block text-xs">Distância da Costa</span>35 km (Itanhaém-SP)</div>
-    <div><span class="text-[#53647C] block text-xs">Altitude Máxima</span>206 m (Pico da Ilha)</div>
-    <div><span class="text-[#53647C] block text-xs">População Estimada</span>2.000 a 4.000 jararacas</div>
-  </div>
+<div class="text-xs font-mono font-semibold text-[#C8102E] uppercase tracking-wider mb-2">Ficha Técnica Geográfica // Ilha da Queimada Grande</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm font-mono text-[#0A192F]">
+<div><span class="text-[#53647C] block text-xs">Área Superficial</span>0,43 km² (43 ha)</div>
+<div><span class="text-[#53647C] block text-xs">Distância da Costa</span>35 km (Itanhaém-SP)</div>
+<div><span class="text-[#53647C] block text-xs">Altitude Máxima</span>206 m (Pico da Ilha)</div>
+<div><span class="text-[#53647C] block text-xs">População Estimada</span>2.000 a 4.000 jararacas</div>
+</div>
 </div>
 
 ## A Separação Glacial: Como a Subida do Atlântico Forjou um Laboratório Evolutivo
@@ -68,12 +67,12 @@ Além do tráfico, a população de serpentes é vulnerável à perda de variabi
 Hoje, a ilha é classificada como Área de Relevante Interesse Ecológico (ARIE). Apenas pesquisadores credenciados do Instituto Butantan e universidades autorizadas pelo ICMBio recebem licença especial de desembarque para realizar censos populacionais periódicos, coleta de veneno para síntese de medicamentos cardiovasculares (compostos derivados do veneno de jararacas originaram fármacos revolucionários como o Captopril para hipertensão) e monitoramento de patógenos.
 
 <div class="my-8 p-5 bg-[#0A192F] text-white rounded-xl not-prose border border-white/10">
-  <div class="flex items-center gap-2 text-amber-400 font-mono text-xs uppercase mb-2">
-    <i class="ph-bold ph-shield-check"></i> Alerta de Fiscalização // Patrulhamento Naval
-  </div>
-  <p class="text-sm text-slate-300 leading-relaxed">
-    O perímetro marítimo da Ilha da Queimada Grande é monitorado por radares costeiros e patrulhas da Capitania dos Portos de São Paulo. A aproximação de barcos de pesca esportiva e iates particulares a menos de duzentos metros da costa rochosa é passível de apreensão da embarcação e detenção por crime ambiental federal.
-  </p>
+<div class="flex items-center gap-2 text-amber-400 font-mono text-xs uppercase mb-2">
+<i class="ph-bold ph-shield-check"></i> Alerta de Fiscalização // Patrulhamento Naval
+</div>
+<p class="text-sm text-slate-300 leading-relaxed">
+O perímetro marítimo da Ilha da Queimada Grande é monitorado por radares costeiros e patrulhas da Capitania dos Portos de São Paulo. A aproximação de barcos de pesca esportiva e iates particulares a menos de duzentos metros da costa rochosa é passível de apreensão da embarcação e detenção por crime ambiental federal.
+</p>
 </div>
 
 ### Conecte Este Estudo às Nossas Ferramentas

@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Geirangerfjord_.
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Se você perguntar a um geógrafo qual é a extensão exata do litoral de um país, a resposta mais rigorosa e científica será: 'depende do tamanho da sua régua'. Conhecido na matemática e na cartografia como o 'Paradoxo da Linha de Costa' — formalizado pelo matemático Benoit Mandelbrot em 1967 —, esse fenômeno prova que contornos geográficos costeiros possuem dimensão fractal: quanto mais detalhado for o instrumento de medição, mais reentrâncias, praias e baías são incluídas, fazendo o número final disparar rumo ao infinito. Quando aplicamos os critérios oficiais de satélite e agências hidrográficas internacionais, o resultado é um ranking de superlativos assombroso, onde nações insulares e recortadas por glaciares ostentam litorais muito maiores do que continentes inteiros.
 
 

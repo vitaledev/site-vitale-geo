@@ -7,7 +7,6 @@ img: "/assets/img/blog/ranking-maiores-produtores-de-energia-renovavel-do-mundo.
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 A transição energética global deixou de ser uma mera promessa ecológica de conferências climáticas para se tornar a mais feroz e bilionária corrida geopolítica e industrial do século XXI. Quem liderar a geração de energia renovável, a fabricação de painéis solares, a tecnologia de turbinas eólicas e o armazenamento em baterias dominará os termos da economia mundial pós-combustíveis fósseis. Segundo os relatórios mais recentes da Agência Internacional de Energia Renovável (IRENA) e da Agência Internacional de Energia (IEA), o planeta já ultrapassou a marca histórica de 3.800 gigawatts de capacidade renovável instalada, com ventos, rios e sol respondendo por quase noventa por cento de toda a nova capacidade elétrica adicionada anualmente na Terra. Da hegemonia esmagadora da China — que instala mais painéis solares e torres eólicas do que o restante do planeta somado — à invejável matriz do Brasil, onde as hidrelétricas e os ventos do Nordeste geram quase noventa por cento de toda a eletricidade do país, descubra o ranking dos dez maiores produtores de energia renovável do mundo.
 
 ## O monstro verde chinês: Mais de 1.450 GW de capacidade instalada
@@ -81,4 +80,3 @@ O Canadá ocupa o nono lugar com mais de 105 gigawatts, impulsionado pelo gigant
 
 > [!NOTE] Por Que o Brasil É Uma Anomalia Positiva na Matriz Energética Global?
 > Enquanto as grandes potências mundiais como Estados Unidos, China e Alemanha dependem de combustíveis fósseis (gás natural e carvão) para gerar entre cinquenta e setenta por cento de sua eletricidade, o Brasil gera quase noventa por cento de sua energia a partir de fontes cem por cento renováveis. Essa vantagem limpa decorre da combinação rara de grandes bacias hidrográficas com relevo de planalto e o regime complementar de ventos no Nordeste, que sopram com máxima força no período de estiagem dos rios.
-

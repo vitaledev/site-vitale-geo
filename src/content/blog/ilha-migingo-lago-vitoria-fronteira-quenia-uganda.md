@@ -7,7 +7,6 @@ img: "/assets/img/blog/ilha-migingo-lago-vitoria-fronteira-quenia-uganda.png"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 <p class="lead text-xl text-slate-200">
 Em toda a superfície do Lago Vitória — o maior lago da África, com 68.800 km² — existe uma rocha cinzenta menor do que metade de um campo de futebol oficial. Ainda assim, a Ilha Migingo abriga centenas de moradores em telhados de zinco espremidos lado a lado e já colocou policiais armados do Quênia e de Uganda frente a frente.
 </p>

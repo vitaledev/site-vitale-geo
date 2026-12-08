@@ -1,5 +1,5 @@
 ---
-titulo: "O Corredor de Wakhan: O Dedo de 350 km do Afeganistão que Toca a China"
+titulo: "Por Que o Afeganistão Tem um Corredor de 350 km Que Encosta na China?"
 resumo: "Criado no Grande Jogo como zona tampão entre impérios britânico e russo, esse corredor montanhoso tem o maior salto de fuso horário do mundo (+3h30)."
 categoria: "História"
 data: "15 Out 2026 - 11:00"
@@ -7,9 +7,6 @@ img: "/assets/img/blog/corredor-de-wakhan.jpg"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
-<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Wakhan_corridor.jpg/1280px-Wakhan_corridor.jpg" alt="Mapa destacando o estreito Corredor de Wakhan projetando o Afeganistão até a fronteira com a China" class="w-full h-auto mb-10 shadow-2xl border border-white/10 rounded-xl object-cover aspect-video">
-
 <p class="lead text-xl text-slate-200">
 Se você observar o mapa do <strong>Afeganistão</strong>, notará uma estreita faixa de terra alongada estendendo-se para o nordeste como um longo dedo que separa o Tajiquistão do Paquistão, até tocar uma minúscula fronteira de 76 quilômetros com a <strong>China</strong>. Esse é o <strong>Corredor de Wakhan</strong>.
 </p>

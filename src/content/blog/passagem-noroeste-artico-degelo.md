@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/a/a9/2007_Envisat_mosaic_of
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Durante quase quatrocentos anos ininterruptos, a busca pela mítica Passagem Noroeste foi o cemitério de algumas das expedições náuticas mais corajosas e trágicas da história marítima, custando a vida do explorador britânico Sir John Franklin e de seus 128 tripulantes em 1845 nas geleiras da Ilha do Rei Guilherme. Hoje, no entanto, o que a tecnologia das caravelas a vapor não conseguiu desbravar está sendo transformado pelo aquecimento global e pelo derretimento acelerado do gelo marinho no Ártico. Ao contornar o norte do Canadá e o Alasca através do estreito de Bering, essa rota marítima polar tem o potencial de reduzir em até 7.000 quilômetros a distância de navegação entre os maiores polos de manufatura da Ásia Oriental e os centros de consumo da Europa e da Costa Leste norte-americana, acirrando uma disputa de soberania feroz pelo novo canal comercial da Terra.
 
 

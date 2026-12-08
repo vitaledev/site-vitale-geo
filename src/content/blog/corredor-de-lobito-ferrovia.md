@@ -7,7 +7,6 @@ img: "/assets/img/blog/corredor-de-lobito-ferrovia.jpg"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 No cais de águas profundas do porto comercial de Lobito, na costa atlântica de Angola, guindastes portuários e comboios ferroviários estão no epicentro do maior lance de xadrez geoeconômico dos Estados Unidos e da União Europeia em solo africano desde o término da Guerra Fria: o <strong>Corredor de Lobito (Lobito Corridor)</strong>. Financiado com mais de <strong>US$ 1 bilhão de dólares</strong> pela Parceria para Infraestrutura e Investimento Global (PGI) do G7, o projeto moderniza a secular <strong>Ferrovia de Benguela (CFB)</strong> por 1.344 quilômetros de trilhos através de Angola, penetrando no cinturão mineral de Katanga na República Democrática do Congo e alcançando as jazidas de cobre da Zâmbia. O objetivo declarado por Washington é romper o estrangulamento logístico da China sobre o suprimento de cobalto, lítio e cobre essenciais para as indústrias de defesa e transição verde do Ocidente.
 
 

@@ -7,7 +7,6 @@ img: "/assets/img/blog/ranking-maiores-reservas-de-agua-doce-do-mundo-fao-aquast
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Embora 71% da superfície terrestre seja coberta por oceanos, menos de 3% da água do planeta é doce — e grande parte permanece congelada em geleiras polares ou confinada em aquíferos profundos. Quando a Organização das Nações Unidas para a Alimentação e a Agricultura (FAO) mede a água doce renovável que efetivamente recarrega rios e aquíferos todo ano, a desigualdade cartográfica salta aos olhos.
 
 ## Como a FAO mede a riqueza hídrica real dos Estados

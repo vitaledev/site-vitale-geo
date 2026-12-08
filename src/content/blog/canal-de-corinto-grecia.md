@@ -7,7 +7,6 @@ img: "/assets/img/blog/canal-de-corinto-grecia.jpg"
 tempoLeitura: "7 min"
 destaque: false
 ---
-
 Visto a partir do ar ou das pontes rodoviárias que cruzam sua fenda na Grécia continental, o <strong>Canal de Corinto</strong> parece uma incisão geométrica perfeita feita por um bisturi titânico na crosta terrestre. Com <strong>6.343 metros de comprimento</strong> e paredões verticais de pedra calcária que despencam a quase <strong>90 metros de altura</strong> sobre águas de cor esmeralda, o canal tem uma largura de apenas <strong>24,6 metros no nível da água</strong> (e meros 21 metros no leito submerso). Essa colossal trincheira transformou a histórica península do Peloponeso em uma ilha artificial, mas converteu-se também no canal marítimo mais anacrônico do mundo: um corte tão estreito que cargueiros modernos não passam e navios de cruzeiro navegam com meros centímetros de folga entre seus cascos de aço e a rocha nua.
 
 

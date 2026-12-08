@@ -7,7 +7,6 @@ img: "/assets/img/blog/fuso-horario-unico-china-xinjiang-pequim-anomalia-cartogr
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Quando um estudante chega à escola às oito horas da manhã no extremo oeste da China em pleno mês de dezembro, as ruas ainda estão mergulhadas na escuridão completa da madrugada. Enquanto a capital Pequim já almoça sob o sol do meio-dia, os moradores de Kashgar aguardam o amanhecer que só desponta perto das dez horas no relógio oficial.
 
 ## De cinco fusos republicanos ao relógio único de 1949

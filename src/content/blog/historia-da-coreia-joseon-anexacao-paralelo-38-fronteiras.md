@@ -7,7 +7,6 @@ img: "/assets/img/blog/historia-da-coreia-joseon-anexacao-paralelo-38-fronteiras
 tempoLeitura: "9 min"
 destaque: true
 ---
-
 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-10 not-prose">
 <div class="p-3 bg-white/[0.02] border border-white/5 rounded-xl text-center">
 <div class="text-[10px] text-slate-500 font-mono uppercase tracking-wider">Península Total</div>

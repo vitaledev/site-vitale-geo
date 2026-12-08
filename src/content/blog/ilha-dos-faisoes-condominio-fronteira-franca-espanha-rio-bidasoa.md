@@ -7,7 +7,6 @@ img: "/assets/img/blog/ilha-dos-faisoes-condominio-fronteira-franca-espanha-rio-
 tempoLeitura: "7 min"
 destaque: false
 ---
-
 No meio do rio Bidasoa, a poucos quilômetros de sua foz no Oceano Atlântico entre a cidade basca espanhola de Irún e a comuna francesa de Hendaye, repousa uma modesta ilha fluvial de apenas duzentos metros de comprimento por quarenta de largura. Não possui habitantes, não possui comércio e ninguém tem permissão para desembarcar em suas margens cobertas de árvores sem autorização militar expressa. No entanto, esse pequeno pedaço de terra de 6.820 metros quadrados ostenta uma das maiores singularidades cartográficas do direito internacional: a cada seis meses, com pontualidade suíça, a ilha troca formalmente de país. De 1º de fevereiro a 31 de julho, ela é território soberano do Reino da Espanha; de 1º de agosto a 31 de janeiro, transforma-se em território da República Francesa. Trata-se da Ilha dos Faisões: o condomínio territorial ativo mais antigo do planeta.
 
 ## O Tratado dos Pirenéus de 1659 e a diplomacia do rio neutro
@@ -76,4 +75,3 @@ Os diplomatas franceses do século XVII registraram foneticamente a palavra como
 
 > [!NOTE] O Que É um Condomínio no Direito Internacional?
 > No direito internacional público, um condomínio territorial é um território sobre o qual dois ou mais Estados soberanos concordam formalmente em exercer domínio compartilhado sem dividi-lo em fronteiras físicas. Exemplos históricos incluem o Sudão Anglo-Egípcio (1899-1956) e as Novas Hébridas franco-britânicas (atual Vanuatu). No entanto, a Ilha dos Faisões é o único condomínio ativo do mundo que opera sob o regime de rotação semestral estrita de jurisdição.
-

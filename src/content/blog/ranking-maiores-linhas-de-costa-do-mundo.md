@@ -7,7 +7,6 @@ img: "/assets/img/blog/ranking-maiores-linhas-de-costa-do-mundo.jpg"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Se você perguntar a um cartógrafo qual é o tamanho exato do litoral de um país, a resposta científica mais precisa pode surpreender: depende do tamanho da régua utilizada para medir. Formulado pelo célebre matemático Benoît Mandelbrot em 1967, o chamado "Paradoxo da Linha de Costa" prova que o perímetro litorâneo de uma nação é um fractal com comprimento infinito à medida que a escala de medição se torna mais detalhada, incorporando cada enseada, baía, fiorde, pedra e grão de areia. Ainda assim, sob métricas padronizadas internacionais adotadas pelo World Factbook da CIA e pelas Nações Unidas, o planeta abriga dez potências marinhas com extensões litorâneas descomunais que superam em muitas vezes a circunferência da própria Terra (de quarenta mil quilômetros). Do labirinto ártico e das mais de cinquenta mil ilhas do Canadá — que sozinho concentra mais de duzentos e quarenta mil quilômetros de costa — aos fiordes cortados a faca da Noruega e aos arquipélagos tropicais da Indonésia e das Filipinas: este é o ranking oficial das dez maiores linhas de costa do mundo.
 
 ## O Paradoxo da Linha de Costa de Mandelbrot e a medição geográfica
@@ -81,4 +80,3 @@ Por outro lado, administrar litorais gigantescos impõe desafios monumentais de 
 
 > [!NOTE] Por Que o Brasil Não Aparece no Top 10 das Maiores Costas?
 > Apesar de ter um litoral gigantesco de 7.491 quilômetros (que chega a quase 9.200 km incluindo reentrâncias e baías), o Brasil ocupa a décima sexta posição mundial. A razão é que a costa brasileira é relativamente retilínea e contínua no continente sul-americano, possuindo poucos arquipélagos distantes e raros fiordes profundos. Já nações como Noruega, Filipinas e Japão possuem dezenas de milhares de ilhas e recortes que multiplicam dramaticamente a extensão medida sob métricas fractais.
-

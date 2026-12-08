@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/8/86/Pelje%C5%A1ac_Bridge_1
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Quem percorre a rodovia cênica do Adriático (<em>Jadranska Magistrala</em>) na costa da Dalmácia depara-se com uma das anomalias territoriais mais singulares e fascinantes da cartografia balcânica: o <strong>Corredor de Neum</strong>. Por mais de três séculos, uma estreita cunha de terra de apenas vinte e um quilômetros pertencente à <strong>Bósnia e Herzegovina</strong> cortava o território contínuo da <strong>Croácia</strong> em dois pedaços separados, deixando a célebre cidade medieval de Dubrovnik isolada como um enclave geográfico prático. Descubra como um tratado de paz de 1699 desenhou essa fronteira e como uma megaobra de engenharia de quatrocentos milhões de euros finalmente unificou a Croácia moderna.
 
 

@@ -7,7 +7,6 @@ img: "/assets/img/blog/campos-de-gelo-patagonia-fronteira-indefinida-chile-argen
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Ao longo de mais de cinco mil quilômetros, Chile e Argentina compartilham a terceira maior fronteira terrestre do planeta seguindo os picos da Cordilheira dos Andes. Ainda assim, nos mapas oficiais dos dois países há um retângulo vazio no extremo sul: cinquenta quilômetros sobre o Campo de Gelo Patagônico Sul onde nenhuma linha divisória definitiva foi traçada até hoje.
 
 ## A regra de 1881 que falhou diante de um oceano de gelo

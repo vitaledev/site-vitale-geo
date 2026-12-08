@@ -7,7 +7,6 @@ img: "/assets/img/blog/geopolitica-da-indonesia-estreitos-malaca-sunda-indo-paci
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Espalhada por mais de cinco mil e cem quilômetros de oceano — uma distância maior que a largura do continente europeu de Lisboa a Moscou —, a República da Indonésia comanda a geografia marítima mais valiosa e cobiçada do planeta. Com 17.508 ilhas e uma população que ultrapassa 280 milhões de habitantes, Jacarta não é apenas a maior nação muçulmana da Terra e a principal economia do Sudeste Asiático: ela é a guardiã exclusiva dos três maiores corredores marítimos que conectam o Oceano Índico ao Pacífico. Pelo Estreito de Malaca, pelo Estreito de Sunda e pela passagem de águas profundas de Lombok e Makassar transitam mais de trinta por cento de todo o comércio marítimo global e oitenta por cento das importações de petróleo de potências industriais como China, Japão e Coreia do Sul. Em meio a esse xadrez naval, a histórica decisão de abandonar a afundada metrópole de Jacarta na ilha de Java para erguer a megacapital planejada de Nusantara na selva de Bornéu redefine o centro de gravidade do país e expõe como a geografia insular dita o equilíbrio de poder entre Washington e Pequim.
 
 ## O arquipélago das dezessete mil ilhas e a doutrina da Wawasan Nusantara
@@ -77,4 +76,3 @@ Por outro lado, Jacarta recorre aos Estados Unidos, à França e ao Japão para 
 
 > [!NOTE] Por Que Submarinos Nucleares Preferem o Estreito de Lombok ao de Malaca?
 > O Estreito de Malaca é raso demais para operações navais furtivas: com apenas vinte e cinco metros de profundidade em alguns trechos e um assoalho marinho congestionado por centenas de cascos e redes de pesca de arrasto, um submarino nuclear seria obrigado a navegar na superfície ou seria facilmente rastreado por sonar passivo. O Estreito de Lombok, ao contrário, atinge centenas de metros de profundidade e não possui obstáculos de navegação, permitindo que frotas de submarinos atômicos cruzem em sigilo absoluto entre a base de Guam no Pacífico e o posto de Diego Garcia no Oceano Índico.
-

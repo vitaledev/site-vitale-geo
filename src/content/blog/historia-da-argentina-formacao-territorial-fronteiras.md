@@ -7,7 +7,6 @@ img: "/assets/img/blog/historia-da-argentina-formacao-territorial-fronteiras.jpg
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Quando as Províncias Unidas do Rio da Prata proclamaram solenemente sua independência da coroa espanhola em 9 de julho de 1816 no Congresso de Tucumán, a Argentina como a conhecemos no mapa mundial simplesmente não existia. O antigo Vice-Reino do Rio da Prata — criado tardiamente pelos Bourbons em 1776 para conter o avanço português sobre a Colônia do Sacramento — havia se fragmentado em guerras civis devastadoras. O Alto Peru rompeu laços para formar a Bolívia em 1825; o Paraguai seguiu seu próprio isolamento sob o comando de Gaspar Rodríguez de Francia; e a Banda Oriental transformou-se na República Oriental do Uruguai em 1828 após a sangrenta Guerra da Cisplatina contra o Império do Brasil. O que restava era um arquipélago de treze províncias empobrecidas, espremidas entre os Andes e o estuário portenho, governando menos de um quinto do espaço que hoje compõe o oitavo maior país do planeta.
 
 ## A fratura de Caseros e o longo duelo entre Unitários e Federais
@@ -68,4 +67,3 @@ Na Ilha Grande da Terra do Fogo, os diplomatas traçaram uma linha reta perfeita
 
 > [!NOTE] A Doutrina Moreno e os Marcos de Ferro na Cordilheira dos Andes
 > O perito Francisco Pascasio Moreno foi o grande herói científico da cartografia argentina. A cavalo entre 1896 e 1902, Moreno percorreu desfiladeiros glaciais demonstrando ao árbitro britânico que vários lagos patagônicos (como o Lago Lácar) que vertiam para o Pacífico estavam situados em território naturalmente argentino. O perito chegou a desviar o curso do rio Fénix com pás e picaretas para comprovar que a bacia pertencia à vertente atlântica, salvando 42.000 km² de território disputado para a Argentina.
-

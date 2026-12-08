@@ -7,7 +7,6 @@ img: "/assets/img/blog/ranking-maiores-redes-de-metro-do-mundo-extensao.png"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 <p class="lead text-xl text-slate-200">
 Quando Londres inaugurou a primeira linha subterrânea do mundo em 1863 e Nova York multiplicou seus túneis no início do século XX, parecia impossível superar o pioneirismo atlântico. Em apenas duas décadas de urbanização acelerada, porém, as metrópoles da China redesenharam completamente o mapa subterrâneo e empurraram Londres (402 km) e Nova York (399 km) para fora do Top 10 em quilometragem.
 </p>

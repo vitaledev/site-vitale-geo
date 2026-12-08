@@ -7,7 +7,6 @@ img: "/assets/img/blog/linha-internacional-de-data-samoa-ilhas-fenix-salto-tempo
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Entre a ilha de Upolu, em Samoa independente, e a ilha de Tutuila, na Samoa Americana, o Oceano Pacífico abre um canal de aproximadamente setenta quilômetros. Um pequeno avião comercial vence o trecho em cerca de vinte e cinco minutos — mas o passageiro pousa ontem ou amanhã.
 
 ## O voo de vinte e cinco minutos que muda o dia da semana

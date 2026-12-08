@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Antarctica%2C_te
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Cobrindo mais de <strong>14 milhões de quilômetros quadrados</strong> — uma extensão continental 40% maior do que toda a Europa —, a <strong>Antártida</strong> é o continente mais frio, ventoso, seco e inacessível da Terra. Mas sob sua monumental calota glacial de três quilômetros de espessura repousam cerca de <strong>70% de toda a água doce da biosfera</strong> e jazidas astronômicas de carvão, ferro, petróleo e gás natural. Durante a primeira metade do século XX, sete nações soberanas retalharam o mapa polar em fatias em forma de pizza convergindo para o Polo Sul, ameaçando transformar o continente branco em um campo de batalha militar na Guerra Fria. Essa catástrofe geopolítica foi abortada por um dos tratados diplomáticos mais perfeitos da história humana: o <strong>Tratado da Antártida de 1959</strong>.
 
 

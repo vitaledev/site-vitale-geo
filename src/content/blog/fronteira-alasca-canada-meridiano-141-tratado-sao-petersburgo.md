@@ -7,7 +7,6 @@ img: "/assets/img/blog/fronteira-alasca-canada-meridiano-141-tratado-sao-petersb
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Em meio às vastidões desabitadas do extremo norte americano, uma linha perfeitamente reta de seiscentos e quarenta e sete quilômetros corta geleiras titânicas, tundras árticas e picos de mais de cinco mil metros de altitude. Trata-se do Meridiano 141° Oeste, a coluna dorsal da fronteira terrestre entre o estado norte-americano do Alasca e o território canadense de Yukon. Essa gigantesca cicatriz geográfica não foi traçada por governos em Washington ou Ottawa, mas por diplomatas em São Petersburgo e Londres em 1825, quando o Império Russo e o Império Britânico dividiram o comércio de peles de lontra marinha na América do Norte. Quando os Estados Unidos compraram o Alasca da Rússia em 1867 por 7,2 milhões de dólares, herdaram a descrição vaga de uma faixa costeira de dez léguas marítimas que quase desencadeou uma guerra armada com o Canadá durante a febre do ouro de Klondike em 1898.
 
 ## O Tratado de São Petersburgo de 1825: diplomatas imperiais dividindo a taiga com régua e esquadro
@@ -67,4 +66,3 @@ Essa linha reta perfeitamente visível do espaço por satélites corta tundras, 
 ### Hyder e Stewart: A Cidade do Alasca que Vive Como Se Fosse Canadense
 
 Na ponta do Canal de Portland, a minúscula vila de Hyder (Alasca) é o assentamento mais oriental do estado americano e não possui ligação rodoviária com nenhuma outra cidade dos Estados Unidos. Isolada pelo relevo, Hyder depende cem por cento de sua vizinha canadense Stewart, na Colúmbia Britânica: os moradores locais usam o dólar canadense no comércio, utilizam o código telefônico da província canadense (+1-250), ajustam seus relógios pelo fuso horário de Yukon e as crianças cruzam a fronteira todos os dias para estudar em escolas canadenses sem alfândega norte-americana.
-

@@ -1,5 +1,5 @@
 ---
-titulo: "Os Prisioneiros Geográficos: Países dentro de Países"
+titulo: "Como Funcionam os Enclaves e os Países Inteiramente Cercados por Outro País"
 resumo: "Existem apenas três países no mundo inteiramente cercados por um único vizinho. Conheça Lesoto, San Marino e Vaticano."
 categoria: "Fronteiras"
 data: "25 Mar 2026"
@@ -7,14 +7,7 @@ img: "/assets/img/blog/enclaves.jpg"
 tempoLeitura: "10 min"
 destaque: false
 ---
-
-<!-- Imagem Principal Documental -->
-<figure class="mb-10 not-prose">
-<img src="https://cdn.britannica.com/47/19747-050-02FEF79F/Vatican-City.jpg" alt="Vista panorâmica da Praça de São Pedro e do enclave soberano do Vaticano em Roma" class="w-full h-auto shadow-2xl border border-white/10 rounded-2xl object-cover aspect-video">
-<figcaption class="text-center font-mono text-[11px] text-slate-500 mt-3 uppercase tracking-wider">
-A Cidade do Vaticano, o menor dos três países enclavados do planeta, inteiramente rodeado pelas ruas de Roma, na Itália.
-</figcaption>
-</figure>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-8 not-prose">
 <div class="bg-slate-900/80 border border-white/10 rounded-xl p-4 text-center">
 <i class="ph-bold ph-mountains text-amber-400 text-lg mb-1 inline-block"></i>
 <span class="block text-[10px] font-mono uppercase tracking-wider text-slate-400">O Maior Enclave</span>

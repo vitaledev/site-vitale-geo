@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/c/c2/UB_downtown.jpg"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Ao contrário do senso comum que frequentemente imagina Reiquiavique na Islândia ou Oslo na Noruega como as capitais mais geladas da Terra, as cidades litorâneas do norte europeu são consideravelmente aquecidas pelas correntes oceânicas tropicais da Corrente do Golfo. O verdadeiro frio extremo planetário não reside no litoral, mas nas profundezas continentais da Eurásia e da América do Norte, onde a distância do mar e massas de ar polar criam invernos impiedosos. Nestas dez capitais soberanas, temperaturas de vinte a quarenta graus negativos abaixo de zero não são eventos anômalos, mas uma rotina anual que exige engenharia térmica militar e planejamento urbano de alta resiliência.
 
 ## Ulaanbaatar e a armadilha topográfica do vale do Rio Tuul (1º lugar)
@@ -76,4 +75,3 @@ A arquitetura adota vidros triplos ou quádruplos vedados com gás argônio nas 
 ### O Dzud Mongol: O Fenômeno Climático que Despenca a Temperatura a -50°C
 
 Na Mongólia, o inverno carrega um nome temido pelos pastores: 'Dzud'. Trata-se de um evento climático severo que ocorre quando um verão de seca extrema é sucedido imediatamente por um inverno de nevascas brutais e frio ártico de -50°C. O pasto fica sepultado sob uma crosta impenetrável de gelo e milhões de cabeças de gado e cavalos morrem de inanição e hipotermia, forçando milhares de famílias de criadores nômades a abandonarem a estepe e migrarem para os distritos de tendas improvisadas (Ger Districts) na periferia de Ulaanbaatar.
-

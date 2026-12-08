@@ -7,7 +7,6 @@ img: "/assets/img/blog/ilha-martin-garcia-timoteo-dominguez-fronteira-argentina-
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Ao longo de quase quinhentos quilômetros de curso hidrográfico, a Argentina e o Uruguai sempre foram nações rigorosamente separadas por massas de água: ao norte pelo caudaloso Rio Uruguai e ao sul pelo estuário do Rio da Prata. Em todas as cartas geográficas escolares de ambos os países, ensinava-se que não existia nenhuma fronteira seca contínua entre as duas repúblicas platinas. Contudo, a colossal força aluvial do Rio Paraná — que descarrega anualmente mais de oitenta milhões de toneladas de sedimentos e argila na foz do estuário — alterou a geografia física da região. Ao longo de quatro décadas, o crescimento vertiginoso de um banco de areia uruguaio chamado Timoteo Domínguez colidiu e se fundiu com a costa setentrional da histórica ilha argentina de Martín García, transformando dois territórios insulares separados em uma única massa de terra e obrigando diplomatas de Buenos Aires e Montevidéu a demarcarem, em 1988, a primeira e única fronteira terrestre seca da história entre Argentina e Uruguai.
 
 ## A ilha militar e prisão de presidentes: quatro séculos de disputas por Martín García

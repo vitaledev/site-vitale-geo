@@ -7,7 +7,6 @@ img: "/assets/img/blog/estreito-de-tsushima-japao-coreia-chokepoint-naval.jpg"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Com apenas cinquenta quilômetros de largura separando o arquipélago japonês de Tsushima da península de Kyushu, o Estreito de Tsushima — e o canal ocidental da Coreia que corre entre a ilha e a metrópole portuária de Busan — forma a porta náutica obrigatória entre o Mar da China Oriental e o Mar do Japão. Por essa garganta rasa e de correntes turbulentas transitam diariamente porta-aviões norte-americanos, destróieres da Marinha Sul-Coreana, esquadras de superfície chinesas em expansão e submarinos silenciosos da Frota Russa do Pacífico sediada em Vladivostok. Há mais de um século, esse pequeno corredor aquático guarda o segredo do equilíbrio militar de toda a Ásia.
 
 ## A Batalha de Tsushima de 1905 e o nascimento do poder naval moderno
@@ -67,4 +66,3 @@ Em um século XXI marcado pela rivalidade naval sino-americana, o Estreito de Ts
 
 > [!NOTE] A Ilha Dividida ao Meio por um Canal Artificial em 1900
 > A ilha de Tsushima era originalmente uma única massa de terra. Em 1900, antecipando a guerra contra o Império Russo, a Marinha Imperial Japonesa escavou o canal artificial de Manzeki, cortando o istmo rochoso para permitir que seus torpedeiros navegassem rapidamente entre a costa leste e oeste sem precisar dar a volta pelo norte da ilha. O canal artificial transformou Tsushima geograficamente em duas ilhas distintas conectadas por uma ponte metálica.
-

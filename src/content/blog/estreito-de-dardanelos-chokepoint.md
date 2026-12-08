@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/a/a5/Dardanelles_map2.png"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Separando a Península de Galípoli na Europa da costa noroeste da Ásia Menor na Turquia, o <strong>Estreito de Dardanelos</strong> (o antigo Helesponto da Grécia clássica) é um dos canais marítimos mais disputados, sangrentos e geopoliticamente estratégicos da civilização. Com <strong>61 quilômetros de comprimento</strong> e uma largura que se estreita para míseros <strong>1.200 metros</strong> na altura da cidade de Çanakkale, esse canal natural é o primeiro portão de acesso obrigatório para qualquer embarcação que deseje navegar do Mar Mediterrâneo até Istambul, o Bósforo e as águas do Mar Negro. Foi nesse gargalo marítimo que, em 1915, o Império Otomano infligiu uma das derrotas mais humilhantes da Primeira Guerra Mundial às potências da Tríplice Entente.
 
 

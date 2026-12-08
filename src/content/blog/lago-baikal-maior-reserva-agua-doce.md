@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/6/6a/Baikal.A2001296.0420.2
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 No coração montanhoso da Sibéria Oriental, cercado pelas taigas remotas da República da Buriátia e do Oblast de Irkutsk, abre-se uma gigantesca fenda tectônica em forma de foice azul que desafia qualquer escala convencional de hidrografia: o <strong>Lago Baikal</strong>. Conhecido pelos povos indígenas buriates como o 'Mar Sagrado' e reverenciado pela ciência limnológica como o ecossistema aquático continental mais extraordinário do planeta, o Baikal é simultaneamente o <strong>lago mais profundo da Terra (1.642 metros)</strong>, o <strong>mais antigo (com estimados 25 a 30 milhões de anos)</strong> e o detentor de um volume assombroso de <strong>23.615 quilômetros cúbicos de água potável</strong>. Isso equivale a cerca de um quinto (20%) de toda a água doce líquida superficial não congelada existente no globo terrestre.
 
 

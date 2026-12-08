@@ -7,7 +7,6 @@ img: "/assets/img/blog/historia-da-italia-unificacao-risorgimento-fronteiras.jpg
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Quando o chanceler do Império Austríaco, príncipe Klemens von Metternich, declarou com desdém em 1847 que a Itália não passava de uma mera expressão geográfica, ele descrevia com frieza a realidade cartográfica de uma península retalhada em oito estados antagônicos. Sob o tacão da dinastia dos Habsburgos em Milão e Veneza, dos Bourbons no empobrecido Reino das Duas Sicílias e do poder temporal dos Papas no coração da bota, nenhum cartógrafo europeu acreditava que aquele mosaico pudesse um dia transformar-se em um Estado unitário soberano. No entanto, em apenas doze anos de guerras fulminantes, expedições de voluntários armados a camisas vermelhas e conspirações diplomáticas de alta precisão entre Turim e Paris, o Risorgimento forjou uma das fronteiras nacionais mais coesas e geograficamente dramáticas do continente europeu.
 
 ## O Congresso de Viena e o mosaico dos reinos fragmentados
@@ -79,4 +78,3 @@ Pelo Tratado de Saint-Germain-en-Laye de 1919 e o Tratado de Rapallo de 1920, a 
 
 > [!NOTE] A Fronteira do Brennero e a Autonomia Linguística do Alto Ádige
 > Ao fixar a fronteira no divisor de águas alpino do Passo do Brennero em 1919, a diplomacia italiana incorporou cerca de duzentos e cinquenta mil habitantes de língua e cultura germânicas na província de Bolzano (Tirol Meridional). Para apaziguar tensões separatistas após décadas de disputas com Viena, Roma promulgou em 1972 o Estatuto Especial de Autonomia do Trentino-Alto Ádige: hoje, a região possui bilinguismo perfeito obrigatório em todas as repartições e retém 90% dos impostos locais, transformando um antigo ponto de conflito militar no território mais próspero da Itália.
-

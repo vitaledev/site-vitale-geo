@@ -7,7 +7,6 @@ img: "/assets/img/blog/polo-norte-magnetico-migracao-canada-siberia-navegacao.pn
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 <p class="lead text-xl text-slate-200">
 O Norte que aparece nos mapas escolares (90°N) nunca sai do lugar, mas o Norte para onde apontam todas as bússolas da Terra está viajando centenas de quilômetros pelo Oceano Ártico. Depois de permanecer séculos ancorado no arquipélago canadense, o Polo Norte Magnético disparou rumo à Sibéria, cruzou a Linha Internacional de Data e hoje obriga aviação, marinha e smartphones a recalibrarem suas cartas a cada cinco anos.
 </p>

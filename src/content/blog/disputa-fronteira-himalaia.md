@@ -7,7 +7,6 @@ img: "/assets/img/blog/disputa-fronteira-himalaia.jpg"
 tempoLeitura: "10 min"
 destaque: false
 ---
-
 <!-- Lead Investigativo -->
 <p class="text-xl sm:text-2xl text-slate-200 font-sans leading-relaxed mb-8 border-l-2 border-amber-400/60 pl-6 not-italic font-normal">
 No teto do mundo, em altitudes superiores a <strong>4.500 metros</strong> onde a concentração de oxigênio cai pela metade e o ar gélido castiga os pulmões, estende-se a linha divisória militarizada mais tensa e incomum da história moderna: a <strong>Linha de Controle Real (Line of Actual Control - LAC)</strong>. Separando os dois países mais populosos do planeta — ambos armados com centenas de ogivas nucleares —, esta fronteira de <strong>3.488 quilômetros</strong> possui uma característica bizarra: durante quase meio século, os soldados que guardam seus cumes foram expressamente proibidos de disparar armas de fogo.

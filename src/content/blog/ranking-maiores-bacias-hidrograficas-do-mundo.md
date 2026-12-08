@@ -7,7 +7,6 @@ img: "/assets/img/blog/ranking-maiores-bacias-hidrograficas-do-mundo.jpg"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Rios não são apenas linhas azuis desenhadas no mapa; são os aparelhos circulatórios dos continentes. Uma bacia hidrográfica é a área territorial total delimitada por divisores de água onde toda a precipitação pluviométrica, degelo de montanhas e afluentes confluem para um único rio principal antes de desaguar no oceano ou em mares interiores. Segundo dados geodésicos e hidrológicos da UNESCO, da FAO e do Serviço Geológico dos Estados Unidos (USGS), as dez maiores bacias hidrográficas do planeta drenam mais de trinta e quatro milhões de quilômetros quadrados — o equivalente a cerca de um quarto de todas as terras emersas da Terra —, sustentando florestas equatoriais gigantescas, os maiores celeiros agrícolas mundiais e a maior parte da biodiversidade aquática do globo.
 
 ## 1º Lugar: Bacia Amazônica — O monstro de sete milhões de quilômetros quadrados
@@ -64,4 +63,3 @@ O 9º lugar pertence à Bacia do Rio Amur (1.855.000 km²), que delimita a front
 ### Os Rios Voadores da Amazônia: A Bomba Biótica Continental
 
 A Bacia Amazônica não transporta água apenas por seus canais fluviais na terra. As centenas de bilhões de árvores da floresta bombeiam para a atmosfera mais de vinte bilhões de toneladas de vapor de água por dia através da evapotranspiração. Esses "rios voadores" atmosféricos são empurrados pelos ventos alísios contra a muralha da Cordilheira dos Andes, desviando para o sul e provocando as chuvas que irrigam o agronegócio e enchem os reservatórios hidrelétricos do Centro-Oeste e Sudeste do Brasil.
-

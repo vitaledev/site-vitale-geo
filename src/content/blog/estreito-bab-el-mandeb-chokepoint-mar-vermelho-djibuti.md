@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/1/1f/Bab-el-Mandeb_And_Red_
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 No ponto exato onde as águas azuis do Golfo de Áden encontram o Mar Vermelho, espremido entre as falésias desérticas do <strong>Iêmen</strong> na Península Arábica e a costa árida do <strong>Djibuti e da Eritreia</strong> no Chifre da África, situa-se uma fenda náutica de apenas <strong>vinte e seis quilômetros de largura</strong>: o <strong>Estreito de Bab-el-Mandeb</strong>. Em árabe, seu nome secular carrega um presságio arrepiante: <em>'O Portão das Lágrimas'</em>, batizado pelos antigos marinheiros que temiam seus recifes traiçoeiros e as correntes cruzadas. No século XXI, contudo, as lágrimas vertidas nesse chokepoint são do comércio internacional: com a eclosão de ataques de mísseis antinavio e drones kamikazes lançados a partir do litoral iemenita, esse gargalo estreito provou ser a artéria mais frágil de toda a economia globalizada, capaz de inflacionar o frete marítimo mundial e desviar milhares de cargueiros para a rota secular de circum-navegação da África.
 
 ## A geografia náutica do Portão das Lágrimas e a Ilha de Perim
@@ -65,20 +64,21 @@ Enquanto os diplomatas buscam acordos de paz no Oriente Médio, as rotas comerci
 | Impacto nas Receitas do Egito | Pedágio de US$ 300 mil a 500 mil/navio | Zero arrecadação para o Canal de Suez | Queda de mais de 50% na receita fiscal do Cairo |
 
 <div class="my-8 p-6 bg-slate-800/60 border border-amber-400/20 rounded-xl not-prose">
-    <h4 class="text-amber-400 font-mono uppercase text-xs tracking-wider mb-2 flex items-center gap-2">
-        <i class="ph-bold ph-compass"></i> A Ponte do Chifre da África: O megaprojeto engavetado
-    </h4>
-    <p class="text-sm text-slate-300 leading-relaxed">
-        Em 2008, a empresa de engenharia Noor City Development Corporation anunciou o plano colossal de construir a Ponte dos Chifres (Bridge of the Horns): uma estrutura rodoviária e ferroviária suspensa de 29 quilômetros de extensão cruzando o Estreito de Bab-el-Mandeb sobre a Ilha de Perim, ligando fisicamente o continente africano (Djibuti) à Península Arábica (Iêmen). O projeto orçado em US$ 200 bilhões previa a construção de duas megacidades gêmeas nas cabeceiras, mas foi completamente engavetado devido à guerra civil devastadora no Iêmen e à instabilidade militar permanente na região.
-    </p>
+<h4 class="text-amber-400 font-mono uppercase text-xs tracking-wider mb-2 flex items-center gap-2">
+<i class="ph-bold ph-compass"></i> A Ponte do Chifre da África: O megaprojeto engavetado
+</h4>
+<p class="text-sm text-slate-300 leading-relaxed">
+Em 2008, a empresa de engenharia Noor City Development Corporation anunciou o plano colossal de construir a Ponte dos Chifres (Bridge of the Horns): uma estrutura rodoviária e ferroviária suspensa de 29 quilômetros de extensão cruzando o Estreito de Bab-el-Mandeb sobre a Ilha de Perim, ligando fisicamente o continente africano (Djibuti) à Península Arábica (Iêmen). O projeto orçado em US$ 200 bilhões previa a construção de duas megacidades gêmeas nas cabeceiras, mas foi completamente engavetado devido à guerra civil devastadora no Iêmen e à instabilidade militar permanente na região.
+</p>
 </div>
 <div class="my-8 p-6 bg-slate-900 border border-white/10 rounded-2xl not-prose text-center">
-    <h4 class="text-white font-heading font-bold text-base mb-1">Exploração Interativa VitaleGeo</h4>
-    <p class="text-xs text-slate-400 mb-4 max-w-md mx-auto">Calcule as rotas marítimas reais e veja a diferença de milhas entre Suez e o Cabo da Boa Esperança:</p>
-    <a href="/ferramentas/calculadora-distancia/" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black bg-amber-400 px-5 py-2.5 rounded-full hover:bg-white transition shadow-lg shadow-amber-400/10">
-        <i class="ph-bold ph-arrow-up-right"></i> Medir Distância Marítima
-    </a>
+<h4 class="text-white font-heading font-bold text-base mb-1">Exploração Interativa VitaleGeo</h4>
+<p class="text-xs text-slate-400 mb-4 max-w-md mx-auto">Calcule as rotas marítimas reais e veja a diferença de milhas entre Suez e o Cabo da Boa Esperança:</p>
+<a href="/ferramentas/calculadora-distancia/" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black bg-amber-400 px-5 py-2.5 rounded-full hover:bg-white transition shadow-lg shadow-amber-400/10">
+<i class="ph-bold ph-arrow-up-right"></i> Medir Distância Marítima
+</a>
 </div>
+
 ### Perguntas Frequentes (FAQ)
 
 **O que significa Bab-el-Mandeb em árabe?**

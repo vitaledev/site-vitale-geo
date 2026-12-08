@@ -7,7 +7,6 @@ img: "/assets/img/blog/disputa-fronteira-mont-blanc-franca-italia-cume-alpes.jpg
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 A mais de quatro mil e oitocentos metros de altitude, onde ventos polares congelam a neve a dezenas de graus abaixo de zero e o ar rarefeito desafia os alpinistas mais experientes do planeta, repousa uma das disputas de fronteira mais insólitas e persistentes do continente europeu. No teto da Europa Ocidental, França e Itália divergem há mais de cento e sessenta anos sobre a demarcação exata da linha divisória que corta o cume do Mont Blanc — batizado de Monte Bianco pelos italianos. Se você comprar um mapa do renomado Instituto Geográfico Nacional francês (IGN), o cume principal de 4.808 metros de altitude e o glaciar adjacente do Dôme du Goûter aparecem inteiramente dentro do território do departamento francês de Haute-Savoie. Se você cruzar o túnel internacional de 11,6 quilômetros e adquirir o mapa oficial do Istituto Geografico Militare de Florença (IGM), a fronteira divide o pico milimetricamente ao meio, colocando a face sul sob soberania da região italiana do Vale de Aosta. O que parece ser apenas uma picuinha cartográfica alpina envolve tratados imperiais assinados por Napoleão III, o controle do turismo milionário de Chamonix e Courmayeur e até o impacto do degelo das geleiras provocado pelas mudanças climáticas.
 
 ## O Tratado de Turim de 1860 e a anexação da Saboia
@@ -77,4 +76,3 @@ Além da altitude, o cume exato de gelo desloca-se lateralmente alguns metros de
 
 > [!NOTE] Por Que os Mapas Franceses e Italianos Mostram Fronteiras Diferentes no Cume?
 > Se você consultar o Google Maps na França ou nos Estados Unidos, a linha pontilhada da fronteira acompanha o mapa francês do IGN, contornando o cume pelo sul. Se você abrir o mesmo serviço a partir de um endereço de IP italiano, o sistema exibe uma linha de fronteira disputada ou dividida ao meio. A discrepância decorre de Paris basear suas cartas no mapa militar do capitão Mieulet de 1865, enquanto Roma reconhece exclusivamente os tratados binacionais de 1860 e 1861.
-

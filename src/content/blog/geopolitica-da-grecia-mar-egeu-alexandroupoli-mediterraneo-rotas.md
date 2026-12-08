@@ -7,7 +7,6 @@ img: "/assets/img/blog/geopolitica-da-grecia-mar-egeu-alexandroupoli-mediterrane
 tempoLeitura: "8 min"
 destaque: true
 ---
-
 <p class="lead text-xl text-slate-200">
 À primeira vista, a Grécia parece um país médio dos Bálcãs com 131.957 quilômetros quadrados. Bastam cinco segundos sobre uma carta náutica do Mediterrâneo Oriental, porém, para enxergar o verdadeiro poder de Atenas: um arquipélago de mais de duas mil ilhas que encerra o Mar Egeu, bloqueia a saída dos estreitos turcos e hoje sustenta um corredor militar e energético direto até a Ucrânia.
 </p>

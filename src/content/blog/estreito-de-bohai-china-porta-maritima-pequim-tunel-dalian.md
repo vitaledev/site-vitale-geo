@@ -7,7 +7,6 @@ img: "/assets/img/blog/estreito-de-bohai-china-porta-maritima-pequim-tunel-dalia
 tempoLeitura: "8 min"
 destaque: true
 ---
-
 <p class="lead text-xl text-slate-200">
 A menos de cento e cinquenta quilômetros de Pequim, o mar entra profundamente pelo continente chinês formando uma bacia rasa quase fechada. Para qualquer navio entrar ou sair de Tianjin, Tangshan ou Dalian rumo ao Pacífico, existe apenas uma fresta marítima de cerca de cem quilômetros trancada por uma corrente de ilhas fortificadas: o Estreito de Bohai.
 </p>

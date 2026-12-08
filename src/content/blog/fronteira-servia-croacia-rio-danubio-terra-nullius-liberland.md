@@ -7,7 +7,6 @@ img: "/assets/img/blog/fronteira-servia-croacia-rio-danubio-terra-nullius-liberl
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Ao longo de cento e trinta e sete quilômetros sinuosos onde o Rio Danúbio separa a República da Croácia da República da Sérvia, a engenharia hidráulica do século XIX e o colapso da Iugoslávia na década de 1990 geraram a mais bizarra anomalia cartográfica do continente europeu. No século XIX, a monarquia dos Habsburgos financiou vultosas obras de dragagem para retificar o leito navegável do rio, eliminando curvas lentas para acelerar o comércio de barcaças a vapor. O problema emergiu após a independência das repúblicas iugoslavas: Belgrado afirma que a fronteira internacional é a linha média navegável do rio moderno (talweg), enquanto Zagreb exige a demarcação baseada nos antigos limites cadastrais das curvas pré-retificação. Essa contradição matemática gerou pedaços de terra que ambos reivindicam e, incrivelmente, bolsões de terra que nenhum dos dois Estados reclama, inaugurando o fenômeno da "terra nullius" de Gornja Siga, onde foi proclamada a autointitulada República Livre de Liberland.
 
 ## A engenharia dos Habsburgos e a retificação artificial do leito do Rio Danúbio
@@ -67,4 +66,3 @@ Por sua vez, o Ministério das Relações Exteriores da Sérvia declarou em nota
 ### A Ilha de Šarengrad: O Conflito Armado nos Meandros de 2002
 
 O atrito no Danúbio não gerou apenas micronações curiosas, mas quase provocou conflitos armados reais. Em 2002, militares do exército sérvio dispararam tiros de advertência contra uma lancha oficial que transportava o prefeito croata da cidade de Vukovar em direção à Ilha de Šarengrad, uma ilha fluvial de novecentos hectares que fica a leste do canal moderno de navegação mas cuja posse cadastral é reclamada pelos croatas.
-

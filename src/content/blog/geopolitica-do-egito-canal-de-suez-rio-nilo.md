@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/c/c9/Iss016e019375.jpg"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 O historiador grego Heródoto escreveu há vinte e cinco séculos que o Egito é uma dádiva do Nilo. No século XXI, essa frase continua sendo uma verdade matemática e estratégica implacável. Com 110 milhões de habitantes comprimidos em uma estreita faixa verde que ocupa menos de 4% de seu território de um milhão de quilômetros quadrados, o Estado egípcio opera no limiar constante da vulnerabilidade territorial. Sua sobrevivência econômica repousa sobre uma valeta artificial de 193 quilômetros inaugurada em 1869 e sobre um rio cujo controle montanhoso está sendo disputado por uma potência rival a mais de dois mil quilômetros de distância.
 
 ## A tirania da faixa verde: 110 milhões de pessoas em 4% do mapa
@@ -66,4 +65,3 @@ Entre a escassez de água doce na bacia do Nilo, o bloqueio do comércio maríti
 ### A Convenção de Constantinopla de 1888 e o Regime Jurídico de Suez
 
 Assinada em 29 de outubro de 1888 pelas maiores potências da época (Reino Unido, Alemanha, Áustria-Hungria, Espanha, França, Itália, Países Baixos, Rússia e Império Otomano), a Convenção de Constantinopla estabeleceu que o Canal de Suez deve permanecer livre e aberto em tempos de paz e em tempos de guerra para qualquer navio de comércio ou de guerra de qualquer bandeira. Esse tratado pioneiro de direito internacional marítimo garante até hoje a neutralidade jurídica da via navegável, mesmo quando conflitos armados explodem em suas imediações.
-

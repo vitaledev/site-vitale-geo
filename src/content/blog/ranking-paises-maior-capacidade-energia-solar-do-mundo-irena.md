@@ -7,7 +7,6 @@ img: "/assets/img/blog/ranking-paises-maior-capacidade-energia-solar-do-mundo-ir
 tempoLeitura: "8 min"
 destaque: true
 ---
-
 <p class="lead text-xl text-slate-200">
 Em um único ano, a humanidade adicionou 511 gigawatts de energia solar à rede elétrica — respondendo por três quartos de toda a nova capacidade renovável do planeta. Segundo as estatísticas oficiais da Agência Internacional para as Energias Renováveis (IRENA 2026), o parque solar mundial atingiu 2.392 GW, mas metade de toda essa potência está concentrada em apenas um país.
 </p>

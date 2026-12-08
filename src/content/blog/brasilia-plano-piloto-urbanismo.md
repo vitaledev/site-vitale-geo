@@ -3,31 +3,30 @@ titulo: "Por Que Brasília Foi Desenhada em Formato de Cruz e Quais São os Limi
 resumo: "Projetada em 1957 por Lúcio Costa e Oscar Niemeyer, a capital federal modernista aboliu as esquinas, inventou as superquadras e enfrenta hoje o dilema da segregação metropolitana."
 categoria: "Urbanismo"
 data: "18 Out 2026 - 10:00"
-img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/BSB_02_2006_Esplanada_dos_Ministerios_02_2006_39.JPG/1280px-BSB_02_2006_Esplanada_dos_Ministerios_02_2006_39.JPG"
+img: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/BSB_02_2006_Esplanada_dos_Ministerios_02_2006_39.JPG/1280px-BSB_02_2006_Esplanada_dos_Ministerios_02_2006_39.JPG"
 tempoLeitura: "8 min"
 ---
-
 <p class="lead text-lg sm:text-xl text-slate-200 leading-relaxed font-normal mb-8">
 No dia 21 de abril de 1960, no coração do cerrado brasileiro, emergia do nada a mais ambiciosa experiência de urbanismo modernista do século XX. O Plano Piloto de Brasília, concebido pelo arquiteto Lúcio Costa a partir de um gesto primordial — o cruzamento de dois eixos em formato de cruz, mais tarde curvado para se adaptar ao relevo e parecer uma aeronave —, pretendia reinventar a própria sociedade brasileira. A capital federal aboliu esquinas tradicionais, eliminou cruzamentos com semáforos, organizou a vida em superquadras autossuficientes e transformou-se no primeiro monumento moderno tombado como Patrimônio Mundial pela UNESCO.
 </p>
 
 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-8 not-prose">
-  <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
-    <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Concepção</span>
-    <span class="text-sm sm:text-base font-semibold text-white">Lúcio Costa (1957)</span>
-  </div>
-  <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
-    <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Inauguração</span>
-    <span class="text-sm sm:text-base font-semibold text-amber-400">21 de Abril de 1960</span>
-  </div>
-  <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
-    <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Área Tombada</span>
-    <span class="text-sm sm:text-base font-semibold text-white">112,25 km² pela UNESCO</span>
-  </div>
-  <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
-    <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">População DF</span>
-    <span class="text-sm sm:text-base font-semibold text-sky-400">3,1 Milhões de Habitantes</span>
-  </div>
+<div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+<span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Concepção</span>
+<span class="text-sm sm:text-base font-semibold text-white">Lúcio Costa (1957)</span>
+</div>
+<div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+<span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Inauguração</span>
+<span class="text-sm sm:text-base font-semibold text-amber-400">21 de Abril de 1960</span>
+</div>
+<div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+<span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Área Tombada</span>
+<span class="text-sm sm:text-base font-semibold text-white">112,25 km² pela UNESCO</span>
+</div>
+<div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+<span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">População DF</span>
+<span class="text-sm sm:text-base font-semibold text-sky-400">3,1 Milhões de Habitantes</span>
+</div>
 </div>
 
 
@@ -57,31 +56,31 @@ O maior ponto cego do planejamento original foi dimensionar o Plano Piloto para 
 
 | Dimensão | Plano Piloto Original | Distrito Federal Atual |
 | --- | --- | --- |
-| População Total | Projetado para 500k | 3,1 milhões no DF
-Dependência do Carro | Totalmente desenhada p/ auto | 1 carro p/ cada 1,6 pessoa
-Tombamento UNESCO | 112,25 km² protegidos | Restante com dinâmica livre
-Perfil Socioeconômico | Mais alta renda per capita | Abismo com a periferia metropolitana
-Espaço Público Térreo | 100% aberto sob pilotis | Cidades-satélites com lotes cercados |
+| População Total | Projetado para 500k | 3,1 milhões no DF |
+| Dependência do Carro | Totalmente desenhada p/ auto | 1 carro p/ cada 1,6 pessoa |
+| Tombamento UNESCO | 112,25 km² protegidos | Restante com dinâmica livre |
+| Perfil Socioeconômico | Mais alta renda per capita | Abismo com a periferia metropolitana |
+| Espaço Público Térreo | 100% aberto sob pilotis | Cidades-satélites com lotes cercados |
 
 <div class="my-8 p-6 rounded-2xl bg-[#0f172a]/70 border border-white/10 not-prose">
-  <div class="flex items-center gap-2 text-amber-400 font-semibold text-sm mb-2">
-    <i class="ph-bold ph-compass"></i>
-    <span>Investigação Cartográfica: A Falta de Nomes de Rua e a Lógica de Coordenadas</span>
-  </div>
-  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-    Em Brasília não existem ruas com nomes de generais ou poetas. O endereço é puramente matricial e geodésico: SQS 308 Bloco F Apt 204 significa Superquadra Sul, número 308, bloco de letra F. Uma vez decodificada a lógica geométrica, ninguém se perde na capital.
-  </p>
+<div class="flex items-center gap-2 text-amber-400 font-semibold text-sm mb-2">
+<i class="ph-bold ph-compass"></i>
+<span>Investigação Cartográfica: A Falta de Nomes de Rua e a Lógica de Coordenadas</span>
+</div>
+<p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+Em Brasília não existem ruas com nomes de generais ou poetas. O endereço é puramente matricial e geodésico: SQS 308 Bloco F Apt 204 significa Superquadra Sul, número 308, bloco de letra F. Uma vez decodificada a lógica geométrica, ninguém se perde na capital.
+</p>
 </div>
 
 <div class="my-8 p-6 rounded-2xl bg-gradient-to-r from-amber-500/10 via-sky-500/10 to-transparent border border-white/10 not-prose flex flex-col sm:flex-row items-center justify-between gap-4">
-  <div>
-    <span class="text-xs font-mono text-amber-400 uppercase tracking-wider block mb-1">Simulação Interativa</span>
-    <h3 class="text-base font-heading font-semibold text-white">Quantos Cabem? (Simulador de Área Urbana)</h3>
-    <p class="text-xs text-slate-400 mt-1">Explore os cálculos no laboratório cartográfico do VitaleGeo.</p>
-  </div>
-  <a href="/ferramentas/quantos-cabem/" class="btn-clean-primary whitespace-nowrap text-xs">
-    Acessar Simulador <i class="ph-bold ph-arrow-right text-xs"></i>
-  </a>
+<div>
+<span class="text-xs font-mono text-amber-400 uppercase tracking-wider block mb-1">Simulação Interativa</span>
+<h3 class="text-base font-heading font-semibold text-white">Quantos Cabem? (Simulador de Área Urbana)</h3>
+<p class="text-xs text-slate-400 mt-1">Explore os cálculos no laboratório cartográfico do VitaleGeo.</p>
+</div>
+<a href="/ferramentas/quantos-cabem/" class="btn-clean-primary whitespace-nowrap text-xs">
+Acessar Simulador <i class="ph-bold ph-arrow-right text-xs"></i>
+</a>
 </div>
 
 ## Perguntas Frequentes
@@ -95,32 +94,3 @@ Não. Por ser tombada pela UNESCO desde 1987, a escala gabarítica das superquad
 
 ### O que significa 'tesourinha' no trânsito de Brasília?
 São as alças de acesso curvo em formato de tesoura que permitem trocar de pista e entrar nas quadras passando sob os viadutos sem cruzar o tráfego oposto.
-
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "Por Que Brasília Foi Desenhada em Formato de Cruz e Quais São os Limites do Plano Piloto?",
-  "description": "Projetada em 1957 por Lúcio Costa e Oscar Niemeyer, a capital federal modernista aboliu as esquinas, inventou as superquadras e enfrenta hoje o dilema da segregação metropolitana.",
-  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/BSB_02_2006_Esplanada_dos_Ministerios_02_2006_39.JPG/1280px-BSB_02_2006_Esplanada_dos_Ministerios_02_2006_39.JPG",
-  "author": {
-    "@type": "Person",
-    "name": "VitaleGeo",
-    "url": "https://www.vitalegeo.com.br/sobre/"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "VitaleGeo",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://www.vitalegeo.com.br/assets/icons/favicon.svg"
-    }
-  },
-  "datePublished": "2026-10-18",
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "https://www.vitalegeo.com.br/blog/brasilia-plano-piloto-urbanismo/"
-  }
-}
-</script>

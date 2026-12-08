@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/b/b2/Kingdom_Centre_Riyadh_
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Sob as areias tórridas e dunas avermelhadas da Península Arábica repousa o motor energético que impulsionou o crescimento da civilização industrial moderna ao longo do último século: a <strong>Arábia Saudita</strong>. Como líder incontestável da OPEP e lar da gigante estatal Saudi Aramco — a corporação de hidrocarbonetos mais lucrativa de toda a história humana —, a monarquia saudita dita os preços da energia mundial com o simples giro de suas válvulas extratoras. No entanto, ciente de que o avanço da transição energética e o pico de demanda de combustíveis fósseis ameaçam o modelo econômico do reino, Riad deflagrou a maior e mais ousada reestruturação geoeconômica já tentada por um Estado petrolífero. Descubra os números da Visão 2030 e o poder de seu fundo soberano.
 
 

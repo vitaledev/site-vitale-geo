@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/7/77/Storeb%C3%A6ltsbroen_f
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 O Mar Báltico é um lago marítimo fechado cuja única saída para o Mar do Norte e as grandes rotas oceânicas do Atlântico passa por três estreitas aberturas entre as ilhas do arquipélago dinamarquês: o Grande Belt (Storebælt), o Pequeno Belt (Lillebælt) e o Sound (Øresund). Juntos, esses corredores formam os Estreitos Dinamarqueses. Para a Rússia, que mantém em São Petersburgo e no enclave armado de Kaliningrado seus maiores terminais petroleiros do Báltico e bases navais ocidentais, esses estreitos representam a garganta militar mais vulnerável de todo o continente europeu. Com águas rasas, correntes traiçoeiras e monitoramento eletrônico contínuo de nações da OTAN, nenhum submarino ou petroleiro russo pode cruzar o estreito sem ser identificado.
 
 ## A anatomia dos três canais que trancam o Mar Báltico
@@ -67,4 +66,3 @@ Com canais rasos de quinze metros de calado e pontes suspensas a sessenta e cinc
 ### A Batalha Jurídica da Finlândia contra a Ponte de Storebælt (1991)
 
 Quando a Dinamarca iniciou a construção da Ponte do Grande Belt em 1991 com vão livre fixado em 65 metros, o governo da Finlândia acionou a Corte Internacional de Justiça (Haia). Os estaleiros finlandeses em Rauma e Mäntyluoto eram líderes mundiais na construção de plataformas de petróleo offshore, cujas estruturas ultrapassavam 100 metros de altura e precisavam do estreito para chegar ao Atlântico. A disputa foi resolvida fora do tribunal em setembro de 1992, com a Dinamarca pagando uma compensação de mais de 90 milhões de coroas aos estaleiros finlandeses para que adaptassem suas plataformas com pernas retráteis.
-

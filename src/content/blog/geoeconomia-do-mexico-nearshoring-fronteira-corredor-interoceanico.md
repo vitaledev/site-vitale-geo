@@ -7,7 +7,6 @@ img: "/assets/img/blog/geoeconomia-do-mexico-nearshoring-fronteira-corredor-inte
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Em 2023 ocorreu uma das maiores viradas tectônicas do comércio internacional contemporâneo: após mais de duas décadas de hegemonia inabalável da manufatura de Pequim, o México ultrapassou oficialmente a China para se consagrar como o maior parceiro comercial dos Estados Unidos da América. Com exportações anuais que superam quinhentos e noventa bilhões de dólares, a economia mexicana deixou de ser vista como um mercado emergente dependente do petróleo da estatal Pemex para se converter na principal fábrica industrial integrada da América do Norte. Esse salto histórico é o resultado direto do fenômeno do nearshoring — a realocação em massa de cadeias de suprimentos globais da Ásia para o território vizinho ao mercado consumidor norte-americano —, sustentado por 3.145 quilômetros de fronteira terrestre, quarenta e oito portos de entrada e o renascimento de um sonho logístico centenário: o Corredor Interoceânico do Istmo de Tehuantepec, uma ferrovia de alta capacidade capaz de transportar contêineres entre o Oceano Pacífico e o Golfo do México em menos de dez horas, desafiando a histórica hegemonia do Canal do Panamá.
 
 ## O salto do Nearshoring e a ultrapassagem histórica sobre a China
@@ -77,4 +76,3 @@ Por fim, o custo logístico da segurança interna impõe um pedágio invisível 
 
 > [!NOTE] Tehuantepec vs. Panamá: A Batalha dos Oceanos no Istmo
 > A seca histórica que reduziu os níveis de água do Lago Gatún no Panamá em 2023 forçou a autoridade do canal a cortar o trânsito diário de navios de trinta e seis para apenas vinte e quatro embarcações, gerando filas de espera de até três semanas e custos milionários de sobretaxa. O Corredor Interoceânico mexicano de Tehuantepec surge como o contraponto ideal: uma hidrovia terrestre que não depende de água doce para operar eclusas, transferindo contêineres entre os portos de Salina Cruz e Coatzacoalcos por trilhos em menos de dez horas.
-

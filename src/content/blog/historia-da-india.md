@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/4/47/Brit_IndianEmpireRelig
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Em 8 de julho de 1947, um advogado londrino chamado <strong>Sir Cyril Radcliffe</strong> desembarcou em Nova Délhi pela primeira vez na vida. Ele jamais havia pisado a leste de Paris, desconhecia o clima das monções e nunca vira de perto as planícies aluviais do Punjab ou os pântanos de Bengala. Ainda assim, a Coroa Britânica lhe entregou uma régua, mapas censitários defasados e um prazo improrrogável de cinco semanas para dividir um subcontinente de 400 milhões de habitantes em dois Estados soberanos. O traço de caneta conhecido como <strong>Linha Radcliffe</strong> desencadeou a maior migração humana da história documentada, deslocando 15 milhões de pessoas e forjando a sangue e ferro o contorno territorial da <strong>Índia moderna</strong>.
 
 

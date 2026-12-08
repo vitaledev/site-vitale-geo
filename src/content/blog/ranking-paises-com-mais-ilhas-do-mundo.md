@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/d/d8/%C3%85land_Islands.jpg
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Pergunte a qualquer entusiasta de geografia qual é o país com o maior número de ilhas do planeta e a resposta quase instintiva será a Indonésia ou as Filipinas, famosas por seus arquipélagos tropicais que se estendem por milhares de quilômetros no Pacífico e Índico. No entanto, os censos geoespaciais e cartográficos oficiais revelam uma das maiores surpresas do atlas mundial: as três nações com mais ilhas em toda a Terra não ficam nos trópicos, mas sim no gélido norte da Europa. A <strong>Suécia</strong>, a <strong>Noruega</strong> e a <strong>Finlândia</strong> somam sozinhas quase setecentas mil ilhas e ilhotas catalogadas, fruto da colossal ação erosiva das geleiras da última Era do Gelo e do contínuo soerguimento da crosta terrestre escandinava. Descubra o Top 10 oficial.
 
 ## A Geologia do Escudo Báltico: Por Que o Norte da Europa Tem Tantas Ilhas?
@@ -98,4 +97,3 @@ Porque a calota de gelo da última Era do Gelo esmagou e fragmentou o relevo roc
 **Por que a contagem oficial de ilhas do Japão dobrou em 2023?**
 
 Porque a Autoridade Geoespacial do Japão realizou um levantamento computadorizado com satélites de alta resolução que detectou 14.125 ilhas com perímetro mínimo de 100m, substituindo o censo manual de 1987 que contava 6.852.
-

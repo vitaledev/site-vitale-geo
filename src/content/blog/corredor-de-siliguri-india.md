@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/d/d8/Chickensneckindia.jpg"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 No nordeste do estado indiano de Bengala Ocidental, aos pés da Cordilheira do Himalaia, o mapa da potência mais populosa do planeta sofre um estrangulamento geográfico quase inacreditável. Uma faixa de terra de apenas <strong>22 quilômetros de largura</strong> em seu ponto mais estreito — batizada nos quartéis de Nova Délhi como o <strong>"Pescoço de Galinha" (Chicken's Neck)</strong> ou <strong>Corredor de Siliguri</strong> — é a única ponte terrestre soberana que conecta o coração da Índia aos seus oito estados do Nordeste, onde vivem mais de <strong>45 milhões de cidadãos indianos</strong>. Caso uma força militar adversária consiga avançar míseros vinte quilômetros sobre esse funil de planície, um terço da fronteira oriental indiana e 262.000 quilômetros quadrados de território ficariam instantaneamente decepados do resto do país.
 
 

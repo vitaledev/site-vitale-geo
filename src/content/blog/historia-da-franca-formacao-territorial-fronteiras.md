@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/c/c4/Satellite_image_of_Fra
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Em 843 d.C., na cidade imperial de Verdun, três netos de Carlos Magno dividiram o Império Carolíngio. O quinhão ocidental, atribuído a Carlos, o Calvo, demarcava o embrião da Francia Occidentalis. Ao longo do milênio seguinte, a monarquia capetiana, a diplomacia revolucionária e as campanhas napoleônicas operaram uma das mais implacáveis engenharias de centralização territorial da Europa: transformar um mosaico fragmentado de ducados feudais no consagrado "Hexágono" geométrico delimitado pelo Reno, pelos Alpes, pelos Pireneus e pelo Oceano Atlântico.
 
 ## O Tratado de Verdun e o retalhamento do Império Carolíngio
@@ -69,4 +68,3 @@ O último ajuste territorial da França metropolitana ocorreu em 10 de fevereiro
 ### O Cinturão de Ferro de Vauban e o Conceito do Pré Carré
 
 Sob o reinado de Luís XIV, o engenheiro militar Sébastien de Vauban revolucionou a cartografia estratégica. Vauban rejeitou o avanço desordenado de fronteiras e convenceu o rei a adotar o 'Pré Carré' (o prado quadrado): uma linha dupla de fortalezas em formato de estrela projetadas para defender o norte desprotegido da França. Essas fortalezas — como as de Lille, Cambrai e Maubeuge — estavam separadas por distâncias exatas de um dia de marcha de infantaria, permitindo socorro mútuo e criando um escudo de fogo cruzado que resistiu a invasões por mais de um século.
-

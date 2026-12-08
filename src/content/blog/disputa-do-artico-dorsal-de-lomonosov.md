@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/d/d5/IBCAO_betamap.jpg"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Sob a calota de gelo flutuante do Oceano Ártico, oculta a mais de quatro mil metros de profundidade pelas águas mais frias do planeta, repousa uma colossal cordilheira submarina de 1.800 quilômetros de extensão que transformou-se no pomo da discórdia territorial mais complexo do direito marítimo contemporâneo: a <strong>Dorsal de Lomonosov</strong>. Cortando a bacia oceânica polar exatamente através do Polo Norte geográfico, essa formação geológica submersa deflagrou uma corrida científica e militar feroz entre cinco potências litorâneas — <strong>Rússia</strong>, <strong>Canadá</strong>, <strong>Dinamarca (Groenlândia)</strong>, <strong>Estados Unidos</strong> e <strong>Noruega</strong>. Descubra como dados batimétricos e amostras de rochas submarinas decidem a soberania sobre milhões de quilômetros quadrados e trinta por cento do gás natural não descoberto do mundo.
 
 

@@ -7,7 +7,6 @@ img: "/assets/img/blog/passo-khunjerab-fronteira-mais-alta-china-paquistao-cpec.
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Na maioria das fronteiras internacionais, os caminhões param junto a pontes fluviais ou planícies costeiras ao nível do mar. No extremo norte do Paquistão, na divisa com a Região Autônoma de Xinjiang na China, o posto aduaneiro fica acima da altitude do Mont Blanc: exatamente 4.693 metros sobre o nível do mar.
 
 ## O posto de fronteira acima das nuvens a 4.693 metros

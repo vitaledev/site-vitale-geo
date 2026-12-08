@@ -7,7 +7,6 @@ img: "/assets/img/blog/estreito-de-tartaria-russia-sacalina-tunel-stalin-pacific
 tempoLeitura: "8 min"
 destaque: true
 ---
-
 <p class="lead text-xl text-slate-200">
 No Extremo Oriente da Rússia, a Ilha Sacalina aproxima-se tanto do continente asiático que apenas 7,3 quilômetros de água separam o Cabo Lazarev do Cabo Pogibi. Todos os invernos, o Estreito de Tartária congela até travar navios mercantes, isolar a ilha de 460 mil habitantes e lembrar por que Moscou já tentou perfurar um túnel ferroviário secreto sob o leito marinho.
 </p>

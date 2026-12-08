@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/e/e1/ValleDeFergan%C3%A1Top
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 No coração montanhoso da Ásia Central, encravada entre as cordilheiras nevadas do Tian Shan ao norte e do Pamir-Alay ao sul, repousa uma depressão fértil e densamente povoada de vinte e dois mil quilômetros quadrados que reúne um dos quebra-cabeças cartográficos mais perigosos e intrincados da Terra: o <strong>Vale de Fergana</strong>. Dividido entre três repúblicas pós-soviéticas — <strong>Quirguistão, Tajiquistão e Uzbequistão</strong> —, o vale abriga nada menos que <strong>oito enclaves e exclaves internacionais</strong> desenhados pela burocracia de Joseph Stalin nas décadas de 1920 e 1930. Saiba como a engenharia territorial soviética transformou canais de irrigação e estradas rurais em fronteiras militarizadas e focos de tensão geopolítica permanente.
 
 

@@ -7,7 +7,6 @@ img: "/assets/img/blog/geopolitica-do-reino-unido-giuk-gap-gibraltar-atlantico.p
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 <p class="lead text-xl text-slate-200">
 Embora o território metropolitano do Reino Unido ocupe apenas 243.610 km² na borda noroeste da Europa, a sua rede de ilhas, penínsulas e bases ultramarinas continua trancando passagens marítimas decisivas entre o Ártico, o Mediterrâneo e o Atlântico Sul.
 </p>

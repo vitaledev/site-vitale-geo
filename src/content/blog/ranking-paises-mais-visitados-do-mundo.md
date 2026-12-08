@@ -7,7 +7,6 @@ img: "/assets/img/blog/ranking-paises-mais-visitados-do-mundo.jpg"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Nas últimas décadas, a aviação comercial de baixo custo, a abertura de fronteiras pelo Espaço Schengen e a explosão de renda das classes médias globais transformaram o turismo internacional na maior migração pacífica e voluntária da história da humanidade. Todos os anos, quase um bilhão e meio de seres humanos cruzam fronteiras soberanas portando passaportes e cartões de embarque em busca de monumentos históricos, maravilhas naturais, praias ensolaradas e capitais gastronômicas. No entanto, longe de se espalhar homogeneamente pelos quase duzentos países do globo, esse tsunami de mobilidade humana concentra-se de forma impressionante em um punhado de destinos de elite: os dez países mais visitados do mundo recebem sozinhos mais de seiscentos milhões de visitantes internacionais a cada doze meses, gerando trilhões de dólares e redesenhando o urbanismo e a identidade de nações inteiras.
 
 ## A explosão da mobilidade transfronteiriça e o peso do turismo no PIB global
@@ -78,4 +77,3 @@ Entretanto, o sucesso estrondoso de público trouxe consigo o maior desafio ambi
 
 > [!NOTE] A Crise do Sobreturismo e os Pedágios Urbanos de Acesso
 > O impacto de centenas de milhões de malas de rodinhas rolando pelas vielas de cidades centenárias forçou governos a adotarem medidas sem precedentes. Em 2024, Veneza tornou-se a primeira cidade do planeta a cobrar um pedágio de entrada diário de cinco euros para turistas que não pernoitam no município, enquanto Amsterdã baniu a construção de novos hotéis e Barcelona anunciou a proibição total de apartamentos turísticos residenciais até 2028 para estancar a expulsão dos cidadãos locais de seus próprios bairros.
-

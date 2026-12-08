@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/f/f5/Siachen_Glacier_Satell
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 No extremo norte da disputada região da Caxemira, entre os desfiladeiros vertiginosos e paredões de gelo da Cordilheira de Karakoram, ergue-se o teatro militar mais hostil, inóspito e absurdo da história bélica contemporânea: a <strong>Geleira de Siachen</strong>. Com 76 quilômetros de comprimento, Siachen é o segundo glaciar não polar mais longo do mundo. Desde 13 de abril de 1984, quando o exército indiano deflagrou a audaciosa <strong>Operação Meghdoot</strong> para antecipar-se às tropas de Islamabad, <strong>Índia</strong> e <strong>Paquistão</strong> mantêm milhares de soldados de infantaria de montanha e baterias de artilharia em postos permanentes acima de 5.500 metros de altitude, onde mais de oitenta por cento das baixas são causadas não por balas, mas por avalanches, congelamento e falta de oxigênio.
 
 

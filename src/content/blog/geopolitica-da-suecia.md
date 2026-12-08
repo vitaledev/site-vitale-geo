@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/e/ef/GotlandFromSpace.jpg"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 No centro exato do Mar Báltico repousa um planalto de calcário cercado por falésias que generais da OTAN e estrategistas do Kremlin consideram o pedaço de terra mais valioso do norte da Europa. Com 3.184 quilômetros quadrados, a Ilha de Gotland dista apenas 90 km do continente sueco e escassos 130 km do enclave naval militarizado russo de Kaliningrado. Em termos balísticos e táticos, quem posiciona baterias de mísseis antiaéreos e radares em Gotland controla todo o espaço aéreo que conecta a Escandinávia aos Países Bálticos e fecha o gargalo naval de São Petersburgo. Entenda como essa ilha forçou a Suécia a sepultar mais de dois séculos de neutralidade armada.
 
 
@@ -86,4 +85,3 @@ Após desmilitarizar a ilha em 2005, o governo sueco iniciou o retorno de tropas
 **Por que a adesão da Suécia à OTAN em 2024 foi considerada histórica?**
 
 Porque encerrou 210 anos consecutivos de neutralidade oficial sueca (que vinha desde 1814 após as Guerras Napoleônicas), transformando o Báltico em uma zona com cooperação militar unificada entre todos os países nórdicos e bálticos sob a aliança ocidental.
-

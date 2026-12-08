@@ -7,7 +7,6 @@ img: "/assets/img/blog/rio-danubio-arteria-europa.jpg"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Nenhum outro acidente geográfico no continente europeu conecta tantas fronteiras soberanas, tradições culturais contrastantes e centros históricos de poder político quanto o <strong>Rio Danúbio</strong>. Nascendo no coração da Floresta Negra alemã a partir da confluência dos riachos Brigach e Breg e desaguando no Mar Negro após percorrer <strong>2.850 quilômetros</strong>, o Danúbio é o rio mais internacional do mundo: sua bacia hidrográfica drena o território de dezenove nações, enquanto suas águas navegáveis banham diretamente <strong>dez países soberanos</strong> e cortam quatro capitais nacionais — um recorde geográfico sem paralelo no planeta Terra.
 
 

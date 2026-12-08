@@ -7,7 +7,6 @@ img: "/assets/img/blog/rio-amur-fronteira-russia-china-blagoveshchensk-heihe.jpg
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Em nenhum outro ponto da Eurásia o contraste demográfico, arquitetônico e civilizacional é tão dramático quanto nas margens do rio Amur — chamado de Heilongjiang ou "Rio do Dragão Negro" pelos chineses. No extremo leste da Sibéria russa, a cidade histórica de Blagoveshchensk, com duzentos e vinte mil habitantes e ruas calmas de construções czaristas e soviéticas, encara a metrópole chinesa de Heihe através de apenas oitocentos metros de água. Do outro lado da correnteza congelada durante metade do ano, arranha-céus modernos com painéis de LED futuristas e fábricas operando em ritmo ininterrupto ilustram a explosão industrial da superpotência asiática diante do despovoamento crônico do Extremo Oriente russo. Essa fronteira viva de dois mil e oitocentos quilômetros, desenhada pelos controversos "Tratados Desiguais" do século XIX e palco de sangrentas escaramuças com tanques e morteiros na Guerra Fria em 1969, converteu-se no principal laboratório prático da aliança estratégica sem limites entre Vladimir Putin e Xi Jinping.
 
 ## A origem colonial: O Tratado de Aigun de 1858 e a anexação czarista
@@ -77,4 +76,3 @@ Em contrapartida, a China inunda o mercado russo com maquinário pesado, escavad
 
 > [!NOTE] Quando o Amur Congela: A Fronteira Viva Sobre o Gelo Siberiano
 > Entre novembro e abril, o inverno siberiano congela a superfície do rio Amur com uma camada de gelo de até dois metros de espessura. Durante décadas, os governos russo e chinês abriram estradas balizadas sobre o gelo, permitindo que caminhões pesados de até quarenta toneladas cruzassem a fronteira sobre as águas congeladas. Para evitar tragédias de afundamento no início da primavera, sonares e radares de penetração no solo medem a espessura do gelo a cada duas horas.
-

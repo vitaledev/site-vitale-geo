@@ -7,7 +7,6 @@ img: "/assets/img/blog/passagem-de-drake-cabo-horn-antartida-rotas-atlantico-pac
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 <p class="lead text-xl text-slate-200">
 Quando uma seca severa derruba os lagos de eclusas do Canal do Panamá ou quando um porta-aviões nuclear de 100 mil toneladas precisa trocar o Atlântico pelo Pacífico, resta uma única passagem natural ampla entre os continentes. Com 800 quilômetros de largura entre o Cabo Horn e a Antártida, a Passagem de Drake é o funil oceânico mais violento e juridicamente sensível do hemisfério sul.
 </p>

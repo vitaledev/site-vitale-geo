@@ -1,5 +1,5 @@
 ---
-titulo: "Svalbard: O Arquipélago no Ártico Onde Qualquer Pessoa Pode Morar Sem Visto"
+titulo: "Por Que Qualquer Pessoa do Mundo Pode Morar Sem Visto no Arquipélago Ártico de Svalbard?"
 resumo: "Sob o Tratado de 1920, cidadãos de mais de 40 países podem morar nas ilhas norueguesas sem visto, além do território abrigar o Cofre Global de Sementes."
 categoria: "História"
 data: "15 Out 2026 - 12:45"
@@ -7,9 +7,6 @@ img: "/assets/img/blog/svalbard-tratado-artico.jpg"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
-<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Longyearbyen_2011.jpg/1280px-Longyearbyen_2011.jpg" alt="A cidade de Longyearbyen em Svalbard cercada por montanhas árticas cobertas de neve" class="w-full h-auto mb-10 shadow-2xl border border-white/10 rounded-xl object-cover aspect-video">
-
 <p class="lead text-xl text-slate-200">
 A meio caminho entre o norte da Noruega e o Polo Norte geográfico repousa o arquipélago gelado de <strong>Svalbard</strong>. Com cerca de 3.000 habitantes humanos (e quase 3.000 ursos polares), essas ilhas abrigam uma das maiores peculiaridades jurídicas do direito internacional.
 </p>

@@ -7,7 +7,6 @@ img: "/assets/img/blog/monte-athos-grecia-fronteira-republica-monastica-avaton.j
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Na ponta mais oriental da península de Halkidiki, no norte da Grécia, avança sobre as águas turquesas do Mar Egeu uma língua de terra montanhosa de cinquenta quilômetros de comprimento dominada no extremo sul pelo cume piramidal de mármore branco do Monte Athos, que se ergue a mais de dois mil e trinta e três metros de altitude diretamente das profundezas oceânicas.
 
 ## O enclave espiritual suspenso no tempo do Império Bizantino
@@ -80,4 +79,3 @@ A proibição baseia-se na lei bizantina do Avaton (inacessível), decretada for
 
 **Como um homem estrangeiro consegue autorização para visitar Monte Athos?**
 O acesso terrestre é fechado por uma cerca fortificada vigiada por guardas de fronteira na localidade de Ouranoupoli. Homens devem solicitar previamente uma licença de entrada especial chamada Diamonitirion. Apenas 10 visitantes não-ortodoxos e cerca de 100 ortodoxos masculinos recebem a permissão de entrada diária por via marítima em balsas autorizadas.
-

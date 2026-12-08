@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/0/01/Easternmost_finland.jp
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Com 1.340 quilômetros de fronteira terrestre contínua com a Federação Russa — mais do que qualquer outro país da União Europeia —, a Finlândia transformou a sua própria geografia em uma doutrina de sobrevivência nacional. Durante mais de sete décadas após a Segunda Guerra Mundial, Helsinque praticou uma diplomacia pragmática e calculada conhecida como 'Finlandização', mantendo-se estritamente neutra para evitar provocar o urso soviético ao leste. No entanto, a invasão russa da Ucrânia em fevereiro de 2022 pulverizou esse equilíbrio histórico. Em tempo recorde, a sociedade finlandesa aprovou a entrada na OTAN, dobrou a fronteira direta da aliança militar ocidental com a Rússia e ativou um modelo de defesa total que conta com 900 mil reservistas e abrigos nucleares capazes de abrigar quase toda a sua população.
 
 

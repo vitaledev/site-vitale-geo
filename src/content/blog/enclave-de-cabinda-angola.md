@@ -7,7 +7,6 @@ img: "/assets/img/blog/enclave-de-cabinda-angola.jpg"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 No litoral ocidental da África, encravado entre a República do Congo (Congo-Brazzaville) ao norte e a República Democrática do Congo (RDC) ao sul, repousa um território florestal de <strong>7.283 quilômetros quadrados</strong> que não faz fronteira contínua com a pátria que o governa: <strong>Cabinda</strong>, o enclave costeiro de Angola. Conhecida no meio petrolífero como 'o Kuwait da África', essa província descontínua concentra sob suas plataformas marítimas mais de <strong>60% de toda a produção de petróleo de Angola</strong>, sendo separada do solo angolano principal por uma faixa territorial de 60 quilômetros de floresta e pelo estuário do monumental Rio Congo — o resultado de uma das barganhas coloniais mais controversas da Conferência de Berlim.
 
 

@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/0/05/VL_85-022_container_tr
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Partindo da suntuosa estação Yaroslavsky em Moscou, cortando os Montes Urais que separam a Europa da Ásia, serpenteando por milhares de quilômetros pelas florestas de coníferas da taiga e pelos pântanos congelados do permafrost siberiano, contornando os penhascos abissais do Lago Baikal até alcançar as margens do Oceano Pacífico no porto de Vladivostok, estende-se a maior artéria de transporte contínua construída pelas mãos humanas: a <strong>Ferrovia Transiberiana (Trans-Siberian Railway)</strong>. Com assombrosos <strong>9.289 quilômetros de extensão em via dupla totalmente eletrificada</strong>, essa monumental obra de engenharia imperial do final do século XIX não apenas unificou a imensidão territorial do maior país do planeta, mas alterou para sempre a geopolítica e a logística de toda a massa continental da Eurásia.
 
 

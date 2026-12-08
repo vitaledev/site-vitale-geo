@@ -7,7 +7,6 @@ img: "/assets/img/blog/geopolitica-da-africa-do-sul-cabo-boa-esperanca-rotas-atl
 tempoLeitura: "8 min"
 destaque: true
 ---
-
 <p class="lead text-xl text-slate-200">
 Quando ataques a navios mercantes no Estreito de Bab el-Mandeb derrubaram em mais de 80% o tráfego de porta-contêineres pelo Canal de Suez, o comércio entre Ásia e Europa recuou cinco séculos no mapa. De repente, a dobra oceânica do Cabo da Boa Esperança, sob vigilância direta da África do Sul, voltou a ser a válvula de segurança da economia global.
 </p>

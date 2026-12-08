@@ -7,7 +7,6 @@ img: "/assets/img/blog/atol-de-scarborough-mar-da-china-meridional-filipinas.jpg
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Visto do espaço, o Atol de Scarborough — conhecido nas Filipinas como Bajo de Masinloc ou Panatag, e chamado de Huangyan Dao pela China — parece apenas um colar de recifes de coral turquesa e ilhotas desabitadas que mal emergem alguns centímetros acima da maré alta no Mar da China Meridional. No entanto, essa formação geológica de cento e cinquenta quilômetros quadrados tornou-se o ponto de ignição mais perigoso da geopolítica global contemporânea: o lugar exato onde uma colisão acidental entre embarcações pode acionar o Tratado de Defesa Mútua de 1951 entre os Estados Unidos e as Filipinas, arrastando as duas maiores potências nucleares do mundo para uma guerra direta. Localizado a meros duzentos e vinte quilômetros da costa de Luzon — bem dentro da Zona Econômica Exclusiva de duzentas milhas náuticas de Manila — e a quase novecentos quilômetros da província chinesa de Hainan, o atol está sob ocupação naval de fato da Guarda Costeira e da milícia marítima de Pequim desde 2012, servindo de palco para manobras de bloqueio, uso de canhões de água de alta pressão e barreiras flutuantes contra pescadores tradicionais.
 
 ## A geografia de Scarborough: Um refúgio natural de pesca cercado de águas profundas
@@ -77,4 +76,3 @@ O Departamento de Defesa dos EUA reiterou explicitamente em declarações públi
 
 > [!NOTE] Por Que o Atol de Scarborough É o Ponto Mais Crítico da Linha de Nove Raias?
 > Diferente das Ilhas Spratly, onde Vietnã, Malásia, Taiwan e Filipinas controlam dezenas de postos avançados e ilhotas vizinhas diluindo a pressão, o Atol de Scarborough é um território isolado a apenas 220 km da capital filipina. Se a China construísse uma pista de pouso militar no local, caças a jato chineses poderiam decolar e atingir os arredores de Manila em menos de quinze minutos, criando uma ameaça existencial inaceitável para a soberania e segurança nacional filipina.
-

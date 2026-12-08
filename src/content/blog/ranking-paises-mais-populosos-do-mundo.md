@@ -7,7 +7,6 @@ img: "/assets/img/blog/ranking-paises-mais-populosos-do-mundo.jpg"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 A população mundial ultrapassou formalmente a barreira histórica de oito bilhões e cem milhões de seres humanos. No entanto, longe de se espalhar homogeneamente pelos cento e quarenta e oito milhões de quilômetros quadrados de terras emersas do planeta, a humanidade aglomera-se em padrões geográficos de extrema densidade. Dos quase duzentos países soberanos reconhecidos pelas Nações Unidas, apenas dez concentram quatro bilhões e seiscentos milhões de habitantes — mais de cinquenta e sete por cento de todas as pessoas vivas na Terra. Conheça a lista das dez maiores massas humanas do planeta, seus contrastes geográficos e as profundas transições demográficas que estão reconfigurando a geopolítica global.
 
 ## A histórica ultrapassagem da Índia sobre a China e o eixo asiático
@@ -71,4 +70,3 @@ Juntas, essas dez nações desenham o futuro dos mercados de consumo, das frotas
 
 > [!NOTE] O Círculo de Valeriepieris: Metade do Mundo em um Pedaço de Mapa
 > Se você traçar um círculo de apenas quatro mil quilômetros de raio centrado no Golfo de Bengala — abrangendo Índia, leste da China, Indonésia, Japão, Vietnã, Paquistão e Bangladesh —, você estará delimitando uma área menor que um sexto da superfície terrestre, mas onde vive mais da metade de todos os seres humanos do planeta Terra.
-

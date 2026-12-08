@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/b/b2/Skyscrapers_of_Shinjuk
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Pela primeira vez na história da espécie humana, mais de cinquenta e seis por cento de toda a população da Terra vive concentrada em áreas urbanas — e esse número caminha velozmente para setenta por cento antes da metade do século. No topo dessa pirâmide de concreto, aço, redes subterrâneas e fluxos energéticos erguem-se as <strong>megacidades</strong>: aglomerados urbanos contínuos e conurbados que abrigam populações superiores a vinte ou trinta milhões de habitantes cada. Somadas, as dez maiores metrópoles do planeta concentram mais de trezentos milhões de pessoas — superando a população inteira do Brasil ou da Europa Ocidental. Compare os números auditados das <strong>dez maiores megacidades do mundo</strong> e seus colossais desafios logísticos.
 
 

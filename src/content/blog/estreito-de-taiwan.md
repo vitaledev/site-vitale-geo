@@ -1,5 +1,5 @@
 ---
-titulo: "A Primeira Cadeia de Ilhas: Por que o Estreito de Taiwan é o Lugar Mais Perigoso da Terra"
+titulo: "Por Que o Estreito de Taiwan É o Gargalo Mais Perigoso da Primeira Cadeia de Ilhas?"
 resumo: "Separando Taiwan da China continental por 160 km, o estreito concentra a produção dos chips mais avançados do mundo e a maior frota naval do planeta."
 categoria: "Geopolítica"
 data: "11 Out 2026 - 17:30"
@@ -7,7 +7,6 @@ img: "/assets/img/blog/estreito-de-taiwan.jpg"
 tempoLeitura: "10 min"
 destaque: false
 ---
-
 <!-- Lead Investigativo -->
 <p class="text-xl sm:text-2xl text-slate-200 font-sans leading-relaxed mb-8 border-l-2 border-amber-400/60 pl-6 not-italic font-normal">
 Com uma largura média de apenas <strong>160 quilômetros (100 milhas náuticas)</strong> separando a costa da província chinesa de Fujian da ilha de Formosa, o <strong>Estreito de Taiwan</strong> é amplamente reconhecido por estrategistas militares do Pentágono e do Kremlin como o ponto focal mais inflamável do planeta. Aqui convergem a produção de quase metade dos circuitos integrados do mundo, a ambição nacionalista de unificação de Xi Jinping e o compromisso de segurança dos Estados Unidos.

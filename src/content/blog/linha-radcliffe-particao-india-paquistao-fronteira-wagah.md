@@ -7,7 +7,6 @@ img: "/assets/img/blog/linha-radcliffe-particao-india-paquistao-fronteira-wagah.
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Em 8 de julho de 1947, o advogado londrino Sir Cyril Radcliffe desembarcou em Nova Délhi pela primeira vez na vida. Sua missão era imediata e irreversível: em apenas cinco semanas, redesenhar as fronteiras internas do Império Britânico da Índia para separar dois novos países — a Índia de maioria hindu e o Paquistão de maioria muçulmana.
 
 ## O mapa traçado às pressas com censos de 1941

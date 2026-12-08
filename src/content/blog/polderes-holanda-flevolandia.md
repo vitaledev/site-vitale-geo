@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/1/17/Afsluitdijk.jpg"
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Existe um célebre ditado popular repetido com orgulho na Europa: 'Deus criou o mundo, mas os holandeses criaram a Holanda'. Essa frase não é uma metáfora poética, mas uma descrição literal da engenharia hidráulica mais impressionante já realizada pela humanidade. Mais de um quarto de todo o território dos Países Baixos repousa fisicamente abaixo do nível médio das marés do Oceano Atlântico e do Mar do Norte. Se as centenas de estações de bombeamento a diesel e eletricidade fossem desligadas por quarenta e oito horas, cidades inteiras como Amsterdã, Roterdã e Haia ficariam submersas. E a maior façanha dessa luta secular contra a água foi a criação da província inteira de Flevolândia — 1.400 quilômetros quadrados de fazendas e cidades que há poucas décadas eram o fundo lamacento do mar.
 
 
@@ -88,4 +87,3 @@ O ponto mais baixo dos Países Baixos e da Europa continental é o Zuidplaspolde
 **Por que a Holanda não inunda com a subida das marés?**
 
 Graças a um sistema integrado de mais de 17.000 quilômetros de diques de contenção, dunas costeiras reforçadas, estações de bombeamento ininterruptas e as comportas monumentais móveis do Plano Delta e do Afsluitdijk, mantidos sob supervisão rigorosa de conselhos de água (Waterschappen).
-

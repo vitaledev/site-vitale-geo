@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/7/7d/North_Korea_-_Russia_b
 tempoLeitura: "7 min"
 destaque: false
 ---
-
 Com exatos dezessete vírgula três quilômetros de extensão ao longo dos meandros lodosos do curso inferior do Rio Tumen, a divisa entre a <strong>Rússia</strong> e a <strong>Coreia do Norte</strong> é a menor fronteira internacional terrestre de todo o vasto território russo. No entanto, sua dimensão física diminuta esconde uma das anomalias geográficas e geopolíticas mais densas do planeta. Foi esse estreito pedaço de terra concedido pelos imperadores chineses em 1860 que cortou em definitivo o acesso soberano de Pequim às águas do Mar do Japão e que hoje abriga a ferrovia transfronteiriça mais vigiada por satélites ocidentais, responsável por conectar diretamente os arsenais de Pyongyang aos frontes de guerra europeus.
 
 ## O Tratado de Pequim de 1860 e a Faixa que Isolou a China do Mar do Japão
@@ -90,4 +89,3 @@ Porque a cessão da Manchúria Exterior no Tratado de Pequim de 1860 colocou a f
 **O que é a Ponte da Amizade no Rio Tumen e como ela funciona?**
 
 É uma ponte puramente ferroviária de 650 metros que une Khasan (Rússia) a Tumangang (Coreia do Norte), equipada com bitola dupla (1.520 mm e 1.435 mm) para trânsito direto de trens sem troca de rodas.
-

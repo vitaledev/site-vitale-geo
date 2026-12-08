@@ -1,5 +1,5 @@
 ---
-titulo: "A Geoeconomia da Noruega: Como o Petróleo Criou o Maior Fundo Soberano da Terra"
+titulo: "Como o Petróleo do Mar do Norte Criou na Noruega o Maior Fundo Soberano da Terra"
 resumo: "Ao descobrir óleo no Mar do Norte em 1969, Oslo evitou a 'doença holandesa' e ergueu um fundo de US$ 1,6 trilhão que detém 1,5% de todas as ações do planeta."
 categoria: "Geopolítica"
 data: "16 Out 2026 - 11:00"
@@ -7,9 +7,6 @@ img: "/assets/img/blog/geoeconomia-da-noruega.jpg"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
-<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Troll_A_Platform.jpg/1280px-Troll_A_Platform.jpg" alt="Localização geográfica e plataforma marítima da Noruega no Mar do Norte" class="w-full h-auto mb-10 shadow-2xl border border-white/10 rounded-xl object-cover aspect-video">
-
 <p class="lead text-xl text-slate-200">
 Até meados do século XX, a <strong>Noruega</strong> era uma das nações mais modestas da Escandinávia, sustentada pela pesca de bacalhau nos fiordes, transporte marítimo mercante e energia hidrelétrica.
 </p>

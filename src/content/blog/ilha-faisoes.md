@@ -1,5 +1,5 @@
 ---
-titulo: "A Ilha que Troca de Dono: Ilha dos Faisões"
+titulo: "A Ilha dos Faisões Que Troca de País Entre França e Espanha a Cada Seis Meses"
 resumo: "Seis meses é da França, seis meses é da Espanha. Conheça o condomínio internacional mais antigo do mundo."
 categoria: "História"
 data: "10 Mar 2026"
@@ -7,14 +7,7 @@ img: "/assets/img/blog/ilha-faisoes.webp"
 tempoLeitura: "10 min"
 destaque: false
 ---
-
-<!-- Imagem Principal Documental -->
-<figure class="mb-10 not-prose">
-<img src="https://conteudo.imguol.com.br/blogsbol/2/2022/12/ilha-2-300x225.png" alt="Monumento histórico da Ilha dos Faisões no Rio Bidasoa" class="w-full h-auto shadow-2xl border border-white/10 rounded-2xl object-cover aspect-video">
-<figcaption class="text-center font-mono text-[11px] text-slate-500 mt-3 uppercase tracking-wider">
-A Ilha dos Faisões (Île des Faisans / Isla de los Faisanes) no centro do Rio Bidasoa, entre Irún (Espanha) e Hendaye (França).
-</figcaption>
-</figure>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-8 not-prose">
 <div class="bg-slate-900/80 border border-white/10 rounded-xl p-4 text-center">
 <i class="ph-bold ph-calendar-blank text-amber-400 text-lg mb-1 inline-block"></i>
 <span class="block text-[10px] font-mono uppercase tracking-wider text-slate-400">Tratado Fundador</span>

@@ -7,7 +7,6 @@ img: "/assets/img/blog/ranking-maiores-produtores-de-petroleo-do-mundo-barris-di
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 O petróleo continua sendo a seiva indispensável da economia moderna, respondendo por mais de trinta por cento de toda a energia primária consumida no planeta e movendo mais de um bilhão de veículos e aeronaves diariamente. Entretanto, ao contrário do ranking de reservas geológicas subterrâneas — onde a Venezuela e o Oriente Médio dominam —, a capacidade efetiva de extração e produção diária em barris revela uma geografia de poder muito diferente. Impulsionados pela revolução do xisto (shale oil) na Bacia Permiana do Texas e Novo México, os Estados Unidos lideram com folga a produção planetária, superando treze milhões de barris por dia. Logo atrás, o titã estatal Saudi Aramco da Arábia Saudita e as jazidas siberianas da Rússia disputam a vice-liderança, enquanto o Pré-Sal coloca o Brasil como uma das forças mais dinâmicas fora do eixo do Golfo Pérsico.
 
 ## A revolução do fracking nos Estados Unidos e a quebra da hegemonia da OPEP
@@ -72,4 +71,3 @@ Operando as maiores plataformas flutuantes de produção, armazenamento e transf
 ### O Custo de Extração do Petróleo: Do Deserto Saudita às Águas Abissais
 
 A competitividade da indústria petrolífera é definida pelo custo de extração (lifting cost): enquanto a Arábia Saudita e o Kuwait extraem óleo convencional no deserto por cerca de US$ 3 a US$ 5 por barril, o Pré-Sal brasileiro opera no mar a cerca de US$ 8 a US$ 12 por barril devido à alta tecnologia dos FPSOs. Em contraste, o xisto norte-americano necessita de cerca de US$ 35 a US$ 45 para manter poços rentáveis, e as areias betuminosas do Canadá requerem mais de US$ 50 por barril.
-

@@ -7,7 +7,6 @@ img: "/assets/img/blog/historia-da-espanha-reconquista-utrecht-fronteiras-pirene
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 A Espanha contemporânea não é o resultado de uma geografia natural óbvia, mas o produto de quase oito séculos de guerras ininterruptas da Reconquista, casamentos dinásticos pragmáticos e tratados de paz europeus que redesenharam a Península Ibérica a sangue e tinta. Quando os Reis Católicos, Fernando II de Aragão e Isabel I de Castela, uniram suas coroas em 1469 e conquistaram a fortaleza de Granada em janeiro de 1492, criaram o primeiro império ultramarino global. No entanto, as fronteiras terrestres exatas do reino peninsular permaneceram indefinidas por séculos, até que o Tratado dos Pirenéus de 1659 e os acordos de Bayonne estabeleceram as raias montanhosas que dividem a Espanha da França, gerando paradoxos cartográficos fascinantes como o enclave de Llívia e a soberania alternada da Ilha dos Faisões.
 
 ## A Reconquista peninsular e a união dinástica de Castela e Aragão em 1469

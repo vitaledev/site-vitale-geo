@@ -7,7 +7,6 @@ img: "/assets/img/blog/historia-da-polonia-partilhas-potsdam-fronteiras-oder-nei
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 A Polônia é o único Estado contemporâneo de grande porte cuja integridade territorial sofreu uma translação física completa de mais de duzentos quilômetros no mapa continental europeu. Entre 1772 e 1795, três partilhas sucessivas orquestradas pelo Império Russo, Reino da Prússia e Monarquia dos Habsburgos apagaram a Comunidade Polaco-Lituana dos atlas mundiais por cento e vinte e três anos ininterruptos. Ressuscitada em novembro de 1918 pelo Tratado de Versalhes, a Segunda República Polonesa foi novamente esquartejada em 1939 pelo pacto secreto Molotov-Ribbentrop. A configuração territorial definitiva do país só emergiu no verão de 1945, quando Josef Stalin, Harry Truman e Clement Attlee reuniram-se no Palácio Cecilienhof, em Potsdam, e fixaram a fronteira oriental na Linha Curzon e a ocidental na confluência dos rios Oder e Neisse, expulsando milhões de pessoas e refundando a geografia nacional.
 
 ## A Comunidade das Duas Nações e as três partilhas que apagaram a Polônia entre 1772 e 1795
@@ -70,4 +69,3 @@ Hoje, com 312.696 quilômetros quadrados e fronteiras consolidadas com sete naç
 ### As Terras Recuperadas e a Maior Migração Forçada da Europa
 
 Entre 1945 e 1950, a translação territorial da Polônia provocou o deslocamento forçado de mais de doze milhões de seres humanos. Cerca de oito milhões de civis alemães foram evacuados ou expulsos da Prússia Oriental, Silésia e Pomerânia, enquanto mais de dois milhões de poloneses que viviam nas cidades de Lviv, Stanislawów e Grodno foram transportados em trens de carga para repovoar as cidades destruídas de Breslau (rebatizada Wrocław), Stettin (Szczecin) e Danzig (Gdańsk).
-

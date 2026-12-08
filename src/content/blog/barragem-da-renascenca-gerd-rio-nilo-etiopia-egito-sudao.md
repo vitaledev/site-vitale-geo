@@ -7,7 +7,6 @@ img: "/assets/img/blog/barragem-da-renascenca-gerd-rio-nilo-etiopia-egito-sudao.
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Para compreender por que um muro de concreto em Benishangul-Gumuz, a quinze quilômetros da fronteira com o Sudão, mobilizou conselhos de segurança no Cairo durante quinze anos, é preciso olhar o mapa hidrológico do Nilo. O maior rio da África nasce de dois ramos distintos que se encontram em Cartum: o Nilo Branco e o Nilo Azul.
 
 ## O rio que nasce nas montanhas etíopes e sustenta o deserto egípcio

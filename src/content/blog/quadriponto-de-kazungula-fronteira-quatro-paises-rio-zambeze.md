@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/c/cb/Kazungula_Bridge.jpg"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Em nenhum outro lugar do planeta quatro soberanias nacionais chegam tão perto de convergir em um vértice geométrico perfeito quanto na confluência do Rio Cuando com o majestoso Rio Zambeze, no sul da África. Por décadas, cartógrafos internacionais debateram se o ponto de encontro entre Botsuana, Zâmbia, Zimbábue e a ponta oriental da Faixa de Caprivi da Namíbia constituía o único verdadeiro quadriponto internacional da Terra. A resposta geodésica revelou uma realidade ainda mais intrigante: trata-se de dois tríplices pontos separados por uma minúscula linha fronteiriça de cento e cinquenta metros de água. Essa anomalia forçou a construção de uma das pontes mais engenhosas do mundo moderno, curvada propositalmente para não invadir o espaço territorial vizinho.
 
 ## A geometria da Faixa de Caprivi e a herança colonial de Berlim
@@ -66,4 +65,3 @@ Após a queda de Mugabe, o novo governo do Zimbábue reconheceu o sucesso da obr
 ### A Diferença entre Quadriponto Verdadeiro e Quase-Quadriponto
 
 No direito geodésico internacional, um 'quadriponto verdadeiro' exige a convergência de quatro fronteiras em um único ponto geométrico sem dimensão (dimensão zero). Entre Estados soberanos independentes na ONU, nenhum quadriponto perfeito existe na superfície terrestre: todos os candidatos históricos (como Kazungula ou a antiga fronteira no Lago Chade) decompõem-se em dois pontos tríplices separados por distâncias dezenas ou centenas de metros. Os únicos quadripontos perfeitos existentes situam-se em divisões administrativas internas de países federados, como o célebre monumento Four Corners nos Estados Unidos (convergência de Utah, Colorado, Arizona e Novo México).
-

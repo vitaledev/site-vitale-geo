@@ -7,7 +7,6 @@ img: "/assets/img/blog/estreitos-skagerrak-kattegat-mar-baltico-otan-russia.png"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 <p class="lead text-xl text-slate-200">
 Todo navio petroleiro que deixa os terminais russos de Primorsk e Ust-Luga, e toda fragata que sai da base militar de Baltiysk, em Kaliningrado, enfrenta a mesma geografia implacável: para alcançar o Oceano Atlântico, precisa atravessar o funil formado pelos Estreitos Dinamarqueses, pelo Kattegat e pelo Skagerrak.
 </p>

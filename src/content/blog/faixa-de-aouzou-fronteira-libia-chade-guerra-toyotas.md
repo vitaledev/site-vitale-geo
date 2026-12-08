@@ -7,7 +7,6 @@ img: "/assets/img/blog/faixa-de-aouzou-fronteira-libia-chade-guerra-toyotas.png"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 <p class="lead text-xl text-slate-200">
 Entre os paredões vulcânicos do Maciço de Tibesti e as dunas do Saara central estende-se um retângulo árido de 114.000 quilômetros quadrados. Durante duas décadas, essa faixa sem cidades nem ferrovias provocou quatro invasões militares, batalhas blindadas no deserto e uma das sentenças mais categóricas da Corte Internacional de Justiça.
 </p>

@@ -1,5 +1,5 @@
 ---
-titulo: "The Slash: A Clareira de 6 Metros que Corta 8.891 km Entre os EUA e o Canadá"
+titulo: "A Clareira de 6 Metros Que Corta Florestas e Montanhas Entre os EUA e o Canadá"
 resumo: "A maior fronteira desmilitarizada do planeta é mantida à base de motosserras: uma linha desmatada que rasga montanhas e florestas de costa a costa."
 categoria: "Fronteiras"
 data: "11 Out 2026 - 22:30"
@@ -7,15 +7,6 @@ img: "/assets/img/blog/fronteira-eua-canada-the-slash.webp"
 tempoLeitura: "10 min"
 destaque: false
 ---
-
-<!-- Imagem Principal Documental -->
-<figure class="mb-10 not-prose">
-<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/US-Canada_Border_The_Slash.jpg/1280px-US-Canada_Border_The_Slash.jpg" alt="A clareira contínua desmatada The Slash que divide Estados Unidos e Canadá vista de satélite em área montanhosa" class="w-full h-auto shadow-2xl border border-white/10 rounded-2xl object-cover aspect-video">
-<figcaption class="text-center font-mono text-[11px] text-slate-500 mt-3 uppercase tracking-wider">
-FIG 01 // Imagem orbital mostrando The Slash: a faixa de 6 metros desmatada contínua rasgando florestas densas entre Washington e British Columbia.
-</figcaption>
-</figure>
-
 <!-- Ficha Técnica // Ficha Técnica Rápida -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-8 not-prose">
 <div class="bg-slate-900/80 border border-white/10 rounded-xl p-4 text-center">

@@ -1,5 +1,5 @@
 ---
-titulo: "Cabo da Boa Esperança vs Suez: Como o Mar Vermelho Redesenhou o Comércio Global"
+titulo: "Como a Crise no Mar Vermelho Desviou o Comércio Global de Suez para o Cabo da Boa Esperança"
 resumo: "Desviar dos mísseis no Estreito de Bab el-Mandeb adiciona 6.000 km e duas semanas contornando a África. Entenda o impacto nos fretes mundiais."
 categoria: "Geopolítica"
 data: "11 Out 2026 - 18:00"
@@ -7,15 +7,6 @@ img: "/assets/img/blog/crise-mar-vermelho-rotas.svg"
 tempoLeitura: "10 min"
 destaque: false
 ---
-
-<!-- Imagem Principal Documental -->
-<figure class="mb-10 not-prose">
-<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Suez_Canal_and_Cape_Route.png/1280px-Suez_Canal_and_Cape_Route.png" alt="Mapa comparativo das rotas navais marítimas globais entre Ásia e Europa: Canal de Suez através do Mar Vermelho vs contorno pelo Cabo da Boa Esperança na África do Sul" class="w-full h-auto shadow-2xl border border-white/10 rounded-2xl object-cover aspect-video">
-<figcaption class="text-center font-mono text-[11px] text-slate-500 mt-3 uppercase tracking-wider">
-FIG 01 // Comparativo cartográfico de rotas: o atalho de Suez (em vermelho) e o longo desvio de 6.000 km contornando todo o continente africano (em azul).
-</figcaption>
-</figure>
-
 <!-- Ficha Técnica // Ficha Técnica Rápida -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-8 not-prose">
 <div class="bg-slate-900/80 border border-white/10 rounded-xl p-4 text-center">

@@ -7,7 +7,6 @@ img: "/assets/img/blog/geoeconomia-da-suecia-kiruna-ferro-terras-raras-baltico.j
 tempoLeitura: "8 min"
 destaque: true
 ---
-
 <p class="lead text-xl text-slate-200">
 Cerca de 145 quilômetros ao norte do Círculo Polar Ártico, uma cidade inteira está sendo deslocada sobre trilhos e caminhões para abrir caminho a uma montanha subterrânea de magnetita. Em Kiruna, a Suécia não extrai apenas quase 90% do minério de ferro da União Europeia: sob os mesmos túneis repousam 2,2 milhões de toneladas de óxidos de terras raras capazes de reduzir a dependência europeia da China.
 </p>

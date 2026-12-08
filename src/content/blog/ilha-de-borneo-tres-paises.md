@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/4/40/Administrative_map_of_
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Encravada no centro do arquipélago malaio e cercada pelas águas tépidas dos mares de Java, Sulu e Celebes, <strong>Bornéu</strong> é a terceira maior ilha de toda a Terra, superada em extensão apenas pela Groenlândia e pela Nova Guiné. Coberta por algumas das florestas tropicais mais antigas do globo — com mais de 140 milhões de anos de evolução biológica contínua —, a ilha possui uma das divisões políticas mais complexas e singulares da geografia: é a única ilha do mundo cujo solo continental é compartilhado por três países soberanos distintos. De colônias mercantilistas no século XIX ao surgimento da futura megalópole de Nusantara na selva indonésia, compreenda como essa monumental massa de terra foi fatiada pelas potências imperiais.
 
 ## A Tríplice Partilha Soberana: Kalimantan, Bornéu Malaio e o Enclave de Brunei
@@ -93,4 +92,3 @@ A Convenção de Londres de 20 de junho de 1891, firmada entre o Reino dos País
 **Por que a Indonésia está mudando sua capital para a ilha de Bornéu?**
 
 A capital está sendo transferida de Jacarta (ilha de Java) para Nusantara (em Bornéu) porque Jacarta sofre com afundamento do solo, inundações frequentes e extrema sobrecarga populacional de trinta milhões de habitantes.
-

@@ -1,5 +1,5 @@
 ---
-titulo: "O Lago Tanganica: O Segundo Mais Fundo do Mundo Onde 4 Países Dividem uma Fenda"
+titulo: "O Segundo Lago Mais Fundo do Mundo Onde Quatro Países Dividem uma Fenda Tectônica"
 resumo: "Com 1.470 metros de profundidade no Rift Africano, o Lago Tanganica divide 4 nações e guarda 18% da água doce de superfície do planeta."
 categoria: "Rankings"
 data: "15 Out 2026 - 21:00"
@@ -7,9 +7,6 @@ img: "/assets/img/blog/lago-tanganica-fronteiras.jpg"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
-<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Lake_Tanganyika.jpg/1280px-Lake_Tanganyika.jpg" alt="Vista das águas profundas do Lago Tanganica margeado pela fenda tectônica do Vale do Rift" class="w-full h-auto mb-10 shadow-2xl border border-white/10 rounded-xl object-cover aspect-video">
-
 <p class="lead text-xl text-slate-200">
 Rasgando o leste do continente africano por <strong>673 quilômetros de comprimento</strong> em linha reta, o <strong>Lago Tanganica</strong> é o lago de água doce mais longo do mundo e o segundo mais profundo do planeta, atingindo inacreditáveis <strong>1.470 metros de profundidade</strong> (superado apenas pelo Lago Baikal, na Sibéria).
 </p>

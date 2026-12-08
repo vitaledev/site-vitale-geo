@@ -7,7 +7,6 @@ img: "/assets/img/blog/triangulo-do-litio.jpg"
 tempoLeitura: "10 min"
 destaque: false
 ---
-
 <!-- Lead Investigativo -->
 <p class="text-xl sm:text-2xl text-slate-200 font-sans leading-relaxed mb-8 border-l-2 border-amber-400/60 pl-6 not-italic font-normal">
 A mais de quatro mil metros de altitude, na vastidão desértica e gélida da Cordilheira dos Andes, estende-se uma das paisagens mais surreais e valiosas da crosta terrestre: imensas planícies brancas de sal que se fundem com o horizonte. Conhecido internacionalmente como o <strong>Triângulo do Lítio</strong>, este vértice geográfico formado pela confluência das fronteiras da <strong>Bolívia, Argentina e Chile</strong> concentra mais de <strong>53% de todas as reservas identificadas de lítio do planeta Terra</strong>.

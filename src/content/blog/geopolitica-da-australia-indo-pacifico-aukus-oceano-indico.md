@@ -7,7 +7,6 @@ img: "/assets/img/blog/geopolitica-da-australia-indo-pacifico-aukus-oceano-indic
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Isolada na vastidão meridional do globo, a Austrália é o único Estado soberano que ocupa um continente inteiro. Com 7,68 milhões de quilômetros quadrados e uma Zona Econômica Exclusiva de mais de oito milhões de quilômetros quadrados — superando sua própria massa de terra emersa —, Camberra operou historicamente sob o axioma da 'tirania da distância'. Contudo, o deslocamento acelerado do centro gravitacional da economia e do poderio militar para o Indo-Pacífico converteu a ilha-continente na âncora geopolítica mais disputada do hemisfério sul. Entre a dependência comercial da China — compradora de mais de um terço de seu minério de ferro e gás — e a aliança militar inabalável com os Estados Unidos e a Grã-Bretanha no pacto trilateral AUKUS, a Austrália está construindo uma das maiores arquiteturas de dissuasão naval e projeção submarina de sua história.
 
 ## A geografia da ilha-continente e a vulnerabilidade do vazio demográfico

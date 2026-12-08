@@ -7,7 +7,6 @@ img: "/assets/img/blog/triangulo-de-tigri-disputa-guiana-suriname-rio-courantyne
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Nas fronteiras da América do Sul, a maioria das pessoas conhece a disputa do Essequibo entre Venezuela e Guiana. Poucos quilômetros a leste, contudo, uma segunda cunha territorial de 15.603 quilômetros quadrados permanece em litígio aberto entre a Guiana e o Suriname por causa de uma pergunta hidrográfica do século XIX: qual braço fluvial forma a nascente verdadeira do Rio Courantyne?
 
 ## O mapa de 1843 que confundiu dois rios na selva das Guianas

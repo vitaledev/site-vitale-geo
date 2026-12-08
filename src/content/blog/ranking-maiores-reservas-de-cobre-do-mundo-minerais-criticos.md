@@ -7,7 +7,6 @@ img: "/assets/img/blog/ranking-maiores-reservas-de-cobre-do-mundo-minerais-criti
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Enquanto o lítio domina as manchetes sobre baterias, nenhum carro elétrico, turbina eólica, rede de alta tensão ou servidor de inteligência artificial funciona sem cobre. Um único veículo elétrico consome entre sessenta e oitenta quilos do metal — três a quatro vezes mais do que um carro a combustão — enquanto um megawatt de energia eólica offshore exige toneladas em cabos e geradores.
 
 ## O metal vermelho que limita a transição elétrica e os centros de dados

@@ -7,7 +7,6 @@ img: "/assets/img/blog/historia-da-arabia-saudita-nejd-hejaz-tratado-uqair-front
 tempoLeitura: "8 min"
 destaque: true
 ---
-
 <p class="lead text-xl text-slate-200">
 Em janeiro de 1902, a Casa de Saud não governava um único quilômetro quadrado de território soberano. Trinta anos depois, em 23 de setembro de 1932, Abdulaziz ibn Saud unificou oásis do deserto, cidades sagradas do Mar Vermelho e poços costeiros do Golfo Pérsico em um reino de 2.149.690 km² — mas o contorno definitivo de suas fronteiras só foi fechado no ano 2000.
 </p>

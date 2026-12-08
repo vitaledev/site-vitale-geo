@@ -7,7 +7,6 @@ img: "/assets/img/blog/disputa-fronteira-olivenca-portugal-espanha-tratado-viena
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Se você consultar os mapas topográficos e cartográficos militares oficiais publicados pelo Instituto Geográfico do Exército Português, notará imediatamente uma anomalia gritante ao longo da fronteira com a Espanha: entre a confluência do rio Caia e a foz da ribeira de Cuncos com o rio Guadiana, a linha preta de fronteira internacional simplesmente desaparece. Não há traço contínuo, não há numeração de marcos limítrofes e não há reconhecimento de soberania espanhola. Trata-se do território de Olivença e do município vizinho de Táliga: setecentos e cinquenta quilômetros quadrados de terras alentejanas férteis ocupadas pela coroa espanhola em 1801 que representam a pendência jurídica territorial mais antiga, silenciosa e pacífica de toda a União Europeia.
 
 ## A posse portuguesa de cinco séculos: do Tratado de Alcanizes à fortificação manuelina
@@ -78,4 +77,3 @@ Desde então, mais de dois mil oliventinos — incluindo prefeitos e autoridades
 
 > [!NOTE] A Omissão Deliberada nos Mapas Oficiais do Exército Português
 > Ao abrir a Carta Militar de Portugal na escala 1:25.000 ou o Mapa Geral da Península Ibérica do Instituto Geográfico do Exército (IGeoE), observa-se que em toda a extensão do perímetro do município de Olivença a fronteira internacional simplesmente não está desenhada. A linha preta pontilhada interrompe-se na foz do rio Caia e só reaparece na foz da ribeira de Cuncos. Trata-se da única fronteira europeia onde um Estado recusa-se graficamente a admitir a perda territorial mantendo o caso permanentemente aberto no plano do direito internacional.
-

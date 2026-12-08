@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/5/58/Zinkwerke_Neutral-More
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 No coração da Europa Ocidental, no topo arborizado da colina de Vaalserberg onde hoje convergem as fronteiras da Alemanha, Bélgica e Países Baixos, existiu durante mais de um século uma das anomalias geopolíticas mais extraordinárias da história moderna. Entre 1816 e 1920, um território triangular de apenas 3,44 quilômetros quadrados viveu como um quase-país independente: não pagava impostos sobre importações, não tinha serviço militar obrigatório, possuía suas próprias moedas e selos postais e quase se transformou no primeiro Estado soberano do planeta a adotar o Esperanto como idioma oficial. Conheça a ascensão e a queda de Moresnet Neutro, o microestado esquecido que nasceu de uma mina de zinco.
 
 
@@ -87,4 +86,3 @@ Porque em 1908 seu médico mais ilustre, o Dr. Wilhelm Molly, tentou transformar
 **Qual tratado extinguiu Moresnet Neutro?**
 
 O Tratado de Versalhes de 1919, cujo artigo 32 concedeu soberania plena e exclusiva do território ao Reino da Bélgica a partir de 10 de janeiro de 1920.
-

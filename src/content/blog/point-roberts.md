@@ -1,5 +1,5 @@
 ---
-titulo: "Point Roberts: A Cidade Americana Presa no Canadá"
+titulo: "Por Que os Moradores de Point Roberts Precisam Cruzar o Canadá para Ir à Escola nos EUA?"
 resumo: "Para ir à escola ou ao mercado, os moradores precisam cruzar duas fronteiras internacionais. Conheça o erro do Paralelo 49."
 categoria: "Curiosidades"
 data: "20 Mar 2026"
@@ -7,14 +7,7 @@ img: "/assets/img/blog/point-roberts.jpg"
 tempoLeitura: "10 min"
 destaque: false
 ---
-
-<!-- Imagem Principal Documental -->
-<figure class="mb-10 not-prose">
-<img src="https://quirkytravelguy.com/wp-content/uploads/2024/08/point-roberts-map.jpg" alt="Mapa de localização de Point Roberts no Paralelo 49" class="w-full h-auto shadow-2xl border border-white/10 rounded-2xl object-cover aspect-video">
-<figcaption class="text-center font-mono text-[11px] text-slate-500 mt-3 uppercase tracking-wider">
-Posição geográfica de Point Roberts: uma ponta de terra americana pendurada sob o Paralelo 49 na Península de Tsawwassen, no Canadá.
-</figcaption>
-</figure>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-8 not-prose">
 <div class="bg-slate-900/80 border border-white/10 rounded-xl p-4 text-center">
 <i class="ph-bold ph-scroll text-amber-400 text-lg mb-1 inline-block"></i>
 <span class="block text-[10px] font-mono uppercase tracking-wider text-slate-400">Tratado de Origem</span>

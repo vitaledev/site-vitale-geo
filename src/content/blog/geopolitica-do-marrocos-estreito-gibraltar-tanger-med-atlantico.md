@@ -7,7 +7,6 @@ img: "/assets/img/blog/geopolitica-do-marrocos-estreito-gibraltar-tanger-med-atl
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 <p class="lead text-xl text-slate-200">
 Apenas 14,3 quilômetros de água separam o Cabo Spartel e o Monte Musa, no norte do Marrocos, do litoral meridional da Espanha. Enquanto a crise de segurança no Mar Vermelho redirecionou milhares de navios ao redor do Cabo da Boa Esperança, a costa marroquina deixou de ser apenas a borda ocidental do mundo árabe para se tornar o principal pivô logístico entre o Atlântico, a Europa e a África Ocidental.
 </p>

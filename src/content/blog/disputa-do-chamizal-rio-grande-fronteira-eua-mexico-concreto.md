@@ -7,7 +7,6 @@ img: "/assets/img/blog/disputa-do-chamizal-rio-grande-fronteira-eua-mexico-concr
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Rios são péssimos guardiões de tratados internacionais porque se recusam a ficar parados no lugar. Em 1848, o Tratado de Guadalupe Hidalgo escolheu o leito do Rio Grande (chamado Rio Bravo no México) para separar os Estados Unidos da República Mexicana por mais de dois mil quilômetros. O problema explodiu entre as cidades gêmeas de El Paso, no Texas, e Ciudad Juárez, em Chihuahua. Em 1864, uma cheia violenta escavou um novo curso centenas de metros mais ao sul, deixando o bairro mexicano do Chamizal — cerca de 255 hectares de terras cultivadas e casas — subitamente preso na margem norte, sob jurisdição texana. A disputa durou exatos cento e três anos, atravessou uma arbitragem canadense rejeitada por Washington em 1911 e só acabou quando engenheiros dos dois países desviaram o rio inteiro para um canal revestido de concreto sólido, impedindo que a natureza voltasse a redesenhar a fronteira.
 
 ## A armadilha jurídica entre acreção lenta e avulsão repentina no Rio Grande
@@ -76,4 +75,3 @@ Antes do canal de concreto, o próprio Rio Grande já havia criado uma anomalia 
 - [National Park Service — História do Chamizal National Memorial](https://www.nps.gov/cham/)
 - [International Boundary and Water Commission (IBWC) — Chamizal Convention](https://www.ibwc.gov/)
 - [Texas State Historical Association — Chamizal Dispute](https://www.tshaonline.org/)
-

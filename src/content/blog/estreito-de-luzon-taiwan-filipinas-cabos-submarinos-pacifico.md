@@ -7,7 +7,6 @@ img: "/assets/img/blog/estreito-de-luzon-taiwan-filipinas-cabos-submarinos-pacif
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Quando um terremoto submarino de magnitude 7,0 atingiu o largo de Hengchun em 26 de dezembro de 2006, deslizamentos de sedimentos no fundo do mar romperam oito cabos internacionais em questão de horas, desconectando bancos em Hong Kong, bolsas em Taipé e provedores de dados no Japão e na Coreia do Sul. Todos esses feixes cruzavam o mesmo funil oceânico: o Estreito de Luzón. Situado entre a ponta meridional de Taiwan e o norte do arquipélago das Filipinas, o estreito de cerca de 250 quilômetros de largura tornou-se hoje o ponto mais sensível da Primeira Cadeia de Ilhas. Além de carregar uma fração decisiva do tráfego digital intercontinental que liga o Leste Asiático à América do Norte e à Europa, suas fossas abissais profundas formam a principal porta de saída para porta-aviões e submarinos nucleares chineses entrarem no Oceano Pacífico sem serem detectados em águas rasas.
 
 ## A anatomia dos três canais entre Taiwan e as Ilhas Batanes
@@ -76,4 +75,3 @@ A ilha habitada mais setentrional das Filipinas, Itbayat (no arquipélago de Bat
 - [CNAS — Segurança de Cabos Submarinos no Indo-Pacífico](https://www.cnas.org/)
 - [Submarine Networks — Mapas e Incidentes de Cabos no Canal de Bashi](https://www.submarinenetworks.com/)
 - [Departamento de Defesa Nacional das Filipinas — Locais EDCA](https://www.dnd.gov.ph/)
-

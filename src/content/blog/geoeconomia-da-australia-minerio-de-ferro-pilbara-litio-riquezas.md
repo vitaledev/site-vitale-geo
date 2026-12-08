@@ -7,7 +7,6 @@ img: "/assets/img/blog/geoeconomia-da-australia-minerio-de-ferro-pilbara-litio-r
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 No coração desértico da Austrália Ocidental, a mais de mil quilômetros de qualquer grande metrópole, repousa uma das paisagens mais antigas e geologicamente ricas da superfície terrestre. Sob a terra vermelha e poeirenta de Pilbara encontram-se formações ferríferas bandadas com mais de 2,5 bilhões de anos que concentram a maior reserva de minério de ferro de alta pureza do planeta. A cada hora, trens autônomos com mais de três quilômetros de comprimento cruzam o deserto transportando dezenas de milhares de toneladas de rocha em direção aos terminais portuários de Port Hedland e Dampier. Sem essa artéria mineral australiana, a urbanização da China estagnaria, a indústria siderúrgica da Coreia e do Japão entraria em colapso e a cadeia global de baterias de veículos elétricos perderia seu principal alicerce de lítio.
 
 ## O Craton de Pilbara e o monopólio geológico do minério de ferro
@@ -76,4 +75,3 @@ Para alcançar os mercados consumidores da Ásia Oriental, essa frota mineradora
 
 > [!NOTE] Port Hedland: O Porto Mais Valioso do Comércio Graneleiro Mundial
 > Construído em torno de uma enseada protegida de manguezais na Austrália Ocidental, Port Hedland é o maior porto graneleiro do mundo em volume de tonelagem exportada. Todos os dias, navios de calado profundo que exigem canais dragados com precisão milimétrica partem carregados com minério avaliado em mais de 150 milhões de dólares por dia. O canal de acesso opera sob marés rigorosas e qualquer acidente que encalhe um único navio no canal paralisa quase um terço do comércio siderúrgico global instantaneamente.
-

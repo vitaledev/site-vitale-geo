@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/4/4a/Beautiful_nature_along
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Os grandes rios da Terra nunca foram simples cursos de água doce: são as verdadeiras autoestradas imperiais que determinaram onde nasceriam as primeiras cidades, quais nações enriqueceriam pelo transporte barato de grãos e onde seriam traçadas as fronteiras militares mais tensas dos continentes. Medir a extensão exata de um rio é um dos desafios mais controversos da cartografia moderna, pois exige localizar a nascente mais distante no degelo das montanhas e definir onde exatamente termina a foz no encontro com as marés oceânicas. Conheça a investigação hidrográfica e geopolítica por trás do <strong>comparação de grandes sistemas fluviais, cujas extensões dependem do critério de medição</strong>.
 
 

@@ -3,31 +3,30 @@ titulo: "Por Que Tóquio é a Maior Metrópole do Planeta Sem Sofrer Com Engarra
 resumo: "Com 37 milhões de habitantes na Grande Tóquio, a capital japonesa desafia as leis do tráfego urbano através do modelo ferroviário integrado e do zoneamento unificado."
 categoria: "Urbanismo"
 data: "18 Out 2026 - 10:00"
-img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Shibuya_and_Shinjuku_from_Yebisu_Garden_Place_Tower%2C_Ebisu%2C_Tokyo%2C_Japan%2C_2024_May.jpg/1280px-Shibuya_and_Shinjuku_from_Yebisu_Garden_Place_Tower%2C_Ebisu%2C_Tokyo%2C_Japan%2C_2024_May.jpg"
+img: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Shibuya_and_Shinjuku_from_Yebisu_Garden_Place_Tower%2C_Ebisu%2C_Tokyo%2C_Japan%2C_2024_May.jpg/1280px-Shibuya_and_Shinjuku_from_Yebisu_Garden_Place_Tower%2C_Ebisu%2C_Tokyo%2C_Japan%2C_2024_May.jpg"
 tempoLeitura: "8 min"
 ---
-
 <p class="lead text-lg sm:text-xl text-slate-200 leading-relaxed font-normal mb-8">
 Em quase qualquer metrópole global com mais de vinte milhões de habitantes, de São Paulo a Jacarta e de Los Angeles a Mumbai, a menção ao tráfego evoca imagens de avenidas travadas, buzinas incessantes e horas perdidas no asfalto. Tóquio, no entanto, abriga 37,4 milhões de pessoas em sua mancha metropolitana contínua — a maior aglomeração humana da história da Terra — e opera com uma fluidez quase cirúrgica. A resposta para esse paradoxo não reside em viadutos monumentais, mas em uma simbiose radical entre trens de alta frequência e uma legislação de zoneamento que proíbe o modelo americano de subúrbios dependentes do automóvel.
 </p>
 
 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-8 not-prose">
-  <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
-    <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">População Metropolitana</span>
-    <span class="text-sm sm:text-base font-semibold text-white">37,4 Milhões</span>
-  </div>
-  <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
-    <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Viagens por Trilhos</span>
-    <span class="text-sm sm:text-base font-semibold text-amber-400">86% dos Deslocamentos</span>
-  </div>
-  <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
-    <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Linha Yamanote</span>
-    <span class="text-sm sm:text-base font-semibold text-white">34,5 km em Anel</span>
-  </div>
-  <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
-    <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Modelo Urbano</span>
-    <span class="text-sm sm:text-base font-semibold text-sky-400">TOD (Transit-Oriented)</span>
-  </div>
+<div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+<span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">População Metropolitana</span>
+<span class="text-sm sm:text-base font-semibold text-white">37,4 Milhões</span>
+</div>
+<div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+<span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Viagens por Trilhos</span>
+<span class="text-sm sm:text-base font-semibold text-amber-400">86% dos Deslocamentos</span>
+</div>
+<div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+<span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Linha Yamanote</span>
+<span class="text-sm sm:text-base font-semibold text-white">34,5 km em Anel</span>
+</div>
+<div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+<span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Modelo Urbano</span>
+<span class="text-sm sm:text-base font-semibold text-sky-400">TOD (Transit-Oriented)</span>
+</div>
 </div>
 
 
@@ -57,31 +56,31 @@ A genialidade financeira do sistema de transporte japonês repousa no modelo de 
 
 | Métrica Urbana | Tóquio (Kanto) | São Paulo (RMSP) | Nova York (Tri-State) |
 | --- | --- | --- | --- |
-| População Metropolitana | 37,4 milhões | 21,5 milhões | 20,1 milhões
-Uso do Transporte sobre Trilhos | 86% | 31% | 56%
-Frota de Veículos por 1.000 hab. | 320 carros | 450 carros | 680 carros
-Tempo Médio de Deslocamento | 46 minutos | 72 minutos | 58 minutos
-Acidentes Fatais por 100k hab. | 1,3 | 8,9 | 4,2 |
+| População Metropolitana | 37,4 milhões | 21,5 milhões | 20,1 milhões |
+| Uso do Transporte sobre Trilhos | 86% | 31% | 56% |
+| Frota de Veículos por 1.000 hab. | 320 carros | 450 carros | 680 carros |
+| Tempo Médio de Deslocamento | 46 minutos | 72 minutos | 58 minutos |
+| Acidentes Fatais por 100k hab. | 1,3 | 8,9 | 4,2 |
 
 <div class="my-8 p-6 rounded-2xl bg-[#0f172a]/70 border border-white/10 not-prose">
-  <div class="flex items-center gap-2 text-amber-400 font-semibold text-sm mb-2">
-    <i class="ph-bold ph-compass"></i>
-    <span>Investigação Cartográfica: O Efeito do 'Micro-Urbanismo' Japonês</span>
-  </div>
-  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-    Em bairros tradicionais como Shimokitazawa, Yanaka ou Kichijoji, as ruas não possuem calçadas elevadas nem meio-fio: o asfalto é compartilhado entre pedestres, ciclistas e veículos em velocidades inferiores a 20 km/h. Como as casas não possuem recuos frontais obrigatórios nem garagens gigantescas, o olhar da rua é constante, gerando índices de criminalidade próximos de zero.
-  </p>
+<div class="flex items-center gap-2 text-amber-400 font-semibold text-sm mb-2">
+<i class="ph-bold ph-compass"></i>
+<span>Investigação Cartográfica: O Efeito do 'Micro-Urbanismo' Japonês</span>
+</div>
+<p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+Em bairros tradicionais como Shimokitazawa, Yanaka ou Kichijoji, as ruas não possuem calçadas elevadas nem meio-fio: o asfalto é compartilhado entre pedestres, ciclistas e veículos em velocidades inferiores a 20 km/h. Como as casas não possuem recuos frontais obrigatórios nem garagens gigantescas, o olhar da rua é constante, gerando índices de criminalidade próximos de zero.
+</p>
 </div>
 
 <div class="my-8 p-6 rounded-2xl bg-gradient-to-r from-amber-500/10 via-sky-500/10 to-transparent border border-white/10 not-prose flex flex-col sm:flex-row items-center justify-between gap-4">
-  <div>
-    <span class="text-xs font-mono text-amber-400 uppercase tracking-wider block mb-1">Simulação Interativa</span>
-    <h3 class="text-base font-heading font-semibold text-white">Quantos Cabem? (Comparador Territorial)</h3>
-    <p class="text-xs text-slate-400 mt-1">Explore os cálculos no laboratório cartográfico do VitaleGeo.</p>
-  </div>
-  <a href="/ferramentas/quantos-cabem/" class="btn-clean-primary whitespace-nowrap text-xs">
-    Acessar Simulador <i class="ph-bold ph-arrow-right text-xs"></i>
-  </a>
+<div>
+<span class="text-xs font-mono text-amber-400 uppercase tracking-wider block mb-1">Simulação Interativa</span>
+<h3 class="text-base font-heading font-semibold text-white">Quantos Cabem? (Comparador Territorial)</h3>
+<p class="text-xs text-slate-400 mt-1">Explore os cálculos no laboratório cartográfico do VitaleGeo.</p>
+</div>
+<a href="/ferramentas/quantos-cabem/" class="btn-clean-primary whitespace-nowrap text-xs">
+Acessar Simulador <i class="ph-bold ph-arrow-right text-xs"></i>
+</a>
 </div>
 
 ## Perguntas Frequentes
@@ -95,32 +94,3 @@ Após o atentado com gás sarin no metrô em 1995, as lixeiras foram removidas p
 
 ### Os trens de Tóquio dão lucro?
 Sim. Diferente da maioria das redes mundiais subsidiadas por impostos, as operadoras privadas de Tóquio operam no azul através da diversificação imobiliária e comercial das estações.
-
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "Por Que Tóquio é a Maior Metrópole do Planeta Sem Sofrer Com Engarrafamentos Gigantescos?",
-  "description": "Com 37 milhões de habitantes na Grande Tóquio, a capital japonesa desafia as leis do tráfego urbano através do modelo ferroviário integrado e do zoneamento unificado.",
-  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Shibuya_and_Shinjuku_from_Yebisu_Garden_Place_Tower%2C_Ebisu%2C_Tokyo%2C_Japan%2C_2024_May.jpg/1280px-Shibuya_and_Shinjuku_from_Yebisu_Garden_Place_Tower%2C_Ebisu%2C_Tokyo%2C_Japan%2C_2024_May.jpg",
-  "author": {
-    "@type": "Person",
-    "name": "VitaleGeo",
-    "url": "https://www.vitalegeo.com.br/sobre/"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "VitaleGeo",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://www.vitalegeo.com.br/assets/icons/favicon.svg"
-    }
-  },
-  "datePublished": "2026-10-18",
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "https://www.vitalegeo.com.br/blog/toquio-urbanismo-ferroviario/"
-  }
-}
-</script>

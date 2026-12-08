@@ -7,7 +7,6 @@ img: "/assets/img/blog/estreito-de-bering-diomedes-fronteira-russia-estados-unid
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 No imaginário popular alimentado por projeções cartográficas planas de parede, os Estados Unidos e a Federação Russa parecem situados em extremos opostos do globo terrestre, separados pela vastidão de dois oceanos e por todo o continente europeu. No entanto, no extremo setentrional do planeta onde as águas cinzentas do Mar de Bering encontram o congelante Mar de Chukchi no Oceano Ártico, as duas maiores potências nucleares da Terra quase se tocam fisicamente. No centro do Estreito de Bering, duas ilhas rochosas de basalto isoladas do mundo encaram-se através de um canal marítimo de apenas três mil e oitocentos metros de largura. Na Grande Diomede russa, militares de Moscou operam radares de alerta precoce; na Pequena Diomede norte-americana, uma vila inuit abriga oitenta cidadãos dos EUA. Entre as duas corre não apenas a fronteira mais tensa do Ártico, mas um abismo temporal de vinte e uma horas.
 
 ## A ponte de Beríngia e a separação física de dois continentes
@@ -76,4 +75,3 @@ Em resposta à crescente presença de navios de guerra e bombardeiros estratégi
 
 > [!NOTE] O Projeto do Megatúnel Submarino Intercontinental de Bering
 > Desde o início do século XX, engenheiros russos e norte-americanos sonham com a construção de uma ligação fixa sob o Estreito de Bering. Projetos modernos preveem um megatúnel ferroviário subaquático de 103 quilômetros de comprimento com duas paradas intermediárias nas Ilhas Diomedes. O projeto ligaria as redes ferroviárias da América do Norte à ferrovia Transiberiana na Ásia, permitindo que trens de carga de alta velocidade viajassem de Nova York ou Londres a Pequim sem interrupção, embora o custo de mais de 100 bilhões de dólares e as tensões geopolíticas mantenham o plano no papel.
-

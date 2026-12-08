@@ -7,7 +7,6 @@ img: "/assets/img/blog/ranking-maiores-reservas-de-fosfato-do-mundo-fertilizante
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Todo debate energético gira em torno de petróleo, lítio e cobre, mas nenhum deles substitui o fósforo no DNA das plantas cultivadas. Segundo o Serviço Geológico dos Estados Unidos (USGS), cerca de 74 bilhões de toneladas de rocha fosfática sustentam a segurança alimentar global — e um único país do Norte da África controla sozinho 68% desse estoque.
 
 ## Por que o fosfato não tem substituto sintético na agricultura mundial

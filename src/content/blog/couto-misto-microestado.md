@@ -7,14 +7,6 @@ img: "/assets/img/blog/couto-misto-microestado.jpg"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
-<figure class="mb-12 not-prose">
-<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Couto_Misto.JPG/1280px-Couto_Misto.JPG" alt="Marco e monumento histórico em memória do Couto Misto" class="w-full h-auto shadow-2xl border border-white/10 rounded-2xl object-cover aspect-video">
-<figcaption class="text-center font-mono text-[11px] text-slate-500 mt-3 uppercase tracking-wider">
-FIG 01 // Marco e monumento de pedra comemorativo da república autônoma do Couto Misto na fronteira luso-espanhola.
-</figcaption>
-</figure>
-
 <p class="lead text-xl text-slate-200">
 Nas encostas agrestes da Serra do Larouco, entre a Galiza espanhola e a região portuguesa de Trás-os-Montes, existiu durante mais de sete séculos um território anômalo que não pertencia a Lisboa nem a Madri. Com cerca de <strong>27 quilômetros quadrados</strong> e composto por três aldeias — <strong>Santiago de Rubiás, Meaus e Rubiás</strong> —, o <strong>Couto Misto</strong> funcionou como uma micro-república soberana com leis próprias, sem pagar impostos a reis e com direito de asilo inviolável até ser dissolvido em 1864.
 </p>

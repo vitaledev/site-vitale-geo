@@ -7,7 +7,6 @@ img: "/assets/img/blog/ranking-maiores-zonas-economicas-exclusivas-do-mundo-zee.
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Quando a Convenção das Nações Unidas sobre o Direito do Mar (UNCLOS) foi assinada na cidade jamaicana de Montego Bay em 1982, o mapa político do planeta sofreu a mais radical redistribuição de soberania territorial desde o Tratado de Tordesilhas. A convenção estabeleceu que cada nação litorânea tem direito exclusivo de explorar os recursos vivos e minerais das águas, solo e subsolo marinho até duzentas milhas náuticas (cerca de trezentos e setenta quilômetros) de sua costa — a chamada Zona Econômica Exclusiva (ZEE). Essa regra transformou nações com pequenos territórios terrestres insulares em impérios oceânicos continentais. No topo global, Estados Unidos e França controlam mais de dez milhões de quilômetros quadrados de leito marinho cada um, enquanto arquipélagos como a Nova Zelândia e a Indonésia exercem jurisdição sobre áreas líquidas que superam continentes inteiros.
 
 ## A Convenção de Montego Bay e a partilha jurídica dos oceanos da Terra
@@ -72,4 +71,3 @@ A Amazônia Azul é o coração da riqueza nacional: dela provêm noventa e cinc
 ### O Caso do Reino Unido: Uma Ilha Europeia com ZEE Vinte e Oito Vezes Maior que Seu Solo
 
 O Reino Unido ocupa o quinto lugar mundial com 6,8 milhões de km² de ZEE, quase cem por cento fruto de seus quatorze Territórios Ultramarinos Britânicos remanescentes: Ilhas Falkland (Malvinas), Geórgia do Sul e Sandwich do Sul no Atlântico Sul, Território Britânico do Oceano Índico (Diego Garcia), Bermudas, Ilhas Cayman, Gibraltar, Santa Helena, Ascensão e Tristão da Cunha e Ilhas Pitcairn no Pacífico.
-

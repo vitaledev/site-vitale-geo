@@ -7,7 +7,6 @@ img: "/assets/img/blog/geoeconomia-da-russia-gas-siberia-petroleo-rota-artico.jp
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Estendendo-se por onze fusos horários e cobrindo mais de dezessete milhões de quilômetros quadrados, a Federação Russa abriga o mais vasto tesouro mineral e de hidrocarbonetos sob a crosta da Terra, avaliado pelo Banco Mundial e consultorias geológicas em mais de setenta e cinco trilhões de dólares. Das tundras congeladas da Sibéria Ocidental, de onde emanam trilhões de metros cúbicos de gás metano, aos complexos metalúrgicos ultrassecretos de Norilsk, responsáveis por mais de quarenta por cento do suprimento de paládio mundial, o subsolo russo é o alicerce físico que sustenta sua política externa e financia seu aparato estatal. Com o recuo progressivo do gelo polar pelo aquecimento global, Moscou mobiliza a única frota de quebra-gelos nucleares do planeta para transformar a Rota Marítima do Norte em um atalho de comércio intercontinental que corta em até quarenta por cento os prazos de frete entre a Europa e a Ásia.
 
 ## O tesouro da Sibéria Ocidental e as reservas colossais de gás em Yamal e Urengoy

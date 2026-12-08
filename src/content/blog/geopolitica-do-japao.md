@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/3/30/First_island_chain_per
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Para um observador desatento olhando um mapa-múndi escolar, o <strong>Japão</strong> parece apenas um arco delgado de ilhas vulcânicas espremido na borda oriental da Ásia. Para os almirantes de Pequim, Moscou e Washington, no entanto, esse arco de 3.000 quilômetros que se estende de Hokkaido até a ilha de Yonaguni — a apenas 110 quilômetros da costa de Taiwan — constitui a barreira naval mais formidável do planeta. Como peça central da chamada <strong>Primeira Cadeia de Ilhas</strong>, o arquipélago japonês funciona como uma muralha geográfica submersa que tranca as frotas da Rússia e da China em mares costeiros rasos, exigindo que qualquer submarino ou porta-aviões continental atravesse estreitos vigiados por sensores acústicos e baterias de mísseis de Tóquio antes de alcançar as águas profundas do <strong>Oceano Pacífico</strong>.
 
 

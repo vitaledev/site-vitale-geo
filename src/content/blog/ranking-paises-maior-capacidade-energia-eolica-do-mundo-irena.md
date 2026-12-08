@@ -7,7 +7,6 @@ img: "/assets/img/blog/ranking-paises-maior-capacidade-energia-eolica-do-mundo-i
 tempoLeitura: "8 min"
 destaque: true
 ---
-
 <p class="lead text-xl text-slate-200">
 Entre 2025 e o início de 2026, a capacidade mundial instalada de energia eólica rompeu a marca de 1,3 terawatt (entre 1.299 GW e 1.347 GW somando parques terrestres e marítimos), após adições globais recordes acima de 159 GW em um único ano. Segundo consolidados da IRENA e do Conselho Global de Energia Eólica (GWEC 2026), quase metade de todas as turbinas do planeta gira dentro de um único país — e o Brasil figura firme no Top 5 global.
 </p>

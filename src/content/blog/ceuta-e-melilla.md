@@ -1,5 +1,5 @@
 ---
-titulo: "Ceuta e Melilla: Os Dois Pedaços da Europa Cravados no Norte da África"
+titulo: "Como a Espanha Mantém Ceuta e Melilla Cravadas no Norte da África"
 resumo: "Cercadas por muralhas triplas e pelo território do Marrocos, Ceuta e Melilla são as únicas fronteiras terrestres diretas da UE na África."
 categoria: "História"
 data: "11 Out 2026 - 12:45"
@@ -7,15 +7,6 @@ img: "/assets/img/blog/ceuta-e-melilla.webp"
 tempoLeitura: "10 min"
 destaque: false
 ---
-
-<!-- Imagem Principal Documental -->
-<figure class="mb-10 not-prose">
-<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Plazas_de_soberan%C3%ADa_%28Espa%C3%B1a%29.svg/1280px-Plazas_de_soberan%C3%ADa_%28Espa%C3%B1a%29.svg.png" alt="Mapa detalhado das Plazas de Soberanía espanholas no litoral norte da África destacando Ceuta, Melilla, Peñón de Vélez de la Gomera e Alhucemas" class="w-full h-auto shadow-2xl border border-white/10 rounded-2xl object-cover aspect-video">
-<figcaption class="text-center font-mono text-[11px] text-slate-500 mt-3 uppercase tracking-wider">
-FIG 01 // Mapa das praças de soberania espanholas: enclaves e ilhotas fortificadas distribuídas ao longo da costa mediterrânea do Marrocos.
-</figcaption>
-</figure>
-
 <!-- Ficha Técnica // Ficha Técnica Rápida -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-8 not-prose">
 <div class="bg-slate-900/80 border border-white/10 rounded-xl p-4 text-center">

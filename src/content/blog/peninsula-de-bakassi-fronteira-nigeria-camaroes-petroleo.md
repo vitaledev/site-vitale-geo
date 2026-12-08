@@ -7,7 +7,6 @@ img: "/assets/img/blog/peninsula-de-bakassi-fronteira-nigeria-camaroes-petroleo.
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 No Golfo da Guiné, onde a costa ocidental da África faz sua curva monumental em direção ao sul, estende-se um labirinto pantanoso de mil quilômetros quadrados de mangues, canais de maré e ilhotas de areia chamado Península de Bakassi. Sob suas águas rasas repousam algumas das mais ricas jazidas de petróleo e gás natural offshore do continente africano, além de pesqueiros que abastecem mercados de toda a África Ocidental. Durante décadas, a Nigéria — a maior potência demográfica e militar da região — ocupou militarmente a península, onde noventa por cento dos trezentos mil moradores eram cidadãos nigerianos. No entanto, em agosto de 2008, o governo de Abuja retirou todas as suas tropas e entregou formalmente o território ao vizinho Camarões, em um dos mais fascinantes e pacíficos triunfos do direito internacional.
 
 ## A herança dos tratados coloniais anglo-germânicos de 1913
@@ -68,4 +67,3 @@ Em 14 de agosto de 2008, no posto de Calabar, a bandeira verde e branca da Nigé
 
 > [!NOTE] O Desafio Humanitário dos Refugiados Retornados em Cross River
 > Apesar das garantias de Greentree, dezenas de milhares de pescadores nigerianos recusaram viver sob a administração francófona camaronesa e optaram por evacuar para o estado vizinho de Cross River, na Nigéria. O governo estadual teve de fundar o Novo Assentamento de Bakassi (New Bakassi Local Government Area), enfrentando durante mais de uma década o desafio de indenizar e integrar famílias de pescadores desenraizadas de suas praias ancestrais.
-

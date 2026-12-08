@@ -7,7 +7,6 @@ img: "/assets/img/blog/canal-de-kiel-alemanha-chokepoint-mar-do-norte-baltico.jp
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Quando se fala em canais de navegação estratégica que movem a economia global, as manchetes internacionais convergem invariavelmente para duas artérias icônicas: o Canal de Suez no Egito e o Canal do Panamá na América Central. No entanto, em termos de volume bruto de embarcações em trânsito, a hidrovia artificial mais movimentada de todo o planeta repousa discretamente no norte da Alemanha. Cortando o estado de Schleswig-Holstein por exatamente noventa e oito quilômetros entre a foz do rio Elba no Mar do Norte e o fiorde de Kiel no Mar Báltico, o Canal de Kiel (Nord-Ostsee-Kanal) registra anualmente mais de trinta mil passagens de navios comerciais e militares. Concebido no final do século XIX pelo Império Alemão para transferir couraçados de guerra sem depender dos estreitos dinamarqueses, o canal transformou-se no nó logístico mais eficiente da Europa setentrional.
 
 ## A gênese militar imperial: o sonho de Bismarck e Guilherme II
@@ -75,4 +74,3 @@ No entanto, a infraestrutura centenária enfrenta o desafio do envelhecimento. O
 
 > [!NOTE] A Ponte Ferroviária de Rendsburg e o Famoso Loop Circular
 > Uma das obras de engenharia mais impressionantes sobre o Canal de Kiel é a Ponte Alta de Rendsburg (Rendsburger Hochbrücke), construída em aço rebitado entre 1911 e 1913. Para garantir que os trens alcancem a altura livre regulamentar de quarenta e dois metros exigida pelos mastros dos navios sem inclinar os trilhos além do limite de tração, a ferrovia executa uma espiral elíptica completa de 360 graus de quatro quilômetros de extensão no meio da cidade antes de atravessar o canal.
-

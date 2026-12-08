@@ -7,7 +7,6 @@ img: "/assets/img/blog/geopolitica-da-dinamarca-groenlandia-estreitos-balticos-a
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Olhando apenas para a península da Jutlândia e para o arquipélago da Zelândia, a Dinamarca parece um Estado europeu compacto: são 42.952 quilômetros quadrados — menor que o estado do Rio de Janeiro — e cerca de seis milhões de habitantes. Contudo, esse cálculo esconde uma arquitetura jurídica que transforma Copenhague em potência ártica e naval.
 
 ## O paradoxo de um micro-território europeu com alcance polar

@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/7/73/Velez_de_la_Gomera.jpg
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Na costa mediterrânea do norte da África, cercado pelas montanhas rochosas do Rif marroquino e banhado por águas de um azul cobalto profundo, ergue-se um penhasco fortificado de 87 metros de altura que parece saído de um filme medieval: o <strong>Peñón de Vélez de la Gomera</strong>. Durante quatro séculos, esse monólito de pedra foi uma ilha inexpugnável mantida pela Coroa Espanhola. Hoje, no entanto, ele está fisicamente colado ao continente africano por uma estreita língua de areia e cascalho. E é exatamente sobre esse tômbolo natural de areia que repousa uma das maiores bizarrices da geopolítica mundial: a <strong>menor fronteira terrestre internacional do planeta</strong>, medindo inacreditáveis <strong>oitenta e cinco metros de extensão</strong> — menos que a distância de uma trave à outra de um campo de futebol oficial da FIFA.
 
 ## O ninho de piratas e a conquista espanhola em 1508
@@ -65,20 +64,21 @@ Enquanto a Espanha e o Marrocos mantêm acordos bilionários de comércio, contr
 | 5º Lugar | Fronteira de Mônaco | Mônaco — França | 5.469 metros | Divisa urbana contínua na Riviera Francesa |
 
 <div class="my-8 p-6 bg-slate-800/60 border border-amber-400/20 rounded-xl not-prose">
-    <h4 class="text-amber-400 font-mono uppercase text-xs tracking-wider mb-2 flex items-center gap-2">
-        <i class="ph-bold ph-compass"></i> A Ilha de Perejil e a crise armada de 2002
-    </h4>
-    <p class="text-sm text-slate-300 leading-relaxed">
-        Em julho de 2002, as tensões entre Espanha e Marrocos sobre as Plazas de Soberanía atingiram o limiar da guerra na Ilha de Perejil (Ilhéu de Leila), um rochedo desabitado perto de Ceuta. Um destacamento da gendarmeria marroquina ocupou a ilha e hasteou bandeiras de Rabat. O governo espanhol de José María Aznar lançou a Operação Romeo-Sierra: helicópteros e comandos de elite das forças especiais espanholas tomaram o ilhéu de assalto, renderam as tropas marroquinas sem derramamento de sangue e restauraram o status quo sob mediação do secretário de Estado dos EUA Colin Powell.
-    </p>
+<h4 class="text-amber-400 font-mono uppercase text-xs tracking-wider mb-2 flex items-center gap-2">
+<i class="ph-bold ph-compass"></i> A Ilha de Perejil e a crise armada de 2002
+</h4>
+<p class="text-sm text-slate-300 leading-relaxed">
+Em julho de 2002, as tensões entre Espanha e Marrocos sobre as Plazas de Soberanía atingiram o limiar da guerra na Ilha de Perejil (Ilhéu de Leila), um rochedo desabitado perto de Ceuta. Um destacamento da gendarmeria marroquina ocupou a ilha e hasteou bandeiras de Rabat. O governo espanhol de José María Aznar lançou a Operação Romeo-Sierra: helicópteros e comandos de elite das forças especiais espanholas tomaram o ilhéu de assalto, renderam as tropas marroquinas sem derramamento de sangue e restauraram o status quo sob mediação do secretário de Estado dos EUA Colin Powell.
+</p>
 </div>
 <div class="my-8 p-6 bg-slate-900 border border-white/10 rounded-2xl not-prose text-center">
-    <h4 class="text-white font-heading font-bold text-base mb-1">Exploração Interativa VitaleGeo</h4>
-    <p class="text-xs text-slate-400 mb-4 max-w-md mx-auto">Descubra como pequenas fronteiras moldam continentes e calcule distâncias cartográficas de alta precisão:</p>
-    <a href="/ferramentas/calculadora-distancia/" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black bg-amber-400 px-5 py-2.5 rounded-full hover:bg-white transition shadow-lg shadow-amber-400/10">
-        <i class="ph-bold ph-arrow-up-right"></i> Calcular Distâncias em Metros
-    </a>
+<h4 class="text-white font-heading font-bold text-base mb-1">Exploração Interativa VitaleGeo</h4>
+<p class="text-xs text-slate-400 mb-4 max-w-md mx-auto">Descubra como pequenas fronteiras moldam continentes e calcule distâncias cartográficas de alta precisão:</p>
+<a href="/ferramentas/calculadora-distancia/" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black bg-amber-400 px-5 py-2.5 rounded-full hover:bg-white transition shadow-lg shadow-amber-400/10">
+<i class="ph-bold ph-arrow-up-right"></i> Calcular Distâncias em Metros
+</a>
 </div>
+
 ### Perguntas Frequentes (FAQ)
 
 **Como se chega ao Peñón de Vélez de la Gomera?**

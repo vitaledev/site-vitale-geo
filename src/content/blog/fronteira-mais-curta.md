@@ -1,5 +1,5 @@
 ---
-titulo: "A Fronteira Mais Curta do Mundo: 85 Metros"
+titulo: "A Fronteira Terrestre Mais Curta do Mundo Tem Apenas 85 Metros de Largura"
 resumo: "Ela é menor que um campo de futebol, separa dois continentes e foi criada por um 'acidente' meteorológico."
 categoria: "Curiosidades"
 data: "05 Abr 2026"
@@ -7,14 +7,7 @@ img: "/assets/img/blog/fronteira-mais-curta.jpg"
 tempoLeitura: "10 min"
 destaque: false
 ---
-
-<!-- Imagem Principal Documental -->
-<figure class="mb-10 not-prose">
-<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Pe%C3%B1on_de_V%C3%A9lez_de_la_Gomera_2012.jpg/1280px-Pe%C3%B1on_de_V%C3%A9lez_de_la_Gomera_2012.jpg" alt="Peñón de Vélez de la Gomera conectado ao Marrocos pelo istmo de areia" class="w-full h-auto shadow-2xl border border-white/10 rounded-2xl object-cover aspect-video">
-<figcaption class="text-center font-mono text-[11px] text-slate-500 mt-3 uppercase tracking-wider">
-O rochedo fortificado espanhol de Vélez de la Gomera e a estreita faixa de areia de 85 metros que o conecta à costa marroquina.
-</figcaption>
-</figure>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-8 not-prose">
 <div class="bg-slate-900/80 border border-white/10 rounded-xl p-4 text-center">
 <i class="ph-bold ph-cloud-lightning text-amber-400 text-lg mb-1 inline-block"></i>
 <span class="block text-[10px] font-mono uppercase tracking-wider text-slate-400">Origem da Fronteira</span>

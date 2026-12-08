@@ -1,5 +1,5 @@
 ---
-titulo: "O Corredor de Suwalki: A Faixa de 65 km que Tira o Sono da OTAN"
+titulo: "Por Que o Corredor de Suwalki de 65 km Tira o Sono da OTAN?"
 resumo: "Prensada entre Kaliningrado e a Bielorrússia, essa fronteira polaco-lituana é considerada o calcanhar de Aquiles militar da Europa."
 categoria: "Geopolítica"
 data: "11 Out 2026 - 09:15"
@@ -7,15 +7,6 @@ img: "/assets/img/blog/corredor-de-suwalki.jpg"
 tempoLeitura: "10 min"
 destaque: false
 ---
-
-<!-- Imagem Principal Documental -->
-<figure class="mb-10 not-prose">
-<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Suwalki_Gap_in_Europe.svg/1280px-Suwalki_Gap_in_Europe.svg.png" alt="Mapa tático do Corredor de Suwalki na fronteira entre Polônia e Lituânia prensado entre Kaliningrado na Rússia e a Bielorrússia" class="w-full h-auto shadow-2xl border border-white/10 rounded-2xl object-cover aspect-video">
-<figcaption class="text-center font-mono text-[11px] text-slate-500 mt-3 uppercase tracking-wider">
-FIG 01 // Mapa estratégico do Corredor de Suwalki (Suwalki Gap): o estreito cordão umbilical terrestre da OTAN que conecta a Europa Central aos Estados Bálticos.
-</figcaption>
-</figure>
-
 <!-- Ficha Técnica // Ficha Técnica Rápida -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-8 not-prose">
 <div class="bg-slate-900/80 border border-white/10 rounded-xl p-4 text-center">

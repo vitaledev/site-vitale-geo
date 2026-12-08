@@ -7,7 +7,6 @@ img: "/assets/img/blog/estreito-de-bosforo.jpg"
 tempoLeitura: "10 min"
 destaque: false
 ---
-
 <!-- Lead Investigativo -->
 <p class="text-xl sm:text-2xl text-slate-200 font-sans leading-relaxed mb-8 border-l-2 border-amber-400/60 pl-6 not-italic font-normal">
 Cortando ao meio uma das maiores metrópoles do planeta e separando geograficamente a Europa da Ásia, o <strong>Estreito de Bósforo</strong> e o <strong>Estreito de Dardanelos</strong> (conhecidos conjuntamente como os <strong>Estreitos Turcos</strong>) representam o corredor naval mais estrategicamente regulamentado do direito marítimo internacional. Desde 1936, a soberania sobre essas passagens vitais repousa sob as rédeas da <strong>Convenção de Montreux</strong>, um tratado que confere à Turquia o poder exclusivo de abrir ou fechar a chave naval do Mar Negro.

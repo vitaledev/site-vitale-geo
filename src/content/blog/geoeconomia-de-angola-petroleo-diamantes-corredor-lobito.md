@@ -7,7 +7,6 @@ img: "/assets/img/blog/geoeconomia-de-angola-petroleo-diamantes-corredor-lobito.
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 <p class="lead text-xl text-slate-200">
 Durante décadas, a economia de Angola funcionou como uma plataforma offshore voltada exclusivamente para o petróleo de Cabinda e da Bacia do Congo. Hoje, após deixar a OPEP e reativar os 1.344 quilômetros da Ferrovia de Benguela, o país tornou-se a saída atlântica mais disputada da África para o cobre e o cobalto da transição energética.
 </p>

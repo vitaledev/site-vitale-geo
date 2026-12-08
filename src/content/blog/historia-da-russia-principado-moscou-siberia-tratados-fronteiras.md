@@ -7,7 +7,6 @@ img: "/assets/img/blog/historia-da-russia-principado-moscou-siberia-tratados-fro
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 No final do século XV, o Grão-Ducado de Moscou não possuía uma única saída para mares abertos nem fronteiras naturais defensáveis. Cercado por estepes abertas de onde partiam invasões tártaras e pela rivalidade da Polônia-Lituânia a oeste, o Estado russo adotou uma estratégia territorial implacável: expandir-se continuamente até encontrar oceanos e cordilheiras capazes de sustentar suas divisas.
 
 ## Do Grão-Ducado de Moscou ao salto além dos Montes Urais

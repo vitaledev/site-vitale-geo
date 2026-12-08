@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/4/48/Agricultural_Fields_ne
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Durante o século XX, manuais de geografia econômica classificavam os solos do interior tropical brasileiro como inférteis e impróprios para a agricultura em larga escala devido à alta acidez e saturação de alumínio do bioma Cerrado. O avanço da pesquisa científica da Embrapa a partir dos anos 1970 — combinando calagem maciça, fixação biológica de nitrogênio e variedades vegetais adaptadas à baixa latitude — desfez essa barreira natural. Em cinquenta anos, o Brasil converteu sua geografia no maior celeiro de exportação de alimentos da Terra, ao mesmo tempo em que ergueu uma matriz elétrica onde quase 90% da eletricidade provém de fontes limpas e preserva o monopólio quase total de minerais táticos como o nióbio.
 
 ## A domesticação agronômica do Cerrado e o salto para 320 milhões de toneladas
@@ -67,4 +66,3 @@ Ao encurtar a rota marítima para a Europa e para o Canal do Panamá em até qua
 ### O Monopólio Tecnológico de Araxá e o Papel do Nióbio
 
 A mina de carbonatito da CBMM em Araxá (Minas Gerais) é uma formação geológica única formada há mais de 80 milhões de anos por atividade vulcânica intrusiva. A concentração de pirocloro nas camadas superficiais intemperizadas permite a extração a céu aberto a custos extremamente competitivos. Mais do que vender a matéria-prima bruta, a empresa brasileira desenvolveu centros de pesquisa em Cingapura, Europa e EUA para patentear aplicações industriais, garantindo que o valor agregado do refino tecnológico do nióbio permaneça no Brasil.
-

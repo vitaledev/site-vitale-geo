@@ -7,7 +7,6 @@ img: "/assets/img/blog/exclave-de-musandam-oma-estreito-de-ormuz-geopolitica-gol
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Projetando-se como uma adaga de pedra sobre as águas do Golfo Pérsico e do Golfo de Omã, ergue-se uma das paisagens mais dramáticas e taticamente críticas do Oriente Médio: a Península de Musandam. Conhecida internacionalmente como a 'Noruega da Arábia' devido aos seus fiordes majestosos — chamados localmente de khors —, onde paredões de calcário de mais de dois mil metros de altitude despencam verticalmente nas águas marinhas, Musandam é uma das maiores anomalias territoriais do mapa contemporâneo. O território é uma província soberana do Sultanato de Omã, mas está totalmente separado do resto do país por uma faixa de setenta quilômetros controlada pelos Emirados Árabes Unidos. De suas encostas pontiagudas em Ras Musandam, radares e postos de vigia omanenses têm uma visão desimpedida sobre o Estreito de Ormuz, a garganta naval mais vital para a economia e o abastecimento de energia do planeta.
 
 ## A geologia dos fiordes desérticos e o isolamento de Musandam

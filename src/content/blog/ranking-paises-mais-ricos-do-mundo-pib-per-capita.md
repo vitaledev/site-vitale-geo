@@ -7,7 +7,6 @@ img: "/assets/img/blog/ranking-paises-mais-ricos-do-mundo-pib-per-capita.jpg"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Quando os economistas internacionais medem a riqueza real de uma nação, o tamanho absoluto do Produto Interno Bruto (PIB) costuma enganar: gigantes econômicos como a China ou a Índia produzem trilhões de dólares anuais, mas sua riqueza precisa ser fatiada entre mais de um bilhão de bocas. A métrica definitiva do padrão de vida e da abundância financeira de uma sociedade é o PIB per capita ajustado pela Paridade de Poder de Compra (PPC), um cálculo matemático que converte a renda em dólares internacionais para compensar as disparidades no custo de bens e serviços locais. Sob essa régua precisa compilada pelo Fundo Monetário Internacional (FMI), o mapa da riqueza mundial não pertence aos continentes gigantescos, mas sim a um clube exclusivo de microestados corporativos, centros financeiros de vanguarda e nações energéticas onde a produção média anual por cidadão ultrapassa os cem mil dólares.
 
 ## A metodologia do PIB per capita em PPC: eliminando a ilusão cambial
@@ -75,4 +74,3 @@ Esses números comprovam que no século XXI, a riqueza territorial não decorre 
 
 > [!NOTE] A Distorção Irlandesa do Leprechaun Economics
 > O termo "Leprechaun Economics" foi cunhado em 2016 pelo economista vencedor do Nobel Paul Krugman, após a Irlanda divulgar um inacreditável crescimento estatístico de 26,3% em seu PIB em um único ano. A explosão decorreu da transferência contábil da propriedade intelectual de dezenas de bilhões de dólares de multinacionais como a Apple para suas subsidiárias em Dublin. Embora infle o PIB per capita oficial da Irlanda, a renda real disponível das famílias irlandesas comuns situa-se em níveis muito similares aos de países europeus tradicionais como a Alemanha e o Reino Unido.
-

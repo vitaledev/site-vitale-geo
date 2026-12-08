@@ -7,7 +7,6 @@ img: "/assets/img/blog/tratado-de-svalbard-barentsburg-enclave-russo-noruega-art
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 No meio do Oceano Glacial Ártico, a meio caminho entre a ponta norte da Noruega e o Polo Norte geográfico, o arquipélago de Svalbard (cerca de sessenta e um mil quilômetros quadrados cobertos por geleiras e tundra congelada) abriga uma das anomalias jurídicas e geopolíticas mais fascinantes das relações internacionais. Embora o território esteja sob soberania plena do Reino da Noruega — um país membro fundador da OTAN —, qualquer cidadão de mais de quarenta e cinco países signatários tem o direito irrevogável de viver, trabalhar, pescar e fundar empresas no arquipélago sem necessidade de visto, passaporte especial ou autorização de residência. Essa cláusula do Tratado de Paris de 1920 permitiu que a Rússia mantivesse e opere até hoje Barentsburg: uma cidade mineradora russa completa, com busto de Lênin, rublos e canais de TV de Moscou, fincada no coração do território ártico de uma nação ocidental.
 
 ## A terra de ninguém e a consagração do Tratado de Paris de 1920
@@ -60,4 +59,3 @@ Cientistas de dezenas de nações — incluindo chineses, poloneses, alemães e 
 ### Pyramiden: A Cidade Soviética Congelada no Tempo
 
 Abandonada subitamente pela empresa Arktikugol em 1998 após um trágico acidente aéreo com mineradores, Pyramiden permanece como uma cápsula do tempo perfeita da União Soviética. Devido ao ar ártico gélido e seco e à ausência de bactérias de decomposição, os livros na biblioteca, as partituras sobre o piano de cauda do centro cultural e os equipamentos esportivos do ginásio mantêm-se em perfeito estado de conservação há quase três décadas.
-

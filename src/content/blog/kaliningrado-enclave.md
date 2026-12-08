@@ -1,5 +1,5 @@
 ---
-titulo: "Kaliningrado: O Enclave Armado da Rússia Cravado no Coração da OTAN"
+titulo: "Como Kaliningrado Virou o Enclave Armado da Rússia Cravado no Coração da OTAN"
 resumo: "Cercado por Polônia e Lituânia, o enclave russo de 15.000 km² abriga a Frota do Báltico e mísseis Iskander. Entenda o perigo do Corredor de Suwalki."
 categoria: "Geopolítica"
 data: "10 Out 2026"
@@ -7,15 +7,6 @@ img: "/assets/img/blog/kaliningrado-enclave.png"
 tempoLeitura: "10 min"
 destaque: false
 ---
-
-<!-- Imagem Principal Documental -->
-<figure class="mb-10 not-prose">
-<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Kaliningrad_Oblast_within_Europe.svg/1280px-Kaliningrad_Oblast_within_Europe.svg.png" alt="Mapa da Europa destacando a posição geográfica do Oblast de Kaliningrado cercado por Polônia e Lituânia às margens do Mar Báltico" class="w-full h-auto shadow-2xl border border-white/10 rounded-2xl object-cover aspect-video">
-<figcaption class="text-center font-mono text-[11px] text-slate-500 mt-3 uppercase tracking-wider">
-FIG 01 // A posição geográfica isolada de Kaliningrado (em vermelho): uma ilha territorial da Federação Russa cercada por membros da OTAN.
-</figcaption>
-</figure>
-
 <!-- Ficha Técnica // Ficha Técnica Rápida -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-8 not-prose">
 <div class="bg-slate-900/80 border border-white/10 rounded-xl p-4 text-center">

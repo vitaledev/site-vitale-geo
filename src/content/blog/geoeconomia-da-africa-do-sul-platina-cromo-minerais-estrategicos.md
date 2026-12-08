@@ -7,7 +7,6 @@ img: "/assets/img/blog/geoeconomia-da-africa-do-sul-platina-cromo-minerais-estra
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Enterrado sob o solo vermelho das províncias setentrionais de Limpopo, Mpumalanga e Noroeste, na África do Sul, repousa a maior anomalia geológica de concentração mineral jamais descoberta na crosta terrestre. O Complexo Ígneo de Bushveld, formado há mais de dois bilhões de anos pelo resfriamento lento de um colossal bolsão de magma sob a superfície continental, guarda em suas camadas estratificadas mais de setenta e cinco por cento de toda a platina minerada no planeta, oitenta por cento das reservas mundiais de cromo e vastos depósitos de paládio, ródio e vanádio. Sem as rochas sul-africanas, as montadoras de automóveis globais paralisariam suas linhas de montagem por falta de catalisadores, a indústria aeroespacial não produziria ligas resistentes a turbinas a jato e a transição energética do hidrogênio verde seria inviabilizada.
 
 ## O milagre geológico de Bushveld: a intrusão magmática de dois bilhões de anos
@@ -76,4 +75,3 @@ A percepção de que a África do Sul é um ponto único de falha (*single point
 
 > [!NOTE] O Recife de Merensky e a Formação da Camada UG2
 > Descoberto pelo geólogo Hans Merensky em 1924 no distrito de Rustenburg, o Recife de Merensky é uma fina lâmina geológica contínua de apenas trinta centímetros a um metro de espessura que se estende por centenas de quilômetros ao redor de Bushveld. Logo abaixo repousa a camada UG2 (Upper Group 2), composta por cromitita pura entrelaçada a metais nobres. Juntas, essas duas faixas de rocha subterrânea concentram mais riqueza mineral em valor financeiro por metro cúbico do que qualquer outro espaço territorial do planeta.
-

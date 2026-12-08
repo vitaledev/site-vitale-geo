@@ -7,7 +7,6 @@ img: "/assets/img/blog/geopolitica-do-azerbaijao-mar-caspio-corredor-zangezur-ca
 tempoLeitura: "8 min"
 destaque: true
 ---
-
 <p class="lead text-xl text-slate-200">
 Com apenas 86.600 km² e 10,2 milhões de habitantes, o Azerbaijão ocupa o único corredor terrestre contínuo da Eurásia capaz de ligar o Mar Cáspio ao Mar Negro e à Turquia sem cruzar nem a Rússia ao norte nem o Irã ao sul. Desde 2022, essa geografia apertada entre montanhas e mar transformou Baku em encruzilhada crítica de petróleo, gás e cargas ferroviárias entre a Ásia Central e a União Europeia.
 </p>

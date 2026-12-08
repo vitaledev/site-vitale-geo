@@ -3,31 +3,30 @@ titulo: "Quais São os Dez Menores Países Soberanos da Terra e Como Suas Fronte
 resumo: "Do Vaticano com seus 0,49 km² a Mônaco, Nauru e San Marino: conheça o ranking oficial dos microestados que cabem dentro de bairros e fazendas mas possuem voto na ONU."
 categoria: "Rankings"
 data: "18 Out 2026 - 10:00"
-img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Collier%27s_1921_Vol_9_Frontispiece_--_Vatican.jpg/1280px-Collier%27s_1921_Vol_9_Frontispiece_--_Vatican.jpg"
+img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Collier%27s_1921_Vol_9_Frontispiece_--_Vatican.jpg/1280px-Collier%27s_1921_Vol_9_Frontispiece_--_Vatican.jpg"
 tempoLeitura: "8 min"
 ---
-
 <p class="lead text-lg sm:text-xl text-slate-200 leading-relaxed font-normal mb-8">
 No xadrez geopolítico global dominado por colossos continentais como Rússia, Canadá, China e Brasil, existem pequenos enclaves territoriais que desafiam o senso comum sobre soberania. São nações que não possuem espaço para pistas de pouso comerciais, cujas fronteiras podem ser percorridas a pé em uma caminhada matinal e cujos parlamentos governam menos habitantes do que um quarteirão de Copacabana. Ainda assim, esses microestados emitem seus próprios passaportes, cunham moedas oficiais, mantêm embaixadas e possuem o mesmo voto de peso soberano na Assembleia Geral das Nações Unidas que os Estados Unidos ou a Alemanha.
 </p>
 
 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-8 not-prose">
-  <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
-    <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Menor País do Mundo</span>
-    <span class="text-sm sm:text-base font-semibold text-white">Vaticano (0,49 km²)</span>
-  </div>
-  <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
-    <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Microestado Mais Antigo</span>
-    <span class="text-sm sm:text-base font-semibold text-amber-400">San Marino (Ano 301 d.C.)</span>
-  </div>
-  <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
-    <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Menor República</span>
-    <span class="text-sm sm:text-base font-semibold text-white">Nauru (21 km²)</span>
-  </div>
-  <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
-    <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Membros da ONU</span>
-    <span class="text-sm sm:text-base font-semibold text-sky-400">Todos soberanos plenos</span>
-  </div>
+<div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+<span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Menor País do Mundo</span>
+<span class="text-sm sm:text-base font-semibold text-white">Vaticano (0,49 km²)</span>
+</div>
+<div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+<span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Microestado Mais Antigo</span>
+<span class="text-sm sm:text-base font-semibold text-amber-400">San Marino (Ano 301 d.C.)</span>
+</div>
+<div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+<span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Menor República</span>
+<span class="text-sm sm:text-base font-semibold text-white">Nauru (21 km²)</span>
+</div>
+<div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+<span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Membros da ONU</span>
+<span class="text-sm sm:text-base font-semibold text-sky-400">Todos soberanos plenos</span>
+</div>
 </div>
 
 
@@ -57,36 +56,36 @@ Completam a lista das dez menores nações soberanas as Ilhas Marshall (181 km²
 
 | Posição | País Soberano | Área Oficial (km²) | Continente | População Aprox. |
 | --- | --- | --- | --- | --- |
-| 1º | Vaticano | 0,49 km² | Europa | 800 hab.
-2º | Mônaco | 2,02 km² | Europa | 39.000 hab.
-3º | Nauru | 21 km² | Oceania | 12.500 hab.
-4º | Tuvalu | 26 km² | Oceania | 11.200 hab.
-5º | San Marino | 61 km² | Europa | 34.000 hab.
-6º | Liechtenstein | 160 km² | Europa | 39.500 hab.
-7º | Ilhas Marshall | 181 km² | Oceania | 42.000 hab.
-8º | São Cristóvão e Neves | 261 km² | América | 48.000 hab.
-9º | Maldivas | 298 km² | Ásia | 520.000 hab.
-10º | Malta | 316 km² | Europa | 530.000 hab. |
+| 1º | Vaticano | 0,49 km² | Europa | 800 hab. |
+| 2º | Mônaco | 2,02 km² | Europa | 39.000 hab. |
+| 3º | Nauru | 21 km² | Oceania | 12.500 hab. |
+| 4º | Tuvalu | 26 km² | Oceania | 11.200 hab. |
+| 5º | San Marino | 61 km² | Europa | 34.000 hab. |
+| 6º | Liechtenstein | 160 km² | Europa | 39.500 hab. |
+| 7º | Ilhas Marshall | 181 km² | Oceania | 42.000 hab. |
+| 8º | São Cristóvão e Neves | 261 km² | América | 48.000 hab. |
+| 9º | Maldivas | 298 km² | Ásia | 520.000 hab. |
+| 10º | Malta | 316 km² | Europa | 530.000 hab. |
 
 <div class="my-8 p-6 rounded-2xl bg-[#0f172a]/70 border border-white/10 not-prose">
-  <div class="flex items-center gap-2 text-amber-400 font-semibold text-sm mb-2">
-    <i class="ph-bold ph-compass"></i>
-    <span>Investigação Cartográfica: A Ordem de Malta: O País Sem Território</span>
-  </div>
-  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-    Embora não entre no ranking por não possuir território físico soberano contínuo, a Soberana Ordem Militar de Malta é reconhecida pelo direito internacional como entidade soberana plena: emite passaportes diplomáticos, possui embaixadores em mais de 100 países e tem status de observador na ONU com sede no Palazzo Malta em Roma.
-  </p>
+<div class="flex items-center gap-2 text-amber-400 font-semibold text-sm mb-2">
+<i class="ph-bold ph-compass"></i>
+<span>Investigação Cartográfica: A Ordem de Malta: O País Sem Território</span>
+</div>
+<p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+Embora não entre no ranking por não possuir território físico soberano contínuo, a Soberana Ordem Militar de Malta é reconhecida pelo direito internacional como entidade soberana plena: emite passaportes diplomáticos, possui embaixadores em mais de 100 países e tem status de observador na ONU com sede no Palazzo Malta em Roma.
+</p>
 </div>
 
 <div class="my-8 p-6 rounded-2xl bg-gradient-to-r from-amber-500/10 via-sky-500/10 to-transparent border border-white/10 not-prose flex flex-col sm:flex-row items-center justify-between gap-4">
-  <div>
-    <span class="text-xs font-mono text-amber-400 uppercase tracking-wider block mb-1">Simulação Interativa</span>
-    <h3 class="text-base font-heading font-semibold text-white">Radar de Microestados em Área Real</h3>
-    <p class="text-xs text-slate-400 mt-1">Explore os cálculos no laboratório cartográfico do VitaleGeo.</p>
-  </div>
-  <a href="/ferramentas/radar-microestados/" class="btn-clean-primary whitespace-nowrap text-xs">
-    Acessar Simulador <i class="ph-bold ph-arrow-right text-xs"></i>
-  </a>
+<div>
+<span class="text-xs font-mono text-amber-400 uppercase tracking-wider block mb-1">Simulação Interativa</span>
+<h3 class="text-base font-heading font-semibold text-white">Radar de Microestados em Área Real</h3>
+<p class="text-xs text-slate-400 mt-1">Explore os cálculos no laboratório cartográfico do VitaleGeo.</p>
+</div>
+<a href="/ferramentas/radar-microestados/" class="btn-clean-primary whitespace-nowrap text-xs">
+Acessar Simulador <i class="ph-bold ph-arrow-right text-xs"></i>
+</a>
 </div>
 
 ## Perguntas Frequentes
@@ -100,32 +99,3 @@ A segurança do Papa e dos palácios apostólicos é exercida pela Guarda Suíç
 
 ### Esses países têm moeda própria?
 O Vaticano, Mônaco e San Marino utilizam o Euro através de acordos bilaterais especiais com a União Europeia, emitindo moedas de colecionador raríssimas.
-
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "Quais São os Dez Menores Países Soberanos da Terra e Como Suas Fronteiras Sobrevivem?",
-  "description": "Do Vaticano com seus 0,49 km² a Mônaco, Nauru e San Marino: conheça o ranking oficial dos microestados que cabem dentro de bairros e fazendas mas possuem voto na ONU.",
-  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Collier%27s_1921_Vol_9_Frontispiece_--_Vatican.jpg/1280px-Collier%27s_1921_Vol_9_Frontispiece_--_Vatican.jpg",
-  "author": {
-    "@type": "Person",
-    "name": "VitaleGeo",
-    "url": "https://www.vitalegeo.com.br/sobre/"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "VitaleGeo",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://www.vitalegeo.com.br/assets/icons/favicon.svg"
-    }
-  },
-  "datePublished": "2026-10-18",
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "https://www.vitalegeo.com.br/blog/ranking-menores-paises-do-mundo/"
-  }
-}
-</script>

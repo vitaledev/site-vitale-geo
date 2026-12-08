@@ -7,7 +7,6 @@ img: "/assets/img/blog/triplice-fronteira-brasil-colombia-peru-tabatinga-leticia
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 A mais de mil quilômetros de Manaus, mil e cem quilômetros de Bogotá e dois mil quilômetros de Lima — sem nenhuma estrada pavimentada conectando a região aos centros industriais de seus respectivos países —, ergue-se na confluência do Rio Solimões com o Javari uma das experiências urbanas e geopolíticas mais singulares do continente sul-americano. Ali, a brasileira Tabatinga, a colombiana Letícia e a comunidade insular peruana de Santa Rosa de Yavarí formam um aglomerado de cento e vinte mil habitantes onde as fronteiras soberanas de três Estados republicanos dissolvem-se na rotina diária da selva equatorial.
 
 ## A Avenida da Amizade e o milagre da convivência sem cancelas alfandegárias
@@ -67,4 +66,3 @@ Apesar desses desafios complexos, o modelo de integração social entre Tabating
 
 > [!NOTE] A Tripla Cidadania dos Povos Indígenas Ticuna e Cocama
 > Muito antes de espanhóis e portugueses desenharem fronteiras na floresta, o povo originário Ticuna (Magüta) já habitava as ilhas e várzeas do Alto Solimões. Com mais de sessenta mil indivíduos espalhados pelas três margens, os Ticuna possuem parentes imediatos registrados como brasileiros, colombianos e peruanos, transitando livremente pelas águas com suas canoas tradicionais em respeito a tratados internacionais que garantem seus direitos territoriais originários.
-

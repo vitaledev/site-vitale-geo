@@ -1,5 +1,5 @@
 ---
-titulo: "O Círculo de Valeriepieris: Onde Vive Metade da Humanidade"
+titulo: "O Círculo na Ásia Onde Vive Mais da Metade de Toda a Humanidade"
 resumo: "Um círculo de 4.000 km no Sudeste Asiático concentra mais gente do que todo o resto do planeta. Entenda por quê."
 categoria: "Cartografia"
 data: "14 Fev 2026"
@@ -7,23 +7,13 @@ img: "/assets/img/blog/circulo-valeriepieris.webp"
 tempoLeitura: "10 min"
 destaque: false
 ---
-
-<!-- Imagem Principal Documental -->
-<figure class="my-8 not-prose">
-<img src="https://upload.wikimedia.org/wikipedia/commons/a/a3/Valeriepieris_Circle.jpg" 
-alt="Mapa do Círculo de Valeriepieris cobrindo o Leste, Sudeste e Sul da Ásia" 
-class="w-full h-auto rounded-xl border border-white/10 shadow-2xl">
-<figcaption class="text-xs text-slate-500 mt-2 text-center font-mono">
-O Círculo de Valeriepieris: raio de 4.000 km centrado no Mar da China Meridional que concentra mais de metade da população do planeta Terra.
-</figcaption>
-</figure>
-
 <!-- Lead Investigativo -->
 <p class="lead text-xl text-slate-200 font-medium leading-relaxed">
 Se você pegar um dardo e arremessá-lo aleatoriamente em um globo terrestre, as probabilidades matemáticas de atingir as águas oceânicas ultrapassam 70%. As chances de acertar um deserto estéril, a taiga siberiana ou as geleiras da Antártida também são estatisticamente elevadas. Contudo, se você mirar em um raio delimitado de apenas 4.000 quilômetros sobre o sul e leste da Ásia, você estará apontando com precisão milimétrica para o coração pulsante da espécie humana: o chamado <strong>Círculo de Valeriepieris</strong>.
 </p>
 
 <!-- Grade Tática de Métricas -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-8 not-prose">
 <div class="bg-slate-900/60 border border-white/10 rounded-lg p-3 text-center">
 <span class="block text-[10px] uppercase font-mono text-slate-500 tracking-wider">População</span>
 <strong class="text-base sm:text-lg text-white font-mono">&gt; 4,1 Bilhões</strong>

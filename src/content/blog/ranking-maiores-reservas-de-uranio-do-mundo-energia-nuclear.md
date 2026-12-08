@@ -7,7 +7,6 @@ img: "/assets/img/blog/ranking-maiores-reservas-de-uranio-do-mundo-energia-nucle
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Com a expansão acelerada de centros de dados de inteligência artificial e o compromisso internacional firmado por mais de vinte países para triplicar a capacidade nuclear global até 2050, o mapa do urânio saiu dos relatórios técnicos de mineração e entrou no centro da geopolítica.
 
 ## Por que o urânio voltou ao centro da segurança energética mundial

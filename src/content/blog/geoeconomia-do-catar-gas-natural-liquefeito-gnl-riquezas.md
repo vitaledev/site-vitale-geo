@@ -7,7 +7,6 @@ img: "/assets/img/blog/geoeconomia-do-catar-gas-natural-liquefeito-gnl-riquezas.
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Com apenas onze mil e quinhentos quilômetros quadrados de dunas áridas e calcário estéril projetando-se como um polegar diminuto nas águas rasas do Golfo Pérsico, o Estado do Catar era, até a década de 1940, uma das regiões mais pobres e desoladas do Oriente Médio. Sua economia primitiva dependia exclusivamente da pesca de pérolas e do pastoreio nômade beduíno da tribo Al Thani. Hoje, aquele mesmo deserto comanda a maior concentração de riqueza energética per capita da história da humanidade: repousa sob seu leito marinho o North Field, o maior campo não associado de gás natural do globo terrestre, cujas jazidas transformaram uma monarquia de trezentos mil cidadãos nativos no arquiteto financeiro e diplomático de crises globais.
 
 ## A aposta de risco no North Field e o milagre da criogenia em Ras Laffan
@@ -67,4 +66,3 @@ Ao converter gás metano em influência diplomática, o microestado tornou-se o 
 
 > [!NOTE] A Bateria Submarina do Golfo e a Geopolítica da Hélio-3
 > O gás do North Field não contém apenas metano: ele é a maior fonte individual de hélio do mundo. O Catar produz mais de 35% de todo o gás hélio refinado do planeta em suas plantas de Ras Laffan, elemento químico insubstituível para a refrigeração criogênica de ímãs de ressonância magnética hospitalar e fabricação de semicondutores de última geração no Vale do Silício e em Taiwan.
-

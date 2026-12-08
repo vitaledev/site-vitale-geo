@@ -7,7 +7,6 @@ img: "/assets/img/blog/geoeconomia-da-indonesia-niquel-baterias-minerais-estrate
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Em janeiro de 2020, o governo da Indonésia tomou uma das decisões econômicas mais arrojadas e disruptivas da história das commodities modernas: proibiu totalmente a exportação de minério de níquel in natura para o exterior. A medida foi inicialmente contestada pela União Europeia na Organização Mundial do Comércio, mas o presidente Joko Widodo recusou-se a recuar. A tese de Jacarta era cirúrgica: como detentora das maiores reservas de níquel do planeta — mineral vital para as baterias de íon-lítio dos veículos elétricos —, a Indonésia não seria mais uma colônia extrativista exportadora de terra vermelha barata. Quem quisesse níquel indonésio teria de construir fundições e refinarias industriais de alta pressão ácida (HPAL) dentro do país. Em menos de cinco anos, a estratégia forçou gigantes da China, Coreia do Sul e Ocidente a injetarem dezenas de bilhões de dólares no arquipélago, concentrando mais da metade de todo o níquel refinado da Terra em ilhas tropicais como Sulawesi e Halmahera.
 
 ## A geologia de Sulawesi e as jazidas lateríticas de níquel mais cobiçadas do planeta
@@ -69,4 +68,3 @@ Para escapar dessa armadilha geopolítica e não ser forçada a escolher um lado
 ### O Parque Industrial de Morowali: A Cidade de Aço no Meio da Selva de Sulawesi
 
 O que era uma isolada vila de pescadores em Sulawesi Central transformou-se em menos de uma década no Indonesia Morowali Industrial Park (IMIP). O complexo ocupa mais de três mil hectares, abriga mais de cem mil trabalhadores, possui seu próprio aeroporto, usinas de energia a carvão e dezenas de fundições elétricas em operação contínua 24 horas por dia, consumindo mais eletricidade que províncias inteiras da Indonésia.
-

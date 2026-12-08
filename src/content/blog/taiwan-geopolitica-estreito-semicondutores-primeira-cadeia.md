@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/8/82/Bathymetry_and_ocean_c
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 A cento e sessenta quilômetros da costa sudeste da China continental, ergue-se uma ilha montanhosa de trinta e seis mil quilômetros quadrados — pouco maior que o estado de Alagoas ou a Bélgica — cuja relevância no xadrez militar e econômico global é descomunal: <strong>Taiwan (República da China)</strong>. Chamada pelos navegadores portugueses no século XVI de <em>Ilha Formosa</em>, esse pedaço de terra abriga vinte e três milhões e meio de pessoas e concentra a maior fábrica de inteligência da história humana. Mas sua importância não é apenas econômica: Taiwan é a peça central da <strong>Primeira Cadeia de Ilhas</strong>, a barreira geográfica natural que confina as frotas de guerra da Marinha chinesa ao litoral asiático. Se Taiwan cair sob o controle militar de Pequim, a arquitetura de segurança do Oceano Pacífico desmorona e o mundo entra em uma nova ordem de poder.
 
 ## A Primeira Cadeia de Ilhas e a barreira geográfica naval
@@ -65,20 +64,21 @@ Taiwan é o ponto onde todas as tensões do século XXI colidem: a rivalidade de
 | Tráfego Marítimo Global | Ponto de passagem de 48% dos contêineres | Maior país exportador de mercadorias | Bloqueio naval destruiria a própria economia chinesa |
 
 <div class="my-8 p-6 bg-slate-800/60 border border-amber-400/20 rounded-xl not-prose">
-    <h4 class="text-amber-400 font-mono uppercase text-xs tracking-wider mb-2 flex items-center gap-2">
-        <i class="ph-bold ph-compass"></i> As Ilhas Kinmen e Matsu: A 3 km do continente chinês
-    </h4>
-    <p class="text-sm text-slate-300 leading-relaxed">
-        A soberania de Taiwan não se restringe à ilha principal: o governo de Taipei controla pequenos arquipélagos situados literalmente na praia da China continental. As Ilhas Kinmen (Quemoy) ficam a apenas 3,2 quilômetros dos arranha-céus da metrópole chinesa de Xiamen. Bombardeadas por mais de 470 mil projéteis de artilharia comunista em 1958 durante a Segunda Crise do Estreito de Taiwan, Kinmen abriga uma rede subterrânea monumental de túneis militares escavados no granito sólido, funcionando como postos avançados de radar a minutos da costa inimiga.
-    </p>
+<h4 class="text-amber-400 font-mono uppercase text-xs tracking-wider mb-2 flex items-center gap-2">
+<i class="ph-bold ph-compass"></i> As Ilhas Kinmen e Matsu: A 3 km do continente chinês
+</h4>
+<p class="text-sm text-slate-300 leading-relaxed">
+A soberania de Taiwan não se restringe à ilha principal: o governo de Taipei controla pequenos arquipélagos situados literalmente na praia da China continental. As Ilhas Kinmen (Quemoy) ficam a apenas 3,2 quilômetros dos arranha-céus da metrópole chinesa de Xiamen. Bombardeadas por mais de 470 mil projéteis de artilharia comunista em 1958 durante a Segunda Crise do Estreito de Taiwan, Kinmen abriga uma rede subterrânea monumental de túneis militares escavados no granito sólido, funcionando como postos avançados de radar a minutos da costa inimiga.
+</p>
 </div>
 <div class="my-8 p-6 bg-slate-900 border border-white/10 rounded-2xl not-prose text-center">
-    <h4 class="text-white font-heading font-bold text-base mb-1">Exploração Interativa VitaleGeo</h4>
-    <p class="text-xs text-slate-400 mb-4 max-w-md mx-auto">Você conhece a história das bandeiras e dos territórios em disputa na Ásia? Teste seu conhecimento no nosso jogo interativo:</p>
-    <a href="/jogos/bandeiras/" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black bg-amber-400 px-5 py-2.5 rounded-full hover:bg-white transition shadow-lg shadow-amber-400/10">
-        <i class="ph-bold ph-arrow-up-right"></i> Jogar Quiz de Bandeiras do Mundo
-    </a>
+<h4 class="text-white font-heading font-bold text-base mb-1">Exploração Interativa VitaleGeo</h4>
+<p class="text-xs text-slate-400 mb-4 max-w-md mx-auto">Você conhece a história das bandeiras e dos territórios em disputa na Ásia? Teste seu conhecimento no nosso jogo interativo:</p>
+<a href="/jogos/bandeiras/" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black bg-amber-400 px-5 py-2.5 rounded-full hover:bg-white transition shadow-lg shadow-amber-400/10">
+<i class="ph-bold ph-arrow-up-right"></i> Jogar Quiz de Bandeiras do Mundo
+</a>
 </div>
+
 ### Perguntas Frequentes (FAQ)
 
 **Qual é a distância exata entre Taiwan e a China continental?**

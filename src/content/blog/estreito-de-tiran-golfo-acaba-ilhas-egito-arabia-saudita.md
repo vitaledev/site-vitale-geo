@@ -7,7 +7,6 @@ img: "/assets/img/blog/estreito-de-tiran-golfo-acaba-ilhas-egito-arabia-saudita.
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Entre a ponta sul da Península do Sinai, no Egito, e o litoral desértico de Tabuk, na Arábia Saudita, o Mar Vermelho se estreita para formar a única porta de entrada do Golfo de Ácaba. São cerca de treze quilômetros de costa a costa, mas o mar aberto ali é uma ilusão cartográfica.
 
 ## O funil coralino na boca do Golfo de Ácaba

@@ -7,7 +7,6 @@ img: "/assets/img/blog/pediculo-do-congo-zambia-fronteira-colonial-katanga.png"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 No centro-sul da África, o mapa da Zâmbia parece uma borboleta prestes a ser partida ao meio. Uma língua estreita de território da República Democrática do Congo — com cerca de duzentos quilômetros de comprimento e setenta a cem de largura — avança para o sudeste a partir de Katanga e quase divide o país vizinho em dois blocos isolados.
 
 ## A corrida colonial por Katanga e o tratado de 12 de maio de 1894

@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/5/57/South_China_Sea_Claims
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Espalhado por 7.641 ilhas ao longo da margem oriental do Mar do Sul da China, o arquipélago das <strong>Filipinas</strong> tornou-se a peça mais sensível e volátil do tabuleiro militar global. A posição geográfica do país fecha a muralha marítima conhecida no Pentágono como a 'Primeira Cadeia de Ilhas', bloqueando o acesso irrestrito da Marinha do Exército Popular de Libertação da China às águas profundas do Oceano Pacífico aberto. De um navio de desembarque enferrujado encalhado de propósito em 1999 no Atol de Second Thomas a novas bases militares conjuntas a menos de quatrocentos quilômetros da costa sul de Taiwan, Manila encontra-se no olho do furacão geopolítico que decidirá a hegemonia naval do século XXI.
 
 ## A Primeira Cadeia de Ilhas e o Bloqueio Estratégico no Pacífico Ocidental
@@ -90,4 +89,3 @@ O tribunal declarou que a 'Linha dos Nove Traços' da China não possui base leg
 **Por que o Canal de Bashi entre as Filipinas e Taiwan é tão vigiado pelas potências navais?**
 
 Porque suas águas abissais constituem o principal corredor naval para submarinos que navegam entre o Mar da China e o Oceano Pacífico aberto, além de concentrar a espinha dorsal dos cabos de fibra óptica da Ásia.
-

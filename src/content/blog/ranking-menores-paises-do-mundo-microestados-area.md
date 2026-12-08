@@ -7,7 +7,6 @@ img: "/assets/img/blog/ranking-menores-paises-do-mundo-microestados-area.jpg"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Somados todos os dez menores países independentes da Terra, suas áreas terrestres juntas chegam a 1.120,46 quilômetros quadrados — menos espaço físico do que o município do Rio de Janeiro (1.200 km²) e cerca de dez vezes menor que o estado de Sergipe. Ainda assim, cada um desses microestados possui assento próprio ou status de observador nas Nações Unidas, passaporte diplomático, código telefônico e soberania plena sobre seu território ou mar adjacente. Do Vaticano, cujos 0,44 quilômetros quadrados permitem caminhar de uma ponta à outra do país em quinze minutos, a atóis do Pacífico como Nauru e Tuvalu que lutam contra a elevação do nível oceânico e arquipélagos estratégicos como Malta no coração do Mediterrâneo, a lista prova que poder jurídico no mapa mundial não depende de tamanho continental.
 
 ## Do primeiro ao quarto lugar: Vaticano, Mônaco, Nauru e Tuvalu abaixo de trinta quilômetros quadrados
@@ -82,4 +81,3 @@ O Parque Ibirapuera em São Paulo ocupa aproximadamente 1,58 quilômetro quadrad
 - [Nações Unidas (UN Statistics Division) — Demographic Yearbook](https://unstats.un.org/)
 - [Tratado de Latrão (1929) — Arquivos Históricos do Estado da Cidade do Vaticano](https://www.vaticanstate.va/)
 - [Governo de Tuvalu e Austrália — Falepili Union Treaty](https://www.dfat.gov.au/)
-

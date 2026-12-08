@@ -7,7 +7,6 @@ img: "/assets/img/blog/historia-dos-estados-unidos-compra-louisiana-alaska-front
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Em 3 de setembro de 1783, o mapa norte-americano cabia em um polígono acanhado entre o Oceano Atlântico e a margem leste do Rio Mississippi. Ao reconhecer a independência das Treze Colônias pelo Tratado de Paris, a Grã-Bretanha cedeu aos recém-nascidos Estados Unidos aproximadamente 2,3 milhões de quilômetros quadrados, mas deixou o jovem país cercado por três impérios europeus.
 
 ## O Tratado de Paris de 1783 e o impasse da faixa atlântica

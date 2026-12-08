@@ -6,28 +6,27 @@ data: "18 Out 2026 - 10:00"
 img: "https://upload.wikimedia.org/wikipedia/commons/f/f6/2023-03-20_Marco_Zero_do_Equador_05.jpg"
 tempoLeitura: "8 min"
 ---
-
 <p class="lead text-lg sm:text-xl text-slate-200 leading-relaxed font-normal mb-8">
 No litoral norte do Brasil, onde as águas barrentas do Rio Amazonas encontram o Oceano Atlântico em uma foz monumental de mais de 300 quilômetros de largura, repousa uma das anomalias geográficas mais singulares das Américas. Macapá, a capital do estado do Amapá, é a única capital estadual do continente americano cortada milimetricamente pela Linha do Equador. Na cidade, é possível colocar um pé no Hemisfério Norte e outro no Hemisfério Sul, assistir a uma partida de futebol onde cada time defende um hemisfério do globo terrestre e observar o sol projetar sua sombra exatamente sob os pés durante o fenômeno cósmico do equinócio.
 </p>
 
 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-8 not-prose">
-  <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
-    <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Latitude Exata</span>
-    <span class="text-sm sm:text-base font-semibold text-white">0° 00' 00"</span>
-  </div>
-  <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
-    <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Monumento Marco Zero</span>
-    <span class="text-sm sm:text-base font-semibold text-amber-400">Obelisco de 30 metros</span>
-  </div>
-  <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
-    <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Fenômeno Solar</span>
-    <span class="text-sm sm:text-base font-semibold text-white">Equinócio de Primavera e Outono</span>
-  </div>
-  <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
-    <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Estádio de Futebol Único</span>
-    <span class="text-sm sm:text-base font-semibold text-sky-400">Zerão (cada time em um hemisfério)</span>
-  </div>
+<div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+<span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Latitude Exata</span>
+<span class="text-sm sm:text-base font-semibold text-white">0° 00' 00"</span>
+</div>
+<div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+<span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Monumento Marco Zero</span>
+<span class="text-sm sm:text-base font-semibold text-amber-400">Obelisco de 30 metros</span>
+</div>
+<div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+<span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Fenômeno Solar</span>
+<span class="text-sm sm:text-base font-semibold text-white">Equinócio de Primavera e Outono</span>
+</div>
+<div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+<span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Estádio de Futebol Único</span>
+<span class="text-sm sm:text-base font-semibold text-sky-400">Zerão (cada time em um hemisfério)</span>
+</div>
 </div>
 
 
@@ -57,31 +56,31 @@ Apesar de ser a linha de referência primordial de toda a navegação e cartogra
 
 | Curiosidade do Equador | Como Funciona na Realidade | Fato Científico |
 | --- | --- | --- |
-| Equinócio em Macapá | Sol a pino a 90° exatos no zênite | Dia e noite com 12 horas perfeitas em todo o globo
-Estádio Zerão | Linha de meio de campo no paralelo 0° | Times trocam de hemisfério nos 45 minutos
-Efeito Coriolis na Pia | Truque de mágica para turistas | A força só age em ciclones e grandes massas
-Circunferência do Equador | 40.075 quilômetros | Velocidade de rotação de 1.670 km/h na linha
-Brasil na Linha | Cruza 4 estados brasileiros | Amazonas, Roraima, Pará e Amapá |
+| Equinócio em Macapá | Sol a pino a 90° exatos no zênite | Dia e noite com 12 horas perfeitas em todo o globo |
+| Estádio Zerão | Linha de meio de campo no paralelo 0° | Times trocam de hemisfério nos 45 minutos |
+| Efeito Coriolis na Pia | Truque de mágica para turistas | A força só age em ciclones e grandes massas |
+| Circunferência do Equador | 40.075 quilômetros | Velocidade de rotação de 1.670 km/h na linha |
+| Brasil na Linha | Cruza 4 estados brasileiros | Amazonas, Roraima, Pará e Amapá |
 
 <div class="my-8 p-6 rounded-2xl bg-[#0f172a]/70 border border-white/10 not-prose">
-  <div class="flex items-center gap-2 text-amber-400 font-semibold text-sm mb-2">
-    <i class="ph-bold ph-compass"></i>
-    <span>Investigação Cartográfica: Por Que a Força Centrífuga Faz Você Pesar Menos no Equador?</span>
-  </div>
-  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-    Como a Terra é achatada nos polos e bojudas no Equador devido à rotação diária de 1.670 km/h, um ser humano situado na linha do Equador está cerca de 21 km mais longe do centro de massa do planeta e sofre maior inércia centrífuga. Na prática, uma pessoa de 80 kg pesa cerca de 400 gramas a menos na linha do Equador do que se estivesse no Polo Sul.
-  </p>
+<div class="flex items-center gap-2 text-amber-400 font-semibold text-sm mb-2">
+<i class="ph-bold ph-compass"></i>
+<span>Investigação Cartográfica: Por Que a Força Centrífuga Faz Você Pesar Menos no Equador?</span>
+</div>
+<p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+Como a Terra é achatada nos polos e bojudas no Equador devido à rotação diária de 1.670 km/h, um ser humano situado na linha do Equador está cerca de 21 km mais longe do centro de massa do planeta e sofre maior inércia centrífuga. Na prática, uma pessoa de 80 kg pesa cerca de 400 gramas a menos na linha do Equador do que se estivesse no Polo Sul.
+</p>
 </div>
 
 <div class="my-8 p-6 rounded-2xl bg-gradient-to-r from-amber-500/10 via-sky-500/10 to-transparent border border-white/10 not-prose flex flex-col sm:flex-row items-center justify-between gap-4">
-  <div>
-    <span class="text-xs font-mono text-amber-400 uppercase tracking-wider block mb-1">Simulação Interativa</span>
-    <h3 class="text-base font-heading font-semibold text-white">Medidor Geodésico de Distância no Globo</h3>
-    <p class="text-xs text-slate-400 mt-1">Explore os cálculos no laboratório cartográfico do VitaleGeo.</p>
-  </div>
-  <a href="/ferramentas/calculadora-distancia/" class="btn-clean-primary whitespace-nowrap text-xs">
-    Acessar Simulador <i class="ph-bold ph-arrow-right text-xs"></i>
-  </a>
+<div>
+<span class="text-xs font-mono text-amber-400 uppercase tracking-wider block mb-1">Simulação Interativa</span>
+<h3 class="text-base font-heading font-semibold text-white">Medidor Geodésico de Distância no Globo</h3>
+<p class="text-xs text-slate-400 mt-1">Explore os cálculos no laboratório cartográfico do VitaleGeo.</p>
+</div>
+<a href="/ferramentas/calculadora-distancia/" class="btn-clean-primary whitespace-nowrap text-xs">
+Acessar Simulador <i class="ph-bold ph-arrow-right text-xs"></i>
+</a>
 </div>
 
 ## Perguntas Frequentes
@@ -95,32 +94,3 @@ Quito, capital do Equador, fica a cerca de 25 km ao sul da linha. Macapá é a �
 
 ### O que acontece com a sombra no dia do equinócio no Marco Zero?
 Ao meio-dia solar dos dias 20/21 de março e 22/23 de setembro, o sol atinge o zênite perpendicular perfeito (90°), fazendo com que edifícios e pessoas não projetem sombra alguma para os lados.
-
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "Por Que a Linha do Equador Corta o Brasil no Meio e o Marco Zero Fica em Macapá?",
-  "description": "Macapá é a única capital estadual brasileira cortada exatamente pela latitude 0° 0' 0\". Conheça o monumento do Marco Zero, o fenômeno do equinócio e a verdade sobre o efeito Coriolis.",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/f/f6/2023-03-20_Marco_Zero_do_Equador_05.jpg",
-  "author": {
-    "@type": "Person",
-    "name": "VitaleGeo",
-    "url": "https://www.vitalegeo.com.br/sobre/"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "VitaleGeo",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://www.vitalegeo.com.br/assets/icons/favicon.svg"
-    }
-  },
-  "datePublished": "2026-10-18",
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "https://www.vitalegeo.com.br/blog/marco-zero-equador-macapa/"
-  }
-}
-</script>

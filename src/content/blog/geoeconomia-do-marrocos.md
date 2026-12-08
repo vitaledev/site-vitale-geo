@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/d/d1/ISS056-E-32453_-_View_
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 A humanidade pode encontrar alternativas renováveis para o petróleo, para o carvão e até para o gás natural, mas existe um elemento químico na tabela periódica para o qual não existe substituto sintético nem biológico na Terra: o <strong>fósforo</strong>. Sem fósforo adicionado ao solo em forma de fertilizantes químicos, a produção de grãos, carnes e legumes despencaria para níveis medievais em menos de uma safra, condenando bilhões de pessoas à inanição. E quando se olha para o mapa da distribuição geológica deste nutriente essencial, a geopolítica mundial converge para um único reino no noroeste da África: o <strong>Marrocos</strong>, guardião de assombrosos mais de setenta por cento de todas as reservas de rocha fosfática conhecidas do planeta.
 
 

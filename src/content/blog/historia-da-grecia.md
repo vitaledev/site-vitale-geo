@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/1/10/Territorial_Evolution_
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Quando os diplomatas das potências europeias assinaram o histórico Tratado de Londres em 7 de maio de 1832, a nascente <strong>Grécia</strong> moderna não passava de um minúsculo enclave no sul dos Bálcãs, ocupando menos de quarenta e oito mil quilômetros quadrados restritos ao Peloponeso, à Ática e a um punhado de ilhas do arquipélago das Cíclades. Cidades seminais da identidade helênica como Tessalônica, Rodes, Corfu e a ilha de Creta permaneciam sob rígida soberania estrangeira. Foram necessários cento e quinze anos de insurreições sangrentas, cinco conflitos internacionais e sete tratados de fronteira para que Atenas reunificasse a sua silhueta cartográfica contemporânea com mais de cento e trinta e um mil quilômetros quadrados e cerca de três mil ilhas banhadas pelos mares Egeu, Jônico e Mediterrâneo.
 
 ## A Queda de Constantinopla em 1453 e os Quatro Séculos de Domínio Otomano
@@ -95,4 +94,3 @@ O Dodecaneso foi anexado formalmente apenas em 10 de fevereiro de 1947 através 
 **Quantas ilhas compõem o território soberano da Grécia atualmente?**
 
 O território helênico abriga aproximadamente 6.000 ilhas, ilhotas e rochedos emersos, das quais cerca de 227 são habitadas permanentemente, concentrando mais de 15.000 quilômetros de litoral costeiro.
-

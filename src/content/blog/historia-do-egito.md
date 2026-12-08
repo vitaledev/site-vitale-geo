@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/9/9e/Egypt_relief_location_
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Enquanto impérios colossais como Roma, a Pérsia aquemênida, a Babilônia e a União Soviética se expandiram e desapareceram sem deixar vestígios em suas fronteiras territoriais primitivas, existe uma nação que preserva rigorosamente o mesmo desenho geográfico há mais de cinquenta séculos: o <strong>Egito</strong>. Desde que o mítico faraó Menés unificou as coroas do Alto e do Baixo Egito por volta de 3100 a.C., o núcleo da civilização egípcia permaneceu ancorado na estreita faixa fértil irrigada pelas cheias do <strong>Rio Nilo</strong>, protegida a leste pelo Mar Vermelho, ao norte pelo Mediterrâneo e a oeste pela imensidão estéril do Deserto do Saara.
 
 

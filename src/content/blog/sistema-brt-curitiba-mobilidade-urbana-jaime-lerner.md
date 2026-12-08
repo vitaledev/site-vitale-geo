@@ -7,17 +7,16 @@ img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Curitiba_PublicT
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Nas décadas de 1960 e 1970, enquanto a maioria esmagadora das metrópoles globais destruía seus centros históricos para abrir avenidas expressas voltadas exclusivamente para o automóvel particular ou investia fortunas bilionárias na construção de redes pesadas de metrô subterrâneo, a capital do Paraná trilhou um caminho radicalmente oposto. Sob a liderança do arquiteto e urbanista <strong>Jaime Lerner</strong>, então prefeito e diretor do Instituto de Pesquisa e Planejamento Urbano de Curitiba (IPPUC), a cidade concebeu um modelo revolucionário de transporte de massa sobre pneus: a <strong>Rede Integrada de Transporte (RIT)</strong> e o conceito de <strong>Bus Rapid Transit (BRT)</strong>. Integrando canaletas exclusivas segregatedas, ônibus biarticulados de alta capacidade, embarque em nível através de estações-tubo e tarifa única integrada, o sistema curitibano transformou a capital paranaense na meca mundial do urbanismo sustentável, inspirando sistemas similares em Bogotá, Seul, Istambul e mais de duas centenas de metrópoles globais.
 
 <div class="my-8 p-6 bg-white rounded-xl border border-[#0A192F]/10 shadow-sm not-prose">
-  <div class="text-xs font-mono font-semibold text-[#C8102E] uppercase tracking-wider mb-2">Ficha Técnica Urbanística // Sistema BRT de Curitiba</div>
-  <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm font-mono text-[#0A192F]">
-    <div><span class="text-[#53647C] block text-xs">Ano de Inauguração</span>1974 (Expresso Canaleta)</div>
-    <div><span class="text-[#53647C] block text-xs">Extensão de Canaletas</span>81 km exclusivos</div>
-    <div><span class="text-[#53647C] block text-xs">Capacidade do Biarticulado</span>250 passageiros</div>
-    <div><span class="text-[#53647C] block text-xs">Cidades Inspiradas</span>Mais de 200 globais</div>
-  </div>
+<div class="text-xs font-mono font-semibold text-[#C8102E] uppercase tracking-wider mb-2">Ficha Técnica Urbanística // Sistema BRT de Curitiba</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm font-mono text-[#0A192F]">
+<div><span class="text-[#53647C] block text-xs">Ano de Inauguração</span>1974 (Expresso Canaleta)</div>
+<div><span class="text-[#53647C] block text-xs">Extensão de Canaletas</span>81 km exclusivos</div>
+<div><span class="text-[#53647C] block text-xs">Capacidade do Biarticulado</span>250 passageiros</div>
+<div><span class="text-[#53647C] block text-xs">Cidades Inspiradas</span>Mais de 200 globais</div>
+</div>
 </div>
 
 ## O Plano Diretor de 1966 e o Sistema Trinário de Vias Estruturais
@@ -69,12 +68,12 @@ Nos últimos anos, a Urbanização de Curitiba (URBS) iniciou a transição da f
 Curitiba provou que o futuro das cidades não depende de carros voadores ou obras megalomaníacas, mas de desenhos geométricos simples, desenho viário humano e respeito ao tempo do cidadão comum.
 
 <div class="my-8 p-5 bg-[#0A192F] text-white rounded-xl not-prose border border-white/10">
-  <div class="flex items-center gap-2 text-amber-400 font-mono text-xs uppercase mb-2">
-    <i class="ph-bold ph-bus"></i> Acupuntura Urbana // A Rua XV de Novembro
-  </div>
-  <p class="text-sm text-slate-300 leading-relaxed">
-    Em 1972, antes mesmo de inaugurar as canaletas de ônibus, Jaime Lerner realizou uma das maiores ousadias do urbanismo: fechou a principal artéria comercial da cidade (a Rua XV de Novembro) para carros particulares em uma operação relâmpago de setenta e duas horas durante um fim de semana, criando o lendário "Calçadão das Flores" — o primeiro calçadão exclusivamente para pedestres de uma grande capital brasileira.
-  </p>
+<div class="flex items-center gap-2 text-amber-400 font-mono text-xs uppercase mb-2">
+<i class="ph-bold ph-bus"></i> Acupuntura Urbana // A Rua XV de Novembro
+</div>
+<p class="text-sm text-slate-300 leading-relaxed">
+Em 1972, antes mesmo de inaugurar as canaletas de ônibus, Jaime Lerner realizou uma das maiores ousadias do urbanismo: fechou a principal artéria comercial da cidade (a Rua XV de Novembro) para carros particulares em uma operação relâmpago de setenta e duas horas durante um fim de semana, criando o lendário "Calçadão das Flores" — o primeiro calçadão exclusivamente para pedestres de uma grande capital brasileira.
+</p>
 </div>
 
 ### Explore Mais Sobre Cidades e Mapas

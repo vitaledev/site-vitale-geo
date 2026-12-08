@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/e/e0/Antarctica_6400px_from
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Quando a maioria das pessoas pensa em um deserto, a imagem imediata que surge na imaginação é um mar de dunas amarelas escaldantes, camelos e sol impiedoso no Saara ou na Península Arábica. No entanto, para a climatologia e a ciência cartográfica, a temperatura não define um deserto. O único critério físico que define uma paisagem desértica é a escassez extrema de água: qualquer região do planeta que receba menos de 250 milímetros de precipitação anual média é tecnicamente um deserto. Sob essa régua científica rigorosa, os dois maiores desertos da Terra não são quentes nem arenosos, mas colossais calotas de gelo congelado nos extremos polares. Veja o ranking dos dez maiores desertos do planeta.
 
 
@@ -93,4 +92,3 @@ O maior deserto do planeta é a Antártida, com 14,2 milhões de km². Por receb
 **Por que as regiões polares são consideradas desertos?**
 
 Porque na ciência meteorológica um deserto é definido pelo índice pluviométrico (menos de 250 mm de precipitação por ano). O ar glacial polar não retém umidade, tornando as chuvas e nevascas no interior da Antártida e do Ártico extremamente raras.
-

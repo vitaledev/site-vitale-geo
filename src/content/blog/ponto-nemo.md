@@ -1,5 +1,5 @@
 ---
-titulo: "Ponto Nemo: O lugar mais solitário da Terra"
+titulo: "Por Que o Ponto Nemo É o Lugar Mais Solitário e Difícil de Alcançar da Terra?"
 resumo: "No Ponto Nemo, os humanos mais próximos de você não estão na Terra, mas no espaço. Conheça o cemitério de naves."
 categoria: "Cartografia"
 data: "22 Jan 2026"
@@ -7,14 +7,7 @@ img: "/assets/img/blog/ponto-nemo.png"
 tempoLeitura: "10 min"
 destaque: false
 ---
-
-<!-- Imagem Principal Documental -->
-<figure class="mb-10 not-prose">
-<img src="https://upload.wikimedia.org/wikipedia/commons/f/fd/Oceanic_pole_of_inaccessibility.png" alt="Localização exata do Ponto Nemo no Oceano Pacífico Sul" class="w-full h-auto shadow-2xl border border-white/10 rounded-2xl object-cover aspect-video">
-<figcaption class="text-center font-mono text-[11px] text-slate-500 mt-3 uppercase tracking-wider">
-O Polo Oceânico de Inacessibilidade (Ponto Nemo) no Pacífico Sul, a 2.688 km de qualquer faixa de terra firme.
-</figcaption>
-</figure>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-8 not-prose">
 <div class="bg-slate-900/80 border border-white/10 rounded-xl p-4 text-center">
 <i class="ph-bold ph-rocket text-amber-400 text-lg mb-1 inline-block"></i>
 <span class="block text-[10px] font-mono uppercase tracking-wider text-slate-400">Humanos Mais Perto</span>

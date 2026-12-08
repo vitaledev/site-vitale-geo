@@ -7,7 +7,6 @@ img: "/assets/img/blog/estreito-de-torres-australia-papua-nova-guine-fronteira-r
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Se você estiver na praia lamacenta da ilha de Saibai, olhando para o norte através da névoa tropical matinal, as palmeiras e as cabanas de madeira que se destacam a menos de quatro quilômetros de distância não pertencem ao mesmo país em que você pisa. Saibai e a vizinha Boigu são territórios soberanos da Austrália, guarnecidos com escolas com o brasão da rainha, clínicas públicas de saúde de primeiro mundo e caixas de correio do Australia Post. No entanto, a terra firme logo à frente é a província ocidental da Papua-Nova Guiné. Em nenhuma outra parte do planeta uma fronteira internacional separa dois mundos de renda, soberania e infraestrutura tão abissalmente díspares a uma distância que qualquer aldeão pode cruzar remando uma simples canoa de madeira em vinte minutos.
 
 ## A travessia perigosa de Luís Vaz de Torres e a anexação colonial de Queensland em 1879
@@ -76,4 +75,3 @@ Simultaneamente, a tentativa de empresas estatais da China de construir uma mega
 
 > [!NOTE] A Sentença Mabo v Queensland e o Título de Terra Nativa
 > Foi no coração do Estreito de Torres que nasceu a mais revolucionária transformação jurídica da história da Austrália. Em 1992, na histórica sentença Mabo v Queensland (No 2), a Suprema Corte Australiana deu ganho de causa ao ativista Eddie Mabo, morador da ilha de Mer (Murray Island), derrubando a doutrina colonial racista de "terra nullius" (terra de ninguém) e reconhecendo formalmente pela primeira vez que os povos originários possuíam a posse jurídica contínua e inalienável de suas terras ancestrais.
-

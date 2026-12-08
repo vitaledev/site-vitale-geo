@@ -7,7 +7,6 @@ img: "/assets/img/blog/ranking-maiores-reservas-de-litio-do-mundo-baterias.jpg"
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Sem um único elemento químico de massa atômica 6,94 — o metal mais leve da tabela periódica —, veículos elétricos perdem autonomia, redes solares noturnas ficam sem armazenamento estacionário e smartphones não saem do carregador. O lítio deixou de ser um insumo obscuro de cerâmica e lubrificantes para se tornar o petróleo branco da transição energética global. Segundo os levantamentos consolidados do Serviço Geológico dos Estados Unidos (USGS Mineral Commodity Summaries), o planeta soma cerca de 37 milhões de toneladas em reservas economicamente lavráveis de lítio contido — e quase metade desse total concentra-se em apenas dois territórios opostos do Hemisfério Sul: as salmouras andinas do Chile e as rochas duras de espodumênio da Austrália. Enquanto a Bolívia exibe os maiores recursos geológicos ainda sem viabilidade comercial plena, o Top 10 revela onde o subsolo já virou moeda de poder industrial entre Washington, Pequim e América do Sul.
 
 ## Salmoura nos Andes contra rocha dura na Oceania: os dois mapas do lítio
@@ -84,4 +83,3 @@ O chamado "Lítio Verde" do Vale do Jequitinhonha em Minas Gerais apresenta teor
 - [USGS — Mineral Commodity Summaries: Lithium](https://www.usgs.gov/centers/national-minerals-information-center/lithium-statistics-and-information)
 - [International Energy Agency (IEA) — Global Critical Minerals Outlook](https://www.iea.org/)
 - [Serviço Geológico do Brasil (SGB/CPRM) — Província Pegmatítica Oriental](https://www.sgb.gov.br/)
-

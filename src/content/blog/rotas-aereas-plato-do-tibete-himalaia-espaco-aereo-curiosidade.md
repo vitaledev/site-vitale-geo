@@ -7,7 +7,6 @@ img: "/assets/img/blog/rotas-aereas-plato-do-tibete-himalaia-espaco-aereo-curios
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 <p class="lead text-xl text-slate-200">
 Abra qualquer radar de voos ao vivo e observe a Ásia. Entre a Índia, o oeste da China e a Ásia Central forma-se um buraco branco gigante de cerca de 2,5 milhões de quilômetros quadrados, quase do tamanho da Argentina, onde as rotas internacionais simplesmente contornam o território. O motivo não é proibição diplomática: é uma conta matemática implacável entre oxigênio e altitude do solo.
 </p>

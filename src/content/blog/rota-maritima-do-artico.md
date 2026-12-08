@@ -7,7 +7,6 @@ img: "/assets/img/blog/rota-maritima-do-artico.jpg"
 tempoLeitura: "10 min"
 destaque: false
 ---
-
 <!-- Lead Investigativo -->
 <p class="text-xl sm:text-2xl text-slate-200 font-sans leading-relaxed mb-8 border-l-2 border-amber-400/60 pl-6 not-italic font-normal">
 No topo do mundo, um dos efeitos mais dramáticos do aquecimento global está redesenhando a cartografia do comércio internacional de forma irreversível. À medida que as camadas históricas de gelo marinho perpétuo recuam na bacia polar, a <strong>Rota Marítima do Norte (Northern Sea Route - NSR)</strong>, que serpenteia ao longo de <strong>5.600 quilômetros de costa ártica russa</strong>, transforma-se no atalho naval mais cobiçado e militarizado do século XXI.

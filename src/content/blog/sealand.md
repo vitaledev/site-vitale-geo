@@ -1,5 +1,5 @@
 ---
-titulo: "Principado de Sealand: A Menor Nação"
+titulo: "A Plataforma Militar no Mar do Norte Que Se Declarou o Principado de Sealand"
 resumo: "Conheça a plataforma de petróleo que virou um país, emitiu passaportes e travou uma guerra contra helicópteros."
 categoria: "Curiosidades"
 data: "15 Fev 2026"
@@ -7,14 +7,7 @@ img: "/assets/img/blog/sealand.jpg"
 tempoLeitura: "10 min"
 destaque: false
 ---
-
-<!-- Imagem Principal Documental -->
-<figure class="mb-10 not-prose">
-<img src="https://upload.wikimedia.org/wikipedia/commons/f/f9/Sealand_fortress.jpg" alt="Plataforma de Sealand (Roughs Tower) no Mar do Norte" class="w-full h-auto shadow-2xl border border-white/10 rounded-2xl object-cover aspect-video">
-<figcaption class="text-center font-mono text-[11px] text-slate-500 mt-3 uppercase tracking-wider">
-A plataforma antiaérea fortificada HM Fort Roughs, no Mar do Norte, autoproclamada como o independente Principado de Sealand.
-</figcaption>
-</figure>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-8 not-prose">
 <div class="bg-slate-900/80 border border-white/10 rounded-xl p-4 text-center">
 <i class="ph-bold ph-crown text-amber-400 text-lg mb-1 inline-block"></i>
 <span class="block text-[10px] font-mono uppercase tracking-wider text-slate-400">Proclamação</span>

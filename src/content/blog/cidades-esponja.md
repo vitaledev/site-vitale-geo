@@ -1,5 +1,5 @@
 ---
-titulo: "Cidades-Esponja: O Fim das Enchentes?"
+titulo: "Como as Cidades-Esponja Estão Redesenhando Metrópoles para Vencer as Enchentes"
 resumo: "Por que o concreto precisa dar lugar à natureza. Entenda a tecnologia e a geopolítica por trás das Sponge Cities."
 categoria: "Urbanismo"
 data: "15 Jan 2026"
@@ -7,14 +7,7 @@ img: "/assets/img/blog/cidades-esponja.webp"
 tempoLeitura: "10 min"
 destaque: false
 ---
-
-<!-- Imagem Principal Documental -->
-<figure class="mb-10 not-prose">
-<img src="https://images.pexels.com/photos/13170267/pexels-photo-13170267.jpeg" alt="Cidade moderna com chuva e infraestrutura de água integrada" class="w-full h-auto shadow-2xl border border-white/10 rounded-2xl object-cover aspect-video">
-<figcaption class="text-center font-mono text-[11px] text-slate-500 mt-3 uppercase tracking-wider">
-Urbanismo contemporâneo: integrando lagoas de retenção, pavimentos permeáveis e várzeas alagáveis no tecido das metrópoles.
-</figcaption>
-</figure>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-8 not-prose">
 <div class="bg-slate-900/80 border border-white/10 rounded-xl p-4 text-center">
 <i class="ph-bold ph-user-circle text-amber-400 text-lg mb-1 inline-block"></i>
 <span class="block text-[10px] font-mono uppercase tracking-wider text-slate-400">Criador do Conceito</span>

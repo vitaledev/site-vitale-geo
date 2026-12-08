@@ -7,7 +7,6 @@ img: "/assets/img/blog/fronteira-finlandia-russia-carelia-fechamento-cerca-otan.
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Com mil trezentos e quarenta quilômetros de florestas boreais densas, lagos glaciais e pântanos inóspitos estendendo-se do Golfo da Finlândia até o Oceano Ártico, a divisa entre a Finlândia e a Federação Russa é a mais extensa fronteira externa terrestre da Organização do Tratado do Atlântico Norte (OTAN). Por décadas, essa linha representou a coexistência pragmática da "Finlandização" da Guerra Fria. Contudo, a invasão da Ucrânia em 2022 e a adesão formal de Helsinque à OTAN em abril de 2023 demoliram esse arranjo histórico. Diante da instrumentalização de fluxos migratórios ilegais na fronteira pelo Serviço Federal de Segurança russo (FSB), o governo finlandês tomou a medida sem precedentes de encerrar o trânsito em todos os seus postos terrestres de controle e acelerar a construção de uma barreira de aço fortificada de duzentos quilômetros com sensores termais de última geração.
 
 ## A Guerra de Inverno de 1939 e a perda dolorosa de 10% do território nacional
@@ -69,4 +68,3 @@ Embora a barreira física cubra apenas quinze por cento da extensão total da fr
 ### O Canal de Saimaa: A Rota Hidroviária Alugada da Rússia que Entrou em Colapso
 
 Em 1962, a Finlândia assinou um acordo histórico para alugar da União Soviética um trecho de vinte quilômetros do Canal de Saimaa que havia sido perdido em 1940 na Carélia, permitindo que barcaças navegassem do Lago Saimaa até o Golfo da Finlândia. Com a eclosão da guerra em 2022 e as sanções europeias, o tráfego comercial no canal praticamente zerou, congelando um dos símbolos mais curiosos da diplomacia de cooperação do pós-guerra.
-

@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/b/b0/Polish-Lithuanian_Comm
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Poucas nações na história da civilização humana experimentaram uma metamorfose territorial tão dramática, violenta e resiliente quanto a <strong>Polônia</strong>. No século XVII, sob a forma da República das Duas Nações, o Estado polaco-lituano era a maior potência territorial da Europa continental, estendendo-se por quase um milhão de quilômetros quadrados entre as praias gélidas do Mar Báltico e as estepes ucranianas próximas ao Mar Negro. No entanto, em um intervalo de apenas vinte e três anos no final do século XVIII, três tratados sucessivos entre impérios vizinhos apagaram o país integralmente dos mapas globais por mais de um século. Descubra como guerras, conspirações geopolíticas e a conferência de Potsdam de 1945 forjaram as fronteiras do moderno Estado polonês.
 
 

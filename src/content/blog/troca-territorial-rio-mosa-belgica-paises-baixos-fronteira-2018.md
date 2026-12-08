@@ -7,7 +7,6 @@ img: "/assets/img/blog/troca-territorial-rio-mosa-belgica-paises-baixos-fronteir
 tempoLeitura: "8 min"
 destaque: true
 ---
-
 <p class="lead text-xl text-slate-200">
 À meia-noite de 1º de janeiro de 2018, a Bélgica encolheu cerca de treze hectares no mapa da Europa Ocidental e os Países Baixos ficaram proporcionalmente maiores. Sem guerra, referendo disputado ou incidente diplomático, os dois vizinhos resolveram um impasse jurídico criado quando engenheiros endireitaram um rio e a lei insistiu em seguir o curso antigo.
 </p>

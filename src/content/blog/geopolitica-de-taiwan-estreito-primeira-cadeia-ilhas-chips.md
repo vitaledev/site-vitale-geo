@@ -7,7 +7,6 @@ img: "/assets/img/blog/geopolitica-de-taiwan-estreito-primeira-cadeia-ilhas-chip
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Localizada a apenas cento e sessenta quilômetros do litoral sudeste da China continental, a ilha de Taiwan (antiga Formosa) concentra sobre seus trinta e seis mil quilômetros quadrados a maior densidade de tensão militar, tecnológica e geopolítica do século vinte e um. Considerada por Pequim uma "província rebelde" inegociável desde o fim da Guerra Civil Chinesa em 1949 e classificada por estrategistas militares ocidentais como o pivô insubstituível da Primeira Cadeia de Ilhas que contém a projeção naval chinesa no Oceano Pacífico, Taiwan possui duas defesas que vão muito além de mísseis antinavio: uma geografia física brutal dominada por cordilheiras de quase quatro mil metros e o chamado "Escudo de Silício" da TSMC, fábrica onde é produzida a esmagadora maioria dos semicondutores mais avançados do planeta.
 
 ## A geografia defensiva de Taiwan e o pesadelo de uma invasão anfíbia
@@ -60,4 +59,3 @@ Hoje, Kinmen é uma sentinela avançada inteiramente perfurada por túneis milit
 ### O Desafio Logístico: Por Que a Travessia do Estreito É um Pesadelo
 
 Para desembarcar uma força de ocupação de duzentos mil soldados em Taiwan, a marinha chinesa precisaria cruzar 160 km de mar aberto sob fogo contínuo de mísseis costeiros e enxames de drones marinhos. Uma concentração naval dessa magnitude levaria semanas para ser reunida nos portos de Fujian e Cantão, sendo imediatamente detectada por satélites de reconhecimento da inteligência ocidental, eliminando qualquer fator surpresa.
-

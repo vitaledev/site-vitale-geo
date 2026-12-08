@@ -7,7 +7,6 @@ img: "/assets/img/blog/faixa-de-caprivi-namibia.webp"
 tempoLeitura: "7 min"
 destaque: false
 ---
-
 Basta lançar um olhar sobre o mapa político do continente africano para notar uma das mais bizarras anomalias territoriais do mundo: brotando do canto nordeste da <strong>Namíbia</strong>, uma faixa de terra fina e retilínea de <strong>450 quilômetros de comprimento</strong> — com trechos que medem míseros 32 quilômetros de largura — estende-se como um longo dedo cortando o território de Botsuana, Angola e Zâmbia até alcançar as margens do Rio Zambeze. Batizada como a <strong>Faixa de Caprivi (Caprivi Strip)</strong>, essa saliência cartográfica (ou 'panhandle') é o fruto de uma das maiores gafes diplomáticas e geográficas da era colonial europeia, concebida nos gabinetes do Império Alemão no final do século XIX.
 
 

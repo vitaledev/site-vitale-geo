@@ -7,7 +7,6 @@ img: "/assets/img/blog/ranking-maiores-hidreletricas-do-mundo-geracao-energia.jp
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Represar rios com vazões de milhares de metros cúbicos por segundo e transformar a energia potencial gravitacional de quedas d'água em eletricidade para cidades industriais é o ápice da engenharia civil moderna. Enquanto a transição energética global busca alternativas descarbonizadas, as grandes usinas hidrelétricas continuam sendo os maiores geradores contínuos de energia renovável da história humana. No topo indiscutível do ranking planetário ergue-se o gigante de concreto de Três Gargantas, na China, capaz de gerar vinte e dois mil e quinhentos megawatts no Rio Yangtzé — uma massa de água tão colossal que desacelerou a rotação da Terra em microssegundos. Logo atrás, obras monumentais como Baihetan e a binacional Itaipu, compartilhada entre Brasil e Paraguai, provam como a geografia dos grandes rios desenha a matriz energética das superpotências.
 
 ## A supremacia chinesa no Rio Yangtzé: Três Gargantas e Baihetan
@@ -70,4 +69,3 @@ Na Rússia siberiana, a usina de Sayano-Shushenskaya, no impetuoso Rio Yenisei, 
 ### Como a Represa de Três Gargantas Desacelerou a Rotação do Planeta
 
 Cientistas da NASA calcularam que o enchimento do reservatório de Três Gargantas — que elevou trinta e nove trilhões de quilos de água a cento e setenta e cinco metros acima do nível do mar — alterou sutilmente o momento de inércia do planeta Terra. O deslocamento dessa colossal massa líquida aumentou a duração do dia terrestre em 0,06 microssegundos e deslocou o eixo do polo norte geográfico em cerca de dois centímetros.
-

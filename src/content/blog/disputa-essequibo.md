@@ -1,5 +1,5 @@
 ---
-titulo: "A Disputa do Essequibo: Por que Dois Terços da Guiana Viraram Alvo da Venezuela?"
+titulo: "Por Que Dois Terços da Guiana Viraram Alvo da Venezuela na Disputa do Essequibo?"
 resumo: "A descoberta de 11 bilhões de barris de petróleo transformou a Guiana e reacendeu a ambição da Venezuela pelo Essequibo. Entenda o alerta na fronteira com o Brasil."
 categoria: "Geopolítica"
 data: "10 Out 2026"
@@ -7,15 +7,6 @@ img: "/assets/img/blog/disputa-essequibo.png"
 tempoLeitura: "10 min"
 destaque: false
 ---
-
-<!-- Imagem Principal Documental -->
-<figure class="mb-10 not-prose">
-<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Guyana_Venezuela_Locator.png/1280px-Guyana_Venezuela_Locator.png" alt="Mapa oficial da disputa territorial do Essequibo destacando a região a oeste do Rio Essequibo reivindicada pela Venezuela na Guiana" class="w-full h-auto shadow-2xl border border-white/10 rounded-2xl object-cover aspect-video">
-<figcaption class="text-center font-mono text-[11px] text-slate-500 mt-3 uppercase tracking-wider">
-FIG 01 // Mapa da disputa territorial do Essequibo: uma região de 160.000 km² que representa quase 74% de todo o território soberano da Guiana.
-</figcaption>
-</figure>
-
 <!-- Ficha Técnica // Ficha Técnica Rápida -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-8 not-prose">
 <div class="bg-slate-900/80 border border-white/10 rounded-xl p-4 text-center">

@@ -7,7 +7,6 @@ img: "/assets/img/blog/historia-da-china-dinastia-qing-tratados-desiguais-fronte
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 A República Popular da China de hoje não herdou as fronteiras históricas da Grande Muralha construída pela etnia Han durante as dinastias Qin e Ming, mas a colossal pegada imperial dos conquistadores manchus da Dinastia Qing. Quando os guerreiros a cavalo de Nurhaci e seus descendentes atravessaram o Passo de Shanhai em 1644 e capturaram Pequim, iniciaram uma expansão militar sem precedentes que quase triplicou o território do Império do Meio, incorporando o Tibete, a Mongólia, Taiwan e a vasta bacia do Tarim em Xinjiang. Entre o Tratado de Nerchinsk de 1689 — o primeiro acordo diplomático com fronteiras demarcadas assinado com o Império Russo sob o imperador Kangxi — e as humilhações imperiais das Guerras do Ópio e da Convenção de Pequim de 1860, os limites da China foram forjados por canhões, tratados desiguais e concessões territoriais que até hoje sustentam as reivindicações de Pequim no Himalaia e nas águas da Ásia.
 
 ## A expansão manchu de 1644 e a conquista de Xinjiang, Tibete e Mongólia
@@ -69,4 +68,3 @@ No domínio marítimo, a herança imperial ressurge na contestada "Linha de Nove
 ### A Linha McMahon e a Disputa Territorial com a Índia em Aksai Chin
 
 Em 1914, delegados britânicos e tibetanos reuniram-se na Convenção de Simla e desenharam a chamada Linha McMahon como fronteira entre a Índia britânica e o Tibete. Como o governo republicano chinês jamais ratificou o documento, Pequim considera a Linha McMahon ilegítima. Essa divergência jurídica desencadeou a Guerra Sino-Indiana de 1962 e mantém tropas dos dois países em permanente atrito tático ao longo de 3.488 quilômetros de geleiras e desfiladeiros no Himalaia.
-

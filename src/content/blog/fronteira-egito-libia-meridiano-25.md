@@ -1,5 +1,5 @@
 ---
-titulo: "A Fronteira Mais Reta do Mundo: Os 1.000 km do Meridiano 25 Entre Egito e Líbia"
+titulo: "Por Que a Fronteira Entre Egito e Líbia Segue uma Linha Reta de 1.000 km no Meridiano 25?"
 resumo: "Desenhada com régua em conferências coloniais entre britânicos e italianos, a linha do Meridiano 25 rasga o Saara sem uma curva por mil quilômetros."
 categoria: "Cartografia"
 data: "15 Out 2026 - 22:30"
@@ -7,9 +7,6 @@ img: "/assets/img/blog/fronteira-egito-libia-meridiano-25.jpg"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
-<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Egypt_Libya_Border.jpg/1280px-Egypt_Libya_Border.jpg" alt="A linha de fronteira rigorosamente reta no deserto do Saara entre a Líbia e o Egito vista de satélite" class="w-full h-auto mb-10 shadow-2xl border border-white/10 rounded-xl object-cover aspect-video">
-
 <p class="lead text-xl text-slate-200">
 Se você abrir qualquer mapa político do norte da África, verá uma linha geométrica impecável desenhada como se um arquiteto tivesse usado uma régua de precisão sobre a areia dourada do Deserto do Saara: a fronteira internacional que separa o <strong>Egito</strong> da <strong>Líbia</strong>.
 </p>

@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/f/f0/Puente_Bella_Union_Bar
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 A diplomacia brasileira orgulha-se de ter demarcado pacificamente todas as suas fronteiras continentais com dez vizinhos graças à habilidade jurídica e cartográfica de José Maria da Silva Paranhos Júnior, o Barão do Rio Branco. No entanto, em gabinetes oficiais em Montevidéu e nos mapas do Ministério das Relações Exteriores do Uruguai, duas áreas territoriais administradas pelo Brasil no Rio Grande do Sul continuam assinaladas como pendências jurídicas não resolvidas: a Ilha Brasileira, na foz do Rio Quaraí, e o Rincão de Artigas, um triângulo pastoril de 237 quilômetros quadrados em Santana do Livramento. Conheça a história e os tratados por trás das únicas disputas territoriais ativas do Brasil na América do Sul.
 
 
@@ -83,4 +82,3 @@ Não. Juridicamente e factualmente o Brasil mantém soberania absoluta e ininter
 **Quem foi o responsável por fixar os limites do Brasil com os vizinhos?**
 
 O Barão do Rio Branco (Ministro das Relações Exteriores entre 1902 e 1912) foi o arquiteto da consolidação pacífica de todas as fronteiras modernas do Brasil, vencendo arbitragens internacionais sobre Palmas (com a Argentina), Amapá (com a França) e negociando o Tratado de Petrópolis (comprando o Acre da Bolívia).
-

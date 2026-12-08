@@ -7,7 +7,6 @@ img: "/assets/img/blog/ranking-maiores-reservas-de-terras-raras-do-mundo.jpg"
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Eles não são exatamente 'raros' na crosta terrestre, mas encontrá-los em teores economicamente viáveis e separar seus dezessete elementos químicos altamente entrelaçados sem produzir toneladas de rejeitos radioativos de tório e urânio é o maior gargalo industrial e tecnológico do século XXI. Os elementos de terras raras — uma família que reúne o escândio, o ítrio e os quinze lantanídeos da tabela periódica, como neodímio, disprósio e praseodímio — são os superímãs permanentes que tornam viáveis os motores elétricos modernos, os geradores de turbinas eólicas marinhas, os sistemas de orientação de caças furtivos de quinta geração e os servidores de inteligência artificial. Segundo dados consolidados do United States Geological Survey (USGS), o planeta abriga cerca de cento e trinta milhões de toneladas métricas de óxidos de terras raras (REO), concentradas de forma desigual em um punhado de nações que hoje travam a mais tensa batalha pela soberania mineral do planeta.
 
 ## A física dos dezessete elementos e o monopólio chinês da cadeia química

@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/5/55/Chargement_voiture_Eur
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Durante mais de <strong>oito mil anos ininterruptos</strong> — desde que o derretimento das geleiras da última Era do Gelo submergiu a planície pré-histórica de Doggerland e inundou o Estreito de Dover —, a ilha da Grã-Bretanha esteve fisicamente separada do continente europeu pelas águas agitadas do Canal da Mancha. Esse fosso geológico de 34 quilômetros de água funcionou como o escudo supremo britânico contra as invasões armadas da Invencível Armada espanhola em 1588, das tropas imperiais de Napoleão Bonaparte em 1805 e da Alemanha nazista na Segunda Guerra Mundial. Essa barreira natural milenar ruiu em definitivo em 1 de dezembro de 1990, quando brocas gigantescas de escavação britânica e francesa se encontraram a 40 metros sob o fundo do mar, concluindo a maior façanha de geoengenharia do século XX: o <strong>Eurotúnel (Channel Tunnel)</strong>.
 
 

@@ -7,7 +7,6 @@ img: "/assets/img/blog/crise-canal-do-panama.jpg"
 tempoLeitura: "10 min"
 destaque: false
 ---
-
 <!-- Lead Investigativo -->
 <p class="text-xl sm:text-2xl text-slate-200 font-sans leading-relaxed mb-8 border-l-2 border-amber-400/60 pl-6 not-italic font-normal">
 No istmo da América Central, uma das maiores façanhas da engenharia humana enfrenta um paradoxo sem precedentes na história marítima: um canal interoceânico que opera cercado por dois dos maiores oceanos do planeta Terra está parando por <strong>falta crônica de água doce</strong>. As eclusas do <strong>Canal do Panamá</strong>, inaugurado em 1914, não utilizam água salgada do mar para elevar os navios, mas sim a água cristalina dos rios tropicais represada no <strong>Lago Gatún</strong>.

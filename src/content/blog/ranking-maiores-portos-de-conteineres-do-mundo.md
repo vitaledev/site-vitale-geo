@@ -7,7 +7,6 @@ img: "/assets/img/blog/ranking-maiores-portos-de-conteineres-do-mundo.jpg"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Se você olhar para qualquer objeto industrializado ao seu redor — do smartphone no seu bolso às roupas no seu armário ou aos eletrodomésticos da sua cozinha —, há mais de 90% de probabilidade de que ele tenha viajado dentro de uma caixa retangular de aço corrugado a bordo de um navio gigante de carga. A invenção do contêiner marítimo padronizado pelo caminhoneiro norte-americano Malcolm McLean em 1956 mudou a história da humanidade mais do que qualquer tratado diplomático: ela reduziu o custo do frete internacional a frações de centavos, permitindo a fragmentação e a globalização das cadeias produtivas. Hoje, essa gigantesca engrenagem logística depende de megaterminais marítimos automatizados onde guindastes titânicos operados por inteligência artificial carregam e descarregam milhões de caixas dia e noite sem parar.
 
 ## O que significa a métrica TEU e como os megaportos são avaliados
@@ -81,4 +80,3 @@ Na era da velocidade e da interconectividade, quem domina as gruas, as eclusas e
 
 > [!NOTE] O Porto de Águas Profundas de Yangshan: Ilhas que Viraram Cais
 > Para contornar o assoreamento natural e o baixo calado da foz do rio Yangtzé, que impedia a entrada de supernavios em marés baixas, o governo chinês tomou uma decisão ousada em 2002: construiu o porto de Yangshan sobre ilhotas desabitadas em alto-mar a trinta quilômetros da costa. Para conectar o terminal ao continente, ergueu a Ponte Donghai, uma das mais longas pontes marítimas do mundo com trinta e dois quilômetros de extensão. Hoje, Yangshan movimenta mais de metade de todo o tráfego do Porto de Xangai com pátios operados por robôs.
-

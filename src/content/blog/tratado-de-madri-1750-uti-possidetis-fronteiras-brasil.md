@@ -7,17 +7,16 @@ img: "https://upload.wikimedia.org/wikipedia/commons/2/2e/Frontisp%C3%ADcio_do_T
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Em 13 de janeiro de 1750, nas chancelarias reais da Espanha e de Portugal em Madri, foi firmado o documento diplomático mais decisivo de toda a história territorial da América do Sul: o <strong>Tratado de Madri</strong>. Até aquela data, o mapa legal do continente ainda era regido teoricamente pelo meridiano imaginário do Tratado de Tordesilhas de 1494 — que relegava a Portugal apenas uma estreita faixa costeira oriental equivalente a pouco mais de um terço do território brasileiro atual. A mente brilhante por trás da negociação, o diplomata nascido em Santos <strong>Alexandre de Gusmão</strong>, secretário do rei D. João V de Portugal, operou uma verdadeira revolução jurídica ao convencer a corte espanhola a abandonar linhas meridianas abstratas e consagrar o princípio do direito romano do <strong>uti possidetis, ita possideatis</strong> ("quem possui de fato, deve possuir de direito"). Em um único tratado de vinte e seis artigos, o Brasil colonial quase triplicou de área e adquiriu a fisionomia continental que conhecemos hoje.
 
 <div class="my-8 p-6 bg-white rounded-xl border border-[#0A192F]/10 shadow-sm not-prose">
-  <div class="text-xs font-mono font-semibold text-[#C8102E] uppercase tracking-wider mb-2">Ficha Técnica Diplomática // Tratado de Madri (1750)</div>
-  <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm font-mono text-[#0A192F]">
-    <div><span class="text-[#53647C] block text-xs">Data de Assinatura</span>13 de janeiro de 1750</div>
-    <div><span class="text-[#53647C] block text-xs">Arquiteto Diplomático</span>Alexandre de Gusmão</div>
-    <div><span class="text-[#53647C] block text-xs">Princípio Jurídico</span>Uti Possidetis (Posse Real)</div>
-    <div><span class="text-[#53647C] block text-xs">Documento Cartográfico</span>Mapa das Cortes (1749)</div>
-  </div>
+<div class="text-xs font-mono font-semibold text-[#C8102E] uppercase tracking-wider mb-2">Ficha Técnica Diplomática // Tratado de Madri (1750)</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm font-mono text-[#0A192F]">
+<div><span class="text-[#53647C] block text-xs">Data de Assinatura</span>13 de janeiro de 1750</div>
+<div><span class="text-[#53647C] block text-xs">Arquiteto Diplomático</span>Alexandre de Gusmão</div>
+<div><span class="text-[#53647C] block text-xs">Princípio Jurídico</span>Uti Possidetis (Posse Real)</div>
+<div><span class="text-[#53647C] block text-xs">Documento Cartográfico</span>Mapa das Cortes (1749)</div>
+</div>
 </div>
 
 ## A Ficção de Tordesilhas e a Ocupação Bandeirante no Interior
@@ -71,12 +70,12 @@ A recusa indígena gerou a sangrenta **Guerra Guaranítica** (1753-1756), imorta
 Apesar de anulações temporárias nos tratados subsequentes de El Pardo (1761) e Santo Ildefonso (1777), os princípios e o desenho geral consagrados por Alexandre de Gusmão em 1750 serviram de alicerce inegociável para todas as arbitragens de fronteira lideradas pelo Barão do Rio Branco no início da República. A forma do Brasil contemporâneo — o quinto maior país da Terra — nasceu da caneta do diplomata paulista em Madri.
 
 <div class="my-8 p-5 bg-[#0A192F] text-white rounded-xl not-prose border border-white/10">
-  <div class="flex items-center gap-2 text-amber-400 font-mono text-xs uppercase mb-2">
-    <i class="ph-bold ph-scroll"></i> Precedente do Direito Internacional // A Doutrina Brasileira
-  </div>
-  <p class="text-sm text-slate-300 leading-relaxed">
-    O sucesso do princípio de *uti possidetis* no Tratado de Madri tornou-se o pilar da tradição jurídica do Itamaraty. Em todas as disputas de fronteira com os dez vizinhos sul-americanos entre 1895 e 1910, o Barão do Rio Branco baseou suas teses de defesa vitoriosas na comprovação documental de posse e povoamento efetivo de comunidades de fronteira.
-  </p>
+<div class="flex items-center gap-2 text-amber-400 font-mono text-xs uppercase mb-2">
+<i class="ph-bold ph-scroll"></i> Precedente do Direito Internacional // A Doutrina Brasileira
+</div>
+<p class="text-sm text-slate-300 leading-relaxed">
+O sucesso do princípio de *uti possidetis* no Tratado de Madri tornou-se o pilar da tradição jurídica do Itamaraty. Em todas as disputas de fronteira com os dez vizinhos sul-americanos entre 1895 e 1910, o Barão do Rio Branco baseou suas teses de defesa vitoriosas na comprovação documental de posse e povoamento efetivo de comunidades de fronteira.
+</p>
 </div>
 
 ### Explore Mais a Geografia das Nossas Fronteiras

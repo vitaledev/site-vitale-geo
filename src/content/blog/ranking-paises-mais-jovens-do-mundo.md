@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/b/bf/SouthSudanOMC.png"
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 É comum pensarmos nas fronteiras dos países soberanos como entidades imutáveis, consagradas há séculos por guerras imperiais do passado distante. A realidade das relações internacionais, no entanto, é dinâmica: o mapa mundi está em constante mutação. Desde a queda do Muro de Berlim e a dissolução da União Soviética e da Iugoslávia na década de 1990, mais de trinta novos Estados foram criados, alterando atlas escolares, hasteando novas bandeiras no gramado da sede das Nações Unidas em Nova York e emitindo novos passaportes e moedas. Conheça a apuração com o ranking oficial das <strong>dez nações mais jovens do planeta Terra que conquistaram a independência soberana</strong>.
 
 

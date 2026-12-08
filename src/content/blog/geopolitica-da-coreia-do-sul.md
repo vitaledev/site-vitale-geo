@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/e/ea/070401_Panmunjeom3.jpg
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Apenas quarenta quilômetros ao norte dos arranha-céus reluzentes e dos centros tecnológicos da Região Metropolitana de Seul — lar de metade de toda a população da <strong>Coreia do Sul</strong> — ergue-se a fronteira mais militarizada, perigosa e vigiada do planeta Terra: a <strong>Zona Desmilitarizada da Coreia (DMZ)</strong>. Traçada ao longo do paralelo 38 após a suspensão dos combates da Guerra da Coreia em 1953, essa cicatriz de 248 quilômetros de arame farpado, campos de minas terrestres e casamatas blindadas separa duas nações irmãs que formalmente continuam em estado de guerra há mais de sete décadas. Entenda como a geografia física da península condiciona a estratégia de defesa de Seul e a projeta como potência militar global.
 
 

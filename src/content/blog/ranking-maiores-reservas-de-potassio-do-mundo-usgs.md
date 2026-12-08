@@ -7,7 +7,6 @@ img: "/assets/img/blog/ranking-maiores-reservas-de-potassio-do-mundo-usgs.jpg"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 <p class="lead text-xl text-slate-200">
 Sem potássio não existe safra moderna de soja, milho ou trigo em grande escala. E o mapa geológico desse nutriente essencial para fertilizantes (o "K" do NPK) desenha uma das concentrações geopolíticas mais desiguais do planeta: quatro países — Rússia, Canadá, Laos e Belarus — concentram quase todo o estoque mundial calculado pelo Serviço Geológico dos Estados Unidos (USGS).
 </p>

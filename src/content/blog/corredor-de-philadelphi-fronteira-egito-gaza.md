@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/b/bf/Road_to_Gaza_060_-_Fli
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Com apenas quatorze quilômetros de extensão entre as dunas costeiras do Mar Mediterrâneo e a tríplice fronteira de Kerem Shalom, uma estreitíssima faixa de areia e barreiras fortificadas tornou-se o centro gravitacional de uma das maiores crises de segurança internacional do século XXI: o <strong>Corredor de Philadelphi</strong>. Oficialmente estabelecido pelo tratado de paz histórico firmado entre o <strong>Egito</strong> e <strong>Israel</strong> em 1979, esse corredor fronteiriço foi desenhado como uma zona de amortecimento militar desmilitarizada para controlar a circulação de pessoas e mercadorias e impedir o contrabando de armas ao longo da divisa com a <strong>Faixa de Gaza</strong>. Entenda como essa linha de fronteira condiciona a geopolítica e o equilíbrio do Oriente Médio.
 
 

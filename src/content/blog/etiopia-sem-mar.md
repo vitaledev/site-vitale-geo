@@ -1,5 +1,5 @@
 ---
-titulo: "O Gigante Encurralado: Por que a Etiópia Busca Desesperadamente o Mar?"
+titulo: "Por Que a Etiópia, com Mais de 120 Milhões de Habitantes, Busca Desesperadamente o Mar?"
 resumo: "Com mais de 125 milhões de habitantes, a Etiópia é o país sem litoral mais populoso do mundo. Entenda a crise que ameaça o Chifre da África."
 categoria: "Geopolítica"
 data: "10 Out 2026"
@@ -7,14 +7,7 @@ img: "/assets/img/blog/etiopia-sem-mar.webp"
 tempoLeitura: "10 min"
 destaque: false
 ---
-
-<!-- Imagem Principal Documental -->
-<figure class="mb-10 not-prose">
-<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Horn_of_Africa_satellite.jpg/1280px-Horn_of_Africa_satellite.jpg" alt="Mapa de satélite do Chifre da África com a Etiópia encurralada no interior" class="w-full h-auto shadow-2xl border border-white/10 rounded-2xl object-cover aspect-video">
-<figcaption class="text-center font-mono text-[11px] text-slate-500 mt-3 uppercase tracking-wider">
-O Chifre da África visto do espaço: a Etiópia e os litorais disputados do Mar Vermelho e Golfo de Áden.
-</figcaption>
-</figure>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-8 not-prose">
 <div class="bg-slate-900/80 border border-white/10 rounded-xl p-4 text-center">
 <i class="ph-bold ph-anchor-simple text-amber-400 text-lg mb-1 inline-block"></i>
 <span class="block text-[10px] font-mono uppercase tracking-wider text-slate-400">Perda do Litoral</span>

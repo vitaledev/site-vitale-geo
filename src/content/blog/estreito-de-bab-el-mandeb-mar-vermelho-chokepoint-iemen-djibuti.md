@@ -7,7 +7,6 @@ img: "/assets/img/blog/estreito-de-bab-el-mandeb-mar-vermelho-chokepoint-iemen-d
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Seu nome em árabe significa literalmente "A Porta das Lamentações" (Bab el-Mandeb), uma referência milenar às tempestades traiçoeiras e recifes de coral que naufragavam navios a vela na antiguidade. Hoje, essa fresta marítima de apenas vinte e nove quilômetros de largura que conecta o Oceano Índico (Golfo de Áden) ao Mar Vermelho é um dos chokepoints navais mais vulneráveis e decisivos da economia planetária. Situado entre a costa instável do Iêmen na Península Arábica e as nações do Djibuti e Eritreia no Chifre da África, o estreito é a porta de entrada obrigatória para qualquer embarcação que deseje cruzar o Canal de Suez rumo ao Mar Mediterrâneo e aos grandes portos industriais da Europa, transportando cerca de um trilhão de dólares em mercadorias manufaturadas, petróleo e gás todos os anos.
 
 ## A anatomia náutica de um gargalo de vinte e nove quilômetros
@@ -60,4 +59,3 @@ Bab el-Mandeb comprovou que a globalização não é uma rede abstrata que paira
 ### A Ilha de Perim: O Rochedo Vulcânico que Divide o Estreito
 
 Desprovida de fontes de água doce e coberta de rocha basáltica, a Ilha de Perim foi disputada por franceses e ocupada pelos britânicos em 1857 como base carvoeira para os vapores que viajavam para a Índia britânica. Hoje sob controle iemenita, a ilha conta com uma pista de pouso militar construída em tempo recorde no topo do planalto, permitindo o controle visual e eletrônico de todas as embarcações que cruzam o canal.
-

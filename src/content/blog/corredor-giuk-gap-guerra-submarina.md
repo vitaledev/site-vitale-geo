@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/f/f7/GIUK_gap.png"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Nas águas turbulentas e geladas do Atlântico Norte, entre os fiordes glaciais da Groenlândia, os campos vulcânicos da Islândia e os penhascos da Escócia, estende-se a fronteira naval invisível mais crítica da história militar contemporânea: o <strong>GIUK Gap</strong> (acrônimo para <em>Greenland, Iceland and United Kingdom</em>). Durante décadas de Guerra Fria, esse corredor marítimo funcionou como a porta de entrada obrigatória para que a temida Frota do Norte soviética rompesse o cerco polar e projetasse submarinos com ogivas nucleares em direção à costa dos Estados Unidos. Hoje, com a modernização das esquadras nucleares russas e o tráfego de mais de noventa por cento dos cabos de internet transatlânticos descansando sobre seu leito, o estreito volta a ser o teatro de operações submarinas mais disputado do planeta.
 
 ## A Geografia do Atlântico Norte e a Barreira dos Três Estreitos
@@ -96,4 +95,3 @@ O SOSUS (Sound Surveillance System) é uma rede de matrizes de hidrofones instal
 **Por que o GIUK Gap voltou a ser uma das regiões mais vigiadas da OTAN recentemente?**
 
 Em razão da expansão da frota russa de submarinos nucleares ultramodernos (classe Yasen-M) e do risco de corte ou sabotagem de cabos de internet submarinos e gasodutos que conectam a Europa aos Estados Unidos.
-

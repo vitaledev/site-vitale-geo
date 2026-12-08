@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/4/45/Stabroek_and_Block_58_
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Até meados de 2015, a <strong>Guiana</strong> era um dos países economicamente mais frágeis da América do Sul, com uma população de apenas oitocentos mil habitantes dependente das exportações agrícolas de açúcar, arroz e ouro bruto. No entanto, quando a perfuratriz do consórcio liderado pela norte-americana ExxonMobil atingiu as camadas do pré-sal na bacia oceânica a cento e noventa quilômetros da costa de Georgetown, o mapa energético mundial sofreu uma reviravolta tectônica. Com mais de onze bilhões de barris de petróleo de alta qualidade comprovados no megabloco offshore Stabroek, a Guiana tornou-se a nação com a maior produção per capita de hidrocarbonetos da Terra, deflagrando um crescimento vertiginoso do PIB e ressuscitando a centenária ameaça militar venezuelana sobre o território do Essequibo.
 
 ## O Bloco Stabroek e a Corrida do Ouro Negro na Bacia Guiana-Suriname
@@ -91,4 +90,3 @@ A Venezuela alega que o laudo arbitral de Paris de 1899 que demarcou a fronteira
 **Qual é a taxa de crescimento da economia da Guiana após o início da exploração de petróleo?**
 
 A Guiana registrou crescimento do PIB de 62,3% em 2022 e cerca de 33% em 2023, liderando o ranking mundial de expansão econômica impulsionada pela produção de hidrocarbonetos.
-

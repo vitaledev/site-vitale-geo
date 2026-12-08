@@ -7,7 +7,6 @@ img: "/assets/img/blog/ranking-maiores-aeroportos-do-mundo-em-area-territorial.j
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Quando pensamos em aeroportos movimentados, os primeiros nomes que surgem na memória popular são Atlanta Hartsfield-Jackson, Dubai International ou Londres Heathrow, centros neurálgicos que medem seu poderio pela contagem de dezenas de milhões de passageiros que cruzam seus portões. Contudo, quando a régua de comparação muda para a dimensão territorial bruta medida em quilômetros quadrados de superfície, a geografia da aviação global revela gigantes completamente distintos. Existem complexos aeroportuários no mundo tão colossais que sua área patrimonial física supera o território soberano de microestados inteiros da Europa e do Golfo Pérsico, funcionando como verdadeiras cidades autônomas com suas próprias usinas, rodovias exclusivas e zonas de proteção ambiental.
 
 ## A discrepância entre movimento de passageiros e dimensão territorial bruta
@@ -74,4 +73,3 @@ Com centenas de quilômetros quadrados livres ao redor de suas pistas, aeroporto
 ### A Pista 16R/34L de Denver: Por Que Aviões Precisam de Cinco Quilômetros de Pista?
 
 Com 4.877 metros de comprimento de concreto reforçado, a pista 16R/34L do Aeroporto de Denver é a mais extensa pista comercial civil da América do Norte. O motivo é puramente físico: situado a 1.655 metros de altitude (a "Mile High City"), o ar rarefeito possui menor densidade, exigindo que aviões pesados de longo curso (como Boeing 777 ou Airbus A350) acelerem a velocidades de solo muito maiores para que as asas gerem a sustentação aerodinâmica necessária para a decolagem nos dias quentes de verão.
-

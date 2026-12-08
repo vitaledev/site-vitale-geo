@@ -7,7 +7,6 @@ img: "/assets/img/blog/ranking-paises-mais-altos-do-mundo-altitude-media.jpg"
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 <!-- Ficha Técnica Cartográfica (Grid de 4 Cards) -->
 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-10 not-prose">
 <div class="p-3 bg-white/[0.02] border border-white/5 rounded-xl text-center">

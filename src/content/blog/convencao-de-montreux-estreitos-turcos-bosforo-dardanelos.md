@@ -7,7 +7,6 @@ img: "/assets/img/blog/convencao-de-montreux-estreitos-turcos-bosforo-dardanelos
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Em nenhum outro lugar do planeta a geografia física concedeu a uma única cidade o poder de trancar o tráfego naval entre dois mares e dois continentes como em Istambul. Os Estreitos Turcos — formados pelo sinuoso Estreito do Bósforo, com largura mínima de apenas setecentos e cinquenta metros, o Mar de Mármara e o Estreito de Dardanelos — são a única via marítima navegável que conecta as nações ribeirinhas do Mar Negro ao Mar Egeu e ao Mediterrâneo. Desde 20 de julho de 1936, a Convenção de Montreux confere à República da Turquia uma soberania naval quase absoluta sobre essa passagem estratégica. Em tempos de paz, o tratado garante a livre navegação mercantil; em tempos de guerra, o artigo 19 concede a Ancara a autoridade legal de proibir a passagem de navios de guerra beligerantes, um poder que alterou decisivamente o equilíbrio naval no conflito entre Rússia e Ucrânia.
 
 ## A anatomia náutica do Bósforo e Dardanelos: correntes contrárias e curvas cegas
@@ -67,4 +66,3 @@ Ao manter a passagem aberta e segura para os navios graneleiros mesmo em meio a 
 ### A Restrição aos Porta-Aviões: Por Que a Rússia Batizou o Almirante Kuznetsov de "Cruzador"
 
 O Anexo II da Convenção de Montreux proíbe a passagem de "porta-aviões" pelos Estreitos. Para contornar essa restrição jurídica nos anos 1980, a União Soviética projetou o navio Almirante Kuznetsov com doze silos verticais de mísseis de cruzeiro pesados Granit embutidos no convés de voo e o classificou oficialmente como "Cruzador Pesado Porta-Aeronaves", permitindo legalmente sua saída do estaleiro de Mykolaiv para o Mediterrâneo.
-

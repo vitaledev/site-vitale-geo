@@ -7,7 +7,6 @@ img: "/assets/img/blog/geoeconomia-do-japao-terras-raras-semicondutores-dependen
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 <p class="lead text-xl text-slate-200">
 Pela geologia continental, o Japão deveria ser apenas uma economia vulnerável: 377.975 quilômetros quadrados de montanhas vulcânicas, quase zero petróleo, minério de ferro ou gás natural próprio. Mesmo assim, Tóquio transformou a escassez física em poder químico sobre a litografia mundial de chips e hoje perfura o fundo do Pacífico, a 5.700 metros de profundidade, atrás de 16 milhões de toneladas de terras raras.
 </p>

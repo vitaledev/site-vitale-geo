@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/0/05/StraitOfMagellan.jpg"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Em 21 de outubro de 1520, cinco caravelas castelhanas sob o comando do navegador português Fernão de Magalhães avistaram um promontório rochoso e desolado no extremo sul do continente americano que batizaram de Cabo das Onze Mil Virgens. Atrás dele abria-se um labirinto gélido de 565 quilômetros de desfiladeiros, ventos catabáticos de mais de 100 km/h e fiordes profundos que conectavam, pela primeira vez na história documentada, o Oceano Atlântico ao Oceano Pacífico. Durante séculos, o Estreito de Magalhães foi guardado como o segredo naval mais valioso e perigoso das coroas europeias, enriquecendo portos remotos, destruindo frotas inteiras e definindo os limites territoriais definitivos entre o Chile e a Argentina.
 
 

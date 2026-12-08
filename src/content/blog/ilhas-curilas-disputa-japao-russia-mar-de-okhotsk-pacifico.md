@@ -7,7 +7,6 @@ img: "/assets/img/blog/ilhas-curilas-disputa-japao-russia-mar-de-okhotsk-pacific
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Mais de oitenta anos após o encerramento da Segunda Guerra Mundial em 1945, Japão e Rússia continuam tecnicamente sem um tratado formal de paz. O obstáculo não está em Tóquio nem em Moscou, mas em quatro pedaços de rocha vulcânica e nevoeiro no extremo nordeste da ilha japonesa de Hokkaido.
 
 ## Os Territórios do Norte para Tóquio, as Curilas do Sul para Moscou

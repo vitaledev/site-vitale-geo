@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Super_Pit_Gold_M
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Sob a poeira avermelhada do Outback na Austrália Ocidental encontra-se a engrenagem oculta que sustentou a maior onda de urbanização e industrialização da história moderna. A Austrália não é apenas uma ilha-continente com 7,69 milhões de quilômetros quadrados e apenas 26 milhões de habitantes; ela é o maior empório mineral do planeta Terra. Com depósitos quase inesgotáveis de minério de ferro de altíssimo teor, bauxita, carvão metalúrgico, ouro e mais de metade de todo o lítio extraído em rocha no globo, o país oceânico vive uma profunda contradição geoeconômica: sua prosperidade financeira depende quase inteiramente da demanda industrial de Pequim, enquanto sua segurança militar é garantida pelo pacto anglo-americano AUKUS.
 
 

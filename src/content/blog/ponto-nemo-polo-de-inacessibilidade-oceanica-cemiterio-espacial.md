@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/a/ad/Distancia_a_la_costa.p
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Se você estiver navegando exatamente nas coordenadas <strong>48°52'36"S 123°23'36"W</strong>, em meio às águas cinzentas e agitadas do Pacífico Sul, você estará no lugar mais isolado de toda a superfície terrestre: o <strong>Ponto Nemo</strong>, formalmente conhecido como o <strong>Polo Oceânico de Inacessibilidade</strong>. Não há ilhas, rochedos, faróis ou rotas comerciais em um raio de 2.688 quilômetros. Isso significa que, se você precisar de ajuda médica imediata, a terra firme mais próxima fica a uma distância maior que a travessia de Lisboa a Moscou. No entanto, ironicamente, duas ou três vezes por dia, os seres humanos mais próximos de você não estarão no mar ou na terra: serão os astronautas a bordo da Estação Espacial Internacional (ISS), que cruzam sua vertical em órbita a pouco mais de 400 quilômetros de altitude.
 
 ## O cálculo computacional de Hrvoje Lukatela em 1992
@@ -65,20 +64,21 @@ Lá embaixo, na escuridão eterna e sob pressões hidrostáticas colossais super
 | Estação Espacial ISS | EUA / Rússia / ESA / Japão | ~440,0 t | Previsto para c. 2030-2031 | Maior objeto aeroespacial da história |
 
 <div class="my-8 p-6 bg-slate-800/60 border border-amber-400/20 rounded-xl not-prose">
-    <h4 class="text-amber-400 font-mono uppercase text-xs tracking-wider mb-2 flex items-center gap-2">
-        <i class="ph-bold ph-compass"></i> O Bloop: O som subaquático misterioso de 1997
-    </h4>
-    <p class="text-sm text-slate-300 leading-relaxed">
-        No verão de 1997, hidrofones submarinos de espionagem acústica militar da Marinha dos EUA (a rede SOSUS) registraram um ruído de frequência ultra-baixa extremamente potente, detectado por sensores a mais de 5.000 km de distância: o misterioso 'Bloop', cuja origem foi triangulada a cerca de 1.700 km a leste do Ponto Nemo. Por anos, entusiastas especularam sobre monstros marinhos nas águas descritas por H.P. Lovecraft como a morada submersa de Cthulhu (a cidade de R'lyeh ficava nas coordenadas fictícias 47°9'S 126°43'W, assustadoramente próximas do Ponto Nemo!). Em 2005, a NOAA concluiu formalmente o enigma: o som foi produzido pelo rompimento colossal de uma imensa plataforma de gelo (icequake) na Antártica.
-    </p>
+<h4 class="text-amber-400 font-mono uppercase text-xs tracking-wider mb-2 flex items-center gap-2">
+<i class="ph-bold ph-compass"></i> O Bloop: O som subaquático misterioso de 1997
+</h4>
+<p class="text-sm text-slate-300 leading-relaxed">
+No verão de 1997, hidrofones submarinos de espionagem acústica militar da Marinha dos EUA (a rede SOSUS) registraram um ruído de frequência ultra-baixa extremamente potente, detectado por sensores a mais de 5.000 km de distância: o misterioso 'Bloop', cuja origem foi triangulada a cerca de 1.700 km a leste do Ponto Nemo. Por anos, entusiastas especularam sobre monstros marinhos nas águas descritas por H.P. Lovecraft como a morada submersa de Cthulhu (a cidade de R'lyeh ficava nas coordenadas fictícias 47°9'S 126°43'W, assustadoramente próximas do Ponto Nemo!). Em 2005, a NOAA concluiu formalmente o enigma: o som foi produzido pelo rompimento colossal de uma imensa plataforma de gelo (icequake) na Antártica.
+</p>
 </div>
 <div class="my-8 p-6 bg-slate-900 border border-white/10 rounded-2xl not-prose text-center">
-    <h4 class="text-white font-heading font-bold text-base mb-1">Exploração Interativa VitaleGeo</h4>
-    <p class="text-xs text-slate-400 mb-4 max-w-md mx-auto">Calcule as distâncias geodésicas reais e veja a rota ortodrômica entre qualquer litoral e o Ponto Nemo:</p>
-    <a href="/ferramentas/calculadora-distancia/" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black bg-amber-400 px-5 py-2.5 rounded-full hover:bg-white transition shadow-lg shadow-amber-400/10">
-        <i class="ph-bold ph-arrow-up-right"></i> Calcular Distâncias Oceânicas
-    </a>
+<h4 class="text-white font-heading font-bold text-base mb-1">Exploração Interativa VitaleGeo</h4>
+<p class="text-xs text-slate-400 mb-4 max-w-md mx-auto">Calcule as distâncias geodésicas reais e veja a rota ortodrômica entre qualquer litoral e o Ponto Nemo:</p>
+<a href="/ferramentas/calculadora-distancia/" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black bg-amber-400 px-5 py-2.5 rounded-full hover:bg-white transition shadow-lg shadow-amber-400/10">
+<i class="ph-bold ph-arrow-up-right"></i> Calcular Distâncias Oceânicas
+</a>
 </div>
+
 ### Perguntas Frequentes (FAQ)
 
 **Qual é a terra firme habitada mais próxima do Ponto Nemo?**

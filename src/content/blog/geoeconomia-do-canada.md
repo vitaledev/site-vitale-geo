@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/7/7a/Athabasca_Oil_Sands_ma
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Debaixo das florestas boreais geladas da província de Alberta, no oeste do <strong>Canadá</strong>, repousa um tesouro energético que reescreveu o balanço de poder do petróleo no século XXI. Até o final da década de 1990, os anuários estatísticos mundiais classificavam o Canadá como um produtor modesto de hidrocarbonetos. Porém, quando o avanço da engenharia de extração a vapor tornou comercialmente viável separar o betume espesso das <strong>Areias Betuminosas de Athabasca</strong> (Oil Sands), as reservas provadas do Canadá passaram a ser estimadas em <strong>163 bilhões de barris</strong>, dos quais <strong>159 bilhões</strong> estão nas areias betuminosas. O Canadá é o quarto país em reservas provadas de petróleo, segundo Natural Resources Canada. Com essas reservas, potássio e urânio, o território canadense de 9,98 milhões de quilômetros quadrados reúne recursos estratégicos para energia, agricultura e indústria.
 
 

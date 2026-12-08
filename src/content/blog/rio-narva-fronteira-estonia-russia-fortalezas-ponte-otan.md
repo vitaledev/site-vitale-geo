@@ -7,7 +7,6 @@ img: "/assets/img/blog/rio-narva-fronteira-estonia-russia-fortalezas-ponte-otan.
 tempoLeitura: "8 min"
 destaque: true
 ---
-
 <p class="lead text-xl text-slate-200">
 Em poucos lugares do planeta a linha de contato entre a OTAN e a Federação Russa fica tão estreita e visível a olho nu quanto às margens do Rio Narva (59°22'N · 28°12'E). De um lado da água escura ergue-se o Castelo de Hermann, na Estônia; do outro, a menos de um tiro de flecha medieval — cerca de 150 metros —, a Fortaleza de Ivangorod vigia a margem russa.
 </p>

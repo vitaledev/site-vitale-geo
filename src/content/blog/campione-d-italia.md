@@ -1,5 +1,5 @@
 ---
-titulo: "Campione d'Italia: O Enclave Italiano Onde Quase Tudo Funciona na Suíça"
+titulo: "O Enclave Italiano na Suíça Onde Quase Tudo Funciona em Franco Suíço"
 resumo: "À beira do Lago de Lugano, uma cidade soberana italiana usa franco suíço, rede telefônica suíça e placas do cantão de Ticino."
 categoria: "Curiosidades"
 data: "11 Out 2026 - 14:30"
@@ -7,15 +7,6 @@ img: "/assets/img/blog/campione-d-italia.jpg"
 tempoLeitura: "10 min"
 destaque: false
 ---
-
-<!-- Imagem Principal Documental -->
-<figure class="mb-10 not-prose">
-<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Campione_d%27Italia_view_from_Lugano.jpg/1280px-Campione_d%27Italia_view_from_Lugano.jpg" alt="Visão panorâmica de Campione d'Italia refletida nas águas do Lago de Lugano com os Alpes suíços ao fundo" class="w-full h-auto shadow-2xl border border-white/10 rounded-2xl object-cover aspect-video">
-<figcaption class="text-center font-mono text-[11px] text-slate-500 mt-3 uppercase tracking-wider">
-FIG 01 // Vista de Campione d'Italia debruçada sobre o Lago de Lugano: uma porção da Lombardia isolada no Cantão de Ticino.
-</figcaption>
-</figure>
-
 <!-- Ficha Técnica // Ficha Técnica Rápida -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-8 not-prose">
 <div class="bg-slate-900/80 border border-white/10 rounded-xl p-4 text-center">

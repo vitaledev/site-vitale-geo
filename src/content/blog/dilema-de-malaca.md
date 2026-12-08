@@ -7,15 +7,6 @@ img: "/assets/img/blog/dilema-de-malaca.jpg"
 tempoLeitura: "10 min"
 destaque: true
 ---
-
-<!-- Imagem Principal Documental -->
-<figure class="mb-12 not-prose">
-<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Strait_of_Malacca_%2836759635615%29.jpg/1280px-Strait_of_Malacca_%2836759635615%29.jpg" alt="Tráfego intenso de navios porta-contêineres e petroleiros gigantescos cruzando as águas do Estreito de Malaca" class="w-full h-auto shadow-2xl border border-white/10 rounded-2xl object-cover aspect-video">
-<figcaption class="text-center font-mono text-[11px] text-slate-500 mt-3 uppercase tracking-wider">
-FIG 01 // Congestionamento naval constante no Estreito de Malaca: cerca de 100 mil embarcações comerciais cruzam este corredor estreito todos os anos.
-</figcaption>
-</figure>
-
 <p class="lead text-xl text-slate-200">
 Se você traçar uma linha reta entre o Golfo Pérsico e as metrópoles industriais de Xangai, Tóquio e Seul, perceberá que a segunda maior economia do mundo e os maiores polos manufatureiros da Ásia respiram por uma artéria geográfica de extrema fragilidade: o <strong>Estreito de Malaca</strong>, um funil marítimo onde o destino industrial de 1,5 bilhão de pessoas se espreme em um gargalo náutico de apenas <strong>2,8 quilômetros de largura utilizável</strong>.
 </p>

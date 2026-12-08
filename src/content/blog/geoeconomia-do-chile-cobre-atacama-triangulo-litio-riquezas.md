@@ -7,7 +7,6 @@ img: "/assets/img/blog/geoeconomia-do-chile-cobre-atacama-triangulo-litio-riquez
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Estendendo-se como uma estreita fita de terra de mais de 4.300 quilômetros de comprimento comprimida entre o paredão nevado da Cordilheira dos Andes e a imensidão do Oceano Pacífico, o Chile possui uma das configurações geográficas mais improváveis e ricas da Terra. Com uma largura média de apenas 175 quilômetros, essa faixa territorial abriga no norte o deserto não polar mais árido do planeta: o Atacama. Foi precisamente essa combinação singular de vulcanismo andino secular, precipitação quase nula e tectônica de placas hiperativa que dotou o subsolo chileno com as maiores concentrações de cobre e lítio da crosta terrestre, transformando o país em uma superpotência geoeconômica insubstituível para a eletrificação e a revolução dos veículos elétricos.
 
 ## A anomalia geológica dos Andes e o império do cobre em Chuquicamata e Escondida
@@ -60,4 +59,3 @@ De deserto árido no norte a estepe eólica e geleiras no sul, a geografia chile
 ### A Mina de Chuquicamata: O Buraco Mais Lucrativo do Planeta
 
 Operando ininterruptamente desde 1915, a mina de Chuquicamata escavou mais de cinco bilhões de toneladas de rocha em pleno deserto. A cratera tem 4,5 km de comprimento, 3,5 km de largura e 1.250 metros de profundidade. Para manter a produtividade diante do aprofundamento da cava, a Codelco concluiu uma megainfraestrutura de engenharia para transformar a mina em uma operação subterrânea de alta tecnologia com esteiras automatizadas que percorrem quilômetros de túneis sob a montanha.
-

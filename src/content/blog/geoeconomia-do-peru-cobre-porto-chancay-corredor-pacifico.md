@@ -7,7 +7,6 @@ img: "/assets/img/blog/geoeconomia-do-peru-cobre-porto-chancay-corredor-pacifico
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Durante décadas, a América do Sul exportou suas cargas para a Ásia pagando um pedágio geográfico invisível: os maiores navios porta-contêineres do mundo não conseguiam atracar diretamente nos portos rasos do Pacífico sul-americano e dependiam de escalas no México ou nos Estados Unidos. A inauguração da primeira fase do Megaporto de Chancay e a escala colossal das minas andinas mudaram esse mapa.
 
 ## O subsolo andino como coluna vertebral da economia peruana

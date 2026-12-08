@@ -7,7 +7,6 @@ img: "/assets/img/blog/ranking-paises-com-mais-reatores-nucleares-do-mundo-iaea.
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 <p class="lead text-xl text-slate-200">
 Com o avanço de centros de dados de inteligência artificial e a busca por energia elétrica contínua livre de carbono, a geração nuclear voltou ao centro da geopolítica energética. De acordo com os registros do Sistema de Informações sobre Reatores de Potência (PRIS) da Agência Internacional de Energia Atômica (IAEA), apenas dez países concentram mais de oitenta por cento de todos os reatores comerciais operacionais da Terra.
 </p>

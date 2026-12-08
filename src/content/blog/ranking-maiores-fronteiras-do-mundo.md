@@ -7,7 +7,6 @@ img: "/assets/img/blog/ranking-maiores-fronteiras-do-mundo.jpg"
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 No mosaico geopolítico das nações soberanas, as fronteiras internacionais são muito mais do que linhas pontilhadas impressas em atlas cartográficos: são cicatrizes monumentais de guerras centenárias, barganhas diplomáticas secretas e obras-primas da agrimensura e da vigilância militar. Enquanto a menor fronteira terrestre do mundo mede ridículos 85 metros de faixa de areia no Peñón de Vélez de la Gomera (separando a Espanha do Marrocos), no outro extremo da escala territorial existem linhas divisórias que se estendem por milhares de quilômetros contínuos através de tundras árticas, desertos de dunas e cordilheiras de gelo eterno. Conheça a investigação com o ranking oficial das <strong>dez maiores fronteiras terrestres contínuas do planeta Terra</strong>.
 
 

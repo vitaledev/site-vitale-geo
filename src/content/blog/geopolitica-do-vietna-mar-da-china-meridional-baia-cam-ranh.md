@@ -7,7 +7,6 @@ img: "/assets/img/blog/geopolitica-do-vietna-mar-da-china-meridional-baia-cam-ra
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Estendendo-se por mais de 1.650 quilômetros em um estreito formato de serpente ao longo da borda oriental da Península Indochinesa, o Vietnã ocupa a posição geográfica mais invejada e perigosa de todo o Sudeste Asiático. Com 3.260 quilômetros de litoral voltados diretamente para o Mar da China Meridional — chamado pelos vietnamitas de Mar do Leste —, Hanói vigia as rotas de navegação comercial por onde circulam mais de cinco trilhões de dólares anuais em mercadorias e sessenta por cento das importações de hidrocarbonetos da Ásia. Compartilhando mais de mil e quatrocentos quilômetros de fronteira terrestre com a China e controlando a incomparável baía de águas profundas de Cam Ranh, o país transformou-se no fiel da balança geopolítica entre o expansionismo marítimo de Pequim e a estratégia de contenção do Pentágono.
 
 ## A geografia em forma de dragão: o litoral que vigia a artéria do comércio asiático
@@ -77,4 +76,3 @@ Se as tensões no Estreito de Taiwan ou no Mar da China Meridional escalarem par
 
 > [!NOTE] A Doutrina dos Quatro Nãos na Estratégia Militar Vietnamita
 > Instituída formalmente no Livro Branco de Defesa Nacional de 2019, a diretriz dos Quatro Nãos é o escudo jurídico da diplomacia de Hanói: (1) Não integrar alianças militares; (2) Não permitir bases militares estrangeiras em solo nacional; (3) Não aliar-se com nenhum país contra um terceiro; e (4) Não utilizar a força nem ameaçar utilizá-la em disputas internacionais. A doutrina garante imunidade ao país contra pressões de Washington para sediar tropas americanas e impede Pequim de acusar o Vietnã de ser um satélite ocidental.
-

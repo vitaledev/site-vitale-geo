@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/f/f7/Ponte_da_amizade_-_Fri
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 No exato ponto onde a vazão barrenta do Rio Iguaçu desemboca na correnteza profunda do Rio Paraná, três países soberanos da América do Sul se tocam em um vértice geográfico único. De um lado das barrancas ergue-se o obelisco verde e amarelo de Foz do Iguaçu no Brasil; a poucos metros ao sul, na outra margem, desponta o monumento azul e branco de Puerto Iguazú na Argentina; e a oeste, além da curva fluvial, ergue-se a silhueta de Ciudad del Este no Paraguai. A Tríplice Fronteira não é apenas um cartão-postal cercado pelas mais espetaculares cataratas do planeta; ela é o nó geopolítico mais complexo da bacia platina, onde a geração de energia de Itaipu, o comércio de importação livre de impostos e a segurança nacional coexistem em uma coreografia fronteiriça frenética.
 
 

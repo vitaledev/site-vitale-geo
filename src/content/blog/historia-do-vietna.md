@@ -7,7 +7,6 @@ img: "/assets/img/blog/historia-do-vietna.webp"
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Com 3.260 quilômetros de litoral voltados para as rotas marítimas mais disputadas da Ásia e uma silhueta estreita que se assemelha a um dragão ou à letra 'S', o Vietnã é um dos casos mais impressionantes de resiliência territorial e militar do planeta Terra. Durante mais de dois mil anos ininterruptos, essa nação do sudeste asiático repeliu sucessivas invasões das dinastias imperiais chinesas, sobreviveu à colonização da França, expulsou a ocupação japonesa e resistiu ao mais colossal bombardeio aéreo da história conduzido pelos Estados Unidos na Guerra Fria. Em cada uma dessas conflagrações, a barreira escarpada da Cordilheira Anamita e a geografia labiríntica dos deltas fluviais serviram de baluarte para moldar uma soberania forjada a ferro e sangue.
 
 

@@ -7,7 +7,6 @@ img: "/assets/img/blog/geoeconomia-da-rd-congo.webp"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 A transição energética global, a substituição dos motores a combustão por carros elétricos da Tesla, BYD e Volkswagen e a fabricação de cada smartphone, tablet e notebook no planeta Terra repousam sobre um mesmo pedaço de solo na África Central: a província de Katanga, na <strong>República Democrática do Congo (RDC)</strong>. O país africano detém mais de <strong>70% de todo o cobalto extraído no globo</strong> e a maior fatia mundial de coltan (columbita-tantalita). No entanto, apesar de repousar sobre um subsolo avaliado por agências internacionais em mais de <strong>US$ 24 trilhões de dólares</strong>, cerca de 62% dos seus cem milhões de habitantes vivem com menos de dois dólares por dia, protagonizando o mais dramático paradoxo da geoeconomia do século XXI.
 
 

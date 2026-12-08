@@ -7,7 +7,6 @@ img: "/assets/img/blog/geoeconomia-dos-paises-baixos-porto-roterda-asml-litograf
 tempoLeitura: "8 min"
 destaque: true
 ---
-
 <p class="lead text-xl text-slate-200">
 Com apenas 41.543 quilômetros quadrados — menor que o estado brasileiro do Rio de Janeiro —, os Países Baixos deveriam ser apenas um pequeno delta abaixo do nível do mar. No entanto, o território holandês controla a maior porta marítima de cargas da Europa e detém o único fabricante do planeta capaz de produzir as máquinas de litografia que imprimem chips avançados de inteligência artificial.
 </p>

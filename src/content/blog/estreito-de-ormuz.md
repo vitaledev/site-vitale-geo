@@ -1,5 +1,5 @@
 ---
-titulo: "O Estreito de Ormuz: Por que 20% do Petróleo Mundial Passa por um Gargalo de 39 km?"
+titulo: "Por Que 20% do Petróleo Mundial Passa pelo Gargalo de 39 km do Estreito de Ormuz?"
 resumo: "Com apenas 39 km de largura navegável entre o Irã e Omã, o Estreito de Ormuz é o chokepoint naval mais crítico do planeta."
 categoria: "Geopolítica"
 data: "11 Out 2026 - 07:30"
@@ -7,15 +7,6 @@ img: "/assets/img/blog/estreito-de-ormuz.jpg"
 tempoLeitura: "10 min"
 destaque: false
 ---
-
-<!-- Imagem Principal Documental -->
-<figure class="mb-10 not-prose">
-<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Strait_of_hormuz_full.jpg/1280px-Strait_of_hormuz_full.jpg" alt="Visão orbital de satélite do Estreito de Ormuz mostrando a Península de Musandam em Omã e o litoral montanhoso do Irã" class="w-full h-auto shadow-2xl border border-white/10 rounded-2xl object-cover aspect-video">
-<figcaption class="text-center font-mono text-[11px] text-slate-500 mt-3 uppercase tracking-wider">
-FIG 01 // Imagem orbital do Estreito de Ormuz: a curva náutica estratégica entre a ponta de Musandam (Omã/Emirados) e a costa sul do Irã.
-</figcaption>
-</figure>
-
 <!-- Ficha Técnica // Ficha Técnica Rápida -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-8 not-prose">
 <div class="bg-slate-900/80 border border-white/10 rounded-xl p-4 text-center">

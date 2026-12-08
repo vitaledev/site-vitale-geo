@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/e/e4/NORTHWEST_Angle.png"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Se você olhar com atenção para o mapa da fronteira entre os Estados Unidos e o Canadá — famosa por ser uma das linhas retas mais longas do planeta ao longo do paralelo 49° Norte —, notará uma estranha e solitária protuberância geométrica que invade a província canadense de Manitoba: o <strong>Ângulo Noroeste de Minnesota (Northwest Angle)</strong>. Conhecido pelos moradores locais simplesmente como 'The Angle', este pedaço de terra e água de 317 quilômetros quadrados abriga cerca de cento e vinte pessoas e é a única porção dos Estados Unidos contíguos (excluindo o Alasca) que fica ao norte do paralelo 49. E o motivo de sua existência é um dos erros cartográficos mais fascinantes da história da diplomacia moderna.
 
 

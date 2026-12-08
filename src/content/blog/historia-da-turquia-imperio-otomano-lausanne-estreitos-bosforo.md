@@ -7,7 +7,6 @@ img: "/assets/img/blog/historia-da-turquia-imperio-otomano-lausanne-estreitos-bo
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Espalhada estrategicamente sobre o limiar geográfico que divide a Europa e a Ásia, a Turquia moderna é o resultado de uma das reviravoltas cartográficas e militares mais dramáticas do século vinte. Após a derrota na Primeira Guerra Mundial, o outrora colossal Império Otomano — que durante seis séculos governou territórios em três continentes — foi retalhado pelas potências imperialistas vencedoras no humilhante Tratado de Sèvres de 1920, que reduzia o território turco a um enclave sem litoral nas montanhas do norte da Anatólia. A rejeição armada desse mapa imposto, a Guerra de Independência Turca comandada pelo general Mustafa Kemal Atatürk e a vitória diplomática consagrada no Tratado de Lausanne de 24 de julho de 1923 redesenharam as fronteiras definitivas de 783.562 quilômetros quadrados que permanecem até hoje como a ponte indispensável entre o Ocidente e o Oriente.
 
 ## O colapso do Império Otomano e a partilha punitiva do Tratado de Sèvres de 1920
@@ -60,4 +59,3 @@ Em tempos de guerra ou quando a Turquia se considera ameaçada por conflito imin
 ### A Questão de Hatay: A Última Fronteira Incorporada em 1939
 
 A última grande alteração nas fronteiras da Turquia ocorreu em 23 de junho de 1939 com a integração do Estado de Hatay (antigo Sanjak de Alexandretta). Originalmente administrado pela França sob o Mandato da Síria, o território obteve autonomia, realizou um plebiscito popular de maioria turca e votou pela união com a república kemalista meses antes da eclosão da Segunda Guerra Mundial, consolidando o contorno litorâneo do Golfo de İskenderun.
-

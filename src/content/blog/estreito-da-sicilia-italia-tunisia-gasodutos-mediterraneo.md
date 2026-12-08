@@ -7,7 +7,6 @@ img: "/assets/img/blog/estreito-da-sicilia-italia-tunisia-gasodutos-mediterraneo
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Todo navio que cruza do Estreito de Gibraltar rumo ao Canal de Suez precisa atravessar um funil invisível bem no centro do Mar Mediterrâneo. Entre a costa da Sicília, na Itália, e a península de Cabo Bon, na Tunísia, apenas 145 quilômetros de águas rasas separam a Europa da África e dividem o Mediterrâneo em duas bacias distintas.
 
 ## A soleira submarina que parte o Mar Mediterrâneo ao meio

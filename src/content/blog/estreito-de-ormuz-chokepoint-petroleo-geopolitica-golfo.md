@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/1/16/Strait_of_Hormuz_and_M
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Se existe um ponto único na superfície do planeta cuja paralisia pode causar um colapso imediato e generalizado na economia capitalista global em questão de quarenta e oito horas, esse lugar é o <strong>Estreito de Ormuz</strong>. Localizado entre a costa norte acidentada do <strong>Irã</strong> e o enclave rochoso da Península de Musandam (pertencente ao Sultanato de <strong>Omã</strong>), esse canal marítimo conecta o Golfo Pérsico ao Mar de Omã e ao Oceano Índico. Embora sua largura total no ponto mais estreito seja de trinta e nove quilômetros, as rotas navegáveis de águas profundas por onde circulam os gigantescos superpetroleiros (VLCCs) consistem em dois canais milimétricos de apenas <strong>três quilômetros de largura em cada sentido</strong>. Por essa fresta náutica flui diariamente <strong>um em cada cinco barris de petróleo consumidos na Terra</strong>.
 
 ## A anatomia náutica do chokepoint energético mais crítico do globo
@@ -65,20 +64,21 @@ Além disso, fechar a passagem atrairia a ira imediata de seu principal parceiro
 | Emirados Árabes Unidos | ~2,7 milhões de barris/dia | ~40% a 50% dependente | Oleoduto Habshan-Fujairah no Golfo de Omã |
 
 <div class="my-8 p-6 bg-slate-800/60 border border-amber-400/20 rounded-xl not-prose">
-    <h4 class="text-amber-400 font-mono uppercase text-xs tracking-wider mb-2 flex items-center gap-2">
-        <i class="ph-bold ph-compass"></i> A Guerra dos Petroleiros (1984-1988)
-    </h4>
-    <p class="text-sm text-slate-300 leading-relaxed">
-        Durante a sangrenta Guerra Irã-Iraque na década de 1980, ambos os países tentaram estrangular a economia do adversário atacando navios mercantes neutros no Golfo Pérsico na chamada 'Guerra dos Petroleiros' (Tanker War). Mais de 540 cargueiros comerciais foram atingidos por mísseis Exocet, minas e bombas. A crise forçou a intervenção direta da Marinha dos EUA na Operação Earnest Will (1987-1988), rebatizando petroleiros do Kuwait com a bandeira norte-americana e escoltando-os com cruzadores armados através de Ormuz.
-    </p>
+<h4 class="text-amber-400 font-mono uppercase text-xs tracking-wider mb-2 flex items-center gap-2">
+<i class="ph-bold ph-compass"></i> A Guerra dos Petroleiros (1984-1988)
+</h4>
+<p class="text-sm text-slate-300 leading-relaxed">
+Durante a sangrenta Guerra Irã-Iraque na década de 1980, ambos os países tentaram estrangular a economia do adversário atacando navios mercantes neutros no Golfo Pérsico na chamada 'Guerra dos Petroleiros' (Tanker War). Mais de 540 cargueiros comerciais foram atingidos por mísseis Exocet, minas e bombas. A crise forçou a intervenção direta da Marinha dos EUA na Operação Earnest Will (1987-1988), rebatizando petroleiros do Kuwait com a bandeira norte-americana e escoltando-os com cruzadores armados através de Ormuz.
+</p>
 </div>
 <div class="my-8 p-6 bg-slate-900 border border-white/10 rounded-2xl not-prose text-center">
-    <h4 class="text-white font-heading font-bold text-base mb-1">Exploração Interativa VitaleGeo</h4>
-    <p class="text-xs text-slate-400 mb-4 max-w-md mx-auto">Explore a geografia dos canais náuticos e calcule as distâncias reais entre os portos de energia do planeta:</p>
-    <a href="/ferramentas/calculadora-distancia/" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black bg-amber-400 px-5 py-2.5 rounded-full hover:bg-white transition shadow-lg shadow-amber-400/10">
-        <i class="ph-bold ph-arrow-up-right"></i> Medir Rotas no Golfo Pérsico
-    </a>
+<h4 class="text-white font-heading font-bold text-base mb-1">Exploração Interativa VitaleGeo</h4>
+<p class="text-xs text-slate-400 mb-4 max-w-md mx-auto">Explore a geografia dos canais náuticos e calcule as distâncias reais entre os portos de energia do planeta:</p>
+<a href="/ferramentas/calculadora-distancia/" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black bg-amber-400 px-5 py-2.5 rounded-full hover:bg-white transition shadow-lg shadow-amber-400/10">
+<i class="ph-bold ph-arrow-up-right"></i> Medir Rotas no Golfo Pérsico
+</a>
 </div>
+
 ### Perguntas Frequentes (FAQ)
 
 **Qual é a largura do Estreito de Ormuz?**

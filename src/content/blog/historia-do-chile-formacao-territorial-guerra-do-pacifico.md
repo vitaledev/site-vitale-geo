@@ -7,7 +7,6 @@ img: "/assets/img/blog/historia-do-chile-formacao-territorial-guerra-do-pacifico
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Quando o conquistador espanhol Pedro de Valdivia fundou Santiago em 1541 nas margens do rio Mapocho, o território que viria a ser o Chile era considerado pela coroa castelhana o rincão mais remoto, hostil e economicamente desinteressante do Império espanhol nas Américas. Ao contrário dos vice-reinados pródigos do Peru e do México, repletos de prata e civilizações urbanizadas, a Capitania Geral do Chile era uma estreita faixa de vales agrícolas cercada por barreiras naturais intransponíveis: ao norte, o deserto hiperárido de Atacama; a leste, a muralha colossal dos Andes com altitudes ultrapassando seis mil metros; a oeste, a imensidão tempestuosa do Pacífico Sul; e ao sul, as selvas chuvosas de Araucanía habitadas pelo indomável povo Mapuche.
 
 ## A capitania isolada entre a muralha andina e a fossa do Pacífico
@@ -78,4 +77,3 @@ Durante a Guerra do Pacífico (1879-1884), motivada pelo controle das riquíssim
 
 **Qual tratado dividiu a Patagônia entre o Chile e a Argentina?**
 Foi o Tratado de Limites de 1881, assinado em Buenos Aires enquanto o exército chileno ocupava Lima. O acordo adotou o princípio orográfico das 'mais altas montanhas que dividam as águas' (divortium aquarum) na cordilheira e garantiu ao Chile o controle exclusivo e soberano de ambas as margens do Estreito de Magalhães, cedendo à Argentina a maior parte da meseta oriental da Patagônia.
-

@@ -7,7 +7,6 @@ img: "/assets/img/blog/baia-de-guantanamo-enclave-militar-eua-cuba.jpg"
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Na costa sudeste da ilha de Cuba, onde as águas mornas do Mar do Caribe penetram em uma enseada abrigada de profundidade natural formidável, ergue-se o que a jurisprudência internacional e a cartografia política classificam como o enclave extraterritorial mais anômalo e inflamável do planeta: a Estação Naval da Baía de Guantánamo (frequentemente abreviada pelas forças armadas americanas como GTMO).
 
 ## A gênese do enclave: a Guerra de 1898 e a Emenda Platt
@@ -78,4 +77,3 @@ Cuba considera a presença militar uma ocupação ilegal e uma violação de sua
 
 **É verdade que Cuba não desconta os cheques de aluguel enviados pelos EUA?**
 Sim. Pelo tratado, os EUA devem pagar um aluguel anual estipulado em 2.000 moedas de ouro, posteriormente convertido em US$ 4.085 anuais. Desde a vitória da Revolução Cubana em 1959, Fidel Castro e seus sucessores recusaram-se a descontar os cheques como sinal de protesto, mantendo-os guardados em uma gaveta no Palácio da Revolução em Havana (com exceção de um único cheque descontado por engano em 1959 no início do regime).
-

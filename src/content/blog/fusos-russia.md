@@ -7,7 +7,6 @@ img: "/assets/img/blog/fusos-russia.jpg"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-10 not-prose">
 <div class="bg-slate-900/80 border border-white/10 rounded-xl p-4 text-center">
 <i class="ph-bold ph-arrows-out-line-horizontal text-amber-400 text-lg mb-1 inline-block"></i>

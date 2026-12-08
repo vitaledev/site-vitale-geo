@@ -7,7 +7,6 @@ img: "/assets/img/blog/kinshasa-brazzaville-capitais-mais-proximas-rio-congo-sem
 tempoLeitura: "8 min"
 destaque: true
 ---
-
 <p class="lead text-xl text-slate-200">
 De um edifício alto no centro de Kinshasa, enxerga-se facilmente a silhueta dos prédios de Brazzaville na margem oposta. Separadas por apenas 4 quilômetros de água sobre a bacia de Pool Malebo no Rio Congo (04°18'S · 15°18'E), elas são as duas capitais nacionais soberanas mais próximas do planeta fora do enclave do Vaticano — e, mesmo somando mais de 21 milhões de moradores, não existe nenhuma ponte ligando as duas cidades.
 </p>

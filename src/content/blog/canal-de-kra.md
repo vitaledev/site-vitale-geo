@@ -1,5 +1,5 @@
 ---
-titulo: "O Canal de Kra na Tailândia: O Megaprojeto de US$ 28 Bilhões que Pode Falir Cingapura"
+titulo: "O Megaprojeto de US$ 28 Bilhões na Tailândia Que Pode Falir Cingapura"
 resumo: "Cortar 100 km de terra na Tailândia encurtaria 1.200 km de mar, desviando navios do Estreito de Malaca e desafiando o império econômico de Cingapura."
 categoria: "Geopolítica"
 data: "10 Out 2026"
@@ -7,15 +7,6 @@ img: "/assets/img/blog/canal-de-kra.jpg"
 tempoLeitura: "10 min"
 destaque: false
 ---
-
-<!-- Imagem Principal Documental -->
-<figure class="mb-10 not-prose">
-<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Thai_Canal_map-de.jpg/1280px-Thai_Canal_map-de.jpg" alt="Mapa conceitual do projeto do Canal de Kra cruzando o istmo sul da Tailândia e a rota alternativa ao Estreito de Malaca" class="w-full h-auto shadow-2xl border border-white/10 rounded-2xl object-cover aspect-video">
-<figcaption class="text-center font-mono text-[11px] text-slate-500 mt-3 uppercase tracking-wider">
-FIG 01 // Traçado projetado do Canal de Kra cortando o sul da Tailândia: um atalho direto entre o Oceano Índico e o Mar da China Meridional.
-</figcaption>
-</figure>
-
 <!-- Ficha Técnica // Ficha Técnica Rápida -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-8 not-prose">
 <div class="bg-slate-900/80 border border-white/10 rounded-xl p-4 text-center">

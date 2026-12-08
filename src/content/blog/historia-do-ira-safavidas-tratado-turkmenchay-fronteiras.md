@@ -7,7 +7,6 @@ img: "/assets/img/blog/historia-do-ira-safavidas-tratado-turkmenchay-fronteiras.
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 No início do século XVI, a Pérsia safávida estendia-se dos rios do Cáucaso até as planícies de Herat e às margens do Tigre. Três séculos depois, guerras contra os impérios Russo, Otomano e Britânico amputaram mais de duzentos mil quilômetros quadrados ao norte e desenharam os 1.648.195 km² do Irã moderno.
 
 ## A unificação safávida e o choque secular com o Império Otomano

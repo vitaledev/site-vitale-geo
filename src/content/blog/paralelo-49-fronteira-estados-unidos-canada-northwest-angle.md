@@ -7,7 +7,6 @@ img: "/assets/img/blog/paralelo-49-fronteira-estados-unidos-canada-northwest-ang
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Estendendo-se por quase nove mil quilômetros do Oceano Atlântico ao Pacífico e subindo até os picos gelados do Ártico no Alasca, a divisa entre os Estados Unidos e o Canadá detém o título de mais extensa fronteira desmilitarizada do planeta. Mais de dois mil quilômetros dessa muralha invisível foram cravados em uma linha reta matematicamente perfeita sobre o Paralelo 49° Norte, atravessando pradarias infinitas, florestas boreais e geleiras das Montanhas Rochosas. Para materializar essa linha invisível, uma clareira contínua de seis metros de largura conhecida como "The Slash" é podada e desmatada anualmente através de densas matas. No entanto, nenhum detalhe dessa imensidão supera o Northwest Angle, uma anomalia cartográfica em Minnesota onde cento e vinte americanos vivem isolados em uma península cercada por águas geladas e território canadense, fruto de um mapa impreciso desenhado à luz de velas no Tratado de Paris de 1783.
 
 ## O Tratado de Paris de 1783 e o erro astronômico do Mapa de Mitchell
@@ -67,4 +66,3 @@ No auge do inverno rigoroso, quando as temperaturas despencam para trinta graus 
 ### A Guerra do Porco de 1859: A Disputa Territorial que Quase Gerou uma Guerra por um Animal
 
 A ambiguidade da redação do Tratado de Oregon de 1846 sobre qual canal marítimo contornava a Ilha de Vancouver provocou em 1859 a cômica Guerra do Porco (Pig War) nas Ilhas San Juan. Um fazendeiro americano matou a tiros um porco de propriedade da britânica Companhia da Baía de Hudson que comia suas batatas. Tropas do exército americano comandadas por George Pickett e três navios de guerra britânicos mobilizaram-se prontos para abrir fogo. A crise durou meses sem nenhuma baixa humana e foi resolvida em 1872 por arbitragem internacional do Kaiser Guilherme I da Alemanha, que concedeu as ilhas aos EUA.
-

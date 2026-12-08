@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/0/01/Torre_belem.jpg"
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Enquanto a maior parte das fronteiras do continente europeu foi fragmentada, redesenhada e movida dezenas de vezes por impérios, revoluções e duas guerras mundiais ao longo do último milênio, uma nação no extremo ocidental da Península Ibérica mantém rigorosamente o mesmo contorno territorial há mais de setecentos anos: <strong>Portugal</strong>. Desde a assinatura do histórico Tratado de Alcanizes em 12 de setembro de 1297 pelo rei Dom Dinis, a fronteira terrestre entre Portugal e os reinos que formariam a Espanha — conhecida formalmente como 'A Raia' — tornou-se a linha divisória estável e contínua mais antiga de toda a Europa. Descubra como guerras de reconquista, diplomacia papal e tratados ultramarinos esculpiram as fronteiras do primeiro Estado-nação moderno do Ocidente.
 
 

@@ -7,7 +7,6 @@ img: "/assets/img/blog/historia-do-canada-confederacao-rupert-alaska-terranova-f
 tempoLeitura: "8 min"
 destaque: true
 ---
-
 <p class="lead text-xl text-slate-200">
 Em 1º de julho de 1867, o Canadá que nasceu nos mapas ocupava menos de um décimo do território atual do país. Entre compras de terras corporativas por 300 mil libras esterlinas, arbitragens sobre o paralelo 49 e referendos no Atlântico Norte, Ottawa costurou 9.984.670 quilômetros quadrados de costa a costa.
 </p>

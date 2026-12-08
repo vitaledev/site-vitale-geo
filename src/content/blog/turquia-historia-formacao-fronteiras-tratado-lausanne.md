@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/5/58/Turkey-Greece-Bulgaria
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Em agosto de 1920, no subúrbio parisiense de Sèvres, diplomatas das potências vitoriosas da Primeira Guerra Mundial assinaram um documento que praticamente apagava a presença soberana turca do mapa-múndi. O decadente <strong>Império Otomano</strong> foi retalhado: a Grécia avançou pela Trácia Oriental e ocupou Esmirna; a França assumiu o controle da Cilícia e da Síria; o Império Britânico apoderou-se de Constantinopla, do Iraque e dos estreitos marítimos; enquanto vastas províncias no leste foram prometidas a uma Grande Armênia e a um Curdistão autônomo. O que restava aos turcos era um pequeno e desmilitarizado planalto no interior da Anatólia. Apenas três anos depois, contudo, esse mapa colonial foi completamente rasgado pela pólvora e substituído no <strong>Tratado de Lausanne de 1923</strong>, forjando a única fronteira do pós-guerra imperial que sobreviveu quase intacta até o século XXI.
 
 ## O Tratado de Sèvres e o retalhamento imperial de 1920
@@ -65,20 +64,21 @@ Diferente dos tratados imperialistas de Sykes-Picot no Oriente Médio ou de Vers
 | Capitulações Econômicas | Impostas e ampliadas pelas potências | Abolidas terminantemente | Independência alfandegária e financeira |
 
 <div class="my-8 p-6 bg-slate-800/60 border border-amber-400/20 rounded-xl not-prose">
-    <h4 class="text-amber-400 font-mono uppercase text-xs tracking-wider mb-2 flex items-center gap-2">
-        <i class="ph-bold ph-compass"></i> A Convenção de Montreux de 1936 e o controle dos mares
-    </h4>
-    <p class="text-sm text-slate-300 leading-relaxed">
-        Embora Lausanne tenha delimitado o mapa terrestre, foi a Convenção de Montreux em 1936 que transformou a Turquia no árbitro náutico definitivo entre a Europa e a Ásia. Pelo artigo 19 do tratado, em caso de conflito no Mar Negro, a Turquia tem a prerrogativa jurídica de fechar o Bósforo para navios de guerra de países beligerantes — mecanismo aplicado com rigor militar desde 2022 no confronto entre Rússia e Ucrânia, bloqueando a entrada de novas frotas navais russas no teatro de operações.
-    </p>
+<h4 class="text-amber-400 font-mono uppercase text-xs tracking-wider mb-2 flex items-center gap-2">
+<i class="ph-bold ph-compass"></i> A Convenção de Montreux de 1936 e o controle dos mares
+</h4>
+<p class="text-sm text-slate-300 leading-relaxed">
+Embora Lausanne tenha delimitado o mapa terrestre, foi a Convenção de Montreux em 1936 que transformou a Turquia no árbitro náutico definitivo entre a Europa e a Ásia. Pelo artigo 19 do tratado, em caso de conflito no Mar Negro, a Turquia tem a prerrogativa jurídica de fechar o Bósforo para navios de guerra de países beligerantes — mecanismo aplicado com rigor militar desde 2022 no confronto entre Rússia e Ucrânia, bloqueando a entrada de novas frotas navais russas no teatro de operações.
+</p>
 </div>
 <div class="my-8 p-6 bg-slate-900 border border-white/10 rounded-2xl not-prose text-center">
-    <h4 class="text-white font-heading font-bold text-base mb-1">Exploração Interativa VitaleGeo</h4>
-    <p class="text-xs text-slate-400 mb-4 max-w-md mx-auto">Explore a dimensão real do território turco no mapa-múndi e compare sua área com outras potências:</p>
-    <a href="/ferramentas/comparador-paises/" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black bg-amber-400 px-5 py-2.5 rounded-full hover:bg-white transition shadow-lg shadow-amber-400/10">
-        <i class="ph-bold ph-arrow-up-right"></i> Comparar Dimensões da Turquia
-    </a>
+<h4 class="text-white font-heading font-bold text-base mb-1">Exploração Interativa VitaleGeo</h4>
+<p class="text-xs text-slate-400 mb-4 max-w-md mx-auto">Explore a dimensão real do território turco no mapa-múndi e compare sua área com outras potências:</p>
+<a href="/ferramentas/comparador-paises/" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black bg-amber-400 px-5 py-2.5 rounded-full hover:bg-white transition shadow-lg shadow-amber-400/10">
+<i class="ph-bold ph-arrow-up-right"></i> Comparar Dimensões da Turquia
+</a>
 </div>
+
 ### Perguntas Frequentes (FAQ)
 
 **Qual é a principal diferença entre o Tratado de Sèvres e o Tratado de Lausanne?**

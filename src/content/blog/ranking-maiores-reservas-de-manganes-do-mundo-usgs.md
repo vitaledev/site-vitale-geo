@@ -7,7 +7,6 @@ img: "/assets/img/blog/ranking-maiores-reservas-de-manganes-do-mundo-usgs.png"
 tempoLeitura: "8 min"
 destaque: true
 ---
-
 <p class="lead text-xl text-slate-200">
 Sem manganês não existe aço moderno. Mais de 90% de todo o minério de manganês extraído na Terra entra diretamente na fabricação de ferromanganês e silicomanganês para retirar enxofre e oxigênio do aço — e segundo o relatório oficial de 2026 do Serviço Geológico dos Estados Unidos (USGS), apenas sete países concentram praticamente 100% das 1,8 bilhão de toneladas em reservas medidas do planeta, com o Brasil ocupando o terceiro lugar mundial.
 </p>

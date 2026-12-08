@@ -7,7 +7,6 @@ img: "/assets/img/blog/geopolitica-da-india-oceano-indico-himalaia-rotas-estrate
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Nenhum outro oceano do planeta Terra leva o nome de uma única nação soberana. Projetando-se como uma colossal cunha triangular de dois mil quilômetros de extensão em direção ao coração das rotas equatoriais, o subcontinente indiano divide as águas entre o Mar da Arábia e a Baía de Bengala. Por essas rotas marítimas transitam diariamente mais de oitenta por cento do comércio mundial de petróleo transportado por mar e cem mil cargueiros que conectam as indústrias fabris da Ásia aos mercados consumidores da Europa, Oriente Médio e Américas. Em qualquer crise militar em grande escala, a marinha de guerra indiana possui a chave geográfica para trancar a garganta energética da Ásia.
 
 ## O dilema de Malaca e a fortaleza das Ilhas Andamão e Nicobar
@@ -67,4 +66,3 @@ A Índia projeta-se, assim, não como um vassalo de Washington, mas como a terce
 
 > [!NOTE] O Tratado dos Seis Graus e a Espionagem Submarina Acústica
 > Nas profundezas do Mar de Andamão, a Índia e os Estados Unidos operam uma rede não declarada de hidrofones no leito submarino conhecida como "Muralha de Peixes" (Fish Hook). Esses sensores de baixa frequência captam a assinatura acústica das hélices de submarinos chineses que tentam cruzar em silhueta de mergulho para o Oceano Índico, transmitindo os dados em tempo real para a estação de satélite de Port Blair.
-

@@ -7,7 +7,6 @@ img: "/assets/img/blog/por-que-voos-comerciais-evitam-cruzar-o-centro-da-antarti
 tempoLeitura: "8 min"
 destaque: true
 ---
-
 <p class="lead text-xl text-slate-200">
 Enquanto centenas de aviões comerciais cruzam todos os dias o Polo Norte entre América do Norte, Europa e Ásia, o centro do Polo Sul permanece um vazio quase absoluto nos radares civis. Não existe proibição diplomática nem teoria oculta no gelo: o bloqueio nasce de um cálculo implacável de tempo, combustível e falta de pistas certificadas.
 </p>

@@ -7,7 +7,6 @@ img: "/assets/img/blog/ranking-paises-com-mais-terras-araveis-do-mundo-fao.jpg"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 <p class="lead text-xl text-slate-200">
 Ter um território gigante não garante comida na mesa. Canadá e Austrália possuem áreas continentais próximas às dos Estados Unidos, mas gelo e desertos limitam seus campos férteis. Segundo o banco FAOSTAT da Organização das Nações Unidas para Alimentação e Agricultura, apenas dez países concentram cerca de 57% de todas as terras aráveis do planeta.
 </p>

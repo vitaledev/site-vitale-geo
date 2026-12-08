@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/c/c8/Britain-fractal-coastl
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Pergunte a um livro didático qual é o comprimento exato da costa da Grã-Bretanha e você receberá uma resposta em torno de doze mil e quatrocentos quilômetros. Consulte o banco de dados oficial do Ordnance Survey e o número saltará para dezessete mil e oitocentos. Consulte a The World Factbook da CIA e a medida cairá subitamente para doze mil e quatrocentos e vinte e nove. Essa discrepância gritante não decorre de erro humano, instrumentos defeituosos ou desleixo estatístico. Ela expressa um princípio matemático e geográfico revolucionário formulado em 1967 pelo polímata Benoit Mandelbrot: o Paradoxo da Linha de Costa. Diferente de um círculo ou polígono euclidiano perfeito, o litoral de qualquer território natural é um fractal — e seu comprimento depende exclusivamente do tamanho da régua utilizada para medi-lo.
 
 ## O experimento pioneiro de Lewis Fry Richardson e as fronteiras da Europa
@@ -67,4 +66,3 @@ Para contornar o paradoxo matemático da costa irregular e evitar disputas infin
 ### A Dimensão Fractal (D) como Medida de Rugosidade Cartográfica
 
 Na matemática de Mandelbrot, cada costa possui uma 'dimensão fractal' (D) que quantifica seu nível de complexidade e recorte: quanto mais irregular for o relevo litorâneo, maior é o valor de D (situando-se sempre entre 1,0 e 2,0). A costa quase lisa e arenosa da África do Sul possui D ≈ 1,02 (muito próxima de uma linha reta simples). Já o litoral recortado da Grã-Bretanha possui D ≈ 1,25, a costa da Austrália tem D ≈ 1,13 e a costa hiper-acidentada dos fiordes da Noruega atinge D ≈ 1,52, comportando-se quase como uma superfície bidimensional de infinitas reentrâncias.
-

@@ -7,7 +7,6 @@ img: "/assets/img/blog/ranking-paises-mais-densamente-povoados-do-mundo.jpg"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Se toda a população humana da Terra fosse distribuída de maneira uniforme por todas as terras emersas habitáveis do globo terrestre, cada quilômetro quadrado abrigaria cerca de sessenta e um habitantes. No entanto, a cartografia demográfica do planeta é regida por extremos desconcertantes. Enquanto vastos territórios continentais como a Mongólia, a Namíbia e a Austrália possuem vazios desolados com menos de três pessoas por quilômetro quadrado, do outro lado do espectro existem nações onde o espaço físico é o recurso mais escasso e disputado da existência cotidiana. Em pequenos enclaves rochosos, ilhas coralíneas ou deltas fluviais férteis, milhões de pessoas vivem empilhadas em arranha-céus verticais e aterros marinhos, forçando a arquitetura e a engenharia urbana a desafiarem os limites da física.
 
 ## A fórmula da densidade demográfica e a distorção dos microestados
@@ -81,4 +80,3 @@ Fechando a lista mundial aparecem duas ilhas tropicais: a nação caribenha de *
 
 > [!NOTE] O Bairro de Mareterra em Mônaco: O Bairro de Bilhões no Mar
 > Inaugurado em meados da década de 2020, o projeto Mareterra é o mais ambicioso empreendimento de expansão territorial marinha de Mônaco. Construído sobre dezoito caixões gigantescos de concreto armado afundados no leito do Mediterrâneo a trinta metros de profundidade, o novo distrito ecológico de seis hectares acrescentou apartamentos de luxo, uma marina pública, praças ajardinadas e calçadões exclusivos para pedestres com preços que superam cem mil euros por metro quadrado.
-

@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/7/75/Copper_mines_in_Chile_
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Estendendo-se por mais de <strong>4.300 quilômetros de comprimento</strong> ao longo da costa sul-americana do Oceano Pacífico — com uma largura média de míseros 175 quilômetros imprensados entre o mar e a Cordilheira dos Andes —, o <strong>Chile</strong> possui a silhueta geográfica mais longa e estreita do mundo. Se no mapa escolar esse formato parece uma fragilidade territorial, na geoeconomia global ele representa uma fortuna sem rivais. O solo chileno abriga <strong>as maiores jazidas de cobre e de lítio do planeta Terra</strong>: um tesouro geológico concentrado no Deserto de Atacama que converteu o país no fornecedor indispensável para a revolução dos carros elétricos, redes de energia verde e eletrônica avançada da humanidade.
 
 

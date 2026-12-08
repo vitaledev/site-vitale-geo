@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/3/3c/DRC_mineral_resources_
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 No subsolo de uma província no sul da África Central repousa o destino de toda a revolução verde e tecnológica do planeta. A <strong>República Democrática do Congo (RDC)</strong> abriga mais de <strong>70% de todo o cobalto extraído no mundo</strong> e mais de 50% das reservas comprovadas da Terra, concentradas primordialmente no lendário <strong>Cinturão de Cobre de Katanga (Katanga Copperbelt)</strong> ao redor da cidade de Kolwezi. Sem o cobalto e o coltan congoleses, as montadoras do Ocidente não conseguem fabricar baterias de íons de lítio para veículos elétricos, as gigantes do Vale do Silício não produzem smartphones e as indústrias aeroespaciais não forjam turbinas de caças a jato. Essa bênção geológica monumental, estimada pelo Banco Mundial em mais de vinte e quatro trilhões de dólares, transformou o Congo no tabuleiro mais feroz da disputa geoeconômica entre a China e os Estados Unidos no século XXI.
 
 ## O mineral invisível que move a transição energética mundial
@@ -65,20 +64,21 @@ Para o governo de Kinshasa, o desafio existencial é romper com o modelo colonia
 | 5º Lugar | Filipinas | 4.000 toneladas | 1,7% | Minas de laterita de níquel destinadas ao leste asiático |
 
 <div class="my-8 p-6 bg-slate-800/60 border border-amber-400/20 rounded-xl not-prose">
-    <h4 class="text-amber-400 font-mono uppercase text-xs tracking-wider mb-2 flex items-center gap-2">
-        <i class="ph-bold ph-compass"></i> O que é o Coltan e por que ele vale ouro?
-    </h4>
-    <p class="text-sm text-slate-300 leading-relaxed">
-        Além do cobalto, o Congo detém cerca de 60% a 80% das reservas mundiais de coltan (abreviação de columbita-tantalita). Do coltan extrai-se o tântalo, um metal que resiste a altíssimas temperaturas e armazena carga elétrica em capacitores microscópicos. Praticamente todos os circuitos integrados de smartphones, tablets, próteses médicas biocompatíveis e módulos eletrônicos de satélites dependem do tântalo congolês.
-    </p>
+<h4 class="text-amber-400 font-mono uppercase text-xs tracking-wider mb-2 flex items-center gap-2">
+<i class="ph-bold ph-compass"></i> O que é o Coltan e por que ele vale ouro?
+</h4>
+<p class="text-sm text-slate-300 leading-relaxed">
+Além do cobalto, o Congo detém cerca de 60% a 80% das reservas mundiais de coltan (abreviação de columbita-tantalita). Do coltan extrai-se o tântalo, um metal que resiste a altíssimas temperaturas e armazena carga elétrica em capacitores microscópicos. Praticamente todos os circuitos integrados de smartphones, tablets, próteses médicas biocompatíveis e módulos eletrônicos de satélites dependem do tântalo congolês.
+</p>
 </div>
 <div class="my-8 p-6 bg-slate-900 border border-white/10 rounded-2xl not-prose text-center">
-    <h4 class="text-white font-heading font-bold text-base mb-1">Exploração Interativa VitaleGeo</h4>
-    <p class="text-xs text-slate-400 mb-4 max-w-md mx-auto">Você sabia que a RDC é o segundo maior país em área da África? Compare suas dimensões reais no nosso atlas:</p>
-    <a href="/ferramentas/comparador-paises/" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black bg-amber-400 px-5 py-2.5 rounded-full hover:bg-white transition shadow-lg shadow-amber-400/10">
-        <i class="ph-bold ph-arrow-up-right"></i> Ver Tamanho Real do Congo
-    </a>
+<h4 class="text-white font-heading font-bold text-base mb-1">Exploração Interativa VitaleGeo</h4>
+<p class="text-xs text-slate-400 mb-4 max-w-md mx-auto">Você sabia que a RDC é o segundo maior país em área da África? Compare suas dimensões reais no nosso atlas:</p>
+<a href="/ferramentas/comparador-paises/" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black bg-amber-400 px-5 py-2.5 rounded-full hover:bg-white transition shadow-lg shadow-amber-400/10">
+<i class="ph-bold ph-arrow-up-right"></i> Ver Tamanho Real do Congo
+</a>
 </div>
+
 ### Perguntas Frequentes (FAQ)
 
 **Por que o cobalto é tão importante para baterias elétricas?**

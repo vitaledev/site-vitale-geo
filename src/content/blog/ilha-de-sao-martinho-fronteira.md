@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Saint_Martin_map
 tempoLeitura: "7 min"
 destaque: false
 ---
-
 No arquipélago das Pequenas Antilhas no Mar do Caribe, repousa uma ilhota tropical de apenas <strong>87 quilômetros quadrados</strong> que ostenta uma distinção cartográfica singular: é a <strong>menor massa terrestre habitada do mundo dividida soberanamente entre duas nações diferentes</strong>. A porção setentrional (Saint-Martin, com 53 km²) pertence à República Francesa como Coletividade Ultramarina; a porção meridional (Sint Maarten, com 34 km²) é um país autônomo constituinte do Reino dos Países Baixos. Trata-se do único lugar do planeta onde a França e a Holanda compartilham uma fronteira terrestre física — uma linha invisível sem cercas, arames ou passaportes que resiste em harmonia há quase quatro séculos.
 
 

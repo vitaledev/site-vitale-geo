@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/c/c9/Iss016e019375.jpg"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 No istmo desértico que conecta o continente africano à Ásia Menor, uma via artificial de água salgada de apenas 193 quilômetros de comprimento dita o ritmo de circulação de mercadorias, insumos industriais e hidrocarbonetos de todo o planeta: o <strong>Canal de Suez</strong>. Inaugurado em 1869 pelo engenheiro e diplomata francês Ferdinand de Lesseps, o canal conectou as águas mornas do Mar Vermelho diretamente ao Mar Mediterrâneo, eliminando a árdua necessidade de contornar todo o continente africano pelo tempestuoso Cabo da Boa Esperança. Descubra a história geopolítica deste chokepoint fundamental e as consequências planetárias de seus bloqueios e crises.
 
 

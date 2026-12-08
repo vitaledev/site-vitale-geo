@@ -7,7 +7,6 @@ img: "/assets/img/blog/soluco-de-churchill-fronteira-jordania-arabia-saudita-aco
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Quem observa o mapa do Oriente Médio nota imediatamente uma cicatriz geométrica impossível de ignorar ao sudeste de Amã. Em meio a linhas retas desenhadas no deserto após a Primeira Guerra Mundial, a fronteira entre a Jordânia e a Arábia Saudita dá uma guinada abrupta para noroeste, cravando um triângulo agudo de território saudita quase até a cidade jordaniana de Azraq antes de retomar o rumo reto até o Iraque. Durante décadas, o folclore diplomático repetiu que o traço teria sido resultado de um tremor na caneta de Winston Churchill após um almoço regado a conhaque no Cairo em 1921 — razão pela qual a região ganhou o apelido de "Soluço de Churchill". Os arquivos diplomáticos britânicos contam uma história bem menos alcoólica e muito mais estratégica: aquele zigue-zague foi calculado quilômetro a quilômetro no Acordo de Hadda de 1925 para garantir ao rei saudita o controle sobre os poços de Wadi Sirhan sem deixar o Iraque e a Transjordânia separados.
 
 ## A lenda do almoço no Cairo contra os fatos dos arquivos britânicos
@@ -75,4 +74,3 @@ Se o traçado saudita tivesse avançado apenas mais noventa quilômetros para o 
 - [Qatar Digital Library — Registros Originais do Acordo de Hadda (1925)](https://www.qdl.qa/)
 - [Nações Unidas (UN Treaty Series) — Acordo Jordânia–Arábia Saudita de 1965](https://treaties.un.org/)
 - [Sovereign Limits — Análise da Fronteira Jordânia–Arábia Saudita](https://sovereignlimits.com/)
-

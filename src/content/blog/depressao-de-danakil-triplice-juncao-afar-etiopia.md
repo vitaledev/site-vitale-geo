@@ -7,17 +7,16 @@ img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Map_Danakil.jpg/
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 No nordeste da Etiópia, na confluência com a Eritreia e o Djibuti no Chifre da África, estende-se uma das paisagens mais hostis, extraterrestres e dinâmicas de toda a litosfera terrestre: a <strong>Depressão de Danakil</strong> (ou depressão de Afar). Situada em uma fossa tectônica profunda cuja cota mais baixa desce a mais de cento e vinte e cinco metros abaixo do nível do mar, a região ostenta temperaturas médias anuais que superam trinta e cinco graus Celsius — com picos diurnos no verão que ultrapassam cinquenta graus à sombra. Sob essa crosta rachada, a geologia viva opera em velocidade acelerada: Danakil é o ponto exato da <strong>Tríplice Junção de Afar</strong>, onde três placas tectônicas estão se distanciando ativamente, rasgando o continente africano e preparando o terreno para a invasão do Mar Vermelho e o nascimento de um novo oceano.
 
 <div class="my-8 p-6 bg-white rounded-xl border border-[#0A192F]/10 shadow-sm not-prose">
-  <div class="text-xs font-mono font-semibold text-[#C8102E] uppercase tracking-wider mb-2">Ficha Técnica Geológica // Depressão de Danakil</div>
-  <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm font-mono text-[#0A192F]">
-    <div><span class="text-[#53647C] block text-xs">Ponto Mais Baixo</span>-125 m (Lago Karum)</div>
-    <div><span class="text-[#53647C] block text-xs">Temperatura Média</span>34,6 °C (Mais alta do mundo)</div>
-    <div><span class="text-[#53647C] block text-xs">Placas em Rifting</span>Arábica, Núbia e Somali</div>
-    <div><span class="text-[#53647C] block text-xs">Vulcão Principal</span>Erta Ale (Lago de lava)</div>
-  </div>
+<div class="text-xs font-mono font-semibold text-[#C8102E] uppercase tracking-wider mb-2">Ficha Técnica Geológica // Depressão de Danakil</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm font-mono text-[#0A192F]">
+<div><span class="text-[#53647C] block text-xs">Ponto Mais Baixo</span>-125 m (Lago Karum)</div>
+<div><span class="text-[#53647C] block text-xs">Temperatura Média</span>34,6 °C (Mais alta do mundo)</div>
+<div><span class="text-[#53647C] block text-xs">Placas em Rifting</span>Arábica, Núbia e Somali</div>
+<div><span class="text-[#53647C] block text-xs">Vulcão Principal</span>Erta Ale (Lago de lava)</div>
+</div>
 </div>
 
 ## A Tríplice Junção de Afar: A Mecânica de um Continente em Ruptura
@@ -75,12 +74,12 @@ No leito ressecado do Lago Karum e do Lago Bakili, os mineradores afar realizam 
 Durante séculos antes da introdução da moeda moderna na Etiópia, os blocos de sal de Danakil funcionaram como meio de troca legal aceito em todo o império etíope. Ainda hoje, centenas de dromedários e burros são organizados em caravanas ancestrais que sobem a escarpada muralha montanhosa de Tigray até a cidade de Mekelle, em jornadas de dias a pé, para abastecer mercados de sal do planalto africano.
 
 <div class="my-8 p-5 bg-[#0A192F] text-white rounded-xl not-prose border border-white/10">
-  <div class="flex items-center gap-2 text-amber-400 font-mono text-xs uppercase mb-2">
-    <i class="ph-bold ph-lightning"></i> Tectônica Ativa // A Fenda de Dabbahu de 2005
-  </div>
-  <p class="text-sm text-slate-300 leading-relaxed">
-    Em setembro de 2005, uma sequência de sismos e a intrusão súbita de dois quilômetros cúbicos de magma abriram uma fenda de sessenta quilômetros de extensão e até oito metros de largura na região de Dabbahu, em Afar, em apenas três semanas. O evento foi o maior deslocamento rifting da crosta continental observado por satélites de radar em tempo real na história moderna.
-  </p>
+<div class="flex items-center gap-2 text-amber-400 font-mono text-xs uppercase mb-2">
+<i class="ph-bold ph-lightning"></i> Tectônica Ativa // A Fenda de Dabbahu de 2005
+</div>
+<p class="text-sm text-slate-300 leading-relaxed">
+Em setembro de 2005, uma sequência de sismos e a intrusão súbita de dois quilômetros cúbicos de magma abriram uma fenda de sessenta quilômetros de extensão e até oito metros de largura na região de Dabbahu, em Afar, em apenas três semanas. O evento foi o maior deslocamento rifting da crosta continental observado por satélites de radar em tempo real na história moderna.
+</p>
 </div>
 
 ### Explore Mais Geologia e Fronteiras

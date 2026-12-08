@@ -7,7 +7,6 @@ img: "/assets/img/blog/historia-do-japao-meiji-expansao-fronteiras-tratado-sao-f
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Durante dois séculos e meio, o Japão foi uma fortaleza cartográfica hermeticamente fechada para o restante do planeta. Sob a doutrina do Sakoku decretada pelo Xogunato Tokugawa em 1633, qualquer cidadão japonês que tentasse deixar as ilhas enfrentava a pena de morte, e os contatos comerciais com o exterior ficavam restritos a uma ilhota artificial de apenas treze mil metros quadrados na baía de Nagasaki. Essa couraça feudal ruiu em julho de 1853, quando os quatro "Navios Negros" do comodoro norte-americano Matthew Perry ancoraram na baía de Edo apontando canhões de artilharia moderna. A humilhação dos Tratados Desiguais forçou a abdicação do último xogum e desencadeou a Restauração Meiji em 1868: uma transformação vertiginosa que converteu um arquipélago medieval em um império industrializado que conquistou a Ásia, colapsou na Segunda Guerra Mundial e teve suas fronteiras finais delimitadas pelo Tratado de Paz de São Francisco de 1951.
 
 ## A Restauração Meiji e a nacionalização de Hokkaido e do Reino de Ryukyu
@@ -79,4 +78,3 @@ Embora as ilhas de Okinawa tenham permanecido sob administração militar direta
 
 > [!NOTE] A Questão dos Territórios do Norte e a Disputa das Curilas
 > Nas semanas finais da Segunda Guerra Mundial, tropas soviéticas ocuparam as quatro ilhas mais meridionais do arquipélago das Curilas (Etorofu, Kunashiri, Shikotan e o grupo Habomai), expulsando dezessete mil cidadãos japoneses. O governo de Tóquio alega que essas ilhas são uma extensão geográfica natural de Hokkaido e jamais pertenceram à Rússia antes de 1945, recusando-se a reconhecer a anexação. Devido a esse impasse cartográfico de cinco mil quilômetros quadrados, Japão e Rússia jamais assinaram um tratado de paz que encerre oficialmente a Segunda Guerra Mundial.
-

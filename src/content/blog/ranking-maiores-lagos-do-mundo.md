@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/9/98/Caspian_Sea_from_orbit
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Eles cobrem centenas de milhares de quilômetros quadrados, abrigam ecossistemas únicos que evoluíram em isolamento geográfico por milênios, alimentam civilizações inteiras com recursos hídricos indispensáveis e funcionam como reguladores térmicos essenciais para o clima continental da Terra: os <strong>grandes lagos do planeta</strong>. Mas quando analisamos o ranking dos maiores corpos d'água lacustres do mundo por área de superfície, somos confrontados com curiosidades fascinantes da cartografia, debates sobre massas de água que levam o nome de 'mar' mas são legalmente lagos interiores e formações compartilhadas por múltiplas nações soberanas. Conheça a lista definitiva e a análise técnica dos <strong>dez maiores lagos da Terra</strong>.
 
 

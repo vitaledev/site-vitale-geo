@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/e/ea/070401_Panmunjeom3.jpg
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Em 27 de julho de 1953, delegados militares dos Estados Unidos (representando o Comando das Nações Unidas), da China e da Coreia do Norte assinaram o Acordo de Armistício em Panmunjom. Nenhuma das partes assinou um tratado de paz formal: a Guerra da Coreia foi apenas suspensa por uma trégua militar. Para evitar que os dois exércitos voltassem a se chocar, foi traçada uma Linha de Demarcação Militar cortando a península pelo Paralelo 38 e recuando as tropas dois mil metros de cada lado. Nasceu assim a Zona Desmilitarizada da Coreia (DMZ): uma faixa de quatro quilômetros de largura e 250 quilômetros de comprimento que se tornou a fronteira mais militarizada, vigiada e tensa de todo o planeta.
 
 ## A partilha do Paralelo 38 e a trégua inacabada de 1953
@@ -67,4 +66,3 @@ Biólogos catalogaram mais de 5.000 espécies de plantas e animais habitando a D
 ### A Guerra dos Mastros: Kijong-dong vs. Daeseong-dong
 
 Na década de 1980, a rivalidade entre as duas Coreias na DMZ materializou-se em uma bizarra disputa arquitetônica. O governo sul-coreano ergueu um mastro de bandeira de 98,4 metros de altura na aldeia fronteiriça de Daeseong-dong. Em resposta imediata, o regime norte-coreano construiu um mastro de 160 metros na aldeia desabitada de Kijong-dong (conhecida como 'Aldeia da Propaganda'), sustentando uma gigantesca bandeira de 270 quilos — que na época foi reconhecida pelo Guinness como o mastro de bandeira mais alto do planeta.
-

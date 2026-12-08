@@ -7,7 +7,6 @@ img: "/assets/img/blog/canal-de-mocambique-chokepoint-gnl-rotas-oceano-indico.jp
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 <p class="lead text-xl text-slate-200">
 Quando ataques no Mar Vermelho afastam cargueiros do Canal de Suez, o tráfego intercontinental entre a Europa e a Ásia retorna à velha rota do Cabo da Boa Esperança. Ao dobrar o extremo sul da África, centenas de superpetroleiros entram imediatamente em um corredor de águas profundas entre o continente africano e a ilha de Madagascar: o Canal de Moçambique.
 </p>

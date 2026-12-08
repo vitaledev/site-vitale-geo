@@ -7,7 +7,6 @@ img: "/assets/img/blog/ilha-bouvet-ponto-de-terra-mais-isolado-do-mundo-noruega.
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Se você traçar um círculo de mil e seiscentos quilômetros de raio em torno da Ilha Bouvet no Oceano Atlântico Sul, não encontrará um único recife, banco de areia ou pedaço de terra seca habitado por seres humanos. Descoberta em 1º de janeiro de 1739 pelo explorador naval francês Jean-Baptiste Charles Bouvet de Lozier, a ilha é oficialmente reconhecida pela ciência geográfica como o pedaço de terra firme mais isolado da superfície da Terra. Com quarenta e nove quilômetros quadrados formados pela caldeira vulcânica inativa de Olavtoppen, Bouvet é noventa e três por cento soterrada por geleiras eternas que terminam em falésias verticais de gelo caindo diretamente em mares tempestuosos. Anexada pelo Reino da Noruega em 1928, a ilha é tão inacessível que a maioria das expedições científicas falhou em desembarcar, alimentando enigmas cartográficos como o misterioso barco salva-vidas abandonado encontrado em sua costa em 1964.
 
 ## A descoberta em 1739 e o Cabo da Circuncisão que se perdeu nos nevoeiros
@@ -68,4 +67,3 @@ Bouvet permanece como o último posto avançado da terra firme no vazio oceânic
 ### O Ponto Nemo vs. A Ilha Bouvet: O Que Difere os Dois Polos de Isolamento?
 
 É crucial não confundir os dois conceitos geográficos: o Ponto Nemo é o "Polo de Inacessibilidade Oceânica" — ou seja, o ponto no mar que fica mais distante de qualquer terra firme (2.688 km de ilhas ao redor). Já a Ilha Bouvet é exatamente o oposto: é o pedaço de terra firme (ilha) que fica mais distante de qualquer outra terra ou continente no planeta Terra.
-

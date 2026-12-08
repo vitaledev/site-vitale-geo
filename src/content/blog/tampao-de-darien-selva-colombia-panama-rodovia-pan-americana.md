@@ -7,7 +7,6 @@ img: "/assets/img/blog/tampao-de-darien-selva-colombia-panama-rodovia-pan-americ
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Imagine uma autoestrada de trinta mil quilômetros de extensão, cruzando quatorze países, partindo das tundras congeladas de Prudhoe Bay no extremo norte do Alasca, descendo pelas florestas do Canadá, cruzando os Estados Unidos de ponta a ponta, cortando o México e todos os estados da América Central até alcançar a Cidade do Panamá. Esta mesma rodovia reaparece na América do Sul em Turbo, na Colômbia, e segue sem interrupção pelos Andes até a ponta austral de Ushuaia, na Terra do Fogo argentina.
 
 ## O elo rompido da maior rodovia do globo terrestre
@@ -78,4 +77,3 @@ A construção foi barrada por uma combinação de engenharia extrema (o pântan
 
 **Como os migrantes e viajantes cruzam o Darién atualmente?**
 Viajantes comuns e cargas utilizam balsas marítimas ou voos entre a Cidade do Panamá e Medellín ou Cartagena. Centenas de milhares de migrantes sem visto de diversos continentes arriscam a vida a pé pela selva, enfrentando narcotraficantes do Clã do Golfo, relevo montanhoso acidentado, rios com cheias repentinas e doenças tropicais em uma caminhada de 4 a 10 dias.
-

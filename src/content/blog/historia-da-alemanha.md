@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/b/b9/Brandenburger_Tor_nach
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Nenhuma grande potência europeia teve suas fronteiras tão violentamente redesenhadas, expandidas, esquartejadas e reconstituídas pela cartografia de guerra quanto a Alemanha. Localizada na planície aberta da Europa Central, sem barreiras orográficas a leste ou a oeste, a nação alemã transitou em menos de dois séculos de um mosaico caótico com mais de trezentos principados para um império militar unificado, sofreu duas mutilações catastróficas em conferências internacionais e viveu quarenta anos com uma cicatriz de concreto e arame farpado cortando sua capital. Conheça a investigação cartográfica e territorial completa de como nasceu o mapa da Alemanha moderna.
 
 
@@ -86,4 +85,3 @@ A Alemanha faz fronteira terrestre com nove países: Dinamarca ao norte; Polôni
 **O que foi a Conferência Dois Mais Quatro de 1990?**
 
 Foi o acordo diplomático decisivo entre as duas Alemanhas (RFA e RDA) e as quatro potências vencedoras da Segunda Guerra Mundial (EUA, União Soviética, Reino Unido e França) que concedeu soberania plena à Alemanha reunificada em troca da renúncia permanente a armas nucleares e a reivindicações territoriais orientais.
-

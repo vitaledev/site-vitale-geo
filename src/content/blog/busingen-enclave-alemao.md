@@ -1,5 +1,5 @@
 ---
-titulo: "Büsingen am Hochrhein: A Cidade Alemã Que Vive Sob as Leis da Suíça"
+titulo: "A Cidade Alemã Cercada pela Suíça Que Vive Sob Dois Sistemas de Leis"
 resumo: "Cercada pelo cantão suíço de Schaffhausen, Büsingen tem dois códigos postais, polícia mista e votou 96% para se juntar à Suíça em 1918."
 categoria: "Curiosidades"
 data: "11 Out 2026 - 21:00"
@@ -7,15 +7,6 @@ img: "/assets/img/blog/busingen-enclave-alemao.webp"
 tempoLeitura: "10 min"
 destaque: false
 ---
-
-<!-- Imagem Principal Documental -->
-<figure class="mb-10 not-prose">
-<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Buesingen_am_Hochrhein_aerial.jpg/1280px-Buesingen_am_Hochrhein_aerial.jpg" alt="Visão aérea de satélite de Büsingen am Hochrhein debruçada sobre o Rio Reno cercada integralmente por território suíço" class="w-full h-auto shadow-2xl border border-white/10 rounded-2xl object-cover aspect-video">
-<figcaption class="text-center font-mono text-[11px] text-slate-500 mt-3 uppercase tracking-wider">
-FIG 01 // Vista aérea do enclave de Büsingen am Hochrhein (Alemanha), encaixado na curva do Rio Reno e cercado pelos cantões suíços.
-</figcaption>
-</figure>
-
 <!-- Ficha Técnica // Ficha Técnica Rápida -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-8 not-prose">
 <div class="bg-slate-900/80 border border-white/10 rounded-xl p-4 text-center">

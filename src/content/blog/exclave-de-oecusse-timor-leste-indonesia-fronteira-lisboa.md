@@ -7,7 +7,6 @@ img: "/assets/img/blog/exclave-de-oecusse-timor-leste-indonesia-fronteira-lisboa
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 No litoral noroeste da Ilha de Timor, espremido entre as escarpadas montanhas indonésias de Timor Ocidental e as águas do Mar de Savu, repousa o exclave costeiro de Oecusse-Ambeno. Embora seja parte inalienável e soberana da República Democrática de Timor-Leste, o território de oitocentos e quinze quilômetros quadrados está isolado por setenta quilômetros de terra e mar indonésios da capital, Díli. Longe de ser um acidente moderno, a existência de Oecusse é o legado de quatro séculos de rivalidade imperial entre a Coroa Portuguesa e a Companhia Holandesa das Índias Orientais (VOC), que dividiram a ilha em 1859 preservando a pequena enseada de Lifau — o berço mítico onde os primeiros navegadores e frades dominicanos portugueses desembarcaram em 1515.
 
 ## O desembarque de Lifau em 1515 e a fundação da primeira capital do Timor português
@@ -69,4 +68,3 @@ Para transformar o isolamento em oportunidade comercial, o parlamento timorense 
 ### Os Topasses: Os Senhores Guerreiros Mestiços que Derrotaram Dois Impérios
 
 Entre os séculos XVI e XVIII, o território de Oecusse não era governado por funcionários brancos de Lisboa nem por mercadores holandeses de Batávia, mas pelos Topasses (também chamados de "Larantukas" ou "portugueses negros"). Liderados pelas poderosas dinastias mestiças Hornay e da Costa, esse exército de atiradores nativos católicos falantes de português e malaio derrotou diversas expedições militares de portugueses e holandeses, preservando a autonomia local e a lealdade formal à bandeira de Portugal.
-

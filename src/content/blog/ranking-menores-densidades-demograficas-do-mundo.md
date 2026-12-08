@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Population_densi
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Enquanto cidades-Estado e metrópoles como Mônaco, Macau, Manila e Daca concentram dezenas de milhares de seres humanos em cada quilômetro quadrado, imensas porções da geografia terrestre permanecem praticamente intocadas pela presença humana cotidiana. No extremo oposto das megacidades estão os países soberanos com as menores densidades demográficas do globo: nações onde a vastidão do relevo, o rigor climático de desertos hiperáridos, estepes geladas e solos congelados ditam regras de sobrevivência implacáveis. Percorrer essas regiões significa viajar centenas de quilômetros sem avistar uma única cerca, poste de energia elétrica ou habitação permanente.
 
 ## A Mongólia e a vastidão infinita da estepe e do Deserto de Gobi (1º lugar)
@@ -74,4 +73,3 @@ Do ponto de vista geopolítico e militar, policiar milhares de quilômetros de f
 ### O Caso da Groenlândia: O Território Habitado Mais Vazio da Terra
 
 Embora a Mongólia lidere entre os Estados soberanos plenamente independentes com assento na ONU, o território com a menor densidade demográfica absoluta do planeta é a Groenlândia (Kalaallit Nunaat), uma nação constituinte autônoma sob soberania do Reino da Dinamarca. Com uma área gigantesca de 2.166.086 quilômetros quadrados (onde mais de 80% é coberta pelo manto de gelo permanente do inlandsis) e uma população de apenas 56.600 habitantes concentrados em vilas costeiras sem estradas de ligação mútua, a densidade da Groenlândia é de inacreditáveis 0,026 habitantes por quilômetro quadrado — ou seja, há cerca de 38 quilômetros quadrados de espaço físico para cada habitante groenlandês.
-

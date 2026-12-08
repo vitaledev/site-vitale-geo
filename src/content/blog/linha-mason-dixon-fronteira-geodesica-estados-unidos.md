@@ -7,17 +7,16 @@ img: "https://upload.wikimedia.org/wikipedia/commons/6/6d/Mason-dixon-line.gif"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Em meados do século XVIII, quase cem anos antes do início da Guerra Civil Americana, as colônias britânicas da Pensilvânia e de Maryland encontravam-se à beira de um violento conflito armado por causa de concessões reais imprecisas emitidas pela Coroa britânica. As cartas régias do Rei Carlos I (para os Barões Baltimore de Maryland) e do Rei Carlos II (para a família Penn da Pensilvânia) usavam marcos geográficos ambíguos e paralelos mal calculados que geravam uma sobreposição territorial de milhares de quilômetros quadrados entre as duas províncias. Para evitar uma guerra civil colonial na América do Norte, as duas famílias aristocráticas contrataram em Londres dois dos mais brilhantes astrônomos e matemáticos da Royal Society: <strong>Charles Mason</strong> e <strong>Jeremiah Dixon</strong>. O resultado de sua árdua expedição no meio da floresta virgem — a lendária <strong>Linha Mason-Dixon</strong> — transformou-se no marco geodésico mais influente da história americana, dividindo cultural, jurídica e racialmente o Norte livre do Sul escravista.
 
 <div class="my-8 p-6 bg-white rounded-xl border border-[#0A192F]/10 shadow-sm not-prose">
-  <div class="text-xs font-mono font-semibold text-[#C8102E] uppercase tracking-wider mb-2">Ficha Técnica Geodésica // Linha Mason-Dixon</div>
-  <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm font-mono text-[#0A192F]">
-    <div><span class="text-[#53647C] block text-xs">Extensão da Linha Leste-Oeste</span>375 km (233 milhas)</div>
-    <div><span class="text-[#53647C] block text-xs">Latitude Oficial</span>39° 43' 20" N</div>
-    <div><span class="text-[#53647C] block text-xs">Período de Agrimensura</span>1763 a 1767</div>
-    <div><span class="text-[#53647C] block text-xs">Instrumento Central</span>Setor Zenital de Bird (6 pés)</div>
-  </div>
+<div class="text-xs font-mono font-semibold text-[#C8102E] uppercase tracking-wider mb-2">Ficha Técnica Geodésica // Linha Mason-Dixon</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm font-mono text-[#0A192F]">
+<div><span class="text-[#53647C] block text-xs">Extensão da Linha Leste-Oeste</span>375 km (233 milhas)</div>
+<div><span class="text-[#53647C] block text-xs">Latitude Oficial</span>39° 43' 20" N</div>
+<div><span class="text-[#53647C] block text-xs">Período de Agrimensura</span>1763 a 1767</div>
+<div><span class="text-[#53647C] block text-xs">Instrumento Central</span>Setor Zenital de Bird (6 pés)</div>
+</div>
 </div>
 
 ## A Guerra de Cresap e a Ambiguidade das Cartas Régias
@@ -71,12 +70,12 @@ Com o passar dos séculos, a influência da demarcação penetrou na cultura pop
 Mesmo no século XXI, a travessia da Linha Mason-Dixon ao cruzar a rodovia interestadual I-95 entre Delaware, Maryland e Pensilvânia ainda é celebrada com marcos históricos restaurados. A linha permanece como um monumento ao poder da cartografia de precisão e um lembrete indelével de como a agrimensura geométrica pode moldar o destino social e geopolítico de uma superpotência.
 
 <div class="my-8 p-5 bg-[#0A192F] text-white rounded-xl not-prose border border-white/10">
-  <div class="flex items-center gap-2 text-amber-400 font-mono text-xs uppercase mb-2">
-    <i class="ph-bold ph-compass"></i> Agrimensura Histórica // Precisão Astronômica Incrível
-  </div>
-  <p class="text-sm text-slate-300 leading-relaxed">
-    Auditorias geodésicas modernas realizadas pelo National Geodetic Survey com receptores GPS milimétricos comprovaram que a medição manual de Mason e Dixon com astrolábio e correntes de Gunter no século XVIII acumulou um desvio de menos de cinquenta metros ao longo de trezentos e setenta e cinco quilômetros de florestas montanhosas — uma proeza científica sem paralelo na era pré-digital.
-  </p>
+<div class="flex items-center gap-2 text-amber-400 font-mono text-xs uppercase mb-2">
+<i class="ph-bold ph-compass"></i> Agrimensura Histórica // Precisão Astronômica Incrível
+</div>
+<p class="text-sm text-slate-300 leading-relaxed">
+Auditorias geodésicas modernas realizadas pelo National Geodetic Survey com receptores GPS milimétricos comprovaram que a medição manual de Mason e Dixon com astrolábio e correntes de Gunter no século XVIII acumulou um desvio de menos de cinquenta metros ao longo de trezentos e setenta e cinco quilômetros de florestas montanhosas — uma proeza científica sem paralelo na era pré-digital.
+</p>
 </div>
 
 ### Explore Mais Fronteiras e Tratados

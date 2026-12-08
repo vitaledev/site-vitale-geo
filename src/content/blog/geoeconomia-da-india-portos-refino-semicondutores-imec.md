@@ -7,7 +7,6 @@ img: "/assets/img/blog/geoeconomia-da-india-portos-refino-semicondutores-imec.pn
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Durante décadas, a Índia funcionou como um gigante continental voltado para o mercado interno enquanto seus contêineres precisavam fazer transbordo em portos estrangeiros como Colombo e Singapura. Na metade da década de 2020, portos de águas profundas, megacomplexos de refino em Gujarat e fábricas de semicondutores mudaram o papel do país no mapa produtivo global.
 
 ## Vizhinjam e Mundra no controle das rotas do Oceano Índico

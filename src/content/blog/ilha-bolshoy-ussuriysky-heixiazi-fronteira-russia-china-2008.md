@@ -7,7 +7,6 @@ img: "/assets/img/blog/ilha-bolshoy-ussuriysky-heixiazi-fronteira-russia-china-2
 tempoLeitura: "8 min"
 destaque: true
 ---
-
 <p class="lead text-xl text-slate-200">
 Durante quase oitenta anos, uma ilha fluvial de cerca de 330 quilômetros quadrados na confluência dos rios Amur e Ussuri foi o último ponto vermelho no mapa entre a Rússia e a China. Em 14 de outubro de 2008, após quatro décadas de negociações, Moscou e Pequim fincaram marcos novos exatamente no meio do terreno pantanoso e fecharam sua fronteira de 4.200 quilômetros.
 </p>

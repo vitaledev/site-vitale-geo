@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/b/b3/Tejgaon_Commercial_Are
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Enquanto vastas regiões da Sibéria, do deserto australiano e do Saara abrigam menos de uma pessoa para cada quilômetro quadrado de solo, em outros pontos do globo o espaço físico tornou-se o bem mais raro, caro e disputado de toda a existência humana. A densidade demográfica — a relação direta entre a quantidade de habitantes e a área territorial soberana — revela os contrastes mais brutais do planeta Terra. De microestados europeus onde bilionários constroem arranha-céus marítimos aterrados sobre o Mediterrâneo até nações de grande porte territorial como Bangladesh, onde 170 milhões de cidadãos vivem espremidos em um delta fluvial menor que o estado do Paraná, entender a densidade populacional é desvendar o futuro da habitação, agricultura e resiliência climática global.
 
 

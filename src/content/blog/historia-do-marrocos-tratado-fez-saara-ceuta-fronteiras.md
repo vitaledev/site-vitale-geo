@@ -7,7 +7,6 @@ img: "/assets/img/blog/historia-do-marrocos-tratado-fez-saara-ceuta-fronteiras.j
 tempoLeitura: "8 min"
 destaque: true
 ---
-
 <p class="lead text-xl text-slate-200">
 Quase nenhum outro país africano possui um contorno tão fragmentado pela diplomacia europeia quanto o Marrocos. Entre o Tratado de Fez em 1912 e a Marcha Verde de 1975, o reino norte-africano foi fatiado em quatro regimes distintos, manteve cidades espanholas incrustadas em seu litoral mediterrâneo e ergueu uma barreira arenosa de 2.700 quilômetros no Saara Ocidental.
 </p>

@@ -7,7 +7,6 @@ img: "/assets/img/blog/ranking-maiores-peninsulas-do-mundo.jpg"
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 No vasto desenho da tectônica de placas e da hidrografia do planeta, poucas formações cartográficas exercem um magnetismo tão poderoso sobre o destino humano quanto as penínsulas. Derivada do latim 'paene insula' — que se traduz literalmente como 'quase ilha' —, a península é uma saliência geológica monumental cercada por massas de água em três de seus lados, mantendo-se ligada ao continente através de um istmo estreito ou de uma ampla base territorial.
 
 ## As pontas de lança dos continentes projetadas sobre os oceanos
@@ -82,4 +81,3 @@ A maior península do mundo é a Península Arábica, no sudoeste da Ásia, cobr
 
 **Por que as penínsulas foram tão decisivas para a evolução das civilizações?**
 As penínsulas combinam o acesso marítimo privilegiado de uma ilha (facilidade de comércio náutico, pesca e defesas costeiras naturais) com a profundidade territorial e a rota comercial terrestre de um continente. As penínsulas Ibérica, Itálica, Balcânica e Escandinava moldaram as maiores frotas navais e impérios coloniais da história humana.
-

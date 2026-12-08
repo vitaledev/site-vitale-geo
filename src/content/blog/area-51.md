@@ -1,5 +1,5 @@
 ---
-titulo: "Arquivo Confidencial: Área 51"
+titulo: "O Que a CIA Realmente Escondeu na Área 51 Durante a Guerra Fria"
 resumo: "Relatório desclassificado sobre a base militar mais secreta do mundo. [DADOS EXPURGADOS]"
 categoria: "Curiosidades"
 data: "01 Fev 2026"
@@ -7,14 +7,7 @@ img: "/assets/img/blog/area-51.webp"
 tempoLeitura: "10 min"
 destaque: false
 ---
-
-<!-- Imagem Principal Documental -->
-<figure class="mb-10 not-prose">
-<img src="https://upload.wikimedia.org/wikipedia/commons/3/3e/Area_51_Main_Gate_%28cropped%29.jpg" alt="Portão de advertência de uso de força letal na fronteira da Área 51 em Nevada" class="w-full h-auto shadow-2xl border border-white/10 rounded-2xl object-cover aspect-video">
-<figcaption class="text-center font-mono text-[11px] text-slate-500 mt-3 uppercase tracking-wider">
-Placas de advertência na estrada de terra que leva ao perímetro da Área 51, no deserto de Nevada: autorização expressa para uso de força letal.
-</figcaption>
-</figure>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-8 not-prose">
 <div class="bg-slate-900/80 border border-white/10 rounded-xl p-4 text-center">
 <i class="ph-bold ph-file-text text-amber-400 text-lg mb-1 inline-block"></i>
 <span class="block text-[10px] font-mono uppercase tracking-wider text-slate-400">Admissão Oficial</span>

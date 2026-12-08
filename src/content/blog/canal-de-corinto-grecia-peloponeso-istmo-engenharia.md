@@ -7,7 +7,6 @@ img: "/assets/img/blog/canal-de-corinto-grecia-peloponeso-istmo-engenharia.jpg"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Com paredes verticais de calcário que se erguem como desfiladeiros artificiais a quase oitenta metros acima da lâmina d'água turquesa e uma largura de meros vinte e quatro metros, o Canal de Corinto é uma das obras de engenharia cartográfica mais impressionantes e anacrônicas do Mediterrâneo. Cortando o estreito Istmo de Corinto para conectar o Golfo de Corinto ao Golfo Sarônico (no Mar Egeu), o canal transformou a península histórica do Peloponeso tecnicamente em uma ilha isolada do continente europeu. No entanto, o que torna esse corte na rocha fascinante não é apenas sua arquitetura dramática, mas a obsessão milenar que exigiu mais de dois mil e quatrocentos anos de tentativas fracassadas — passando por tiranos gregos, generais macedônios e o imperador romano Nero — até sua inauguração definitiva em 1893.
 
 ## O Diolkos da Grécia Antiga: O precursor terrestre do canal
@@ -60,4 +59,3 @@ Hoje, o canal funciona como uma espetacular atração turística e corredor para
 ### A Sabotagem da Wehrmacht em 1944: O Bloqueio Nazista do Canal
 
 Durante a retirada das tropas de ocupação nazistas da Grécia em outubro de 1944, engenheiros alemães detonaram cargas de dinamite que derrubaram mais de sessenta mil metros cúbicos de rocha dentro do canal, explodindo a ponte ferroviária e afundando locomotivas e vagões de carga no fundo da água para inviabilizar o trânsito dos Aliados. O Corpo de Engenheiros do Exército dos Estados Unidos levou quase quatro anos para dragar os escombros e reabrir o canal em 1948.
-

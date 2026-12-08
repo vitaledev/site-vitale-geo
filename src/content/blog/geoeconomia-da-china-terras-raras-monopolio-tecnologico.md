@@ -7,7 +7,6 @@ img: "/assets/img/blog/geoeconomia-da-china-terras-raras-monopolio-tecnologico.j
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Em janeiro de 1992, durante sua célebre 'Viagem ao Sul' que relançou a abertura econômica chinesa após o massacre da Praça da Paz Celestial, o líder reformista Deng Xiaoping pronunciou uma frase que redefiniria a geopolítica do século XXI: 'O Oriente Médio tem petróleo; a China tem terras raras. Temos que valorizar esses recursos e aproveitá-los ao máximo.' Naquela época, o mundo ocidental prestou pouca atenção à declaração, tratando os lantanídeos como insumos secundários para tubos de televisão colorida e lentes de microscópio.
 
 ## A visão profética de Deng Xiaoping e a construção do monopólio
@@ -77,4 +76,3 @@ A partir dos anos 1980, sob o lema de Deng Xiaoping de que 'o Oriente Médio tem
 
 **O que acontece se a China suspender a exportação de terras raras refinadas?**
 A interrupção imediata paralisaria as linhas de montagem de veículos elétricos no Ocidente, congelaria a produção de turbinas eólicas e interromperia a fabricação de mísseis guiados, radares AESA e caças F-35 (cada um consome mais de 400 kg de minerais de terras raras). Reconstruir a capacidade de refino químico e separação fora da China exige entre 8 e 12 anos e bilhões de dólares em licenciamento ambiental.
-

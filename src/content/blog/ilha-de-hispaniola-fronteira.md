@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/0/03/ISS027-E-17333_-_View_
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 As linhas de fronteira política não existem na natureza: são ficções jurídicas invisíveis aos olhos dos astronautas em órbita. No entanto, quando os satélites da NASA apontam suas lentes para a ilha caribenha de <strong>Hispaniola</strong>, uma cicatriz geográfica salta à vista sem necessidade de qualquer traço computadorizado. Ao longo dos <strong>376 quilômetros de fronteira terrestre</strong>, o terço ocidental da ilha — pertencente à <strong>República do Haiti</strong> — exibe encostas desnudas de coloração marrom-acinzentada e solo erodido, enquanto os dois terços orientais — pertencentes à <strong>República Dominicana</strong> — aparecem cobertos pelo dossel verde-esmeralda de florestas tropicais e reservas de pinheiros. Como dois países que dividem exatamente a mesma ilha há três séculos produziram duas paisagens e economias tão opostas?
 
 

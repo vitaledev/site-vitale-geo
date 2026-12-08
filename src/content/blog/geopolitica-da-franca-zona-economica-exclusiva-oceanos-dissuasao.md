@@ -7,7 +7,6 @@ img: "/assets/img/blog/geopolitica-da-franca-zona-economica-exclusiva-oceanos-di
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Nos atlas escolares, a França é frequentemente retratada como o "Hexágono", um país europeu de quinhentos e cinquenta e um mil quilômetros quadrados confinado entre o Atlântico, os Alpes e o Mediterrâneo. Na realidade geofísica do direito marítimo internacional, a França é a segunda maior potência marítima do planeta, superada apenas pelos Estados Unidos. Graças aos seus doze departamentos e territórios ultramarinos espalhados pelo Caribe, Oceano Índico, Pacífico e mares austrais, a soberania de Paris projeta-se sobre dez vírgula dois milhões de quilômetros quadrados de Zona Econômica Exclusiva (ZEE) — uma extensão marinha vinte vezes superior à sua área metropolitana continental. Essa geografia oceânica única concede à República Francesa posições militares permanentes em rotas de chokepoints globais e acesso exclusivo a imensos recursos minerais e energéticos nos fundos abissais.
 
 ## A herança das possessões ultramarinas e a Convenção de Montego Bay de 1982
@@ -69,4 +68,3 @@ Essa postura equilibra o poder militar com uma liderança verde em diplomacia oc
 ### As Ilhas Dispersas de Moçambique: Microrrochedos de Enorme Valor Tático
 
 No Canal de Moçambique, entre o continente africano e Madagascar, encontram-se as Ilhas Dispersas (Bassas da Índia, Europa, Gloriosas, Juan de Nova e Tromelin). Totalmente desabitadas exceto por pequenos destacamentos da Legião Estrangeira Francesa e meteorologistas, essas minúsculas ilhotas de coral garantem à França o controle legal de 640.000 km² de ZEE em uma das rotas marítimas de petroleiros mais movimentadas do planeta.
-

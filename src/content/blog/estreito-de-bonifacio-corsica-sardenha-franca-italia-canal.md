@@ -7,7 +7,6 @@ img: "/assets/img/blog/estreito-de-bonifacio-corsica-sardenha-franca-italia-cana
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Navegar pelo Estreito de Bonifacio nas primeiras horas de uma tempestade de vento Mistral é uma experiência que aterroriza até os capitães mais veteranos do Mediterrâneo. Separando a extremidade meridional da ilha francesa da Córsega da costa setentrional da Sardenha italiana por escassos onze quilômetros de mar bravio, essa garganta marítima — conhecida historicamente pelos navegadores italianos como as Bocas de Bonifacio (<em>Bocche di Bonifacio</em>) — é um formidável funil de correntes marinhas ferozes pontilhado por rochedos de granito pontiagudos submersos a poucos metros da superfície. Ao longo dos séculos, centenas de navios despedaçaram seus cascos de madeira e aço contra essas falésias brancas de calcário, forçando França e Itália a transformarem o estreito na rota de navegação mais rigorosamente vigiada e restrita de todo o continente europeu.
 
 ## A geografia dramática de calcário e granito: as Bocas de Bonifacio
@@ -76,4 +75,3 @@ Ao transformar um histórico cemitério de caravelas em um santuário de proteç
 
 > [!NOTE] O Cemitério de Lavezzi e o Naufrágio da Sémillante
 > Na ilha deserta de Lavezzi, em meio a blocos caóticos de granito banhados por águas cristalinas, repousam os dois cemitérios marítimos que guardam os corpos dos setecentos e oitenta marinheiros e soldados da fragata La Sémillante, mortos no naufrágio de 1855. Uma pirâmide de granito erguida no ponto mais alto da ilhota homenageia a tripulação e funciona como marco de navegação visual diurno para os velejadores que cruzam as traiçoeiras Bocas de Bonifacio.
-

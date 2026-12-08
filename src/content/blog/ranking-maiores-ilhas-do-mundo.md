@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/d/d3/Landsat_sees_Greenland
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Quando observamos os mapas escolares mundiais convencionais na secular projeção cilíndrica de Gerardus Mercator de 1569, a percepção de escala dos continentes e ilhas sofre distorções visuais estarrecedoras. Na realidade física e geodésica do globo terrestre, massas de terra cercadas inteiramente por água — que não possuem status geológico de 'continente' próprio, como a massa continental da Austrália ou da Antártida — guardam superlativos impressionantes. Somadas, as <strong>dez maiores ilhas da Terra</strong> cobrem uma área espantosa superior a cinco milhões e setecentos mil quilômetros quadrados, abrigando desde calotas de gelo de três quilômetros de espessura no Ártico até megacidades verticais e florestas equatoriais intocadas. Conheça o ranking definitivo.
 
 ## O Critério Cartográfico: Por Que a Austrália Não É Uma Ilha?
@@ -98,4 +97,3 @@ A Austrália é classificada internacionalmente pela geografia e geologia como u
 **Qual país possui mais ilhas entre as dez maiores do mundo?**
 
 O Canadá lidera a lista com três ilhas no Top 10 mundial: a Ilha de Baffin (5ª), a Ilha Victoria (8ª) e a Ilha Ellesmere (10ª), todas situadas no Arquipélago Ártico Canadense.
-

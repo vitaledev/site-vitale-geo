@@ -7,7 +7,6 @@ img: "/assets/img/blog/corredor-de-zangezur.jpg"
 tempoLeitura: "10 min"
 destaque: false
 ---
-
 <!-- Lead Investigativo -->
 <p class="text-xl sm:text-2xl text-slate-200 font-sans leading-relaxed mb-8 border-l-2 border-amber-400/60 pl-6 not-italic font-normal">
 Nas montanhas áridas da província armênia de Syunik, no extremo sul do Cáucaso, uma faixa de terra de apenas <strong>43 quilômetros de largura</strong> concentra a maior bomba-relógio geopolítica da Eurásia moderna: o chamado <strong>Corredor de Zangezur</strong>. Trata-se de um gargalo territorial que separa a parte continental do Azerbaijão de seu enclave autônomo de <strong>Nakhchivan</strong>, posicionando Armênia, Azerbaijão, Turquia, Irã e Rússia em uma disputa implacável por rotas de comércio, influência militar e fronteiras soberanas.

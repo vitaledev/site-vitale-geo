@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/c/cc/Lake_Constance_Edited.
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 No coração do continente europeu, aninhado entre os picos nevados dos Alpes e colinas verdejantes do sul da Alemanha, do leste da Suíça e do extremo oeste da Áustria, repousa um espelho d'água de 536 quilômetros quadrados conhecido como Lago de Constança (ou Bodensee em alemão). Com 273 quilômetros de margens impecavelmente urbanizadas e habitadas por cidadãos de três dos países mais prósperos, meticulosos e burocráticos do planeta, o lago esconde um paradoxo cartográfico quase inacreditável: em nenhum mapa oficial existe uma linha de fronteira internacional acordada sobre a sua parte profunda. Mais de setenta anos após o término da Segunda Guerra Mundial, não há um único tratado de limites assinado entre Berlim, Berna e Viena, fazendo do Bodensee a única área sem demarcação territorial formal da Europa Ocidental.
 
 

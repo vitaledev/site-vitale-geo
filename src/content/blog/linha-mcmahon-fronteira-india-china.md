@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/6/62/McMahon_Line_Simla_Acc
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 No alto dos desfiladeiros nevosos e vales cortados pelo Rio Bramaputra no Himalaia Oriental, estende-se uma linha cartográfica de oitocentos e noventa quilômetros traçada com tinta vermelha em um mapa de 1914 que mantém os dois países mais populosos do mundo à beira de um choque nuclear. A <strong>Linha McMahon</strong> demarca a fronteira entre a República da Índia e a Região Autônoma do Tibete na China. Contudo, para Pequim, essa divisa nunca existiu legalmente: o governo chinês classifica a linha como uma imposição imperialista britânica nula de pleno direito, reivindica noventa mil quilômetros quadrados do estado indiano de Arunachal Pradesh sob o nome de 'Zangnan' (Tibete do Sul) e mantém dezenas de divisões militares em prontidão de combate nas alturas.
 
 ## A Convenção de Simla de 1914 e a Linha Vermelha de Sir Henry McMahon
@@ -91,4 +90,3 @@ A China sustenta que o Tibete não era um país independente em 1914 e não tinh
 **Qual é a importância da cidade e do monastério de Tawang na disputa?**
 
 Tawang é uma fortaleza geográfica natural nas montanhas e o centro espiritual onde nasceu o 6º Dalai Lama, sendo peça-chave na disputa religiosa e política sobre a futura reencarnação do 14º Dalai Lama.
-

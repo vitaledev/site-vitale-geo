@@ -7,7 +7,6 @@ img: "/assets/img/blog/passagem-ombai-wetar-indonesia-timor-leste-submarinos-oce
 tempoLeitura: "8 min"
 destaque: true
 ---
-
 <p class="lead text-xl text-slate-200">
 Enquanto quase todo o comércio marítimo mundial se espreme nos 25 metros de profundidade rasa do Estreito de Malaca, nenhuma força naval confiaria ali a travessia silenciosa de um submarino nuclear. A 2.400 quilômetros a sudeste, uma fenda tectônica de até 3.250 metros entre a Indonésia e o Timor-Leste oferece a rota submersa mais discreta entre os oceanos Pacífico e Índico.
 </p>

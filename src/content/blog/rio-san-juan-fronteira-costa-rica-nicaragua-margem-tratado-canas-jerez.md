@@ -7,7 +7,6 @@ img: "/assets/img/blog/rio-san-juan-fronteira-costa-rica-nicaragua-margem-tratad
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 <p class="lead text-xl text-slate-200">
 Quando um cidadão costa-riquenho pisa na areia da margem sul do Rio San Juan e coloca o pé na água, já entrou em território soberano da Nicarágua. Essa anomalia jurídica de 1858 transformou o curso fluvial em uma das divisas mais litigadas da América Central — chegando inclusive a um incidente militar em 2010 desencadeado por um erro de mapa digital.
 </p>

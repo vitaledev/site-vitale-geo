@@ -7,7 +7,6 @@ img: "/assets/img/blog/nicosia-cidade-dividida.jpg"
 tempoLeitura: "10 min"
 destaque: false
 ---
-
 <!-- Lead Investigativo -->
 <p class="text-xl sm:text-2xl text-slate-200 font-sans leading-relaxed mb-8 border-l-2 border-amber-400/60 pl-6 not-italic font-normal">
 No coração do Mediterrâneo Oriental, dentro do território de um Estado-membro da União Europeia, repousa uma anomalia geopolítica que parece pertencer ao século passado: <strong>Nicósia</strong>, a última capital do continente europeu <strong>fisicamente cortada ao meio por muros de concreto, sacos de areia, concertinas de arame farpado e postos de metralhadoras</strong>. A infame <strong>Linha Verde (Green Line)</strong>, patrulhada ininterruptamente pelas forças de paz dos Capacetes Azuis da ONU há mais de 50 anos, divide não apenas uma cidade, mas duas civilizações, moedas e realidades políticas.

@@ -7,7 +7,6 @@ img: "/assets/img/blog/ranking-maiores-reservas-de-petroleo-do-mundo.jpg"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 O petróleo continua sendo o sangue do comércio, da indústria química e da mobilidade militar contemporânea. Embora a transição para energias renováveis acelere em vários continentes, o controle sobre as reservas provadas de hidrocarbonetos permanece como a moeda de poder geopolítico mais valiosa do xadrez global. Segundo dados auditados da OPEP, da Agência Internacional de Energia (IEA) e do levantamento estatístico da Energy Institute, o subsolo terrestre abriga cerca de 1,75 trilhão de barris de reservas provadas de petróleo economicamente recuperáveis. No entanto, essa riqueza não está distribuída democraticamente pelo globo: quase metade de todo o petróleo conhecido do planeta está concentrado sob as areias de cinco países banhados pelo Golfo Pérsico, enquanto o topo do ranking mundial é ocupado por uma nação sul-americana.
 
 ## 1º Lugar: Venezuela — 303,8 bilhões de barris e a Faixa do Orinoco
@@ -64,4 +63,3 @@ Os Estados Unidos ocupam o 9º lugar com 55,2 bilhões de barris de reservas pro
 ### Ghawar vs Orinoco: A Diferença Crucial Entre Volume e Facilidade
 
 Enquanto o campo saudita de Ghawar jorra petróleo leve e doce sob pressão natural que flui com facilidade extraordinária para os oleodutos com custo ínfimo de extração, o óleo da Faixa do Orinoco na Venezuela assemelha-se a piche viscoso e denso à temperatura ambiente, exigindo aquecimento com vapor e mistura com solventes químicos importados para que possa circular em dutos até os terminais de exportação.
-

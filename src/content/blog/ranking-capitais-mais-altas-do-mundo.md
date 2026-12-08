@@ -7,7 +7,6 @@ img: "/assets/img/blog/ranking-capitais-mais-altas-do-mundo.jpg"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Viver a milhares de metros acima do nível do mar impõe desafios biológicos, logísticos e de engenharia que desafiam a própria lógica do urbanismo moderno. Nessas altitudes, a pressão atmosférica reduzida diminui a quantidade de oxigênio disponível por inspiração em até quarenta por cento, o ponto de ebulição da água cai para menos de oitenta e oito graus Celsius e os motores de combustão perdem até um terço de sua potência nominal. No entanto, por razões defensivas históricas, busca por climas amenos em zonas tropicais e controle de passagens montanhosas, milhões de seres humanos fundaram suas sedes governamentais nos picos mais elevados dos Andes, do Himalaia e do Chifre da África.
 
 ## A geografia das capitais andinas: o refúgio tropical da altitude
@@ -72,4 +71,3 @@ Além disso, nos estádios de futebol de La Paz e Quito, a física da bola compo
 ### A Adaptação Genética dos Povos das Alturas: Quechuas, Aymaras e Tibetanos
 
 Populações nativas que habitam La Paz, Cusco ou o planalto do Tibete há milhares de anos desenvolveram mutações genéticas adaptativas fascinantes para sobreviver ao ar rarefeito. Enquanto indivíduos quechuas e aymaras dos Andes possuem maior volume pulmonar e concentração elevada de hemoglobina no sangue para transportar mais oxigênio, os povos do Himalaia desenvolveram uma mutação no gene EPAS1 que otimiza o uso celular do oxigênio sem engrossar perigosamente o sangue.
-

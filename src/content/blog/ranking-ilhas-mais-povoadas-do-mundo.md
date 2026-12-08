@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/4/43/Java_Topography.png"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Quando a maioria das pessoas imagina uma ilha, a mente evoca atóis tropicais paradisíacos desabitados ou pequenas comunidades de pescadores isoladas no oceano. A realidade demográfica do planeta Terra, no entanto, é radicalmente diferente: algumas das maiores aglomerações urbanas, potências industriais e centros geopolíticos da civilização humana estão espremidos em massas de terra completamente cercadas por água salgada. Na ilha mais populosa do mundo, vivem mais seres humanos do que na Rússia inteira ou no Japão, comprimidos entre vulcões ativos e plantações de arroz. Conheça a investigação cartográfica oficial com o ranking das <strong>dez ilhas mais povoadas do planeta Terra</strong>.
 
 

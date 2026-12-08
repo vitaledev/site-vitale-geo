@@ -7,7 +7,6 @@ img: "/assets/img/blog/estreito-de-messina-italia-sicilia-maior-ponte-pensil.jpg
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Desde a Antiguidade clássica, quando marinheiros fenícios e gregos temiam os monstros mitológicos de Cila e Caríbdis, o Estreito de Messina tem sido uma das passagens navais mais turbulentas, traiçoeiras e fascinantes do Mar Mediterrâneo. Separando a ponta da península itálica na Calábria da costa nordeste da Sicília por uma distância de apenas 3,1 quilômetros, esse canal marítimo concentra correntes contrárias brutais que atingem nove nós de velocidade e redemoinhos formidáveis gerados pelo encontro das marés dos mares Tirreno e Jônico. Há mais de cento e cinquenta anos, desde a unificação da Itália em 1861, Roma debate, desenha e engaveta o projeto mais audacioso e controverso da engenharia civil europeia: a Ponte sullo Stretto di Messina. Se concluída, a megainfraestrutura terá um vão pênsil livre sem pilares na água de inacreditáveis 3.300 metros — mais de sessenta por cento maior que a ponte Canakkale 1915 na Turquia —, conectando cinco milhões de sicilianos à malha ferroviária e rodoviária de alta velocidade da Europa, mas enfrentando falhas tectônicas ativas onde um terremoto catastrófico devastou a região em 1908.
 
 ## A fúria oceanográfica de Cila e Caríbdis e a hidrografia de Messina
@@ -78,4 +77,3 @@ Por outro lado, movimentos ambientalistas e partidos de oposição apontam risco
 
 > [!NOTE] O Terremoto de 1908: O Desafio Sísmico Inegociável de Messina
 > Em 28 de dezembro de 1908, um abalo sísmico de magnitude 7,1 fez o fundo do Estreito de Messina colapsar, matando noventa mil pessoas na cidade siciliana de Messina e trinta mil em Reggio Calabria em apenas trinta segundos. Para evitar que a futura ponte sofra colapso em caso de repetição desse cataclismo, as juntas de dilatação nas extremidades da ponte são projetadas para absorver deslocamentos súbitos de até cinco metros em qualquer direção sem descarrilar os trilhos de alta velocidade.
-

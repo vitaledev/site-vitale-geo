@@ -7,7 +7,6 @@ img: "/assets/img/blog/estreito-de-kara-mar-de-barents-rota-mar-do-norte-russia-
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 <p class="lead text-xl text-slate-200">
 Em russo, ele se chama <em>Karskiye Vorota</em> — literalmente os Portões de Kara. Situado a 70°30' de latitude norte entre a extremidade sul de Nova Zembla e a Ilha Vaygach, esse canal de 56 quilômetros separa as águas relativamente mornas do Mar de Barents da geladeira polar do Mar de Kara e funciona como o portão jurídico e naval obrigatório da Rota Marítima do Norte.
 </p>

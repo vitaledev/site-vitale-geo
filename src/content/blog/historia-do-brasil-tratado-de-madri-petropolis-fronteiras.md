@@ -7,7 +7,6 @@ img: "/assets/img/blog/historia-do-brasil-tratado-de-madri-petropolis-fronteiras
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 O mapa do Brasil que conhecemos hoje é uma anomalia jurídica construída contra o papel. Em 7 de junho de 1494, o Tratado de Tordesilhas traçou um meridiano a 370 léguas a oeste das ilhas de Cabo Verde, entregando a Portugal apenas uma estreita faixa atlântica entre Belém do Pará e Laguna, em Santa Catarina, equivalente a menos de um terço do território atual. Tudo a oeste pertenceria à Coroa Espanhola. Três séculos e meio depois, essa linha geométrica desapareceu por completo, substituída por 16.886 quilômetros de fronteiras consolidadas com dez vizinhos sul-americanos e 8.515.770 quilômetros quadrados de área contínua. A virada cartográfica começou na mesa de negociações de 13 de janeiro de 1750 com o Tratado de Madri, redigido pelo santista Alexandre de Gusmão, e terminou em 17 de novembro de 1903 com a assinatura do Tratado de Petrópolis pelo Barão do Rio Branco.
 
 ## A ficção do Meridiano de Tordesilhas e o avanço bandeirante pela bacia amazônica
@@ -85,4 +84,3 @@ Com 16.886 quilômetros de fronteira terrestre e 7.491 quilômetros de litoral a
 - [FUNAG — Tratado de Madri (1750) e História Diplomática do Brasil](https://www.gov.br/funag/)
 - [IBGE — Área Territorial Oficial do Brasil](https://www.ibge.gov.br/geociencias/organizacao-do-territorio/estrutura-territorial/15761-areas-dos-municipios.html)
 - [Ministério das Relações Exteriores — Tratado de Petrópolis (1903)](https://www.gov.br/mre/)
-

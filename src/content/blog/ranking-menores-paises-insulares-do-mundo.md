@@ -7,17 +7,16 @@ img: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Funafuti_airport
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 No cenário das Nações Unidas, onde gigantes continentais como a Rússia, o Canadá, a China e o Brasil ocupam milhões de quilômetros quadrados e concentram centenas de milhões de habitantes, existe um grupo seleto de Estados soberanos cuja existência física desafia os limites da escala geográfica: os <strong>pequenos Estados insulares em desenvolvimento</strong>. Excluindo os microestados europeus encravados no continente (como o Vaticano, Mônaco e San Marino), os dez menores países insulares do planeta ocupam, somados, uma área terrestre emersa inferior à do Distrito Federal brasileiro. Cercados pela vastidão dos oceanos Pacífico, Índico, Atlântico e do Mar do Caribe, esses territórios formados por atóis de coral e rochedos vulcânicos enfrentam hoje o mais agudo dilema existencial do século XXI: a elevação contínua do nível dos oceanos, a salinização de seus aquíferos de água doce e a ameaça concreta de desaparecimento cartográfico antes do fim do século.
 
 <div class="my-8 p-6 bg-white rounded-xl border border-[#0A192F]/10 shadow-sm not-prose">
-  <div class="text-xs font-mono font-semibold text-[#C8102E] uppercase tracking-wider mb-2">Ficha Técnica Geográfica // As Menores Nações Insulares</div>
-  <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm font-mono text-[#0A192F]">
-    <div><span class="text-[#53647C] block text-xs">Menor País Insular</span>Nauru (21 km²)</div>
-    <div><span class="text-[#53647C] block text-xs">Mais Baixa Altitude Média</span>Maldivas (1,5 m)</div>
-    <div><span class="text-[#53647C] block text-xs">Zona Econômica Exclusiva</span>Milhões de km² de mar</div>
-    <div><span class="text-[#53647C] block text-xs">Ameaça Central</span>Elevação do Mar (IPCC)</div>
-  </div>
+<div class="text-xs font-mono font-semibold text-[#C8102E] uppercase tracking-wider mb-2">Ficha Técnica Geográfica // As Menores Nações Insulares</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm font-mono text-[#0A192F]">
+<div><span class="text-[#53647C] block text-xs">Menor País Insular</span>Nauru (21 km²)</div>
+<div><span class="text-[#53647C] block text-xs">Mais Baixa Altitude Média</span>Maldivas (1,5 m)</div>
+<div><span class="text-[#53647C] block text-xs">Zona Econômica Exclusiva</span>Milhões de km² de mar</div>
+<div><span class="text-[#53647C] block text-xs">Ameaça Central</span>Elevação do Mar (IPCC)</div>
+</div>
 </div>
 
 ## O Contraste entre Área Terrestre Ínfima e Zonas Oceânicas Gigantescas
@@ -74,12 +73,12 @@ Para resistir ao avanço das águas sem evacuar toda a sua população, o govern
 Erguida por dragagem marinha de milhões de toneladas de areia e cascalho sobre recifes rasos ao lado da superpovoada capital Malé, a nova ilha foi projetada dois metros mais alta do que as ilhas naturais, com canais de drenagem, usinas de dessalinização solar e edifícios resistentes a tempestades, servindo como a "Arca de Noé" para onde a população das ilhas menores isoladas está sendo progressivamente transferida.
 
 <div class="my-8 p-5 bg-[#0A192F] text-white rounded-xl not-prose border border-white/10">
-  <div class="flex items-center gap-2 text-amber-400 font-mono text-xs uppercase mb-2">
-    <i class="ph-bold ph-waves"></i> Simulação Climática // Projeções do IPCC
-  </div>
-  <p class="text-sm text-slate-300 leading-relaxed">
-    Modelos oceanográficos do Painel Intergovernamental sobre Mudanças Climáticas (IPCC) projetam que uma elevação de 80 centímetros no nível médio global dos oceanos até o ano de 2100 tornará inabitáveis mais de setenta por cento dos atóis de Tuvalu, Kiribati e das Maldivas, principalmente devido à perda irreversível das fontes de água doce potável.
-  </p>
+<div class="flex items-center gap-2 text-amber-400 font-mono text-xs uppercase mb-2">
+<i class="ph-bold ph-waves"></i> Simulação Climática // Projeções do IPCC
+</div>
+<p class="text-sm text-slate-300 leading-relaxed">
+Modelos oceanográficos do Painel Intergovernamental sobre Mudanças Climáticas (IPCC) projetam que uma elevação de 80 centímetros no nível médio global dos oceanos até o ano de 2100 tornará inabitáveis mais de setenta por cento dos atóis de Tuvalu, Kiribati e das Maldivas, principalmente devido à perda irreversível das fontes de água doce potável.
+</p>
 </div>
 
 ### Explore Nosso Acervo Interativo

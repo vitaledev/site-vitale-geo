@@ -7,7 +7,6 @@ img: "/assets/img/blog/rio-orange-fronteira-africa-do-sul-namibia-margem-norte-d
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 <p class="lead text-xl text-slate-200">
 Em quase todo o planeta, quando um rio separa dois países, a fronteira passa pelo meio das águas ou pelo canal mais profundo de navegação. Entre a África do Sul e a Namíbia, porém, uma cláusula assinada em Berlim em 1º de julho de 1890 empurrou a linha internacional para a margem seca do lado norte — deixando todas as águas, ilhas e diamantes do leito do Rio Orange sob domínio sul-africano.
 </p>

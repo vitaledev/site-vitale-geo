@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/0/0e/BeringSt-close-VE.jpg"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 No coração do gélido Estreito de Bering, exatamente na fresta oceânica que separa a Sibéria russa do Alasca norte-americano, erguem-se dois blocos rochosos escarpados de basalto fustigados por ventos polares: a <strong>Grande Diomedes (Big Diomede)</strong> e a <strong>Pequena Diomedes (Little Diomede)</strong>. A distância em linha reta entre as praias das duas ilhas é de irrisórios <strong>3,8 quilômetros</strong> — uma distância tão curta que, com um binóculo simples da janela de uma casa na ilha americana, é possível observar com clareza a silhueta das construções na ilha russa. No entanto, atravessar esse canal raso significa cruzar a barreira mais radical de tempo e soberania do planeta: entre as duas ilhas corre a <strong>Linha Internacional de Mudança de Data</strong>, criando um abismo temporal de <strong>21 horas</strong> entre vizinhos que quase conseguem ouvir a voz um do outro.
 
 ## A descoberta em 1728 e a partilha imperial de 1867
@@ -65,20 +64,21 @@ No inverno, os moradores abrem uma pista improvisada de pouso raspando a neve so
 | Travessia Marítima | Proibida por tratados militares | Proibida por patrulhas federais | 3,8 km de águas polares vigiadas por radar |
 
 <div class="my-8 p-6 bg-slate-800/60 border border-amber-400/20 rounded-xl not-prose">
-    <h4 class="text-amber-400 font-mono uppercase text-xs tracking-wider mb-2 flex items-center gap-2">
-        <i class="ph-bold ph-compass"></i> O Tratado de Fronteira Marítima de 1990: A Linha Baker-Shevardnadze
-    </h4>
-    <p class="text-sm text-slate-300 leading-relaxed">
-        Em 1° de junho de 1990, o secretário de Estado norte-americano James Baker e o chanceler soviético Eduard Shevardnadze assinaram o Acordo de Fronteira Marítima entre EUA e URSS, delimitando a maior fronteira marítima contínua do mundo (com mais de 2.400 km de extensão ao longo dos mares de Bering, Chukchi e Ártico). Embora aprovado pelo Senado dos EUA, o parlamento russo (Duma) até hoje não ratificou o documento, alegando que Shevardnadze cedeu milhares de quilômetros quadrados de ricas zonas pesqueiras de caranguejo aos americanos.
-    </p>
+<h4 class="text-amber-400 font-mono uppercase text-xs tracking-wider mb-2 flex items-center gap-2">
+<i class="ph-bold ph-compass"></i> O Tratado de Fronteira Marítima de 1990: A Linha Baker-Shevardnadze
+</h4>
+<p class="text-sm text-slate-300 leading-relaxed">
+Em 1° de junho de 1990, o secretário de Estado norte-americano James Baker e o chanceler soviético Eduard Shevardnadze assinaram o Acordo de Fronteira Marítima entre EUA e URSS, delimitando a maior fronteira marítima contínua do mundo (com mais de 2.400 km de extensão ao longo dos mares de Bering, Chukchi e Ártico). Embora aprovado pelo Senado dos EUA, o parlamento russo (Duma) até hoje não ratificou o documento, alegando que Shevardnadze cedeu milhares de quilômetros quadrados de ricas zonas pesqueiras de caranguejo aos americanos.
+</p>
 </div>
 <div class="my-8 p-6 bg-slate-900 border border-white/10 rounded-2xl not-prose text-center">
-    <h4 class="text-white font-heading font-bold text-base mb-1">Exploração Interativa VitaleGeo</h4>
-    <p class="text-xs text-slate-400 mb-4 max-w-md mx-auto">Você conhece as fronteiras mais extremas e as capitais do planeta? Teste seu raciocínio geográfico no nosso jogo:</p>
-    <a href="/jogos/capitais/" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black bg-amber-400 px-5 py-2.5 rounded-full hover:bg-white transition shadow-lg shadow-amber-400/10">
-        <i class="ph-bold ph-arrow-up-right"></i> Testar Conhecimentos em Geografia
-    </a>
+<h4 class="text-white font-heading font-bold text-base mb-1">Exploração Interativa VitaleGeo</h4>
+<p class="text-xs text-slate-400 mb-4 max-w-md mx-auto">Você conhece as fronteiras mais extremas e as capitais do planeta? Teste seu raciocínio geográfico no nosso jogo:</p>
+<a href="/jogos/capitais/" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black bg-amber-400 px-5 py-2.5 rounded-full hover:bg-white transition shadow-lg shadow-amber-400/10">
+<i class="ph-bold ph-arrow-up-right"></i> Testar Conhecimentos em Geografia
+</a>
 </div>
+
 ### Perguntas Frequentes (FAQ)
 
 **É verdade que é possível caminhar a pé da Rússia para os Estados Unidos no inverno?**

@@ -7,7 +7,6 @@ img: "/assets/img/blog/geopolitica-da-polonia-corredor-de-suwalki-planicie-otan.
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Se você observar o mapa de relevo da Europa Central, perceberá um vazio orográfico perturbador. Da foz do rio Reno na Holanda até as estepes dos Montes Urais na Rússia, estende-se a Grande Planície do Norte Europeu: uma faixa de relevo plano, sem cadeias de montanhas, sem desfiladeiros impenetráveis e sem barreiras geográficas naturais capazes de desacelerar exércitos em marcha. A Polônia fica exatamente no epicentro desse corredor de invasão continental. Retalhada e varrida do mapa em três partilhas históricas no século XVIII e invadida em pinça pela Alemanha nazista e pela União Soviética em 1939, a nação polonesa aprendeu pela dor que sua geografia é uma sentença de vulnerabilidade perpétua. Hoje, ao custodiar o temido Corredor de Suwalki, Varsóvia assumiu uma decisão estratégica radical: construir a maior e mais moderna força de blindados de toda a aliança atlântica.
 
 ## A maldição da planície europeia e a ausência de barreiras defensivas naturais
@@ -76,4 +75,3 @@ Ao articular a Iniciativa dos Três Mares (que reúne treze nações entre o Mar
 
 > [!NOTE] O Aeroporto de Rzeszów-Jasionka: A Artéria Logística da Guerra Moderna
 > Localizado a apenas noventa quilômetros da fronteira com a Ucrânia, o modesto aeroporto regional de Rzeszów-Jasionka tornou-se o terminal de carga militar mais vigiado do mundo ocidental. Protegido 24 horas por dia por baterias de mísseis antiaéreos MIM-104 Patriot do exército norte-americano e caças da OTAN em alerta contínuo, o complexo recebe diariamente gigantescos aviões de carga C-17 Globemaster e Antonov An-124 que descarregam milhares de toneladas de munição e blindados que abastecem o front oriental.
-

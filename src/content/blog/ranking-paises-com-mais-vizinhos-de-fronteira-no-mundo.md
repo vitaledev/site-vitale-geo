@@ -7,7 +7,6 @@ img: "/assets/img/blog/ranking-paises-com-mais-vizinhos-de-fronteira-no-mundo.jp
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Em um planeta dividido entre cerca de duzentos Estados soberanos e territórios ultramarinos, a quantidade de fronteiras terrestres contínuas que um país compartilha com outros povos é um dos fatores mais determinantes de sua política externa, sua doutrina de defesa militar e sua diversidade linguística e comercial. Enquanto nações insulares como a Austrália, o Japão, a Nova Zelândia e a Islândia operam sob a relativa proteção defensiva de seus mares, sem vizinhos terrestres imediatos, megapaíses continentais encravados no centro de grandes massas de terra precisam gerenciar dezenas de milhares de quilômetros de cercas, rios divisórios, alfândegas e patrulhas militares em contato direto com até catorze soberanias distintas em suas raias limítrofes. A lista das nações com mais vizinhos é um espelho das disputas territoriais, tratados de partilha e da própria geopolítica mundial.
 
 ## A complexidade geopolítica de gerenciar múltiplas fronteiras terrestres

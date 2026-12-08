@@ -7,7 +7,6 @@ img: "/assets/img/blog/cosmodromo-de-baikonur-cazaquistao-russia-aluguel-2050.jp
 tempoLeitura: "8 min"
 destaque: true
 ---
-
 <p class="lead text-xl text-slate-200">
 Quando a União Soviética lançou o Sputnik 1 em 1957 e Yuri Gagarin ao espaço em 1961, todo o complexo ficava dentro das mesmas fronteiras de Moscou. Quando a URSS ruiu em 1991, o principal porto espacial da Rússia amanheceu subitamente dentro de outro país soberano — obrigando Moscou a pagar US$ 115 milhões por ano ao Cazaquistão pelo aluguel de uma área do tamanho de um país pequeno até 2050.
 </p>

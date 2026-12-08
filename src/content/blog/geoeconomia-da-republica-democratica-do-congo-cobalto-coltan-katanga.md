@@ -7,7 +7,6 @@ img: "/assets/img/blog/geoeconomia-da-republica-democratica-do-congo-cobalto-col
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 O solo da República Democrática do Congo abriga o paradoxo geoeconômico mais violento e desproporcional da Terra. Com uma extensão territorial de 2,34 milhões de quilômetros quadrados no coração da bacia hidrográfica africana, o país guarda sob suas florestas e savanas um patrimônio mineral avaliado por geólogos em mais de vinte e quatro trilhões de dólares. Deste montante, emergem dois minerais que sustentam a transição energética e a revolução digital de todo o mundo desenvolvido: o cobalto, indispensável para a densidade energética e estabilidade química das baterias de íon-lítio dos veículos elétricos, e o coltan (columbita-tantalita), mineral do qual se extrai o tântalo que equipa os capacitores de cada smartphone, satélite e processador produzido no planeta.
 
 ## O Cinturão de Cobre de Katanga e a concentração geológica de Kolwezi
@@ -68,4 +67,3 @@ Atualmente, o minério congolês enfrenta jornadas de semanas em caminhões rodo
 ### A Mina de Manono: O Gigante Adormecido do Lítio no Coração da África
 
 Além do cobalto e do cobre, o subsolo congolês abriga em Manono, na província de Tanganyika, um dos maiores depósitos de pegmatito ricos em espodumênio (lítio em rocha dura) do planeta, com reservas estimadas em mais de quatrocentas milhões de toneladas de minério. A exploração da jazida transformou-se em uma complexa batalha jurídica internacional entre mineradoras australianas e conglomerados chineses, disputando a licença que pode alimentar as fábricas de baterias pelas próximas cinco décadas.
-

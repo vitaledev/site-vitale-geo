@@ -7,7 +7,6 @@ img: "/assets/img/blog/estreito-de-palk-ponte-de-adao-india-sri-lanka-barreira-n
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 No mapa em escala continental, apenas cinquenta quilômetros de água azul parecem separar a costa sudeste da Índia da ilha do Sri Lanka. Para qualquer comandante de navio cargueiro ou navio de guerra que tente cortar caminho pelo Estreito de Palk, porém, essa passagem curta funciona como um muro submarino intransponível.
 
 ## Um muro de calcário com apenas um metro de água

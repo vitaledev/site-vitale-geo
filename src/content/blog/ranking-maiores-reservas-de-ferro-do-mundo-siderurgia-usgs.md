@@ -7,7 +7,6 @@ img: "/assets/img/blog/ranking-maiores-reservas-de-ferro-do-mundo-siderurgia-usg
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Sem minério de ferro não existem navios porta-contêineres, torres eólicas, trilhos de trem, pontes nem estruturas de arranha-céus. De acordo com o levantamento oficial do Serviço Geológico dos Estados Unidos (USGS), a crosta terrestre concentra cerca de duzentos bilhões de toneladas em reservas econômicas de minério bruto de ferro — e quase dois terços desse total pertencem a apenas três países.
 
 ## 1º ao 3º lugar: o oligopólio geológico de Austrália, Rússia e Brasil

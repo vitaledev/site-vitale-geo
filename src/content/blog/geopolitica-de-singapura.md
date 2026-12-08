@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/0/07/CIA_World_Factbook_map
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Em 9 de agosto de 1965, durante uma histórica transmissão de televisão gravada em lágrimas, o primeiro-ministro <strong>Lee Kuan Yew</strong> anunciou a independência forçada de <strong>Singapura</strong>. A jovem cidade-estado não havia lutado por sua emancipação: fora sumariamente expulsa da Federação da Malásia por tensões étnicas e políticas. Naquele momento, o prognóstico de sobrevivência era nulo: tratava-se de um pântano insular miserável de 580 quilômetros quadrados, sem reservas de petróleo, sem minérios, sem terras agrícolas e incapaz até de saciar a sede de sua população sem importar água doce encanada do país vizinho. Meio século depois, Singapura converteu essa extrema vulnerabilidade geográfica no maior milagre econômico e geopolítico da Ásia contemporânea.
 
 

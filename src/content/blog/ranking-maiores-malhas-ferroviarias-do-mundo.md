@@ -7,7 +7,6 @@ img: "/assets/img/blog/ranking-maiores-malhas-ferroviarias-do-mundo.jpg"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 Antes da aviação comercial e da construção das redes modernas de rodovias expressas no século XX, foi a ferrovia que forjou as fronteiras das grandes nações continentais, unificou territórios gigantescos e alavancou a Primeira e a Segunda Revoluções Industriais. Longe de ser uma tecnologia obsoleta do passado, o transporte sobre trilhos vive um renascimento espetacular no século XXI: é a espinha dorsal logística mais eficiente, ecológica e barata para transportar milhões de toneladas de minérios, grãos e contêineres entre os oceanos, além de movimentar bilhões de passageiros em trens de alta velocidade que rivalizam com aviões. Do colosso ferroviário de carga de duzentos e cinquenta mil quilômetros dos Estados Unidos — construído no ímpeto da Marcha para o Oeste — à espantosa explosão tecnológica da China, que ergueu em apenas duas décadas a maior malha de trens-bala da Terra, conheça o ranking oficial das dez maiores malhas ferroviárias do planeta.
 
 ## A hegemonia centenária dos Estados Unidos no transporte pesado de carga
@@ -81,4 +80,3 @@ A Argentina figura na oitava posição com mais de 34.000 quilômetros de malha 
 
 > [!NOTE] Por Que os EUA Dominam as Cargas e a China Domina os Passageiros?
 > A diferença histórica decorre de opções econômicas opostas após a Segunda Guerra Mundial. Os Estados Unidos priorizaram o automóvel e a aviação para o transporte civil, deixando suas ferrovias exclusivamente para corporações privadas focadas em cargas pesadas com vagões de contêineres duplos. A China, por outro lado, enfrentou o desafio de movimentar centenas de milhões de cidadãos entre megacidades em um país com alta densidade urbana, investindo mais de um trilhão de dólares do Estado na maior malha de trens-bala do mundo.
-

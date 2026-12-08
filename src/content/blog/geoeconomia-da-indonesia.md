@@ -7,7 +7,6 @@ img: "https://upload.wikimedia.org/wikipedia/commons/1/1d/Sulawesi%2C_Indonesia_
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 No coração do Sudeste Asiático, um imenso arquipélago formado por mais de dezessete mil ilhas tropicais realizou a manobra geoeconômica mais agressiva e bem-sucedida do século XXI. Dona de 21 milhões de toneladas de níquel comprovadas no subsolo — mais de um quinto de todas as reservas do planeta Terra —, a Indonésia não aceitou continuar como mera fornecedora colonial de pedras brutas e baratas. Em 2020, o governo de Jacarta proibiu totalmente a exportação de minério de níquel não processado, forçando mineradoras multinacionais, montadoras de carros e gigantes de baterias a construir mais de trinta bilhões de dólares em refinarias e complexos industriais dentro das selvas de Sulawesi. Veja a anatomia da revolução mineral indonésia.
 
 
@@ -86,4 +85,3 @@ O níquel é o elemento químico responsável pela densidade energética no cát
 **Quais são os principais polos mineradores de níquel na Indonésia?**
 
 Os principais polos estão concentrados nas províncias de Sulawesi Central (Parque Industrial de Morowali), Sulawesi do Sudeste (Pomalaa e Sorowako), além das Ilhas Molucas do Norte (Parque Industrial de Weda Bay na Ilha de Halmahera).
-

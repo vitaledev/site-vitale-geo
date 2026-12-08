@@ -7,7 +7,6 @@ img: "/assets/img/blog/ranking-maiores-economias-do-mundo.jpg"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 A riqueza material produzida anualmente pela sociedade humana superou a marca colossal de cento e cinco trilhões de dólares em valores correntes. Essa imensa torrente de bens, serviços, commodities industriais e inovações digitais, no entanto, obedece a uma concentração geográfica impressionante: as dez maiores economias do planeta geram sozinhas mais de sessenta e seis por cento de todo o Produto Interno Bruto (PIB) nominal mundial. Com base nos dados mais recentes e auditados do Fundo Monetário Internacional (FMI) e do Banco Mundial, conheça o ranking das dez maiores potências econômicas da Terra, seus motores estruturais de riqueza e a disputa pela supremacia tecnológica do século XXI.
 
 ## O duelo dos titãs: Estados Unidos e China na liderança global
@@ -65,4 +64,3 @@ Fechando o seleto Top 10 mundial surge o Canadá, com dois trilhões e cem bilh�
 
 > [!NOTE] PIB Nominal versus Paridade do Poder de Compra (PPC)
 > Enquanto o PIB nominal mede a riqueza convertendo todas as moedas para o dólar à taxa de câmbio de mercado, o critério de Paridade do Poder de Compra (PPC) ajusta as diferenças de custo de vida entre os países. Sob a ótica do PIB em PPC, a China já ultrapassou os Estados Unidos como a maior economia do planeta (com mais de US$ 35 trilhões em PPC) e a Índia ocupa a terceira posição mundial (com mais de US$ 14 trilhões), refletindo o imenso poder de compra doméstico de suas populações gigantescas.
-

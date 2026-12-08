@@ -7,7 +7,6 @@ img: "/assets/img/blog/ranking-maiores-produtores-de-alimentos-do-mundo.jpg"
 tempoLeitura: "8 min"
 destaque: false
 ---
-
 A cada nascer do sol, a humanidade enfrenta o desafio logístico e biológico mais elementar de sua existência: garantir calorias, proteínas e nutrientes para mais de oito bilhões de seres humanos. Em um planeta onde a urbanização acelerada empurra bilhões de pessoas para megacidades distantes de qualquer plantação, a segurança alimentar transformou-se na mais decisiva ferramenta de poder geopolítico. Guerras, secas prolongadas, fertilizantes escassos e rotas marítimas fechadas podem desencadear fomes catastróficas em questão de meses. No entanto, a produção agrícola da Terra não está distribuída de forma homogênea: quase dois terços de todo o alimento colhido ou criado na superfície do globo saem da terra, das chuvas e da tecnologia de apenas dez nações soberanas.
 
 ## A metodologia da FAO e a diferença entre volume bruto e exportação líquida
@@ -87,4 +86,3 @@ Em um mundo onde a população continuará crescendo até atingir o platô previ
 
 > [!NOTE] O Milagre Agrícola do Cerrado Brasileiro e a Fixação de Nitrogênio
 > Até meados da década de 1970, o cerrado brasileiro era considerado uma savana estéril imprestável para a agricultura em larga escala devido ao solo ácido e tóxico em alumínio. O trabalho científico pioneiro de agrônomos da Embrapa revolucionou a agronomia mundial com duas inovações: a calagem em massa (aplicação de calcário moído para neutralizar a acidez) e a inoculação biológica de bactérias do gênero Bradyrhizobium, que fixam nitrogênio do ar diretamente nas raízes da soja, eliminando fertilizantes nitrogenados caros e transformando o Centro-Oeste no polo agrícola mais competitivo da Terra.
-

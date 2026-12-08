@@ -7,7 +7,6 @@ img: "/assets/img/blog/geopolitica-do-paquistao-porto-gwadar-cpec-caxemira.jpg"
 tempoLeitura: "9 min"
 destaque: false
 ---
-
 Poucos países no mapa-múndi possuem uma localização geográfica tão simultaneamente privilegiada e perigosa quanto a República Islâmica do Paquistão. Situado no exato cruzamento onde o subcontinente indiano encontra o planalto iraniano, o deserto do Baluquistão e as muralhas colossais das cordilheiras do Himalaia, Karakoram e Hindu Kush, o território paquistanês funciona há milênios como o corredor histórico obrigatório de invasões militares, rotas caravaneiras da Seda e disputas imperiais.
 
 ## O pivô territorial entre o Golfo, o Himalaia e as estepes da Ásia Central
@@ -78,4 +77,3 @@ Traçada em 1893 pelo diplomata britânico Sir Mortimer Durand, a linha cortou a
 
 **Qual é a raiz do conflito nuclear na região da Caxemira?**
 Desde a partilha sangrenta da Índia Britânica em 1947, Índia e Paquistão travaram três guerras pelo controle da Caxemira. A região é a caixa-d'água vital da bacia do Rio Indo, da qual depende a agricultura e a sobrevivência de mais de 240 milhões de paquistaneses. Hoje, ambos os países possuem arsenais de mais de 160 a 170 ogivas nucleares posicionadas ao longo da Linha de Controle (LoC).
-
