@@ -79,6 +79,8 @@ Para ir de ônibus de La Paz até a cidade boliviana de Copacabana sem cruzar um
 <h2>Um retrato perfeito de como fronteiras moldam o cotidiano</h2>
 <p>A logística de Tiquina mostra como um traço de caneta assinado em 1909 sobre um istmo andino continua moldando a vida diária de milhares de viajantes e caminhoneiros mais de um século depois. Enquanto a fronteira peruana fechar a base da Península de Copacabana e o conflito local impedir a ponte sobre os 850 metros de água, cruzar de ônibus para uma cidade boliviana continuará exigindo embarcar em balsas de madeira no teto dos Andes.</p>
 <p>Além de Copacabana, a mesma rota sustenta o abastecimento turístico e comercial das ilhas bolivianas do Sol e da Lua, reforçando o peso simbólico e econômico dessa garganta lacustre que funciona como ponte flutuante improvisada entre duas metades do mesmo país.</p>
+<p>Nos últimos anos, o Ministério de Obras Públicas da Bolívia voltou a encomendar estudos de viabilidade para uma ponte estaiada ou em arco sobre o Estreito de Tiquina, estimada em dezenas de milhões de dólares e capaz de reduzir em cerca de uma hora o tempo de viagem entre La Paz e Copacabana. Até hoje, porém, nenhuma licitação saiu do papel diante da resistência organizada nos portos locais.</p>
+<p>Enquanto esse impasse social não é negociado com compensações reais para as cooperativas de barqueiros, cada ônibus que deixa o terminal de El Alto rumo ao Lago Titicaca continua repetindo a mesma coreografia anfíbia de décadas.</p>
 
 <div class="my-8 p-6 bg-slate-900 border border-white/10 rounded-2xl not-prose text-center">
 <div class="w-10 h-10 rounded-full bg-amber-400/10 border border-amber-400/20 text-amber-400 flex items-center justify-center mx-auto mb-3">

@@ -195,5 +195,12 @@ const toolsDB = [
         icon: "ph-bold ph-map-pin-line",
         cover: "/assets/img/ferramentas/fronteiras-estranhas.svg",
         link: "/ferramentas/fronteiras-estranhas/"
+    },
+    {
+        titulo: "Mapa dos Nomes Literais dos Países",
+        desc: "Descubra o significado literal oculto por trás de todos os 198 países no mapa e globo 3D, com língua de origem, raízes históricas e geração de card PNG.",
+        icon: "ph-bold ph-translate",
+        cover: "/assets/img/ferramentas/nomes-literais.svg",
+        link: "/ferramentas/nomes-literais/"
     }
 ];

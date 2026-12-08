@@ -319,5 +319,16 @@ export const toolsDB: ToolItem[] = [
     categoria: "Projeções & Território",
     badge: "ANOMALIAS",
     tags: ["fronteiras estranhas", "enclaves", "exclaves", "baarle-nassau", "bir tawil", "ilha dos faisoes", "madha nahwa", "ilhas diomedes", "fronteira da paz", "geopolitica"]
+  },
+  {
+    id: "nomes-literais",
+    titulo: "Mapa dos Nomes Literais dos Países",
+    desc: "Descubra o significado literal oculto por trás de todos os 198 países no mapa e globo 3D, com língua de origem, raízes históricas e geração de card PNG.",
+    icon: "ph-bold ph-translate",
+    cover: "/assets/img/ferramentas/nomes-literais.svg",
+    link: "/ferramentas/nomes-literais/",
+    categoria: "Cultura & Viagens",
+    badge: "ETIMOLOGIA",
+    tags: ["nomes literais", "etimologia", "toponimia", "significado dos paises", "brasil", "espanha", "argentina", "japao", "mapa etimologico", "linguas"]
   }
 ];

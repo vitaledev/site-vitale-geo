@@ -12,6 +12,17 @@ export interface GameItem {
 
 export const gamesDB: GameItem[] = [
   {
+    id: "pratos-do-mundo",
+    titulo: "Pratos do Mundo",
+    desc: "Do khachapuri na Geórgia ao ceviche no Peru e ao thieboudienne no Senegal: identifique os pratos nacionais e clássicos culinários de 80 países no mapa.",
+    icon: "ph-fill ph-fork-knife",
+    cover: "/assets/img/jogos/pratos-do-mundo.svg",
+    link: "/jogos/pratos-do-mundo/",
+    categoria: "Quiz & Geopolítica",
+    badge: "DESAFIO DIÁRIO",
+    tags: ["pratos do mundo", "pratos nacionais", "culinaria mundial", "geografia cultural", "gastronomia", "ceviche", "khachapuri", "diario", "sobrevivencia", "blitz"]
+  },
+  {
     id: "moedas-do-mundo",
     titulo: "Moedas do Mundo",
     desc: "Do dólar no Equador ao euro em Montenegro e ao franco CFA na África Ocidental: identifique as divisas oficiais de 98 países no mapa.",

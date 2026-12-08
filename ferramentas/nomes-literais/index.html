@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth bg-[#F5F2EB]">
+<head>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="canonical" href="https://www.vitalegeo.com.br/ferramentas/nomes-literais/">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa dos Nomes Literais dos Países (Etimologia Mundial) | VitaleGeo</title>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="alternate" type="application/rss+xml" title="VitaleGeo | Feed RSS" href="https://www.vitalegeo.com.br/rss.xml">
+    <meta name="description" content="Descubra o significado literal de todos os 198 países do mundo no mapa interativo. Veja a etimologia de Brasil, Espanha, Argentina, Japão, Camarões e gere cartões para compartilhar.">
+    <meta name="keywords" content="nomes literais dos paises, etimologia dos paises, significado do nome brasil, significado do nome espanha, mapa etimologico mundial, toponimia, vitalegeo">
+
+    <!-- Open Graph / Redes Sociais -->
+    <meta property="og:title" content="Mapa dos Nomes Literais dos Países | VitaleGeo">
+    <meta property="og:description" content="Espanha = Terra dos coelhos. Brasil = Vermelho como brasa. Japão = Origem do Sol. Explore a tradução literal de todos os 198 países no atlas interativo.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.vitalegeo.com.br/ferramentas/nomes-literais/">
+    <meta property="og:image" content="https://www.vitalegeo.com.br/assets/img/ferramentas/nomes-literais.svg">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Mapa dos Nomes Literais dos Países | VitaleGeo">
+    <meta name="twitter:description" content="Descubra o significado literal e a raiz linguística de todos os 198 países no mapa mundial.">
+    <meta name="twitter:image" content="https://www.vitalegeo.com.br/assets/img/ferramentas/nomes-literais.svg">
+
+    <!-- Google AdSense Oficial VitaleGeo -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6879770260785828" crossorigin="anonymous"></script>
+
+    <!-- Tailwind CSS & Estilos VitaleGeo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/assets/css/style.css">
+
+    <!-- Tipografia Oficial VitaleGeo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- D3.js v7 & TopoJSON -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://unpkg.com/topojson-client@3"></script>
+
+    <!-- Cérebro Geográfico Local -->
+    <script src="/assets/js/cerebro-geo.js"></script>
+
+    <!-- Schema.org Estruturado -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Mapa dos Nomes Literais dos Países",
+      "url": "https://www.vitalegeo.com.br/ferramentas/nomes-literais/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "pt-BR",
+      "description": "Atlas etimológico interativo com o significado literal, língua de origem e história de todos os 198 países do mundo.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "VitaleGeo"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      }
+    }
+    </script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'system-ui', 'sans-serif'],
+                        heading: ['Montserrat', 'system-ui', 'sans-serif'],
+                        display: ['Orbitron', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    },
+                    colors: {
+                        geoBg: '#F5F2EB',
+                        geoCard: '#FFFFFF',
+                        geoNavy: '#0A192F',
+                        geoSage: '#A8C3A6',
+                        geoRed: '#C8102E',
+                        geoSlate: '#53647C'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .dropdown-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .dropdown-scroll::-webkit-scrollbar-thumb {
+            background: rgba(10, 25, 47, 0.25);
+            border-radius: 9999px;
+        }
+        .sphere-ocean {
+            fill: #EAF0F6;
+            stroke: #0A192F;
+            stroke-width: 1.2;
+            stroke-opacity: 0.3;
+        }
+        .graticule-line {
+            fill: none;
+            stroke: #0A192F;
+            stroke-width: 0.45;
+            stroke-opacity: 0.12;
+            pointer-events: none;
+        }
+        .country-poly {
+            stroke: #0A192F;
+            stroke-width: 0.55;
+            stroke-opacity: 0.4;
+            cursor: pointer;
+            transition: fill 0.16s ease, opacity 0.16s ease;
+        }
+        .country-poly:hover {
+            opacity: 0.84;
+        }
+        .country-dimmed {
+            fill: #FFFFFF !important;
+            fill-opacity: 0.65 !important;
+            stroke-opacity: 0.22 !important;
+        }
+        .country-selected {
+            fill: #C8102E !important;
+            fill-opacity: 1 !important;
+            stroke: #0A192F !important;
+            stroke-width: 1.5 !important;
+        }
+        .map-literal-label {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            fill: #0A192F;
+            text-anchor: middle;
+            pointer-events: none;
+            paint-order: stroke;
+            stroke: #F5F2EB;
+            stroke-width: 3px;
+            stroke-linejoin: round;
+        }
+        .map-literal-label-active {
+            fill: #C8102E;
+            font-weight: 800;
+            stroke: #FFFFFF;
+            stroke-width: 3.5px;
+        }
+    </style>
+</head>
+<body class="bg-[#F5F2EB] text-[#0A192F] font-sans antialiased selection:bg-[#C8102E] selection:text-white min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+    <!-- Navegação Flutuante em Pílula -->
+    <nav class="floating-pill-nav">
+        <div class="px-4 sm:px-6 h-16 flex justify-between items-center w-full">
+            <a href="/" class="flex items-center gap-2.5 group" aria-label="VitaleGeo Início">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center text-[#0A192F] group-hover:text-[#C8102E] group-hover:scale-105 transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" class="w-full h-full" fill="none">
+                        <path stroke="currentColor" stroke-width="15" stroke-linecap="butt" stroke-linejoin="miter" d="M 193 63 A 92 92 0 1 0 220 128 L 154 128" />
+                        <rect x="123" y="14" width="10" height="20" rx="2" fill="currentColor"/>
+                        <rect x="123" y="222" width="10" height="20" rx="2" fill="currentColor"/>
+                        <rect x="14" y="123" width="20" height="10" rx="2" fill="currentColor"/>
+                        <ellipse cx="128" cy="128" rx="48" ry="92" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5" opacity="0.4"/>
+                        <line x1="128" y1="36" x2="128" y2="220" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 5" opacity="0.35"/>
+                        <line x1="36" y1="128" x2="136" y2="128" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5" opacity="0.4"/>
+                        <path fill="currentColor" d="M 74 76 L 94 76 L 118 156 L 142 76 L 162 76 L 128 180 C 124 190 112 190 108 180 Z"/>
+                    </svg>
+                </div>
+                <span class="text-base sm:text-lg font-['Orbitron',sans-serif] font-black tracking-wider leading-none text-[#0A192F] group-hover:text-[#C8102E] transition">
+                    VITALEGEO
+                </span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-1 text-xs font-medium text-[#53647C] bg-white/75 p-1 rounded-full border border-[#0A192F]/10 shadow-sm">
+                <a href="/" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Início</a>
+                <a href="/blog" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Posts</a>
+                <a href="/ferramentas" class="px-3 py-1 rounded-full text-[#0A192F] bg-white font-semibold shadow-xs">Ferramentas</a>
+                <a href="/jogos" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Jogos</a>
+                <a href="/videos" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Vídeos</a>
+            </div>
+
+            <a href="/ferramentas" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0A192F] hover:text-[#C8102E] transition px-3 min-h-[44px] sm:min-h-[36px] rounded-full bg-white border border-[#0A192F]/10 shadow-sm">
+                <i class="ph-bold ph-arrow-left"></i>
+                <span class="hidden sm:inline">Ferramentas</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Grade Desktop 3 Colunas com AdSense Lateral Não Intrusivo -->
+    <div class="w-full max-w-[1700px] mx-auto flex justify-center gap-6 px-4 pt-28 sm:pt-32 pb-12">
+
+        <!-- Skyscraper AdSense Lateral Esquerdo (Desktop xl:) -->
+        <aside class="hidden xl:flex flex-col w-[160px] 2xl:w-[200px] shrink-0 sticky top-24 h-[600px] items-center justify-center bg-white/50 rounded-xl border border-[#0A192F]/10 overflow-hidden text-center text-xs text-[#53647C]">
+            <ins class="adsbygoogle"
+                 style="display:inline-block;width:160px;height:600px"
+                 data-ad-client="ca-pub-6879770260785828"
+                 data-ad-slot="5140105675"></ins>
+            <script>
+                 try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+            </script>
+        </aside>
+
+        <!-- Área Principal da Ferramenta -->
+        <main class="max-w-5xl flex-1 w-full min-w-0">
+
+            <!-- Cabeçalho Enxuto com Popover Explicativo -->
+            <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 pb-4 border-b border-[#0A192F]/12">
+                <div>
+                    <span class="text-[11px] font-mono font-semibold uppercase tracking-[0.15em] text-[#C8102E] block mb-1">
+                        Toponímia &amp; Linguística Mundial
+                    </span>
+                    <h1 class="text-2xl sm:text-3xl font-heading font-extrabold text-[#0A192F] tracking-tight">
+                        Mapa dos Nomes Literais
+                    </h1>
+                    <p class="text-xs sm:text-sm text-[#53647C] mt-1 max-w-2xl">
+                        Descubra o significado literal oculto por trás do nome de todos os 198 países, sua língua de origem e a raiz histórica que batizou cada território.
+                    </p>
+                </div>
+
+                <div class="hover-info-container self-start sm:self-end shrink-0">
+                    <button type="button" id="btnInfoPopover" class="hover-info-trigger min-h-[44px] sm:min-h-[38px]" aria-label="Critérios etimológicos">
+                        <i class="ph-bold ph-info text-[#C8102E]"></i>
+                        <span>Como funciona?</span>
+                    </button>
+                    <div class="hover-info-popover">
+                        <h4 class="font-heading font-bold text-[#0A192F] text-xs uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <i class="ph-fill ph-translate text-[#C8102E]"></i> Classificação Etimológica
+                        </h4>
+                        <p class="mb-2 text-[#1F334E]">
+                            Quase todos os nomes de países nascem de cinco raízes humanas de batismo territorial:
+                        </p>
+                        <ul class="space-y-1.5 text-[11px] text-[#53647C] border-t border-[#0A192F]/10 pt-2">
+                            <li><strong>Natureza &amp; Paisagem:</strong> Relevo, rios, cor da terra, árvores ou clima (ex: Brasil, Islândia).</li>
+                            <li><strong>Povo &amp; Etnia:</strong> Nome da tribo ou povo originário da região (ex: França, Alemanha).</li>
+                            <li><strong>Direção &amp; Posição:</strong> Pontos cardeais ou posição astronômica (ex: Japão, Noruega).</li>
+                            <li><strong>Pessoa ou Divindade:</strong> Governantes, navegadores ou santos (ex: Colômbia, Filipinas).</li>
+                            <li><strong>Fauna &amp; Riquezas:</strong> Animais, metais preciosos ou especiarias (ex: Argentina, Espanha).</li>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Barra de Seleção Rápida e Busca -->
+            <section class="bg-white p-4 sm:p-5 rounded-2xl border border-[#0A192F]/12 shadow-sm mb-5" aria-label="Seleção de país e filtros etimológicos">
+                <div class="flex flex-wrap items-center gap-1.5 pb-4 mb-4 border-b border-[#0A192F]/10">
+                    <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#53647C] mr-1 flex items-center gap-1">
+                        <i class="ph-bold ph-star text-[#C8102E]"></i> Curiosidades:
+                    </span>
+                    <button type="button" data-iso="br" class="preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#C8102E] text-white text-xs font-mono font-bold transition">
+                        Brasil
+                    </button>
+                    <button type="button" data-iso="es" class="preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                        Espanha
+                    </button>
+                    <button type="button" data-iso="ar" class="preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                        Argentina
+                    </button>
+                    <button type="button" data-iso="jp" class="preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                        Japão
+                    </button>
+                    <button type="button" data-iso="cm" class="preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                        Camarões
+                    </button>
+                    <button type="button" data-iso="ve" class="preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                        Venezuela
+                    </button>
+                    <button type="button" data-iso="ca" class="preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                        Canadá
+                    </button>
+                    <button type="button" data-iso="et" class="preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                        Etiópia
+                    </button>
+                </div>
+
+                <!-- Seletor com Busca + Filtro de Origem + Aleatório -->
+                <div class="grid grid-cols-1 md:grid-cols-[1.35fr_1fr_auto] gap-3 items-end">
+                    <div class="relative" id="wrapSearchPais">
+                        <label for="inputSearchPais" class="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#0A192F] mb-1.5">
+                            País ou Significado Literal
+                        </label>
+                        <div class="relative flex items-center">
+                            <img id="flagSelector" src="/assets/flags/br.svg" alt="" class="w-6 h-4 object-cover rounded-[2px] border border-[#0A192F]/20 absolute left-3 pointer-events-none">
+                            <input id="inputSearchPais" type="text" autocomplete="off" value="Brasil" placeholder="Buscar país, tradução ou língua..."
+                                   class="w-full min-h-[44px] pl-11 pr-9 py-2 bg-[#F5F2EB]/65 border border-[#0A192F]/15 rounded-xl text-sm font-semibold text-[#0A192F] placeholder-[#53647C] focus:outline-none focus:ring-2 focus:ring-[#0A192F]/30 transition">
+                            <button type="button" id="btnToggleList" aria-label="Listar países"
+                                    class="absolute right-2 w-8 h-8 flex items-center justify-center rounded-lg text-[#53647C] hover:text-[#0A192F] hover:bg-white transition">
+                                <i class="ph-bold ph-caret-down"></i>
+                            </button>
+                        </div>
+                        <div id="dropdownPaisList" class="hidden absolute z-40 left-0 right-0 mt-1.5 max-h-72 overflow-y-auto dropdown-scroll bg-white border border-[#0A192F]/15 rounded-xl shadow-xl p-1.5"></div>
+                    </div>
+
+                    <div>
+                        <label for="selectCategoriaMapa" class="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#53647C] mb-1.5">
+                            Origem Etimológica no Mapa
+                        </label>
+                        <select id="selectCategoriaMapa"
+                                class="w-full min-h-[44px] px-3 py-2 bg-[#F5F2EB]/65 border border-[#0A192F]/15 rounded-xl text-xs sm:text-sm font-semibold text-[#0A192F] focus:outline-none focus:ring-2 focus:ring-[#0A192F]/30 transition">
+                            <option value="all" selected>Todas as 5 Origens (198)</option>
+                            <option value="paisagem">Natureza &amp; Paisagem</option>
+                            <option value="povo">Povo &amp; Etnia</option>
+                            <option value="direcao">Direção &amp; Posição</option>
+                            <option value="pessoa">Pessoa, Rei ou Divindade</option>
+                            <option value="fauna_riqueza">Fauna &amp; Riquezas</option>
+                        </select>
+                    </div>
+
+                    <button type="button" id="btnAleatorio"
+                            class="min-h-[44px] px-4 py-2 rounded-xl bg-[#0A192F] hover:bg-[#C8102E] text-white font-heading font-bold text-xs inline-flex items-center justify-center gap-2 transition shadow-sm shrink-0">
+                        <i class="ph-bold ph-shuffle text-base"></i>
+                        <span>Sortear País</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Mapa Interativo + Ficha Etimológica -->
+            <div class="grid grid-cols-1 lg:grid-cols-[1.55fr_1fr] gap-5 mb-5">
+
+                <!-- Mapa D3.js (Planisfério com Rótulos Literais ou Globo 3D) -->
+                <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm overflow-hidden flex flex-col" aria-label="Mapa mundial de nomes literais">
+                    <div class="px-4 py-3 border-b border-[#0A192F]/10 flex flex-wrap items-center justify-between gap-2 bg-[#F5F2EB]/40">
+                        <div class="flex items-center gap-2">
+                            <i class="ph-bold ph-translate text-[#C8102E] text-lg"></i>
+                            <div>
+                                <h2 class="font-heading font-bold text-sm text-[#0A192F]">Planisfério Etimológico</h2>
+                                <p id="lblSubtituloMapa" class="text-[11px] font-mono text-[#53647C]">Brasil → “Vermelho como brasa”</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <button type="button" id="btnToggleLabels" aria-pressed="true"
+                                    class="min-h-[34px] px-2.5 py-1 rounded-lg bg-[#0A192F] text-white font-mono text-[10px] font-bold inline-flex items-center gap-1 transition">
+                                <i class="ph-bold ph-tag"></i>
+                                <span>Rótulos</span>
+                            </button>
+
+                            <div class="inline-flex bg-white p-0.5 rounded-lg border border-[#0A192F]/12">
+                                <button type="button" id="btnZoomIn" aria-label="Aproximar mapa" class="min-h-[34px] w-8 flex items-center justify-center rounded-md text-[#0A192F] hover:bg-[#F5F2EB] font-mono text-xs font-bold transition">+</button>
+                                <button type="button" id="btnZoomOut" aria-label="Afastar mapa" class="min-h-[34px] w-8 flex items-center justify-center rounded-md text-[#0A192F] hover:bg-[#F5F2EB] font-mono text-xs font-bold transition">-</button>
+                                <button type="button" id="btnZoomFit" aria-label="Enquadrar país" class="min-h-[34px] px-2 flex items-center justify-center rounded-md text-[#0A192F] hover:bg-[#F5F2EB] font-mono text-[10px] font-bold transition">Focar</button>
+                                <button type="button" id="btnZoomReset" aria-label="Visão global" class="min-h-[34px] px-2 flex items-center justify-center rounded-md text-[#53647C] hover:text-[#0A192F] hover:bg-[#F5F2EB] font-mono text-[10px] font-bold transition">Global</button>
+                            </div>
+
+                            <div class="inline-flex bg-white p-0.5 rounded-lg border border-[#0A192F]/12">
+                                <button type="button" data-view="flat" class="view-btn min-h-[34px] px-2.5 py-1 rounded-md bg-[#0A192F] text-white font-mono text-[10px] font-bold transition">Mapa</button>
+                                <button type="button" data-view="globe" class="view-btn min-h-[34px] px-2.5 py-1 rounded-md text-[#53647C] hover:text-[#0A192F] font-mono text-[10px] font-bold transition">Globo 3D</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative w-full h-[360px] sm:h-[450px] bg-[#F5F2EB]">
+                        <div id="loadingMap" class="absolute inset-0 flex flex-col items-center justify-center z-10 text-[#53647C] bg-[#F5F2EB]/90">
+                            <i class="ph-bold ph-spinner animate-spin text-2xl text-[#C8102E] mb-2"></i>
+                            <span class="text-xs font-mono">Carregando malha cartográfica local...</span>
+                        </div>
+                        <svg id="svgMapa" class="w-full h-full block"></svg>
+
+                        <!-- HUD Flutuante do País Ativo -->
+                        <div id="mapFloatingHud" class="pointer-events-none absolute top-3 left-3 z-20 bg-white/92 backdrop-blur-sm border border-[#0A192F]/15 rounded-xl px-3 py-2 shadow-sm max-w-[265px]">
+                            <div class="flex items-center gap-2">
+                                <span id="hudDot" class="w-2.5 h-2.5 rounded-full bg-[#C8102E] shrink-0"></span>
+                                <span id="hudTitle" class="font-heading font-bold text-xs text-[#0A192F] truncate">Brasil</span>
+                            </div>
+                            <span id="hudMeta" class="font-mono text-[10px] text-[#53647C] block mt-0.5">“Vermelho como brasa”</span>
+                        </div>
+
+                        <!-- Tooltip de Hover -->
+                        <div id="mapTooltip" class="hidden pointer-events-none absolute bottom-3 right-3 z-20 bg-[#0A192F] text-white rounded-xl px-3 py-2 shadow-lg max-w-[245px]">
+                            <div class="flex items-center gap-2">
+                                <img id="ttFlag" src="" alt="" class="w-5 h-3.5 object-cover rounded-[2px] border border-white/20 hidden">
+                                <span id="ttNome" class="font-heading font-bold text-xs truncate"></span>
+                            </div>
+                            <span id="ttLiteral" class="font-mono text-[11px] text-[#A8C3A6] block mt-0.5 font-semibold"></span>
+                        </div>
+                    </div>
+
+                    <!-- Legenda das 5 Raízes Etimológicas -->
+                    <div class="px-4 py-2.5 border-t border-[#0A192F]/10 bg-[#F5F2EB]/40 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-[#53647C]">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-[#A8C3A6] border border-[#0A192F]/20 inline-block"></span> Paisagem</span>
+                            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-[#0A192F] inline-block"></span> Povo</span>
+                            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-[#3F6386] inline-block"></span> Direção</span>
+                            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-[#D88B7F] border border-[#0A192F]/20 inline-block"></span> Pessoa/Divindade</span>
+                            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-[#D6A756] border border-[#0A192F]/20 inline-block"></span> Fauna/Riqueza</span>
+                        </div>
+                        <span id="lblInteracaoHint">Toque em qualquer país no mapa</span>
+                    </div>
+                </section>
+
+                <!-- Painel Lateral: Ficha Etimológica -->
+                <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm p-4 sm:p-5 flex flex-col justify-between gap-4" aria-label="Significado literal e etimologia">
+                    <div>
+                        <div class="flex items-start justify-between gap-3 pb-3 mb-3 border-b border-[#0A192F]/10">
+                            <div class="min-w-0">
+                                <span id="badgeCategoria" class="inline-block px-2 py-0.5 rounded bg-[#0A192F] text-white font-mono text-[10px] font-bold uppercase tracking-wider mb-1">NATUREZA &amp; PAISAGEM</span>
+                                <h2 id="tituloPais" class="font-heading font-extrabold text-lg text-[#0A192F] leading-snug">Brasil</h2>
+                                <p id="subtituloPais" class="text-[11px] font-mono text-[#53647C] mt-0.5">América do Sul · Capital: Brasília</p>
+                            </div>
+
+                            <img id="flagDetail" src="/assets/flags/br.svg" alt="Bandeira do Brasil" class="w-12 h-8 object-cover rounded border border-[#0A192F]/15 shadow-xs shrink-0">
+                        </div>
+
+                        <!-- Card Hero Azul Marinho: Tradução Literal -->
+                        <div class="bg-[#0A192F] text-white rounded-xl p-4 mb-3.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-mono text-[10px] uppercase tracking-widest text-[#A8C3A6]">Tradução Literal</span>
+                                <span id="badgeIso" class="font-mono font-bold text-[10px] text-[#0A192F] bg-[#A8C3A6] px-2 py-0.5 rounded uppercase">BR</span>
+                            </div>
+                            <div id="valLiteral" class="font-heading font-extrabold text-xl sm:text-2xl tracking-tight text-white mt-1.5 leading-snug">“Vermelho como brasa”</div>
+                            <div class="text-[11px] font-mono text-slate-300 mt-2.5 pt-2 border-t border-white/10 flex items-center gap-1.5">
+                                <i class="ph-bold ph-book-open text-[#A8C3A6] shrink-0"></i>
+                                <span id="valRaiz">Tupi / Português · pau-brasil (brasa)</span>
+                            </div>
+                        </div>
+
+                        <!-- Explicação Histórica -->
+                        <div class="mb-3.5">
+                            <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-[#53647C] block mb-1.5">Origem Histórica</span>
+                            <p id="txtHistoria" class="text-xs text-[#1F334E] leading-relaxed bg-[#F5F2EB]/65 border-l-2 border-[#C8102E] pl-3 py-2 rounded-r-lg">
+                                Deriva do pau-brasil, árvore nativa cujo cerne avermelhado lembrava brasas acesas (“brasil”, do latim brasa) e gerava tinta rubra valiosa na Europa.
+                            </p>
+                        </div>
+
+                        <!-- Países da Mesma Raiz Semântica -->
+                        <div class="bg-[#F5F2EB] rounded-xl p-3 border border-[#0A192F]/10">
+                            <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-[#53647C] block mb-2">
+                                Outros na mesma categoria
+                            </span>
+                            <div id="relatedCountries" class="flex flex-wrap gap-1.5"></div>
+                        </div>
+                    </div>
+
+                    <!-- Botões de Compartilhamento Viral e Card PNG -->
+                    <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[#0A192F]/10">
+                        <a id="btnShareWhatsApp" href="#" target="_blank" rel="noopener noreferrer"
+                           class="flex-1 min-h-[44px] px-3.5 py-2 rounded-xl bg-[#0A192F] hover:bg-[#C8102E] text-white font-heading font-bold text-xs inline-flex items-center justify-center gap-1.5 transition shadow-sm">
+                            <i class="ph-bold ph-whatsapp-logo text-base"></i>
+                            <span>WhatsApp</span>
+                        </a>
+                        <button type="button" id="btnCopiarResumo"
+                                class="min-h-[44px] px-3 py-2 rounded-xl bg-[#F5F2EB] hover:bg-[#0A192F] text-[#0A192F] hover:text-white border border-[#0A192F]/15 font-mono font-bold text-xs inline-flex items-center justify-center gap-1.5 transition">
+                            <i class="ph-bold ph-copy"></i>
+                            <span id="txtCopiarResumo">Copiar</span>
+                        </button>
+                        <button type="button" id="btnDownloadCard"
+                                class="min-h-[44px] px-3 py-2 rounded-xl bg-[#F5F2EB] hover:bg-[#C8102E] text-[#0A192F] hover:text-white border border-[#0A192F]/15 font-mono font-bold text-xs inline-flex items-center justify-center gap-1.5 transition"
+                                aria-label="Baixar cartão em imagem PNG">
+                            <i class="ph-bold ph-download-simple"></i>
+                            <span>Card PNG</span>
+                        </button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- 5 KPIs das Origens Etimológicas (Clicáveis para Filtrar o Mapa) -->
+            <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-5" aria-label="Distribuição das raízes etimológicas">
+                <button type="button" data-cat-filter="paisagem" class="cat-kpi bg-white hover:border-[#0A192F] text-left rounded-xl p-3.5 border border-[#0A192F]/12 shadow-sm transition">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-[#53647C]">Paisagem</span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#A8C3A6] border border-[#0A192F]/20"></span>
+                    </div>
+                    <div id="kpiPaisagem" class="font-display font-black text-lg text-[#0A192F] mt-1">—</div>
+                    <span class="font-mono text-[10px] text-[#53647C] block">rios, relevo e clima</span>
+                </button>
+
+                <button type="button" data-cat-filter="povo" class="cat-kpi bg-white hover:border-[#0A192F] text-left rounded-xl p-3.5 border border-[#0A192F]/12 shadow-sm transition">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-[#53647C]">Povos</span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#0A192F]"></span>
+                    </div>
+                    <div id="kpiPovo" class="font-display font-black text-lg text-[#0A192F] mt-1">—</div>
+                    <span class="font-mono text-[10px] text-[#53647C] block">tribos e etnias</span>
+                </button>
+
+                <button type="button" data-cat-filter="direcao" class="cat-kpi bg-white hover:border-[#0A192F] text-left rounded-xl p-3.5 border border-[#0A192F]/12 shadow-sm transition">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-[#53647C]">Direção</span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#3F6386]"></span>
+                    </div>
+                    <div id="kpiDirecao" class="font-display font-black text-lg text-[#0A192F] mt-1">—</div>
+                    <span class="font-mono text-[10px] text-[#53647C] block">pontos cardeais</span>
+                </button>
+
+                <button type="button" data-cat-filter="pessoa" class="cat-kpi bg-white hover:border-[#0A192F] text-left rounded-xl p-3.5 border border-[#0A192F]/12 shadow-sm transition">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-[#53647C]">Pessoas</span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#D88B7F]"></span>
+                    </div>
+                    <div id="kpiPessoa" class="font-display font-black text-lg text-[#0A192F] mt-1">—</div>
+                    <span class="font-mono text-[10px] text-[#53647C] block">líderes e santos</span>
+                </button>
+
+                <button type="button" data-cat-filter="fauna_riqueza" class="cat-kpi col-span-2 sm:col-span-1 bg-white hover:border-[#0A192F] text-left rounded-xl p-3.5 border border-[#0A192F]/12 shadow-sm transition">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-[#53647C]">Fauna/Ouro</span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#D6A756]"></span>
+                    </div>
+                    <div id="kpiFauna" class="font-display font-black text-lg text-[#0A192F] mt-1">—</div>
+                    <span class="font-mono text-[10px] text-[#53647C] block">animais e metais</span>
+                </button>
+            </section>
+
+            <!-- Catálogo Completo dos 198 Países -->
+            <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm p-4 sm:p-5 mb-6" aria-label="Tabela etimológica dos 198 países">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-[#0A192F]/10">
+                    <div>
+                        <h2 class="font-heading font-bold text-sm sm:text-base text-[#0A192F] flex items-center gap-2">
+                            <i class="ph-bold ph-list-magnifying-glass text-[#C8102E]"></i>
+                            <span>Dicionário Toponímico Completo</span>
+                        </h2>
+                        <p class="text-[11px] font-mono text-[#53647C] mt-0.5">Toque em qualquer linha para localizar o país e sua etimologia no mapa</p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input id="inputFiltroTabela" type="search" placeholder="Filtrar país, significado ou língua..."
+                               class="min-h-[38px] px-3 py-1.5 bg-[#F5F2EB] border border-[#0A192F]/15 rounded-xl text-xs font-medium text-[#0A192F] placeholder-[#53647C] focus:outline-none focus:border-[#C8102E] w-48 sm:w-56">
+
+                        <select id="filtroGrupoTabela" aria-label="Filtrar continente ou categoria"
+                                class="min-h-[38px] px-3 py-1.5 bg-[#F5F2EB] border border-[#0A192F]/15 rounded-xl text-xs font-semibold text-[#0A192F] focus:outline-none">
+                            <option value="all" selected>Todos os 198 Países</option>
+                            <optgroup label="Origem Etimológica">
+                                <option value="cat:paisagem">Natureza &amp; Paisagem</option>
+                                <option value="cat:povo">Povo &amp; Etnia</option>
+                                <option value="cat:direcao">Direção &amp; Posição</option>
+                                <option value="cat:pessoa">Pessoa, Rei ou Divindade</option>
+                                <option value="cat:fauna_riqueza">Fauna &amp; Riquezas</option>
+                            </optgroup>
+                            <optgroup label="Continente">
+                                <option value="cont:América do Sul">América do Sul</option>
+                                <option value="cont:América do Norte">América do Norte</option>
+                                <option value="cont:América Central">América Central &amp; Caribe</option>
+                                <option value="cont:Europa">Europa</option>
+                                <option value="cont:Ásia">Ásia</option>
+                                <option value="cont:África">África</option>
+                                <option value="cont:Oceania">Oceania</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto max-h-[440px] overflow-y-auto dropdown-scroll">
+                    <table class="w-full text-left border-collapse min-w-[680px]">
+                        <thead class="sticky top-0 bg-white z-10 shadow-[0_1px_0_rgba(10,25,47,0.12)]">
+                            <tr class="text-[10px] font-mono uppercase tracking-wider text-[#53647C]">
+                                <th class="py-2.5 pr-3">País</th>
+                                <th class="py-2.5 px-2">Significado Literal</th>
+                                <th class="py-2.5 px-2">Origem</th>
+                                <th class="py-2.5 px-2">Língua / Raiz</th>
+                                <th class="py-2.5 pl-3">Continente</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbodyEtimologia" class="divide-y divide-[#0A192F]/8 text-xs"></tbody>
+                    </table>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-[#0A192F]/10 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-[#53647C]">
+                    <span>Fontes: Oxford Concise Dictionary of World Place Names · ONU UNGEGN · CerebroGeo VitaleGeo</span>
+                    <span>Base toponímica de 198 Estados e territórios</span>
+                </div>
+            </section>
+
+            <!-- Banner AdSense Inferior Responsivo -->
+            <div class="w-full my-6 text-center min-h-[120px] sm:min-h-[250px] bg-white/50 rounded-xl border border-[#0A192F]/10 flex items-center justify-center overflow-hidden">
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-client="ca-pub-6879770260785828"
+                     data-ad-slot="5140105675"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"></ins>
+                <script>
+                     try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+                </script>
+            </div>
+
+            <!-- Box Discreto de Retenção -->
+            <div class="p-5 rounded-2xl bg-[#0A192F] text-white flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                    <h4 class="font-heading font-bold text-sm text-white">Explore fronteiras anômalas e territórios peculiares</h4>
+                    <p class="text-xs text-slate-300 mt-1">Conheça 30 fronteiras cortando casas ao meio, enclaves duplos e terras sem dono no atlas de anomalias.</p>
+                </div>
+                <a href="/ferramentas/fronteiras-estranhas/" class="min-h-[44px] px-4 py-2 rounded-xl bg-[#C8102E] hover:bg-[#A00D24] text-white font-heading font-bold text-xs inline-flex items-center gap-2 transition shadow-sm shrink-0">
+                    <i class="ph-bold ph-map-pin-line"></i>
+                    <span>Abrir Fronteiras Estranhas</span>
+                </a>
+            </div>
+
+        </main>
+
+        <!-- Skyscraper AdSense Lateral Direito (Desktop xl:) -->
+        <aside class="hidden xl:flex flex-col w-[160px] 2xl:w-[200px] shrink-0 sticky top-24 h-[600px] items-center justify-center bg-white/50 rounded-xl border border-[#0A192F]/10 overflow-hidden text-center text-xs text-[#53647C]">
+            <ins class="adsbygoogle"
+                 style="display:inline-block;width:160px;height:600px"
+                 data-ad-client="ca-pub-6879770260785828"
+                 data-ad-slot="5140105675"></ins>
+            <script>
+                 try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+            </script>
+        </aside>
+
+    </div>
+
+    <!-- Rodapé VitaleGeo -->
+    <footer class="border-t border-[#0A192F]/10 bg-white py-8 px-6 text-center text-xs text-[#53647C]">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <span class="font-mono">© 2026 VitaleGeo — Observatório &amp; Cartografia Independente</span>
+            <div class="flex items-center gap-4">
+                <a href="/sobre" class="hover:text-[#0A192F] transition">Sobre</a>
+                <a href="/politica" class="hover:text-[#0A192F] transition">Privacidade</a>
+                <a href="/ferramentas" class="hover:text-[#0A192F] transition">Ferramentas</a>
+                <a href="/jogos" class="hover:text-[#0A192F] transition">Jogos</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            const PAISES = (window.CerebroGeo && window.CerebroGeo.paises) ? window.CerebroGeo.paises : [];
+            const paisByIso = new Map(PAISES.map(p => [p.iso2.toLowerCase(), p]));
+            const norm = (s) => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+            const CAT_META = {
+                paisagem: { label: 'Natureza & Paisagem', fill: '#A8C3A6', badgeCls: 'bg-[#A8C3A6]/40 text-[#0A192F]' },
+                povo: { label: 'Povo & Etnia', fill: '#0A192F', badgeCls: 'bg-[#0A192F] text-white' },
+                direcao: { label: 'Direção & Posição', fill: '#3F6386', badgeCls: 'bg-[#3F6386] text-white' },
+                pessoa: { label: 'Pessoa, Rei ou Divindade', fill: '#D88B7F', badgeCls: 'bg-[#C8102E] text-white' },
+                fauna_riqueza: { label: 'Fauna & Riquezas', fill: '#D6A756', badgeCls: 'bg-[#D6A756]/35 text-[#0A192F]' }
+            };
+
+            // Base etimológica completa para todos os 198 países/territórios do CerebroGeo
+            // Campos: l (tradução literal), c (categoria), r (raiz linguística), h (história)
+            const ETYM_DATA = {
+                // AMÉRICA DO SUL (12)
+                br: { l: 'Vermelho como brasa', c: 'paisagem', r: 'Português / Latim · brasa (pau-brasil)', h: 'Vem do pau-brasil, árvore da Mata Atlântica cujo cerne avermelhado lembrava brasas acesas e abastecia a indústria têxtil europeia com tinta rubra.' },
+                ar: { l: 'Terra da prata', c: 'fauna_riqueza', r: 'Latim · argentum (prata)', h: 'Batizada pelos conquistadores espanhóis que acreditavam existir uma lendária Serra da Prata subindo o estuário do Rio da Prata.' },
+                co: { l: 'Terra de Colombo', c: 'pessoa', r: 'Italiano / Latim · Cristóvão Colombo', h: 'Homenagem direta ao navegador genovês Cristóvão Colombo, idealizada por Francisco de Miranda e adotada por Simón Bolívar.' },
+                pe: { l: 'Terra do rio Birú', c: 'paisagem', r: 'Língua indígena / Quechua · Birú', h: 'Derivado de Birú, nome de um chefe local e rio ao sul do Panamá ouvido pelos exploradores espanhóis como referência às terras ricas ao sul.' },
+                cl: { l: 'Onde a terra termina', c: 'direcao', r: 'Aimará / Quechua · chilli', h: 'Possivelmente ligado ao termo aimará chilli (“onde termina a terra”) ou ao vale do rio Aconcágua, ou ainda ao canto de um pássaro local.' },
+                ve: { l: 'Pequena Veneza', c: 'paisagem', r: 'Italiano · Veneziola', h: 'Ao ver palafitas indígenas sobre o Lago de Maracaibo em 1499, Américo Vespúcio lembrou-se dos canais de Veneza e chamou a região de Veneziola.' },
+                ec: { l: 'Linha do Equador', c: 'direcao', r: 'Latim · aequator (igualador)', h: 'Batizado em referência direta à linha imaginária de latitude 0°, que iguala dia e noite nos equinócios e atravessa o território ao norte de Quito.' },
+                bo: { l: 'Terra de Bolívar', c: 'pessoa', r: 'Sobrenome · Simón Bolívar', h: 'Nomeada em 1825 em homenagem a Simón Bolívar, líder militar das guerras de independência sul-americanas e primeiro presidente do país.' },
+                py: { l: 'Rio que gera o mar', c: 'paisagem', r: 'Guarani · Paraguái', h: 'Interpretado como “rio que corre para o mar” ou “rio dos cocares de penas”, em alusão ao grande rio que corta o território de norte a sul.' },
+                uy: { l: 'Rio dos pássaros pintados', c: 'fauna_riqueza', r: 'Guarani · Uruguay', h: 'Nome herdado do Rio Uruguai; entre as traduções aceitas estão “rio dos pássaros uru” ou “rio dos caramujos”.' },
+                gy: { l: 'Terra de muitas águas', c: 'paisagem', r: 'Línguas aruaques · Guayana', h: 'Termo indígena que descreve o escudo das Guianas, cortado por dezenas de rios caudalosos, cachoeiras e planícies alagadas.' },
+                sr: { l: 'Terra dos povos Surinen', c: 'povo', r: 'Língua indígena · Surinen', h: 'Origina-se dos Surinen, povo indígena que habitava as margens do rio homônimo antes da chegada dos colonizadores europeus.' },
+
+                // AMÉRICA DO NORTE (3)
+                us: { l: 'Estados Unidos de Américo', c: 'pessoa', r: 'Latim · Americus Vespucius', h: 'O cartógrafo Martin Waldseemüller batizou o Novo Mundo de “America” em 1507 em homenagem ao navegador florentino Américo Vespúcio.' },
+                ca: { l: 'Aldeia / Povoado', c: 'paisagem', r: 'Iroquês (São Lourenço) · kanata', h: 'Em 1535, guias indígenas apontaram para a aldeia de Stadacona usando a palavra kanata (“povoado”), que Jacques Cartier registrou como o nome de toda a terra.' },
+                mx: { l: 'Umbigo da Lua', c: 'paisagem', r: 'Náuatle · Mēxihco', h: 'Associado ao centro do império asteca no Lago de Texcoco: metztli (lua), xictli (umbigo/centro) e -co (lugar), ou ligado ao deus Mexitli.' },
+
+                // AMÉRICA CENTRAL & CARIBE (20)
+                pa: { l: 'Abundância de peixes e borboletas', c: 'fauna_riqueza', r: 'Língua cueva · Panamá', h: 'Designava originalmente uma vila de pescadores indígenas no Pacífico, traduzida como “lugar de muitos peixes” ou nome de árvore local.' },
+                cr: { l: 'Costa Rica', c: 'fauna_riqueza', r: 'Espanhol · Costa Rica', h: 'Nome dado por exploradores espanhóis encantados com o ouro usado pelos povos nativos e a exuberância natural do litoral caribenho.' },
+                gt: { l: 'Lugar de muitas árvores', c: 'paisagem', r: 'Náuatle · Cuauhtēmallān', h: 'Adaptação espanhola do termo náuatle levado por aliados tlaxcaltecas, traduzindo o nome maia-quiché K’iche’ (“muitas árvores”).' },
+                hn: { l: 'Profundezas', c: 'paisagem', r: 'Espanhol · Honduras', h: 'Atribuído a navegadores que tiveram dificuldade para ancorar nas águas profundas da costa caribenha, exclamando “graças a Deus que saímos destas profundezas”.' },
+                sv: { l: 'O Salvador (Cristo)', c: 'pessoa', r: 'Espanhol · El Salvador', h: 'Homenagem religiosa a Jesus Cristo (“O Salvador”), herdada da província colonial de San Salvador fundada em 1525.' },
+                ni: { l: 'Terra de Nicarao e água', c: 'pessoa', r: 'Náuatle / Espanhol · Nicarao + agua', h: 'Combina o nome do cacique Nicarao, líder indígena que negociou com os espanhóis em 1522, com a palavra espanhola agua pelos grandes lagos.' },
+                bz: { l: 'Águas barrentas', c: 'paisagem', r: 'Maia · Belix', h: 'Provavelmente derivado do termo maia belix (“águas turvas/lamacentas”) em referência ao Rio Belize, ou de uma corruptela do pirata escocês Peter Wallace.' },
+                cu: { l: 'Lugar central / Terra fértil', c: 'paisagem', r: 'Taíno · Cubanacán / Coabana', h: 'Vem dos termos taínos cubao (“onde há terra fértil”) ou cubanacán (“lugar central”), registrados na expedição de Colombo em 1492.' },
+                do: { l: 'Terra do Dia do Senhor', c: 'pessoa', r: 'Latim · Dies Dominicus (São Domingos)', h: 'Derivado de Santo Domingo, capital fundada por Bartolomeu Colombo em homenagem a São Domingos de Gusmão e ao domingo de chegada.' },
+                ht: { l: 'Terra de montanhas altas', c: 'paisagem', r: 'Taíno · Ayiti', h: 'Nome indígena taíno recuperado após a revolução de 1804 em substituição ao nome colonial francês Saint-Domingue.' },
+                jm: { l: 'Terra de madeira e água', c: 'paisagem', r: 'Taíno · Xaymaca', h: 'Nome original dado pelos povos aruaques/taínos, descrevendo as florestas tropicais e dezenas de rios da ilha caribenha.' },
+                tt: { l: 'Trindade e Tabaco', c: 'paisagem', r: 'Espanhol / Aruaque · Trinidad + Tavaco', h: 'Trinidad foi batizada por Colombo em alusão à Santíssima Trindade (três picos avistados); Tobago deriva do formato semelhante ao cachimbo indígena de tabaco.' },
+                bs: { l: 'Águas rasas', c: 'paisagem', r: 'Espanhol · baja mar', h: 'Os navegadores espanhóis chamaram o arquipélago de Islas de Baja Mar devido aos extensos bancos de areia e recifes pouco profundos.' },
+                bb: { l: 'Os barbudos', c: 'paisagem', r: 'Português · Os Barbado', h: 'Navegadores portugueses chamaram a ilha de “Os Barbados” por causa das figueiras-bravas cujas raízes aéreas pareciam longas barbas.' },
+                lc: { l: 'Santa Luzia', c: 'pessoa', r: 'Francês / Latim · Sainte-Lucie', h: 'Unica nação soberana batizada em homenagem direta a uma mulher histórica: Santa Lúcia de Siracusa, cujo dia coincide com o avistamento europeu.' },
+                vc: { l: 'São Vicente e Romãs', c: 'pessoa', r: 'Espanhol · San Vicente + Granadas', h: 'Colombo avistou a ilha no dia de São Vicente de Saragoça (1498); Granadinas remete à cidade espanhola de Granada e ao fruto romã.' },
+                gd: { l: 'Romã / Cidade de Granada', c: 'paisagem', r: 'Espanhol · Granada', h: 'Batizada inicialmente de Concepción, ganhou o nome Granada por viajantes espanhóis que compararam suas colinas às da região da Andaluzia.' },
+                ag: { l: 'Antiga e Barbuda', c: 'pessoa', r: 'Espanhol · Santa María la Antigua', h: 'Antígua homenageia a Igreja de Santa María la Antigua em Sevilha; Barbuda refere-se às raízes pendentes das figueiras que pareciam barbas.' },
+                dm: { l: 'Domingo (Dia do Senhor)', c: 'direcao', r: 'Latim · Dies Dominica', h: 'Colombo avistou esta ilha montanhosa das Pequenas Antilhas em um domingo, 3 de novembro de 1493, dando-lhe o nome do dia da semana.' },
+                kn: { l: 'São Cristóvão e Neves', c: 'pessoa', r: 'Espanhol · San Cristóbal + Las Nieves', h: 'São Cristóvão homenageia o santo padroeiro dos viajantes; Névis vem de Nuestra Señora de las Nieves, pois as nuvens no vulcão pareciam neve.' },
+
+                // EUROPA (46)
+                pt: { l: 'Porto de Cale (Porto Belo)', c: 'paisagem', r: 'Latim · Portus Cale', h: 'Nasceu da junção do porto romano às margens do Douro com o antigo povoado de Cale (do grego kalós, “belo”, ou de origem celta), originando o Condado Portucalense.' },
+                es: { l: 'Terra dos coelhos', c: 'fauna_riqueza', r: 'Fenício · i-shaphan-im', h: 'Navegadores fenícios avistaram coelhos-bravos em abundância na Península Ibérica e confundiram-nos com híraces (shaphan), batizando a costa de “ilha dos híraces”.' },
+                fr: { l: 'Terra dos Francos (Livres)', c: 'povo', r: 'Germânico · Frank (livre / ousado)', h: 'Deriva da confederação germânica dos Francos, cujo nome significava “homens livres” ou “atiradores de lança” e que dominou a Gália após Roma.' },
+                gb: { l: 'Terra dos Bretões Pintados', c: 'povo', r: 'Celta / Latim · Pritani / Britannia', h: 'De Prydain/Pritani (“povo tatuado/pintado”, alusão às pinturas corporais celtas de batalha), somado à união política dos reinos britânicos.' },
+                ie: { l: 'Terra da deusa Ériu (Abundante)', c: 'pessoa', r: 'Irlandês antigo · Ériu', h: 'Vem de Ériu, deusa tutelar celta da soberania e fertilidade da ilha, combinada com o germânico land (“terra”).' },
+                de: { l: 'Terra de todas as tribos', c: 'povo', r: 'Germânico · Alamanni (all + mann)', h: 'Em português vem do povo germânico dos Alamanos (“todos os homens”); em alemão (Deutschland) vem de diutisc (“língua do povo”).' },
+                it: { l: 'Terra dos bezerros', c: 'fauna_riqueza', r: 'Ósco / Grego · Víteliú / Italía', h: 'Originalmente aplicado à Calábria, cujo povo adorava o touro jovem (vitulus em latim), tornando-se “terra do gado jovem”.' },
+                ch: { l: 'Terra queimada / Pântano', c: 'paisagem', r: 'Alto-alemão antigo · Schwyz', h: 'Herdado do cantão fundador de Schwyz, cujo nome remete a uma área de floresta derrubada e queimada para abrir pastagens alpinas.' },
+                at: { l: 'Reino do Leste', c: 'direcao', r: 'Alto-alemão antigo · Ostarrîchi', h: 'Designava a marca oriental (Fronteira Leste) do Império Franco e do Sacro Império Romano-Germânico diante das planícies húngaras.' },
+                be: { l: 'Terra dos Belgas (Ferozes)', c: 'povo', r: 'Celta · Belgae (os que incham de fúria)', h: 'Vem da província romana da Gallia Belgica, habitada pela confederação celto-germânica dos Belgas descrita por Júlio César.' },
+                nl: { l: 'Terras Baixas', c: 'paisagem', r: 'Neerlandês · Nederlanden', h: 'Descrição geográfica direta: cerca de um quarto do território está abaixo do nível do mar, protegido por diques e pôlderes.' },
+                lu: { l: 'Pequeno Castelo', c: 'paisagem', r: 'Alto-alemão antigo · Lucilinburhuc', h: 'Formado a partir da antiga fortaleza romana comprada em 963 pelo conde Sigefredo, traduzida literalmente como “pequena fortaleza”.' },
+                mc: { l: 'Casa Única / Monge Solitário', c: 'pessoa', r: 'Grego · Monoikos', h: 'Vem do antigo porto grego de Héracles Monoikos (“aquele que habita sozinho”), transformado depois em Monaco.' },
+                ad: { l: 'Terra de arbustos', c: 'paisagem', r: 'Pré-romano / Basco · andurrial', h: 'Possivelmente ligado ao termo basco-ibérico para “mato / terreno íngreme coberto de arbustos” nos altos Pireneus.' },
+                li: { l: 'Pedra Clara', c: 'paisagem', r: 'Alemão · Liechtenstein (licht + stein)', h: 'Herdou o sobrenome da família nobre austríaca de Liechtenstein (nome de seu castelo ancestral de “pedra brilhante”).' },
+                sm: { l: 'Terra de São Marinho', c: 'pessoa', r: 'Italiano · San Marino', h: 'Homenagem ao pedreiro cristão São Marinho da Dalmácia, que fundou uma comunidade monástica no Monte Titano em 301 d.C.' },
+                va: { l: 'Colina dos Vates (Profetas)', c: 'pessoa', r: 'Latim / Etrusco · Mons Vaticanus', h: 'Designava a colina romana na margem direita do Tibre onde etruscos e romanos consultavam adivinhos (vates).' },
+                mt: { l: 'Refúgio ou Terra do Mel', c: 'fauna_riqueza', r: 'Fenício / Grego · Maleth / Melita', h: 'Os fenícios a chamavam de Maleth (“porto seguro”), enquanto os gregos associavam Melita à produção famosa de mel da ilha.' },
+                gr: { l: 'Terra dos Graecoi (Helenos)', c: 'povo', r: 'Latim · Graecia', h: 'Os romanos estenderam o nome de uma tribo costeira do Épiro (os Graecoi) a todos os helenos (Elláda).' },
+                cy: { l: 'Terra do cobre (ou ciprestes)', c: 'fauna_riqueza', r: 'Grego / Latim · Kypros / cuprum', h: 'Na Antiguidade, a ilha era a maior fonte de cobre do Mediterrâneo; o metal latino cuprum recebeu justamente o nome da ilha.' },
+                pl: { l: 'Terra dos campos abertos', c: 'paisagem', r: 'Eslavo · pole (campo / planície)', h: 'Vem da tribo eslava dos Polanos (“habitantes dos campos abertos”), que unificou as planícies entre os rios Vístula e Oder.' },
+                cz: { l: 'Terra dos Tchecos', c: 'povo', r: 'Eslavo · Čechové', h: 'Refere-se à tribo eslava dos tchecos da Boêmia; a lenda atribui a origem ao patriarca mítico Čech que subiu o Monte Říp.' },
+                sk: { l: 'Terra dos Eslavos (Falantes)', c: 'povo', r: 'Eslavo · Sloveni (slovo = palavra)', h: 'Origina-se do mesmo radical que designa “os que falam a mesma língua” (slovo), diferenciando os eslavos dos povos vizinhos.' },
+                hu: { l: 'Terra das Dez Flechas (Onogures)', c: 'povo', r: 'Turco antigo · On-Ogur', h: 'Os europeus associaram os magiares à confederação nômade dos Onogures (“dez tribos / dez flechas”), influenciada também pelos Hunos.' },
+                ro: { l: 'Terra dos Romanos', c: 'povo', r: 'Latim · Romanus', h: 'Preserva o orgulho da província romana da Dácia, onde o latim vulgar sobreviveu isolado e originou a língua romena.' },
+                bg: { l: 'Terra dos Búlgaros (Mestiços)', c: 'povo', r: 'Turco antigo · bulgha (misturar)', h: 'Batizada pelos protobúlgaros túrquicos que cruzaram o Danúbio no século VII e se fundiram com a maioria eslava local.' },
+                no: { l: 'Caminho do Norte', c: 'direcao', r: 'Nórdico antigo · Norðrvegr', h: 'Indicava literalmente a rota marítima costeira que levava os navegadores vikings rumo ao norte gelado da Escandinávia.' },
+                se: { l: 'Reino dos Suíones', c: 'povo', r: 'Nórdico antigo · Sveariki (Sverige)', h: 'De Svear (“nosso próprio povo”) + riki (“reino”), designando a confederação tribal germânica instalada ao redor do Lago Mälaren.' },
+                fi: { l: 'Terra dos Fineses (Nômades)', c: 'povo', r: 'Germânico · Finnar (Suomi)', h: 'Em línguas germânicas referia-se aos caçadores-coletores do norte; em finlandês (Suomi), provavelmente significa “terra de pântanos”.' },
+                dk: { l: 'Fronteira dos Danos', c: 'povo', r: 'Germânico · Danmǫrk', h: 'Combina o nome do povo germânico dos Danos (possivelmente “habitantes da planície”) com mark (“fronteira / marca”).' },
+                is: { l: 'Terra do Gelo', c: 'paisagem', r: 'Nórdico antigo · Ísland', h: 'O navegador viking Flóki Vilgerðarson subiu uma montanha, viu um fiorde repleto de gelo flutuante e deu à ilha seu nome dramático.' },
+                ee: { l: 'Terra do Leste', c: 'direcao', r: 'Germânico · Aesti / East', h: 'Designava os povos situados a leste do Mar Báltico segundo relatos romanos de Tácito e navegadores escandinavos.' },
+                lv: { l: 'Terra dos Letgálios (Rio Lata)', c: 'povo', r: 'Báltico · Latgale', h: 'Vem do povo báltico dos Letgálios/Latvji, cujo nome deriva de um antigo hidrônimo que significa “rio que corre/flui”.' },
+                lt: { l: 'Terra da Chuva ou Litoral', c: 'paisagem', r: 'Báltico · Lietuva', h: 'Associado ao antigo rio Lietava ou à raiz báltica lietus (“chuva”) e lieti (“derramar”), remetendo a planícies úmidas.' },
+                ua: { l: 'Terra de Fronteira', c: 'direcao', r: 'Eslavo · u-krajina', h: 'Origina-se do termo eslavo para “região fronteiriça / terra à margem”, referindo-se às estepes meridionais da antiga Rus de Kiev.' },
+                by: { l: 'Rússia Branca', c: 'paisagem', r: 'Eslavo · Belaya Rus', h: 'Termo histórico medieval em que “branco” simbolizava terras livres, cristãs ou de vestimentas de linho claro na bacia do Dniepre.' },
+                md: { l: 'Terra do Rio Moldova', c: 'paisagem', r: 'Dácio / Eslavo · Mulda', h: 'Herdado do Principado da Moldávia e do Rio Moldova, cuja origem remete a termos antigos para “poeira” ou “pinheiro”.' },
+                al: { l: 'Terra das Montanhas (ou Águias)', c: 'paisagem', r: 'Ilírio / Albanês · Alb / Shqipëria', h: 'Albânia vem do radical indo-europeu alb (“colina/montanha”); em albanês (Shqipëria), significa “Terra das Águias”.' },
+                mk: { l: 'Terra dos Altos / Longos', c: 'povo', r: 'Grego antigo · Makednos (alto)', h: 'De Makedones (“os altos / montanheses”), antigo povo ao norte da Grécia; “do Norte” foi adicionado pelo Acordo de Prespa em 2019.' },
+                me: { l: 'Montanha Negra', c: 'paisagem', r: 'Veneziano · Monte Negro (Crna Gora)', h: 'Marinheiros venezianos batizaram os picos do Monte Lovćen assim devido às florestas escuras de pinheiros que pareciam pretas vistas do mar.' },
+                rs: { l: 'Terra dos Sérvios (Aliados)', c: 'povo', r: 'Eslavo · Srbi', h: 'Vem da tribo eslava dos sérvios, com raiz associada a “parentes / aliados” ou “vigilantes do rebanho”.' },
+                ba: { l: 'Rio Corrente e Terra do Duque', c: 'paisagem', r: 'Ilírio / Germânico · Bosona + Herzog', h: 'Bósnia vem do Rio Bosna (“água corrente”); Herzegovina significa literalmente “terra do duque” (Herceg Stjepan).' },
+                hr: { l: 'Terra dos Croatas (Guerreiros)', c: 'povo', r: 'Eslavo / Iraniano · Hrvati', h: 'Deriva do etnônimo medieval Hrvati, frequentemente ligado a raízes sármatas/eslavas que significam “guardiões” ou “montanheses”.' },
+                si: { l: 'Terra dos Eslovenos', c: 'povo', r: 'Eslavo · Slovenija', h: 'Derivado de Sloveni (“aqueles que compartilham a palavra”), preservando a autodenominação eslava original.' },
+                xk: { l: 'Campo dos Melros', c: 'fauna_riqueza', r: 'Sérvio · Kosovo Polje (kos = melro)', h: 'Abreviação da planície histórica de Kosovo Polje, traduzida literalmente como o “Campo dos Pássaros Melros”.' },
+                ru: { l: 'Terra dos Remadores (Rus)', c: 'povo', r: 'Nórdico antigo · Rōþs (remar)', h: 'Os navegadores vikings suecos (varegues) eram chamados de Rus (“homens que remam”) pelos povos fínicos ao cruzar os rios do Leste Europeu.' },
+
+                // ÁSIA (48)
+                cn: { l: 'Reino do Meio', c: 'direcao', r: 'Mandarim · Zhōngguó (中國)', h: 'Seu nome interno Zhōngguó significa “País do Centro”; o termo ocidental China vem da dinastia unificadora Qin (Ch’in).' },
+                jp: { l: 'Origem do Sol', c: 'direcao', r: 'Japonês · Nihon / Nippon (日本)', h: 'Visto da China continental, o arquipélago ficava exatamente onde o sol nasce no horizonte, originando os caracteres “Sol” + “Raiz/Origem”.' },
+                kr: { l: 'Terra da Grande Han', c: 'povo', r: 'Coreano · Daehan Minguk / Goryeo', h: 'Korea vem da dinastia medieval Goryeo (“alta beleza”); o nome oficial Hanguk homenageia as antigas confederações tribais Samhan.' },
+                kp: { l: 'Manhã Calma (Joseon)', c: 'paisagem', r: 'Coreano · Chosŏn (朝鮮)', h: 'Além de herdar Korea de Goryeo, seu nome próprio Chosŏn remete poeticamente à “Terra da Manhã Serena/Fresca”.' },
+                in: { l: 'Terra do Rio Indo (Bharata)', c: 'paisagem', r: 'Sânscrito · Sindhu (grande rio)', h: 'Os persas pronunciavam o rio Sindhu como Hindu, que os gregos transformaram em India. Constitucionalmente também se chama Bharat.' },
+                pk: { l: 'Terra dos Puros', c: 'povo', r: 'Urdu / Persa · Pāk (puro) + -istān', h: 'Acrônimo criado em 1933 por Choudhry Rahmat Ali reunindo Punjab, Afghania, Kashmir, Sindh e Baluchistan, lido como “Terra dos Puros”.' },
+                id: { l: 'Ilhas da Índia', c: 'direcao', r: 'Grego · Indos + nesos (ilha)', h: 'Cunhado por etnólogos europeus no século XIX combinando Índia com o termo grego para “ilhas” (Arquipélago Indiano).' },
+                ph: { l: 'Terra do Rei Filipe II', c: 'pessoa', r: 'Espanhol · Las Islas Filipinas', h: 'Batizada em 1543 pelo explorador Ruy López de Villalobos em homenagem ao então príncipe herdeiro da Espanha, futuro Rei Filipe II.' },
+                vn: { l: 'Povo Viet do Sul', c: 'direcao', r: 'Vietnamita / Chinês · Việt Nam (越南)', h: 'Combina o nome do antigo povo Yue/Việt com Nam (“Sul”), distinguindo os habitantes meridionais ao sul dos antigos reinos chineses.' },
+                th: { l: 'Terra dos Homens Livres', c: 'povo', r: 'Tailandês · Prathet Thai', h: 'Em 1939 o antigo Reino do Sião mudou seu nome para enfatizar thai (“livre”), refletindo que nunca foi colonizado pela Europa.' },
+                my: { l: 'Terra dos Malaios (Montanha)', c: 'povo', r: 'Tâmil / Malaio · Malaiur (cidade da montanha)', h: 'Origina-se do antigo reino de Melayu em Sumatra, possivelmente ligado a termos dravídicos para “colina/montanha”.' },
+                sg: { l: 'Cidade do Leão', c: 'fauna_riqueza', r: 'Sânscrito · Siṃhapura (singa + pura)', h: 'Segundo a Crônica Malaia, o príncipe Sang Nila Utama avistou uma criatura que tomou por um leão na ilha e fundou Singapura.' },
+                kz: { l: 'Terra dos Livres / Errantes', c: 'povo', r: 'Turco · Qazaq + -stān', h: 'O termo qazaq designava cavaleiros e guerreiros independentes das estepes euroasiáticas que não se submetiam a um cã.' },
+                uz: { l: 'Terra do Senhor de Si Mesmo', c: 'povo', r: 'Turco · Öz (próprio) + Bek (senhor)', h: 'Ligado a Öz Beg Khan (governante da Horda Dourada) ou à expressão turca para “povo autônomo / senhor de si”.' },
+                tm: { l: 'Terra dos Turcomenos', c: 'povo', r: 'Turco / Persa · Türkmen + -istān', h: 'Nome dos povos turcomanos oguzes convertidos ao Islã na Ásia Central (etimologicamente “semelhantes aos turcos” ou “turcos puros”).' },
+                kg: { l: 'Terra das 40 Tribos', c: 'povo', r: 'Turco · Kyrk (quarenta) + kyz (filhas/tribos)', h: 'A etimologia popular associa o povo quirguiz às quarenta tribos lendárias unidas pelo herói épico Manas.' },
+                tj: { l: 'Terra dos Coroados', c: 'povo', r: 'Persa · Tāj (coroa)', h: 'Originalmente usada pelos persas para povos de fala iraniana (e pelos árabes da tribo Tayy), reinterpretada modernamente como “portadores da coroa”.' },
+                sa: { l: 'Arábia da Família Saud', c: 'pessoa', r: 'Árabe · Āl Saʻūd', h: 'Único país moderno nomeado em referência direta à dinastia real governante (Casa de Saud), unificada por Ibn Saud em 1932.' },
+                ir: { l: 'Terra dos Arianos (Nobres)', c: 'povo', r: 'Persa antigo · Āryānām (nobre)', h: 'Em 1935 o governo pediu ao mundo que substituísse o exônimo grego “Pérsia” pelo nome histórico nativo Irã (“terra dos nobres/arianos”).' },
+                iq: { l: 'Terras Baixas / Margem do Rio', c: 'paisagem', r: 'Árabe / Persa antigo · al-ʻIrāq', h: 'Designava a planície aluvial baixa ao redor dos rios Tigre e Eufrates, ou remontava à antiquíssima cidade suméria de Uruk.' },
+                tr: { l: 'Terra dos Turcos (Fortes)', c: 'povo', r: 'Turco antigo · Türk (forte / capacete)', h: 'Dos antigos povos Göktürks das estepes da Ásia Central, cuja raiz simboliza força, vigor e maturidade.' },
+                il: { l: 'Aquele que Luta com Deus', c: 'pessoa', r: 'Hebraico · Yisrāʾēl', h: 'Nome dado ao patriarca bíblico Jacó após sua luta noturna junto ao rio Jaboque, traduzido tradicionalmente como “aquele que persevera com Deus”.' },
+                ps: { l: 'Terra dos Filisteus', c: 'povo', r: 'Grego / Hebraico · Palaistínē / Peleshet', h: 'Herdado da antiga costa meridional ocupada pelos filisteus (“povos migrantes do mar”) e adotado por Heródoto e pelo Império Romano.' },
+                jo: { l: 'Rio que Desce', c: 'paisagem', r: 'Hebraico / Semítico · Yarden (descer)', h: 'Nomeado em referência ao Rio Jordão, que desce abruptamente das nascentes do Monte Hermon até o Mar Morto, ponto mais baixo da Terra.' },
+                lb: { l: 'Montanha Branca (Neve)', c: 'paisagem', r: 'Semítico · LBN (branco)', h: 'Alusão aos picos da Cordilheira do Monte Líbano, cobertos de neve durante grande parte do ano e visíveis do Mediterrâneo.' },
+                sy: { l: 'Terra da Assíria', c: 'povo', r: 'Grego / Acadiano · Assur', h: 'Os gregos simplificaram “Assíria” (terra do antigo império e deus Assur) para Syria ao designar o Levante oriental.' },
+                ae: { l: 'União dos Principados', c: 'pessoa', r: 'Árabe · Imārāt (emirados)', h: 'Federação formada em 1971 por sete emirados (principados governados por emires) ao longo da costa do Golfo Pérsico.' },
+                qa: { l: 'Ponto de Encontro / Pingo', c: 'paisagem', r: 'Árabe · Qaṭar (Catara)', h: 'Já registrado por Plínio e Ptolomeu como Catara/Cadara, associado a um antigo entreposto costeiro ou à raiz árabe para gota/chuva.' },
+                kw: { l: 'Pequeno Forte junto à Água', c: 'paisagem', r: 'Árabe · Kūt (diminutivo Kuwayt)', h: 'Refere-se ao pequeno forte costeiro construído no século XVII às margens da baía estratégica do Golfo Pérsico.' },
+                om: { l: 'Terra Fértil / Habitada', c: 'paisagem', r: 'Árabe · ʻUmān (permanecer / água)', h: 'Associado a termos árabes antigos para permanência e águas abundantes nos oásis das montanhas de Al Hajar.' },
+                ye: { l: 'Terra da Direita (Abençoada)', c: 'direcao', r: 'Árabe · Yaman (direita / sul)', h: 'Para quem olha para o nascer do sol a partir de Meca, o Iêmen fica à mão direita (yamin), palavra que também significa “abençoado/feliz”.' },
+                bh: { l: 'Os Dois Mares', c: 'paisagem', r: 'Árabe · al-Baḥrayn (dois mares)', h: 'Alusão à coexistência rara de água salgada do Golfo Pérsico e nascentes submarinas de água doce ao redor da ilha.' },
+                af: { l: 'Terra dos Afegãos', c: 'povo', r: 'Persa · Afghān + -istān', h: 'Termo histórico persa que designava os povos pashtuns das montanhas do Hindu Kush, combinado ao sufixo “lugar de”.' },
+                bd: { l: 'País de Bengala', c: 'povo', r: 'Bengali · Bangla (povo) + desh (país)', h: 'Adotado na independência de 1971 unindo o nome histórico da região de Bengala ao termo sânscrito/bengali desh (“país”).' },
+                lk: { l: 'Ilha Resplandecente', c: 'paisagem', r: 'Sânscrito · Śrī (venerável) + Laṅkā (ilha)', h: 'Substituiu o nome colonial Ceilão em 1972, retomando o nome clássico épico da ilha (“terra brilhante e auspiciosa”).' },
+                np: { l: 'Morada no Sopé da Montanha', c: 'paisagem', r: 'Sânscrito / Tibetano · Nipa (sopé) + alaya (morada)', h: 'Descreve literalmente a geografia do Vale de Catmandu aninhado logo abaixo da parede monumental do Himalaia.' },
+                bt: { l: 'Terra do Dragão do Trovão', c: 'fauna_riqueza', r: 'Dzongkha · Druk Yul (Bhotanta)', h: 'Internamente chama-se Druk Yul (“Terra do Dragão do Trovão”) pelas tempestades no Himalaia; Butão vem de Bhotanta (“confim do Tibete”).' },
+                mv: { l: 'Guirlanda de Ilhas', c: 'paisagem', r: 'Sânscrito · Māla (guirlanda) + dvīpa (ilha)', h: 'Descreve com precisão visual os 26 atóis de coral alinhados como um colar de pérolas no Oceano Índico.' },
+                mn: { l: 'Terra dos Mongóis (Bravos)', c: 'povo', r: 'Mongol · Monggol', h: 'Originalmente o nome da tribo unificada por Genghis Khan no século XIII, interpretado tradicionalmente como “os bravos” ou “eternos”.' },
+                tw: { l: 'Baía em Terraços', c: 'paisagem', r: 'Siraya / Mandarim · Tayouan / 臺灣', h: 'Adaptação de uma vila indígena costeira próxima a Tainan que significava “terraços de areia sobre a baía”.' },
+                mm: { l: 'Terra dos Fortes / Rápidos', c: 'povo', r: 'Birmanês · Myanma / Bamar', h: 'Forma literária tradicional do etnônimo Bamar (“Birmânia”), interpretada pelos linguistas como “os primeiros habitantes” ou “os fortes”.' },
+                kh: { l: 'Terra dos Descendentes de Kambu', c: 'pessoa', r: 'Sânscrito · Kambujadeśa', h: 'Homenagem ao sábio mítico Kambu Swayambhuva, fundador lendário da linhagem real que ergueu o Império Khmer.' },
+                la: { l: 'Terra de Um Milhão de Elefantes', c: 'fauna_riqueza', r: 'Laociano · Lan Xang / Muang Lao', h: 'Vem do povo Lao e do reino histórico clássico de Lan Xang, cujo título oficial significava “Um Milhão de Elefantes”.' },
+                bn: { l: 'Morada da Paz', c: 'paisagem', r: 'Malaio / Árabe · Brunei Darussalam', h: 'O nome oficial Brunei Darussalam combina um antigo termo para a ilha de Bornéu com a expressão árabe “Morada da Paz”.' },
+                tl: { l: 'Leste do Leste', c: 'direcao', r: 'Malaio + Português · Timur (leste) + Leste', h: 'Exemplo famoso de tautologia geográfica: tanto timur em malaio quanto leste em português significam literalmente “Oriente”.' },
+                ge: { l: 'Terra dos Agricultores (ou São Jorge)', c: 'povo', r: 'Grego / Persa · Georgios / Gurj', h: 'No Ocidente fundiu-se o termo grego georgos (“lavrador”) ao culto a São Jorge; os locais chamam o país de Sakartvelo.' },
+                am: { l: 'Terra dos descendentes de Aram', c: 'pessoa', r: 'Persa / Grego · Armina (Hayastan)', h: 'Exônimo registrado nas inscrições persas de Dario I; em armênio nativo (Hayastan) refere-se ao patriarca mítico Hayk.' },
+                az: { l: 'Terra do Fogo Eterno', c: 'paisagem', r: 'Persa antigo · Āturpātakān (guardião do fogo)', h: 'Deriva de Atropates, sátrapa persa cujo nome significa “protegido pelo fogo sagrado”, reforçado pelas chamas naturais de gás em Baku.' },
+
+                // ÁFRICA (55)
+                eg: { l: 'Templo da Alma de Ptah', c: 'pessoa', r: 'Egípcio antigo / Grego · Hut-ka-Ptah → Aigyptos', h: 'Os gregos adaptaram o nome do grande santuário de Mênfis (Hut-ka-Ptah); em árabe moderno (Misr), significa “fronteira / metrópole”.' },
+                za: { l: 'Terra ao Sul da África', c: 'direcao', r: 'Latim · Africa (terra sem frio)', h: 'Originalmente aplicado pelos romanos apenas à Tunísia (possivelmente da tribo Afri ou “ensolarada”), combinado à posição austral no continente.' },
+                ng: { l: 'Terra do Rio Níger', c: 'paisagem', r: 'Berbere · gher n-gheren (rio dos rios)', h: 'Cunhado em 1897 por Flora Shaw a partir do Rio Níger, cujo nome berbere significa literalmente “rio dentre os rios”.' },
+                dz: { l: 'As Ilhas', c: 'paisagem', r: 'Árabe · al-Jazāʾir', h: 'Refere-se às ilhotas rochosas que ficavam diante do antigo porto de Argel (depois conectadas ao continente por um molhe).' },
+                ma: { l: 'O Extremo Ocidente', c: 'direcao', r: 'Árabe · al-Maghrib al-Aqṣā', h: 'Enquanto “Marrocos” vem da antiga capital Marrakech (“Terra de Deus”), os marroquinos o chamam de Al-Maghrib (“onde o sol se põe”).' },
+                et: { l: 'Terra dos Rostos Queimados', c: 'povo', r: 'Grego antigo · Aithiops (aitho + ops)', h: 'Termo usado por Homero e pelos gregos clássicos para descrever os povos de pele escura banhada pelo sol ao sul do Egito.' },
+                ke: { l: 'Montanha Brilhante (Avestruz)', c: 'paisagem', r: 'Kikuyu · Kirinyaga', h: 'Nomeado em referência ao Monte Quênia, cuja cúpula nevada contrastando com rocha negra lembrava as penas de um avestruz macho.' },
+                tz: { l: 'Tanganica + Zanzibar', c: 'paisagem', r: 'Suaíli / Persa · Tanganyika + Zanj-bar', h: 'Nome portmanteau criado em 1964 na fusão de Tanganica (“vela na mata / grande lago”) com a ilha de Zanzibar (“costa dos negros”).' },
+                cd: { l: 'Terra dos Bakongo (Caçadores)', c: 'povo', r: 'Kikongo · Kongo', h: 'Herdado do poderoso Reino do Kongo às margens do Rio Congo, habitado pelo povo bakongo (“caçadores / panteras”).' },
+                cg: { l: 'Terra do Rio Congo', c: 'povo', r: 'Kikongo · Kongo', h: 'Partilha com o vizinho o nome do grande Rio Congo e do histórico Reino do Kongo, distinguindo-se pela capital Brazzaville.' },
+                ao: { l: 'Terra do Rei Ngola', c: 'pessoa', r: 'Quimbundo · Ngola', h: 'Os navegadores portugueses adaptaram o título real Ngola dos soberanos do Reino do Ndongo para nomear toda a colônia.' },
+                gh: { l: 'Rei Guerreiro', c: 'pessoa', r: 'Soninquê · Ghana', h: 'Na independência de 1957, Kwame Nkrumah escolheu o título real do antigo Império de Gana, que significava “Rei Guerreiro”.' },
+                ci: { l: 'Costa do Marfim', c: 'fauna_riqueza', r: 'Francês · Côte d’Ivoire', h: 'Batizada pelos mercadores europeus nos séculos XV–XVII devido ao intenso comércio de presas de elefante naquela faixa litorânea.' },
+                sn: { l: 'Nossa Canoa', c: 'paisagem', r: 'Uolofe · sunu gaal', h: 'Tradição popular atribui o nome à resposta de pescadores a portugueses (“sunu gaal” = “nossa piroga/canoa”) sobre o Rio Senegal.' },
+                gm: { l: 'Terra do Rio Gâmbia', c: 'paisagem', r: 'Mandinga / Português · Kambaa / Câmbio', h: 'Acompanha fielmente o curso sinuoso do Rio Gâmbia, possivelmente ligado a termos locais para o rio ou trocas comerciais.' },
+                ml: { l: 'Hipopótamo / Lugar do Rei', c: 'fauna_riqueza', r: 'Mandinga · Mali', h: 'Homenageia o grande Império do Mali medieval; em mandinga, a palavra remete tanto ao hipopótamo quanto ao local de residência do rei.' },
+                bf: { l: 'Terra dos Homens Íntegros', c: 'povo', r: 'Mossi + Diúla · Burkina Faso', h: 'Cunhado por Thomas Sankara em 1984 combinando dois idiomas locais: burkina (“íntegro” em mossi) e faso (“pátria” em diúla).' },
+                ne: { l: 'Rio dos Rios', c: 'paisagem', r: 'Berbere · egerew n-igerewen', h: 'Assim como a Nigéria, deriva diretamente do grande Rio Níger, vital para a sobrevivência no Sahel e sul do Saara.' },
+                td: { l: 'Grande Extensão de Água', c: 'paisagem', r: 'Canúri · Tsade (lago)', h: 'Batizado em referência direta ao Lago Chade, cujo nome na língua canúri significa simplesmente “grande bacia de água”.' },
+                sd: { l: 'Terra dos Negros', c: 'povo', r: 'Árabe · Bilād as-Sūdān', h: 'Expressão usada pelos geógrafos árabes medievais para toda a faixa subsaariana ao sul do Deserto do Saara.' },
+                ss: { l: 'Terra dos Negros do Sul', c: 'direcao', r: 'Árabe + Português · Sudão do Sul', h: 'Adotado em 2011 após o referendo de independência da metade meridional do antigo Sudão.' },
+                ug: { l: 'Terra dos Ganda', c: 'povo', r: 'Suaíli / Luganda · Buganda', h: 'Forma suaíli usada para o poderoso Reino de Buganda (“terra do povo baganda”) às margens do Lago Vitória.' },
+                rw: { l: 'Terra Expandida', c: 'paisagem', r: 'Kinyarwanda · -anda (expandir)', h: 'Remete à expansão gradual do antigo reino central das mil colinas na região dos Grandes Lagos africanos.' },
+                bi: { l: 'Terra dos Rundi', c: 'povo', r: 'Kirundi · Uburundi', h: 'Designa o território ancestral do povo rundi e da língua kirundi nas montanhas a nordeste do Lago Tanganica.' },
+                so: { l: 'Vá e Ordenhe (Hospitalidade)', c: 'fauna_riqueza', r: 'Somali · soo maal', h: 'Etimologia tradicional ligada às palavras somalis soo maal (“vá e ordenhe um camelo/vaca”), gesto clássico de boas-vindas aos viajantes.' },
+                dj: { l: 'Panela / Terra do Tigre (ou Cabo)', c: 'paisagem', r: 'Afar · Gaboodi / Gabouti', h: 'Associado a um termo afar para “cesto/panela” ou ao cabo rochoso plano que entra no Golfo de Tadjoura.' },
+                er: { l: 'Terra do Mar Vermelho', c: 'paisagem', r: 'Grego antigo · Erythra Thalassa', h: 'Adotado na era italiana a partir do nome grego clássico para o Mar Vermelho (“mar escarlate/vermelho”).' },
+                mg: { l: 'Ilha dos Malgaxes', c: 'povo', r: 'Italiano / Malgaxe · Madagascār', h: 'Popularizado por Marco Polo ao confundir a ilha africana com o porto de Mogadíscio na Somália.' },
+                mz: { l: 'Ilha de Mussa bin Bique', c: 'pessoa', r: 'Árabe / Português · Mūsā ibn Bīq', h: 'Os navegadores portugueses batizaram a Ilha de Moçambique a partir do xeque árabe local Mussa bin Bique e estenderam o nome ao país.' },
+                zm: { l: 'Terra do Rio Zambeze', c: 'paisagem', r: 'Tonga · Yambezi (rio grande)', h: 'Derivado do majestoso Rio Zambeze (“grande rio”), que forma as Cataratas Vitória na fronteira sul do país.' },
+                zw: { l: 'Casas de Pedra', c: 'paisagem', r: 'Shona · dzimba dza mabwe', h: 'Homenagem direta às ruínas monumentais de pedra sem argamassa do Grande Zimbábue, capital medieval da África Austral.' },
+                na: { l: 'Lugar Vasto / Deserto', c: 'paisagem', r: 'Nama · Namib', h: 'Vem do Deserto do Namibe, cuja palavra na língua nama significa “escudo” ou “área vasta e desabitada”.' },
+                bw: { l: 'Terra do Povo Tswana', c: 'povo', r: 'Setswana · Botswana', h: 'Substituiu o protetorado de Bechuanaland na independência em 1966, adotando o etnônimo majoritário Tswana.' },
+                ls: { l: 'Terra dos Sotho', c: 'povo', r: 'Sesotho · Lesotho', h: 'Literalmente “terra do povo que fala sesotho”, os habitantes das altas montanhas do Drakensberg.' },
+                sz: { l: 'Terra dos Suázis (Rei Mswati)', c: 'pessoa', r: 'Siswati · eSwatini', h: 'Em 2018 o país trocou o nome inglês Suazilândia pela forma nativa eSwatini, homenageando o rei Mswati II.' },
+                ly: { l: 'Terra dos Povos Libu', c: 'povo', r: 'Egípcio antigo / Grego · Libu / Libye', h: 'Nome de uma antiga tribo berbere registrada por escribas egípcios que os gregos usaram para todo o norte da África.' },
+                tn: { l: 'Lugar de Pouso Noturno', c: 'paisagem', r: 'Berbere · Tūnis (acampar à noite)', h: 'Deriva da capital Túnis, cujo nome berbere remete a “acampar” ou ao nome da deusa púnica Tanit.' },
+                mr: { l: 'Terra dos Mouros', c: 'povo', r: 'Grego / Latim · Mauri (escuros)', h: 'Retomado do antigo reino berbere romano da Mauritânia no noroeste africano.' },
+                cm: { l: 'Rio dos Camarões', c: 'fauna_riqueza', r: 'Português · Rio dos Camarões', h: 'Em 1472, marinheiros portugueses ficaram impressionados com a quantidade de lagostins/camarões no Rio Wouri e assim o batizaram.' },
+                ga: { l: 'Capote / Casaco Largo', c: 'paisagem', r: 'Português · Gabão', h: 'Navegadores portugueses acharam que o formato do estuário do Rio Komo parecia um gabão (capote com capuz).' },
+                gq: { l: 'Guiné junto ao Equador', c: 'direcao', r: 'Berbere / Português · Akal n-Iguinawen', h: 'Combina “Guiné” (possivelmente do berbere “terra dos negros”) com a proximidade da Linha do Equador.' },
+                cv: { l: 'Cabo das Palmeiras Verdes', c: 'paisagem', r: 'Português · Cabo Verde', h: 'Recebeu o nome da península africana próxima de Cabo Verde (Dakar), cuja vegetação contrastava com o Saara árido.' },
+                st: { l: 'Ilha de São Tomé e do Príncipe', c: 'pessoa', r: 'Português · São Tomé + Príncipe Afonso', h: 'Descobertas nos dias de São Tomé e de Santo Antão; a segunda ilha foi rebatizada em homenagem ao príncipe herdeiro português.' },
+                sc: { l: 'Ilhas de Séchelles', c: 'pessoa', r: 'Francês · Jean Moreau de Séchelles', h: 'Batizadas no século XVIII pelos franceses em homenagem ao ministro das finanças do rei Luís XV, Jean Moreau de Séchelles.' },
+                mu: { l: 'Ilha do Príncipe Maurício', c: 'pessoa', r: 'Holandês · Maurits van Nassau', h: 'Navegadores holandeses batizaram a ilha desabitada em 1598 em honra ao estadista Maurício de Nassau.' },
+                km: { l: 'Ilhas da Lua', c: 'paisagem', r: 'Árabe · Juzur al-Qamar (al-Qumr)', h: 'Navegadores árabes chamaram o arquipélago vulcânico no Canal de Moçambique de “Ilhas da Lua”.' },
+                cf: { l: 'República do Centro da África', c: 'direcao', r: 'Francês · Centrafrique', h: 'Descrição puramente posicional adotada na independência para o país encravado no coração geográfico do continente.' },
+                gn: { l: 'Terra dos Povos Negros (ou Mulher)', c: 'povo', r: 'Berbere / Susu · Aguinaw / Giné', h: 'Ligado ao berbere akal n-iguinawen (“terra dos negros”) ou à antiga cidade mercantil de Djenné no Sahel.' },
+                gw: { l: 'Guiné de Bissau', c: 'povo', r: 'Papel / Português · Bissau', h: 'Adicionou o nome da sua capital (derivado do subgrupo papel Bôssassu) para se diferenciar da vizinha República da Guiné.' },
+                lr: { l: 'Terra dos Livres', c: 'povo', r: 'Latim · liber (livre)', h: 'Fundada no século XIX por ex-escravizados norte-americanos libertos que retornaram à costa da África Ocidental.' },
+                sl: { l: 'Serra do Leão', c: 'fauna_riqueza', r: 'Português · Serra Lyoa', h: 'Em 1462, Pedro de Sintra batizou as montanhas da península de Serra Lyoa por seu contorno ou pelos trovões que lembravam rugidos.' },
+                tg: { l: 'Atrás da Lagoa / Águas', c: 'paisagem', r: 'Ewe · To (água) + go (beira/atrás)', h: 'Herdado da vila costeira de Togoville, cujo nome significa literalmente “à beira da água” ou “do outro lado da lagoa”.' },
+                bj: { l: 'Terra do Reino de Benin', c: 'povo', r: 'Iorubá / Edo · Ubini', h: 'Em 1975 o antigo Daomé adotou o nome do histórico Reino do Benin (e do Golfo do Benin que banha seu litoral).' },
+                mw: { l: 'Chamas / Luz Refletida na Água', c: 'paisagem', r: 'Chichewa · Maravi (chamas)', h: 'Vem do antigo Império Maravi, aludindo aos raios de sol que parecem incendiar as águas do Lago Malaui ao amanhecer.' },
+                eh: { l: 'Grande Deserto do Oeste', c: 'direcao', r: 'Árabe · aṣ-Ṣaḥrāʾ al-Gharbīyah', h: 'Combina ṣaḥrāʾ (“deserto / estepe árida”) com sua posição na extremidade atlântica ocidental do Saara.' },
+
+                // OCEANIA (14)
+                au: { l: 'Terra do Sul', c: 'direcao', r: 'Latim · Terra Australis Incognita', h: 'Abreviação do nome dado pelos cartógrafos europeus ao hipotético continente meridional que equilibraria a massa da Terra.' },
+                nz: { l: 'Nova Zelândia (Terra Marítima)', c: 'paisagem', r: 'Holandês · Nieuw Zeeland', h: 'Cartógrafos holandeses a batizaram em homenagem à província costeira da Zelândia (“terra do mar”); em maori chama-se Aotearoa (“terra da longa nuvem branca”).' },
+                pg: { l: 'Cabelos Crespos e Nova Guiné', c: 'povo', r: 'Malaio · papuwah + Guiné', h: 'Papua vem do malaio para “cabelo crespo”; Nova Guiné foi dada por espanhóis que notaram semelhança com a costa africana.' },
+                fj: { l: 'Terra dos Viti', c: 'povo', r: 'Fijiano / Tonganês · Viti → Fiji', h: 'Os navegadores europeus registraram a pronúncia tonganesa “Fisi” para a ilha principal de Viti Levu.' },
+                sb: { l: 'Ilhas do Rei Salomão', c: 'pessoa', r: 'Espanhol · Islas Salomón', h: 'O explorador Álvaro de Mendaña encontrou ouro aluvial em 1568 e acreditou ter descoberto as minas bíblicas do Rei Salomão.' },
+                vu: { l: 'Nossa Terra Para Sempre', c: 'paisagem', r: 'Bislamá / Austronésio · Vanua (terra) + tu (erguida)', h: 'Adotado na independência de 1980, significa literalmente “nossa terra que permanece de pé / para sempre”.' },
+                ws: { l: 'Centro Sagrado do Moa', c: 'paisagem', r: 'Samoano · Sa (sagrado) + Moa (centro)', h: 'Tradições polinésias explicam como o “lugar sagrado do clã Moa” ou o “santuário do pássaro moa”.' },
+                to: { l: 'Vento Sul / Jardim do Sul', c: 'direcao', r: 'Tonganês · Tonga (sul)', h: 'Nas línguas polinésias, tonga designa o sul e o vento que sopra do sul, refletindo a posição do arquipélago em relação a Samoa.' },
+                fm: { l: 'Pequenas Ilhas', c: 'paisagem', r: 'Grego · mikros (pequeno) + nesos (ilha)', h: 'Cunhado por geógrafos franceses no século XIX para descrever as mais de 600 ilhotas e atóis espalhados pelo Pacífico.' },
+                pw: { l: 'Aldeia / Pedra Lascada', c: 'paisagem', r: 'Palauense · Belau', h: 'Deriva do nome nativo Belau, associado à palavra local para “aldeia” ou a uma lenda de criação a partir de um gigante.' },
+                mh: { l: 'Ilhas do Capitão Marshall', c: 'pessoa', r: 'Inglês · John Marshall', h: 'Homenagem ao capitão britânico John Marshall, que mapeou o arquipélago de atóis em 1788 enquanto transportava condenados à Austrália.' },
+                ki: { l: 'Ilhas de Gilbert', c: 'pessoa', r: 'Gilbertês · Kiribati (Thomas Gilbert)', h: 'Transliteração fonética para a língua local do sobrenome do capitão britânico Thomas Gilbert, que navegou pelos atóis em 1788.' },
+                tv: { l: 'Oito Unidos', c: 'direcao', r: 'Tuvaluano · Tuvalu (oito juntos)', h: 'Refere-se originalmente às oito ilhas tradicionalmente habitadas (das nove atuais) que se uniram sob o mesmo nome na independência.' },
+                nr: { l: 'Eu Vou à Praia', c: 'paisagem', r: 'Nauruano · Anaoero', h: 'Vem possivelmente da expressão local anaoero (“eu vou para a praia”), ouvida por baleeiros europeus no século XIX.' }
+            };
+
+            // Garantir que 100% dos 198 países tenham entrada (segurança para qualquer caso raro não listado acima)
+            PAISES.forEach(p => {
+                if (!ETYM_DATA[p.iso2]) {
+                    ETYM_DATA[p.iso2] = { l: p.nome, c: 'povo', r: 'Topônimo tradicional', h: p.fato || 'Topônimo histórico consolidado.' };
+                }
+            });
+
+            // Estado Global
+            let selectedIso = 'br';
+            let mapFilter = 'all';
+            let showLabels = true;
+            let viewMode = 'flat';
+            let currentRotation = [51.9, 14.2];
+            let currentZoomTransform = d3.zoomIdentity;
+
+            (function lerQueryParams() {
+                const q = new URLSearchParams(window.location.search).get('pais');
+                if (q && paisByIso.has(q.toLowerCase())) {
+                    selectedIso = q.toLowerCase();
+                }
+            })();
+
+            // Calcula KPIs reais sobre os 198 países
+            const contagemCat = { paisagem: 0, povo: 0, direcao: 0, pessoa: 0, fauna_riqueza: 0 };
+            PAISES.forEach(p => {
+                const d = ETYM_DATA[p.iso2];
+                if (d && contagemCat[d.c] !== undefined) contagemCat[d.c]++;
+            });
+            document.getElementById('kpiPaisagem').textContent = `${contagemCat.paisagem} países`;
+            document.getElementById('kpiPovo').textContent = `${contagemCat.povo} países`;
+            document.getElementById('kpiDirecao').textContent = `${contagemCat.direcao} países`;
+            document.getElementById('kpiPessoa').textContent = `${contagemCat.pessoa} países`;
+            document.getElementById('kpiFauna').textContent = `${contagemCat.fauna_riqueza} países`;
+
+            // Elementos DOM
+            const inputSearchPais = document.getElementById('inputSearchPais');
+            const dropdownPaisList = document.getElementById('dropdownPaisList');
+            const flagSelector = document.getElementById('flagSelector');
+            const selectCategoriaMapa = document.getElementById('selectCategoriaMapa');
+
+            function renderDropdown(filtro) {
+                const q = norm(filtro);
+                const lista = [...PAISES].filter(p => {
+                    if (!q) return true;
+                    const et = ETYM_DATA[p.iso2];
+                    return norm(p.nome).includes(q) || norm(et.l).includes(q) || norm(et.r).includes(q);
+                }).sort((a, b) => a.nome.localeCompare(b.nome, 'pt'));
+
+                if (!lista.length) {
+                    dropdownPaisList.innerHTML = '<div class="px-3 py-2 text-xs font-mono text-[#53647C]">Nenhum país ou significado encontrado.</div>';
+                    return;
+                }
+
+                dropdownPaisList.innerHTML = lista.slice(0, 80).map(p => {
+                    const et = ETYM_DATA[p.iso2];
+                    const isSel = p.iso2 === selectedIso;
+                    return `
+                        <button type="button" data-iso="${p.iso2}"
+                                class="w-full px-2.5 py-2 rounded-lg text-left flex items-center justify-between gap-2 text-xs transition ${isSel ? 'bg-[#0A192F] text-white' : 'hover:bg-[#F5F2EB] text-[#0A192F]'}">
+                            <span class="flex items-center gap-2 min-w-0">
+                                <img src="/assets/flags/${p.iso2}.svg" alt="" class="w-5 h-3.5 object-cover rounded-[2px] border border-[#0A192F]/15 shrink-0">
+                                <span class="font-semibold truncate">${p.nome}</span>
+                            </span>
+                            <span class="font-mono text-[10px] truncate max-w-[165px] ${isSel ? 'text-[#A8C3A6]' : 'text-[#53647C]'}">“${et.l}”</span>
+                        </button>
+                    `;
+                }).join('');
+
+                dropdownPaisList.querySelectorAll('button[data-iso]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        selecionarPais(btn.getAttribute('data-iso'), true);
+                        dropdownPaisList.classList.add('hidden');
+                    });
+                });
+            }
+
+            inputSearchPais.addEventListener('focus', () => {
+                inputSearchPais.select();
+                renderDropdown('');
+                dropdownPaisList.classList.remove('hidden');
+            });
+
+            inputSearchPais.addEventListener('input', () => {
+                renderDropdown(inputSearchPais.value);
+                dropdownPaisList.classList.remove('hidden');
+            });
+
+            document.getElementById('btnToggleList').addEventListener('click', () => {
+                if (dropdownPaisList.classList.contains('hidden')) {
+                    renderDropdown('');
+                    dropdownPaisList.classList.remove('hidden');
+                    inputSearchPais.focus();
+                } else {
+                    dropdownPaisList.classList.add('hidden');
+                }
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!document.getElementById('wrapSearchPais').contains(e.target)) {
+                    dropdownPaisList.classList.add('hidden');
+                    const p = paisByIso.get(selectedIso);
+                    if (p) inputSearchPais.value = p.nome;
+                }
+            });
+
+            function buildShareText(p, et) {
+                return `*Mapa dos Nomes Literais — VitaleGeo*\n${p.nome} significa literalmente: "${et.l}"\nOrigem: ${et.r}\n\nDescubra o significado oculto de todos os 198 países no mapa: https://www.vitalegeo.com.br/ferramentas/nomes-literais/?pais=${p.iso2}`;
+            }
+
+            function selecionarPais(iso, focar = false) {
+                if (!paisByIso.has(iso)) return;
+                selectedIso = iso;
+                const p = paisByIso.get(iso);
+                currentRotation = [-p.lng, -Math.max(-55, Math.min(55, p.lat))];
+
+                const url = new URL(window.location.href);
+                url.searchParams.set('pais', iso);
+                window.history.replaceState({}, '', url.toString());
+
+                atualizarUI(focar);
+            }
+
+            function atualizarUI(focar = false) {
+                const p = paisByIso.get(selectedIso);
+                if (!p) return;
+                const et = ETYM_DATA[p.iso2];
+                const cat = CAT_META[et.c];
+
+                inputSearchPais.value = p.nome;
+                flagSelector.src = `/assets/flags/${p.iso2}.svg`;
+                document.getElementById('flagDetail').src = `/assets/flags/${p.iso2}.svg`;
+                document.getElementById('flagDetail').alt = `Bandeira de ${p.nome}`;
+
+                document.querySelectorAll('.preset-btn').forEach(btn => {
+                    const active = btn.getAttribute('data-iso') === p.iso2;
+                    btn.className = active
+                        ? 'preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#C8102E] text-white text-xs font-mono font-bold transition'
+                        : 'preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition';
+                });
+
+                const badgeCat = document.getElementById('badgeCategoria');
+                badgeCat.textContent = cat.label.toUpperCase();
+                badgeCat.className = `inline-block px-2 py-0.5 rounded font-mono text-[10px] font-bold uppercase tracking-wider mb-1 ${cat.badgeCls}`;
+
+                document.getElementById('tituloPais').textContent = p.nome;
+                document.getElementById('subtituloPais').textContent = `${p.continente} · Capital: ${p.capital}`;
+                document.getElementById('badgeIso').textContent = p.iso2.toUpperCase();
+                document.getElementById('valLiteral').textContent = `“${et.l}”`;
+                document.getElementById('valRaiz').textContent = et.r;
+                document.getElementById('txtHistoria').textContent = et.h;
+
+                document.getElementById('hudTitle').textContent = p.nome;
+                document.getElementById('hudMeta').textContent = `“${et.l}”`;
+                document.getElementById('lblSubtituloMapa').textContent = `${p.nome} → “${et.l}”`;
+
+                // 3 países interessantes da mesma categoria etimológica
+                const mesmosCat = PAISES.filter(op => op.iso2 !== p.iso2 && ETYM_DATA[op.iso2].c === et.c);
+                const picks = [];
+                const passo = Math.max(1, Math.floor(mesmosCat.length / 4));
+                for (let i = 0; i < mesmosCat.length && picks.length < 3; i += passo) {
+                    picks.push(mesmosCat[i]);
+                }
+                const relWrap = document.getElementById('relatedCountries');
+                relWrap.innerHTML = picks.map(op => `
+                    <button type="button" data-rel-iso="${op.iso2}"
+                            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white hover:bg-[#0A192F] hover:text-white border border-[#0A192F]/12 text-[11px] font-semibold text-[#0A192F] transition">
+                        <img src="/assets/flags/${op.iso2}.svg" alt="" class="w-4 h-3 object-cover rounded-[2px]">
+                        <span>${op.nome}: “${ETYM_DATA[op.iso2].l}”</span>
+                    </button>
+                `).join('');
+                relWrap.querySelectorAll('button[data-rel-iso]').forEach(b => {
+                    b.addEventListener('click', () => selecionarPais(b.getAttribute('data-rel-iso'), true));
+                });
+
+                const shareTxt = buildShareText(p, et);
+                document.getElementById('btnShareWhatsApp').href = `https://wa.me/?text=${encodeURIComponent(shareTxt)}`;
+
+                renderTabela();
+                drawMap(focar);
+            }
+
+            // Renderiza tabela dos 198 países
+            function renderTabela() {
+                const q = norm(document.getElementById('inputFiltroTabela').value);
+                const grupo = document.getElementById('filtroGrupoTabela').value;
+                const tbody = document.getElementById('tbodyEtimologia');
+
+                const lista = PAISES.filter(p => {
+                    const et = ETYM_DATA[p.iso2];
+                    if (grupo.startsWith('cat:') && et.c !== grupo.slice(4)) return false;
+                    if (grupo.startsWith('cont:') && p.continente !== grupo.slice(5)) return false;
+                    if (q) {
+                        const match = norm(p.nome).includes(q) || norm(et.l).includes(q) || norm(et.r).includes(q) || norm(p.continente).includes(q);
+                        if (!match) return false;
+                    }
+                    return true;
+                }).sort((a, b) => a.nome.localeCompare(b.nome, 'pt'));
+
+                tbody.innerHTML = '';
+                if (!lista.length) {
+                    tbody.innerHTML = '<tr><td colspan="5" class="py-6 text-center font-mono text-xs text-[#53647C]">Nenhum país encontrado para esse filtro.</td></tr>';
+                    return;
+                }
+
+                const frag = document.createDocumentFragment();
+                lista.forEach(p => {
+                    const et = ETYM_DATA[p.iso2];
+                    const cat = CAT_META[et.c];
+                    const isSel = p.iso2 === selectedIso;
+
+                    const tr = document.createElement('tr');
+                    tr.className = `cursor-pointer transition ${isSel ? 'bg-[#C8102E]/10 font-semibold' : 'hover:bg-[#F5F2EB]/75'}`;
+                    tr.innerHTML = `
+                        <td class="py-2.5 pr-3">
+                            <div class="flex items-center gap-2">
+                                <img src="/assets/flags/${p.iso2}.svg" alt="" class="w-5 h-3.5 object-cover rounded-[2px] border border-[#0A192F]/15 shrink-0">
+                                <span class="font-heading font-bold text-[#0A192F]">${p.nome}</span>
+                            </div>
+                        </td>
+                        <td class="py-2.5 px-2 font-semibold text-[#0A192F]">“${et.l}”</td>
+                        <td class="py-2.5 px-2">
+                            <span class="inline-block px-2 py-0.5 rounded font-mono text-[10px] font-bold ${cat.badgeCls}">${cat.label.split(' ')[0]}</span>
+                        </td>
+                        <td class="py-2.5 px-2 font-mono text-[11px] text-[#53647C]">${et.r}</td>
+                        <td class="py-2.5 pl-3 text-[#53647C]">${p.continente}</td>
+                    `;
+                    tr.addEventListener('click', () => selecionarPais(p.iso2, true));
+                    frag.appendChild(tr);
+                });
+                tbody.appendChild(frag);
+            }
+
+            // Motor Cartográfico D3.js + TopoJSON
+            const svg = d3.select('#svgMapa');
+            let worldCountries = null;
+            let featureByIso = new Map();
+            let isoByFeature = new Map();
+            let currentProjection = null;
+            let currentPath = null;
+
+            const MICROESTADOS_PINS = new Set(['li', 'sm', 'va', 'ad', 'lu', 'mc', 'mt', 'sg']);
+            // Países prioritários para exibição de rótulos no zoom global (sem poluir a tela)
+            const PRIORITY_LABEL_ISOS = new Set([
+                'br', 'ar', 've', 'co', 'ca', 'us', 'mx', 'es', 'fr', 'de', 'it', 'gb', 'no', 'is', 'ru',
+                'cn', 'jp', 'in', 'sa', 'tr', 'eg', 'et', 'cm', 'za', 'au', 'id', 'mg', 'sd'
+            ]);
+
+            function mapearFeatures(features) {
+                featureByIso.clear();
+                isoByFeature.clear();
+                const usados = new Set();
+
+                const fCyprus = features.find(f => String(f.id) === '196');
+                if (fCyprus) { featureByIso.set('cy', fCyprus); isoByFeature.set(fCyprus, 'cy'); usados.add(fCyprus); }
+                const fKosovo = features.find(f => f.properties && f.properties.name === 'Kosovo');
+                if (fKosovo) { featureByIso.set('xk', fKosovo); isoByFeature.set(fKosovo, 'xk'); usados.add(fKosovo); }
+
+                PAISES.forEach(p => {
+                    if (MICROESTADOS_PINS.has(p.iso2) || featureByIso.has(p.iso2)) return;
+                    let match = features.find(ft => !usados.has(ft) && d3.geoContains(ft, [p.lng, p.lat]));
+                    if (!match) {
+                        let best = null, bestD = Infinity;
+                        features.forEach(ft => {
+                            if (usados.has(ft)) return;
+                            const c = d3.geoCentroid(ft);
+                            const d = Math.hypot(c[0] - p.lng, c[1] - p.lat);
+                            if (d < bestD) { bestD = d; best = ft; }
+                        });
+                        if (bestD < 4.5) match = best;
+                    }
+                    if (match) {
+                        featureByIso.set(p.iso2, match);
+                        isoByFeature.set(match, p.iso2);
+                        usados.add(match);
+                    }
+                });
+            }
+
+            const zoomBehavior = d3.zoom()
+                .scaleExtent([1, 8])
+                .on('zoom', (event) => {
+                    if (viewMode !== 'flat') return;
+                    currentZoomTransform = event.transform;
+                    svg.select('g.map-viewport').attr('transform', event.transform);
+                    atualizarVisibilidadeRotulos(event.transform.k);
+                });
+
+            function atualizarVisibilidadeRotulos(k) {
+                if (!showLabels || viewMode !== 'flat') return;
+                svg.selectAll('.map-literal-label').each(function() {
+                    const el = d3.select(this);
+                    const iso = el.attr('data-iso');
+                    const isSel = iso === selectedIso;
+                    const visivel = isSel || (k >= 2.2) || PRIORITY_LABEL_ISOS.has(iso);
+                    el.style('display', visivel ? 'block' : 'none');
+                    el.style('font-size', `${Math.max(4.5, (isSel ? 11 : 8.5) / Math.pow(k, 0.72))}px`);
+                    el.style('stroke-width', `${Math.max(1.2, 3 / Math.pow(k, 0.72))}px`);
+                });
+            }
+
+            function focarSelecionadoNoMapa() {
+                if (viewMode !== 'flat' || !currentProjection) return;
+                const width = svg.node().clientWidth || 720;
+                const height = svg.node().clientHeight || 450;
+                const p = paisByIso.get(selectedIso);
+                if (!p) return;
+
+                const feat = featureByIso.get(p.iso2);
+                if (feat) {
+                    const b = currentPath.bounds(feat);
+                    const dx = Math.max(55, b[1][0] - b[0][0]);
+                    const dy = Math.max(55, b[1][1] - b[0][1]);
+                    const cx = (b[0][0] + b[1][0]) / 2;
+                    const cy = (b[0][1] + b[1][1]) / 2;
+                    const scale = Math.max(1.5, Math.min(5.2, 0.52 / Math.max(dx / width, dy / height)));
+                    const tx = width / 2 - scale * cx;
+                    const ty = height / 2 - scale * cy;
+                    currentZoomTransform = d3.zoomIdentity.translate(tx, ty).scale(scale);
+                    svg.transition().duration(420).call(zoomBehavior.transform, currentZoomTransform);
+                    return;
+                }
+
+                const pt = currentProjection([p.lng, p.lat]);
+                if (!pt) return;
+                const scale = 3.2;
+                currentZoomTransform = d3.zoomIdentity.translate(width / 2 - scale * pt[0], height / 2 - scale * pt[1]).scale(scale);
+                svg.transition().duration(420).call(zoomBehavior.transform, currentZoomTransform);
+            }
+
+            function drawMap(focar = false) {
+                if (!worldCountries) return;
+                const width = svg.node().clientWidth || 720;
+                const height = svg.node().clientHeight || 450;
+                svg.selectAll('*').remove();
+
+                if (viewMode === 'globe') {
+                    const radius = Math.min(width, height) * 0.43;
+                    currentProjection = d3.geoOrthographic()
+                        .scale(radius)
+                        .translate([width / 2, height / 2])
+                        .rotate(currentRotation)
+                        .clipAngle(90);
+                } else {
+                    currentProjection = d3.geoNaturalEarth1()
+                        .fitExtent([[18, 18], [width - 18, height - 18]], { type: 'Sphere' });
+                }
+
+                currentPath = d3.geoPath(currentProjection);
+                const viewport = svg.append('g').attr('class', 'map-viewport');
+
+                viewport.append('path')
+                    .datum({ type: 'Sphere' })
+                    .attr('class', 'sphere-ocean')
+                    .attr('d', currentPath);
+
+                viewport.append('path')
+                    .datum(d3.geoGraticule10())
+                    .attr('class', 'graticule-line')
+                    .attr('d', currentPath);
+
+                const tooltip = document.getElementById('mapTooltip');
+
+                viewport.selectAll('.country-poly')
+                    .data(worldCountries.features)
+                    .enter()
+                    .append('path')
+                    .attr('d', currentPath)
+                    .attr('fill', d => {
+                        const iso = isoByFeature.get(d);
+                        if (iso === selectedIso) return '#C8102E';
+                        const et = iso ? ETYM_DATA[iso] : null;
+                        if (!et) return '#FFFFFF';
+                        if (mapFilter !== 'all' && et.c !== mapFilter) return '#FFFFFF';
+                        return CAT_META[et.c].fill;
+                    })
+                    .attr('fill-opacity', d => {
+                        const iso = isoByFeature.get(d);
+                        if (iso === selectedIso) return 1;
+                        const et = iso ? ETYM_DATA[iso] : null;
+                        if (!et || (mapFilter !== 'all' && et.c !== mapFilter)) return 0.72;
+                        return et.c === 'povo' ? 0.85 : 0.9;
+                    })
+                    .attr('class', d => {
+                        const iso = isoByFeature.get(d);
+                        if (iso === selectedIso) return 'country-poly country-selected';
+                        const et = iso ? ETYM_DATA[iso] : null;
+                        if (mapFilter !== 'all' && (!et || et.c !== mapFilter)) return 'country-poly country-dimmed';
+                        return 'country-poly';
+                    })
+                    .on('mouseenter', function(event, d) {
+                        const iso = isoByFeature.get(d);
+                        const cp = iso ? paisByIso.get(iso) : null;
+                        const ttFlag = document.getElementById('ttFlag');
+                        if (cp) {
+                            const et = ETYM_DATA[cp.iso2];
+                            ttFlag.src = `/assets/flags/${cp.iso2}.svg`;
+                            ttFlag.classList.remove('hidden');
+                            document.getElementById('ttNome').textContent = cp.nome;
+                            document.getElementById('ttLiteral').textContent = `“${et.l}”`;
+                        } else {
+                            ttFlag.classList.add('hidden');
+                            document.getElementById('ttNome').textContent = (d.properties && d.properties.name) || 'Território';
+                            document.getElementById('ttLiteral').textContent = '';
+                        }
+                        tooltip.classList.remove('hidden');
+                    })
+                    .on('mouseleave', () => tooltip.classList.add('hidden'))
+                    .on('click', function(event, d) {
+                        event.stopPropagation();
+                        const iso = isoByFeature.get(d);
+                        if (iso && paisByIso.has(iso)) selecionarPais(iso, false);
+                    });
+
+                // Rótulos literais no mapa
+                if (showLabels) {
+                    const labelsGroup = viewport.append('g').attr('class', 'labels-layer');
+                    const placed = [];
+
+                    PAISES.forEach(p => {
+                        const et = ETYM_DATA[p.iso2];
+                        if (mapFilter !== 'all' && et.c !== mapFilter && p.iso2 !== selectedIso) return;
+                        const pt = currentProjection([p.lng, p.lat]);
+                        if (!pt) return;
+                        if (viewMode === 'globe' && d3.geoDistance([p.lng, p.lat], [-currentRotation[0], -currentRotation[1]]) > Math.PI / 2) return;
+
+                        const isSel = p.iso2 === selectedIso;
+                        if (viewMode === 'globe' && !isSel && !PRIORITY_LABEL_ISOS.has(p.iso2)) return;
+
+                        // Evita colisão grosseira entre rótulos prioritários na visão global
+                        if (viewMode === 'flat' && !isSel && PRIORITY_LABEL_ISOS.has(p.iso2)) {
+                            const tooClose = placed.some(([px, py]) => Math.hypot(px - pt[0], py - pt[1]) < 36);
+                            if (tooClose) return;
+                            placed.push(pt);
+                        }
+
+                        labelsGroup.append('text')
+                            .attr('x', pt[0])
+                            .attr('y', pt[1])
+                            .attr('data-iso', p.iso2)
+                            .attr('class', isSel ? 'map-literal-label map-literal-label-active' : 'map-literal-label')
+                            .text(et.l);
+                    });
+                }
+
+                // Pino do país selecionado
+                const pSel = paisByIso.get(selectedIso);
+                if (pSel) {
+                    const pt = currentProjection([pSel.lng, pSel.lat]);
+                    if (pt && (viewMode === 'flat' || d3.geoDistance([pSel.lng, pSel.lat], [-currentRotation[0], -currentRotation[1]]) <= Math.PI / 2)) {
+                        viewport.append('circle')
+                            .attr('cx', pt[0])
+                            .attr('cy', pt[1] + (showLabels ? 10 : 0))
+                            .attr('r', 4.5)
+                            .attr('fill', '#C8102E')
+                            .attr('stroke', '#FFFFFF')
+                            .attr('stroke-width', 1.8)
+                            .style('pointer-events', 'none');
+                    }
+                }
+
+                svg.on('.drag', null);
+                svg.on('.zoom', null);
+
+                if (viewMode === 'flat') {
+                    svg.call(zoomBehavior);
+                    svg.call(zoomBehavior.transform, currentZoomTransform);
+                    atualizarVisibilidadeRotulos(currentZoomTransform.k);
+                    document.getElementById('lblInteracaoHint').textContent = 'Arraste ou dê zoom · Toque em qualquer país';
+                    if (focar) focarSelecionadoNoMapa();
+                } else {
+                    const dragGlobe = d3.drag().on('drag', (event) => {
+                        currentRotation = [
+                            currentRotation[0] + event.dx * 0.45,
+                            Math.max(-80, Math.min(80, currentRotation[1] - event.dy * 0.45))
+                        ];
+                        drawMap(false);
+                    });
+                    svg.call(dragGlobe);
+                    document.getElementById('lblInteracaoHint').textContent = 'Arraste para girar o globo 3D';
+                }
+            }
+
+            // Exportador de Card PNG 1080x1080 estilo Editorial VitaleGeo
+            function wrapTextCanvas(ctx, text, x, y, maxWidth, lineHeight) {
+                const words = text.split(' ');
+                let line = '';
+                let curY = y;
+                for (let n = 0; n < words.length; n++) {
+                    const testLine = line + words[n] + ' ';
+                    if (ctx.measureText(testLine).width > maxWidth && n > 0) {
+                        ctx.fillText(line.trim(), x, curY);
+                        line = words[n] + ' ';
+                        curY += lineHeight;
+                    } else {
+                        line = testLine;
+                    }
+                }
+                if (line.trim()) ctx.fillText(line.trim(), x, curY);
+                return curY + lineHeight;
+            }
+
+            function gerarCardPNG() {
+                const p = paisByIso.get(selectedIso);
+                if (!p) return;
+                const et = ETYM_DATA[p.iso2];
+                const cat = CAT_META[et.c];
+
+                const canvas = document.createElement('canvas');
+                canvas.width = 1080;
+                canvas.height = 1080;
+                const ctx = canvas.getContext('2d');
+
+                // Fundo Bege Cartográfico
+                ctx.fillStyle = '#F5F2EB';
+                ctx.fillRect(0, 0, 1080, 1080);
+
+                // Curvas topográficas sutis em Verde Sálvia
+                ctx.strokeStyle = 'rgba(168, 195, 166, 0.55)';
+                ctx.lineWidth = 3;
+                for (let i = 0; i < 4; i++) {
+                    ctx.beginPath();
+                    ctx.arc(980, 140, 220 + i * 75, 0, Math.PI * 2);
+                    ctx.stroke();
+                }
+
+                // Moldura fina
+                ctx.strokeStyle = 'rgba(10, 25, 47, 0.16)';
+                ctx.lineWidth = 3;
+                ctx.strokeRect(48, 48, 984, 984);
+
+                // Header marca
+                ctx.fillStyle = '#C8102E';
+                ctx.font = '700 22px "JetBrains Mono", monospace';
+                ctx.fillText('SIGNIFICADO LITERAL DO PAÍS', 96, 126);
+
+                ctx.fillStyle = '#0A192F';
+                ctx.font = '900 26px "Orbitron", sans-serif';
+                ctx.textAlign = 'right';
+                ctx.fillText('VITALEGEO', 984, 126);
+                ctx.textAlign = 'left';
+
+                // Nome do país
+                ctx.fillStyle = '#0A192F';
+                ctx.font = '800 74px "Montserrat", sans-serif';
+                ctx.fillText(p.nome.toUpperCase(), 96, 232);
+
+                ctx.fillStyle = '#53647C';
+                ctx.font = '600 24px "JetBrains Mono", monospace';
+                ctx.fillText(`${p.continente}  ·  ${cat.label}`, 96, 282);
+
+                // Caixa principal Azul Marinho
+                ctx.fillStyle = '#0A192F';
+                ctx.beginPath();
+                ctx.roundRect(96, 336, 888, 300, 28);
+                ctx.fill();
+
+                ctx.fillStyle = '#A8C3A6';
+                ctx.font = '700 22px "JetBrains Mono", monospace';
+                ctx.fillText('TRADUÇÃO LITERAL', 140, 396);
+
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = '800 54px "Montserrat", sans-serif';
+                wrapTextCanvas(ctx, `“${et.l}”`, 140, 476, 800, 66);
+
+                ctx.fillStyle = '#CBD5E1';
+                ctx.font = '500 22px "JetBrains Mono", monospace';
+                ctx.fillText(`Raiz: ${et.r}`, 140, 594);
+
+                // Origem histórica
+                ctx.fillStyle = '#C8102E';
+                ctx.fillRect(96, 690, 6, 175);
+
+                ctx.fillStyle = '#1F334E';
+                ctx.font = '500 28px "Montserrat", sans-serif';
+                wrapTextCanvas(ctx, et.h, 128, 722, 840, 42);
+
+                // Rodapé
+                ctx.fillStyle = '#53647C';
+                ctx.font = '600 20px "JetBrains Mono", monospace';
+                ctx.fillText('vitalegeo.com.br/ferramentas/nomes-literais/', 96, 976);
+
+                const link = document.createElement('a');
+                link.download = `vitalegeo-nome-literal-${p.iso2}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            }
+
+            // Event Listeners
+            document.querySelectorAll('.preset-btn').forEach(btn => {
+                btn.addEventListener('click', () => selecionarPais(btn.getAttribute('data-iso'), true));
+            });
+
+            selectCategoriaMapa.addEventListener('change', (e) => {
+                mapFilter = e.target.value;
+                drawMap(false);
+            });
+
+            document.querySelectorAll('.cat-kpi').forEach(card => {
+                card.addEventListener('click', () => {
+                    const cat = card.getAttribute('data-cat-filter');
+                    mapFilter = mapFilter === cat ? 'all' : cat;
+                    selectCategoriaMapa.value = mapFilter;
+                    drawMap(false);
+                });
+            });
+
+            document.getElementById('btnToggleLabels').addEventListener('click', () => {
+                showLabels = !showLabels;
+                const btn = document.getElementById('btnToggleLabels');
+                btn.setAttribute('aria-pressed', String(showLabels));
+                btn.className = showLabels
+                    ? 'min-h-[34px] px-2.5 py-1 rounded-lg bg-[#0A192F] text-white font-mono text-[10px] font-bold inline-flex items-center gap-1 transition'
+                    : 'min-h-[34px] px-2.5 py-1 rounded-lg bg-white text-[#53647C] border border-[#0A192F]/15 font-mono text-[10px] font-bold inline-flex items-center gap-1 transition';
+                drawMap(false);
+            });
+
+            document.getElementById('btnAleatorio').addEventListener('click', () => {
+                const candidatos = PAISES.filter(p => p.iso2 !== selectedIso);
+                const pick = candidatos[Math.floor(Math.random() * candidatos.length)];
+                if (pick) selecionarPais(pick.iso2, true);
+            });
+
+            document.querySelectorAll('.view-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    viewMode = btn.getAttribute('data-view');
+                    document.querySelectorAll('.view-btn').forEach(b => {
+                        const active = b.getAttribute('data-view') === viewMode;
+                        b.className = active
+                            ? 'view-btn min-h-[34px] px-2.5 py-1 rounded-md bg-[#0A192F] text-white font-mono text-[10px] font-bold transition'
+                            : 'view-btn min-h-[34px] px-2.5 py-1 rounded-md text-[#53647C] hover:text-[#0A192F] font-mono text-[10px] font-bold transition';
+                    });
+                    drawMap(false);
+                });
+            });
+
+            document.getElementById('btnZoomIn').addEventListener('click', () => {
+                if (viewMode === 'flat') svg.transition().duration(240).call(zoomBehavior.scaleBy, 1.5);
+            });
+            document.getElementById('btnZoomOut').addEventListener('click', () => {
+                if (viewMode === 'flat') svg.transition().duration(240).call(zoomBehavior.scaleBy, 0.67);
+            });
+            document.getElementById('btnZoomFit').addEventListener('click', () => {
+                if (viewMode === 'flat') focarSelecionadoNoMapa();
+                else {
+                    const p = paisByIso.get(selectedIso);
+                    if (p) { currentRotation = [-p.lng, -Math.max(-55, Math.min(55, p.lat))]; drawMap(false); }
+                }
+            });
+            document.getElementById('btnZoomReset').addEventListener('click', () => {
+                currentZoomTransform = d3.zoomIdentity;
+                if (viewMode === 'flat') svg.transition().duration(260).call(zoomBehavior.transform, d3.zoomIdentity);
+                else { currentRotation = [-15, -15]; drawMap(false); }
+            });
+
+            document.getElementById('inputFiltroTabela').addEventListener('input', renderTabela);
+            document.getElementById('filtroGrupoTabela').addEventListener('change', renderTabela);
+
+            document.getElementById('btnCopiarResumo').addEventListener('click', () => {
+                const p = paisByIso.get(selectedIso);
+                if (!p) return;
+                const txt = buildShareText(p, ETYM_DATA[p.iso2]);
+                navigator.clipboard.writeText(txt).then(() => {
+                    const span = document.getElementById('txtCopiarResumo');
+                    span.textContent = 'Copiado';
+                    setTimeout(() => { span.textContent = 'Copiar'; }, 1800);
+                }).catch(() => {});
+            });
+
+            document.getElementById('btnDownloadCard').addEventListener('click', gerarCardPNG);
+
+            // Popover touch fallback
+            const btnInfo = document.getElementById('btnInfoPopover');
+            const popoverContainer = btnInfo ? btnInfo.closest('.hover-info-container') : null;
+            if (btnInfo && popoverContainer) {
+                btnInfo.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    popoverContainer.classList.toggle('active');
+                });
+                document.addEventListener('click', (e) => {
+                    if (!popoverContainer.contains(e.target)) popoverContainer.classList.remove('active');
+                });
+            }
+
+            window.addEventListener('resize', () => drawMap(false));
+
+            // Carrega malha cartográfica local
+            d3.json('/data/maps/countries-110m.json').then(world => {
+                const feats = topojson.feature(world, world.objects.countries).features
+                    .filter(f => !(f.properties && f.properties.name === 'Antarctica'));
+                worldCountries = { type: 'FeatureCollection', features: feats };
+                mapearFeatures(feats);
+                const loader = document.getElementById('loadingMap');
+                if (loader) loader.style.display = 'none';
+                atualizarUI(false);
+            }).catch(() => {
+                const loader = document.getElementById('loadingMap');
+                if (loader) loader.innerHTML = '<span class="text-xs font-mono text-[#C8102E]">Erro ao carregar malha cartográfica local.</span>';
+            });
+        })();
+    </script>
+</body>
+</html>

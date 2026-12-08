@@ -94,6 +94,16 @@ export const videosLongos: VideoItem[] = [
 
 export const videosShorts: VideoItem[] = [
   {
+    "titulo": "Qual país produz mais diamantes no mundo?",
+    "id": "mD-fVOIcXxA",
+    "link": "https://www.youtube.com/watch?v=mD-fVOIcXxA"
+  },
+  {
+    "titulo": "Qual o pais com mais tornados do mundo?",
+    "id": "GBcsg1k5bu8",
+    "link": "https://www.youtube.com/watch?v=GBcsg1k5bu8"
+  },
+  {
     "titulo": "Qual país perde mais habitantes no mundo?",
     "id": "5XTSr-DCPCo",
     "link": "https://www.youtube.com/watch?v=5XTSr-DCPCo"

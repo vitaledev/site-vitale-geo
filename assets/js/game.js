@@ -1,6 +1,14 @@
 // BANCO DE DADOS DE JOGOS — VITALEGEO ARCADE
 const gamesDB = [
     {
+        titulo: "Pratos do Mundo",
+        desc: "Do khachapuri na Geórgia ao ceviche no Peru e ao thieboudienne no Senegal: identifique os pratos nacionais e clássicos culinários de 80 países no mapa.",
+        icon: "ph-fill ph-fork-knife",
+        cover: "/assets/img/jogos/pratos-do-mundo.svg",
+        link: "/jogos/pratos-do-mundo/",
+        badge: "DESAFIO DIÁRIO"
+    },
+    {
         titulo: "Moedas do Mundo",
         desc: "Do dólar no Equador ao euro em Montenegro e ao franco CFA na África Ocidental: identifique as divisas oficiais de 98 países no mapa.",
         icon: "ph-fill ph-coins",

@@ -78,6 +78,7 @@ Em 1975, a capital costeira de Lagos já sufocava em ilhas congestionadas onde m
 <h2>Neutralidade geográfica como ferramenta de Estado</h2>
 <p>Ao posicionar sua capital a mais de 500 quilômetros da costa atlântica e praticamente equidistante de Kano ao norte, Port Harcourt ao sudeste e Lagos ao sudoeste, a Nigéria utilizou o urbanismo como ferramenta de integração territorial. Em um país com mais de 220 milhões de pessoas, Abuja segue como exemplo clássico de como redesenhar o centro de gravidade político pode estabilizar uma federação inteira.</p>
 <p>Mais de três décadas após 1991, seu crescimento acelerado também inspira novos projetos de transferência administrativa pelo continente — como a Nova Capital Administrativa do Egito — demonstrando tanto o poder simbólico quanto os desafios de infraestrutura das capitais construídas do zero.</p>
+<p>Hoje, o Aeroporto Internacional Nnamdi Azikiwe e as rodovias que ligam Abuja a Kaduna e Lokoja fazem da cidade o principal entroncamento terrestre entre o norte muçulmano e o sul cristão da Nigéria. Embora problemas como moradia informal nas cidades-satélites e pressão hídrica exijam investimentos contínuos, a escolha geográfica de 1976 cumpriu seu objetivo central de tirar a capital nacional do gargalo litorâneo de Lagos.</p>
 
 <div class="my-8 p-6 bg-slate-900 border border-white/10 rounded-2xl not-prose text-center">
 <div class="w-10 h-10 rounded-full bg-amber-400/10 border border-amber-400/20 text-amber-400 flex items-center justify-center mx-auto mb-3">
