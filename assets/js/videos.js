@@ -1,5 +1,5 @@
 // BANCO DE DADOS DE VÍDEOS - VITALEGEO
-// Total: 17 Longos + 197 Shorts
+// Total: 17 Longos + 198 Shorts
 
 // 1. VÍDEOS LONGOS (Análises, Documentários - Formato 16:9)
 const videosLongos = [
@@ -24,6 +24,7 @@ const videosLongos = [
 
 // 2. SHORTS (Vídeos Curtos Verticais - Formato 9:16)
 const videosShorts = [
+    { titulo: "Qual o pais com mais tornados do mundo?", id: "GBcsg1k5bu8", link: "https://www.youtube.com/watch?v=GBcsg1k5bu8" },
     { titulo: "Qual país perde mais habitantes no mundo?", id: "5XTSr-DCPCo", link: "https://www.youtube.com/watch?v=5XTSr-DCPCo" },
     { titulo: "Qual o país com mais florestas no mundo?", id: "sR2r2jHdnYA", link: "https://www.youtube.com/watch?v=sR2r2jHdnYA" },
     { titulo: "O corredor de Suvalki e o perigo no Báltico", id: "AetL-liJ_tE", link: "https://www.youtube.com/watch?v=AetL-liJ_tE" },
