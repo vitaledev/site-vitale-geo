@@ -3,6 +3,86 @@
 
 const blogPosts = [
     {
+        titulo: "Como a Coroa de Santo Estêvão e o Tratado de Trianon de 1920 Desenharam as Fronteiras da Hungria?",
+        categoria: "História",
+        data: "08 Dez 2026 - 07:30",
+        img: "/assets/img/blog/historia-da-hungria-coroa-santo-estevao-trianon-fronteiras.jpg",
+        link: "historia-da-hungria-coroa-santo-estevao-trianon-fronteiras/",
+        resumo: "De 325.411 km² na Monarquia Austro-Húngara a 93.073 km² após o Tratado de Trianon em 4 de junho de 1920: entenda como nasceu o mapa atual da Hungria."
+    },
+    {
+        titulo: "Por Que a Geórgia Entre o Cáucaso e o Mar Negro Virou Corredor Vital da Eurásia?",
+        categoria: "Geopolítica",
+        data: "08 Dez 2026 - 09:15",
+        img: "/assets/img/blog/geopolitica-da-georgia-caucaso-mar-negro-corredor-meio.png",
+        link: "geopolitica-da-georgia-caucaso-mar-negro-corredor-meio/",
+        resumo: "Com 310 km no Mar Negro, o oleoduto BTC de 1.768 km, o Porto de Anaklia e áreas sob controle russo, entenda a geopolítica da Geórgia."
+    },
+    {
+        titulo: "Como Diamantes do Kalahari e o Corredor Trans-Kalahari Transformaram a Geoeconomia de Botsuana?",
+        categoria: "Geoeconomia",
+        data: "08 Dez 2026 - 11:00",
+        img: "/assets/img/blog/geoeconomia-de-botsuana-diamantes-jwaneng-corredor-kalahari.jpg",
+        link: "geoeconomia-de-botsuana-diamantes-jwaneng-corredor-kalahari/",
+        resumo: "Sem saída para o mar e com 70% do território no Kalahari, Botsuana ergueu em Jwaneng a mina de diamantes mais valiosa da Terra e abriu rota até Walvis Bay."
+    },
+    {
+        titulo: "Por Que o Estreito de Cabot de 110 Quilômetros É a Porta Oceânica do Rio São Lourenço?",
+        categoria: "Geopolítica",
+        data: "08 Dez 2026 - 12:45",
+        img: "/assets/img/blog/estreito-de-cabot-canada-rio-sao-lourenco-rotas-atlantico.png",
+        link: "estreito-de-cabot-canada-rio-sao-lourenco-rotas-atlantico/",
+        resumo: "Com 110 km de largura, 480 m de profundidade no Canal Laurenciano e cabos de energia submarinos para a Nova Inglaterra, conheça o Estreito de Cabot."
+    },
+    {
+        titulo: "Como Oito Eclusas do Canal de Welland Fazem Navios Subir Cem Metros Ao Lado das Cataratas do Niágara?",
+        categoria: "Geopolítica",
+        data: "08 Dez 2026 - 14:30",
+        img: "/assets/img/blog/canal-de-welland-cataratas-niagara-grandes-lagos-rotas.png",
+        link: "canal-de-welland-cataratas-niagara-grandes-lagos-rotas/",
+        resumo: "Com 43,4 km e oito eclusas que vencem 99,5 m de desnível, o Canal de Welland contorna as Cataratas do Niágara e movimenta 40 milhões de toneladas por ano."
+    },
+    {
+        titulo: "Por Que Um Erro Em Um Mapa Francês de 1907 Colocou Um Templo Milenar na Fronteira em Disputa?",
+        categoria: "Fronteiras",
+        data: "08 Dez 2026 - 16:15",
+        img: "/assets/img/blog/templo-preah-vihear-fronteira-camboja-tailandia-mapa-1907.jpg",
+        link: "templo-preah-vihear-fronteira-camboja-tailandia-mapa-1907/",
+        resumo: "Embora o tratado de 1904 seguisse o divisor de águas, cartógrafos franceses desviaram o Mapa Anexo I de 1907 e a CIJ validou o traço em 1962 e 2013."
+    },
+    {
+        titulo: "Por Que Brasileiros e Uruguaios Atravessam Uma Avenida Sem Fronteira Física Entre Livramento e Rivera?",
+        categoria: "Fronteiras",
+        data: "08 Dez 2026 - 18:00",
+        img: "/assets/img/blog/fronteira-da-paz-santana-do-livramento-rivera-brasil-uruguai.jpg",
+        link: "fronteira-da-paz-santana-do-livramento-rivera-brasil-uruguai/",
+        resumo: "Entre Santana do Livramento (RS) e Rivera não há rio nem muro: apenas uma praça binacional de 1943, um obelisco de 15 m e uma avenida aberta."
+    },
+    {
+        titulo: "Por Que Navios Cruzam o Canal do Panamá Rumo ao Sudeste Para Chegar ao Oceano Pacífico?",
+        categoria: "Curiosidades",
+        data: "08 Dez 2026 - 19:30",
+        img: "/assets/img/blog/canal-do-panama-leste-para-pacifico-curiosidade-cartografica.png",
+        link: "canal-do-panama-leste-para-pacifico-curiosidade-cartografica/",
+        resumo: "Quem cruza o Canal do Panamá do Atlântico ao Pacífico navega para sudeste: a entrada em Colón fica cerca de 40 km a oeste da saída em Balboa."
+    },
+    {
+        titulo: "Por Que a Austrália Criou Camberra no Interior Para Encerrar a Rivalidade Entre Sydney e Melbourne?",
+        categoria: "Urbanismo",
+        data: "08 Dez 2026 - 21:00",
+        img: "/assets/img/blog/camberra-australia-capital-planejada-sydney-melbourne-1913.jpg",
+        link: "camberra-australia-capital-planejada-sydney-melbourne-1913/",
+        resumo: "Na federação de 1901, Sydney e Melbourne travaram um impasse pela capital. A lei de 1908 escolheu o vale de Camberra e o plano de Griffin venceu em 1912."
+    },
+    {
+        titulo: "Quais São os Dez Países com as Maiores Reservas de Antimônio do Mundo Segundo o USGS?",
+        categoria: "Rankings",
+        data: "08 Dez 2026 - 22:30",
+        img: "/assets/img/blog/ranking-maiores-reservas-de-antimonio-do-mundo-usgs.jpg",
+        link: "ranking-maiores-reservas-de-antimonio-do-mundo-usgs/",
+        resumo: "Com 830 mil t na China, 350 mil na Rússia e 310 mil na Bolívia em estoque global acima de 2 milhões de t, veja o ranking do antimônio no USGS 2026."
+    },
+    {
         titulo: "Como Tratados de 1809, 1920 e 1944 Desenharam as Fronteiras da Finlândia?",
         categoria: "História",
         data: "07 Dez 2026 - 07:30",
