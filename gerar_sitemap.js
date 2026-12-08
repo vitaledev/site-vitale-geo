@@ -9,6 +9,35 @@ const PASTA_RAIZ = path.dirname(__filename);
 
 const dataHoje = new Date().toISOString().split('T')[0];
 
+const MONTHS_PT = {
+    jan: '01', fev: '02', mar: '03', abr: '04', mai: '05', jun: '06',
+    jul: '07', ago: '08', set: '09', out: '10', nov: '11', dez: '12',
+    feb: '02', apr: '04', may: '05', aug: '08', sep: '09', oct: '10', dec: '12'
+};
+
+function slugifyCategory(cat) {
+    return String(cat || 'geopolitica')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '') || 'geopolitica';
+}
+
+function postLastMod(dataStr, fallback) {
+    const raw = String(dataStr || '').trim();
+    const iso = raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (iso) return `${iso[1]}-${iso[2]}-${iso[3]}`;
+    const pt = raw.match(/^(\d{1,2})\s+([\p{L}.]{3,})\s+(\d{4})/u);
+    if (!pt) return fallback;
+    const day = pt[1].padStart(2, '0');
+    const monKey = pt[2].toLowerCase().normalize('NFD').replace(/[\u0300-\u036f.]/g, '').slice(0, 3);
+    const mon = MONTHS_PT[monKey];
+    if (!mon) return fallback;
+    return `${pt[3]}-${mon}-${day}`;
+}
+
 // O Markdown do Astro é a fonte canônica de metadados, imagens e slugs.
 const postsMap = new Map(getBlogPosts(PASTA_RAIZ).map(post => [post.slug, post]));
 console.log(`📑 Encontrados ${postsMap.size} posts na coleção Markdown do Astro.`);
@@ -103,9 +132,31 @@ if (fs.existsSync(jogosDir)) {
     });
 }
 
-// 4. Artigos do Blog com Google Images Sitemaps
+// 3.5 Hubs de Categoria do Blog
+const categoryLastMod = new Map();
+for (const post of postsMap.values()) {
+    const slug = slugifyCategory(post.categoria);
+    const lm = postLastMod(post.data, dataHoje);
+    const prev = categoryLastMod.get(slug);
+    if (!prev || lm > prev) categoryLastMod.set(slug, lm);
+}
+
+let categoriasIncluidas = 0;
+for (const [catSlug, catLm] of categoryLastMod.entries()) {
+    categoriasIncluidas++;
+    xmlContent += `   <url>
+      <loc>${DOMINIO}/blog/categoria/${catSlug}/</loc>
+      <lastmod>${catLm}</lastmod>
+      <changefreq>daily</changefreq>
+      <priority>0.85</priority>
+   </url>
+`;
+}
+
+// 4. Artigos do Blog com Google Images Sitemaps e data real de publicação
 for (const [slug, post] of postsMap.entries()) {
     const urlArtigo = `${DOMINIO}/blog/${slug}/`;
+    const lastmodPost = postLastMod(post.data, dataHoje);
     let imageXml = '';
     if (post.img) {
         const imageUrl = post.img.startsWith('http')
@@ -120,7 +171,7 @@ for (const [slug, post] of postsMap.entries()) {
 
     xmlContent += `   <url>
       <loc>${urlArtigo}</loc>
-      <lastmod>${dataHoje}</lastmod>
+      <lastmod>${lastmodPost}</lastmod>
       <changefreq>weekly</changefreq>
       <priority>0.85</priority>${imageXml}
    </url>
@@ -148,5 +199,5 @@ destinos.forEach(dest => {
     }
 });
 
-const totalUrls = postsMap.size + paginasEstaticas.length + ferramentasIncluidas + jogosIncluidos;
-console.log(`🎉 Sucesso! Sitemap gerado com ${totalUrls} URLs indexáveis.`);
+const totalUrls = postsMap.size + paginasEstaticas.length + ferramentasIncluidas + jogosIncluidos + categoriasIncluidas;
+console.log(`🎉 Sucesso! Sitemap gerado com ${totalUrls} URLs indexáveis (${categoriasIncluidas} hubs de categoria).`);

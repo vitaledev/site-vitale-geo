@@ -58,6 +58,14 @@ const lastBuildDate = new Date().toUTCString();
 
 let itemsXml = '';
 
+function inferImageMime(imgUrl) {
+    const clean = String(imgUrl || '').split('?')[0].toLowerCase();
+    if (clean.endsWith('.webp')) return 'image/webp';
+    if (clean.endsWith('.png')) return 'image/png';
+    if (clean.endsWith('.svg')) return 'image/svg+xml';
+    return 'image/jpeg';
+}
+
 for (const post of blogPosts) {
     let postLink = post.link || '';
     if (!postLink.startsWith('http')) {
@@ -72,16 +80,18 @@ for (const post of blogPosts) {
     const imagem = post.img
         ? (post.img.startsWith('http') ? post.img : `${siteUrl}${post.img.startsWith('/') ? '' : '/'}${post.img}`)
         : `${siteUrl}/assets/img/publisher/logo-publisher-square-1000.png`;
+    const mimeType = inferImageMime(imagem);
 
     itemsXml += `    <item>
       <title>${tituloEscaped}</title>
       <link>${postLink}</link>
       <guid isPermaLink="true">${postLink}</guid>
       <description><![CDATA[${resumo}]]></description>
+      <content:encoded><![CDATA[<p>${resumo}</p><p><a href="${postLink}">Leia a investigação completa no VitaleGeo</a></p>]]></content:encoded>
       <category>${categoriaEscaped}</category>
       <pubDate>${pubDate}</pubDate>
-      <enclosure url="${escapeXml(imagem)}" type="image/jpeg" length="102400" />
-      <media:content url="${escapeXml(imagem)}" medium="image" type="image/jpeg" />
+      <enclosure url="${escapeXml(imagem)}" type="${mimeType}" length="102400" />
+      <media:content url="${escapeXml(imagem)}" medium="image" type="${mimeType}" />
     </item>\n`;
 }
 

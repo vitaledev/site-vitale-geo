@@ -9,6 +9,9 @@ interface Props {
   image?: string;
   canonical?: string;
   type?: string;
+  publishedTime?: string;
+  modifiedTime?: string;
+  section?: string;
 }
 
 const {
@@ -16,7 +19,10 @@ const {
   description = 'Investigações territoriais, anomalias de fronteiras, rotas navais estratégicas e simuladores interativos.',
   image = '/assets/img/publisher/logo-publisher-square-1000.png',
   canonical = Astro.url.href,
-  type = 'website'
+  type = 'website',
+  publishedTime,
+  modifiedTime,
+  section
 } = Astro.props;
 
 const siteUrl = 'https://www.vitalegeo.com.br';
@@ -26,7 +32,7 @@ const fullImageUrl = image.startsWith('http')
 ---
 
 <!DOCTYPE html>
-<html lang="pt-br" class="scroll-smooth">
+<html lang="pt-BR" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -39,7 +45,10 @@ const fullImageUrl = image.startsWith('http')
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <link rel="alternate" type="application/rss+xml" title="VitaleGeo | Feed RSS" href="https://www.vitalegeo.com.br/rss.xml" />
+  <link rel="alternate" type="application/feed+json" title="VitaleGeo | JSON Feed" href="https://www.vitalegeo.com.br/feed.json" />
+  <link rel="alternate" type="application/json" title="VitaleGeo | AI Search Index" href="https://www.vitalegeo.com.br/ai-index.json" />
   <link rel="alternate" type="text/plain" title="VitaleGeo LLM Context (llms.txt)" href="https://www.vitalegeo.com.br/llms.txt" />
+  <link rel="alternate" type="text/plain" title="VitaleGeo Full LLM Catalog (llms-full.txt)" href="https://www.vitalegeo.com.br/llms-full.txt" />
 
   <!-- Verificação de Motores de Busca -->
   <meta name="msvalidate.01" content="E7F00CCD24D2356D8B5DCB967D43C223" />
@@ -54,6 +63,18 @@ const fullImageUrl = image.startsWith('http')
   <meta property="og:description" content={description} />
   <meta property="og:image" content={fullImageUrl} />
   <meta property="og:image:alt" content={title} />
+  {type === 'article' && publishedTime && (
+    <meta property="article:published_time" content={publishedTime} />
+  )}
+  {type === 'article' && (modifiedTime || publishedTime) && (
+    <meta property="article:modified_time" content={modifiedTime || publishedTime} />
+  )}
+  {type === 'article' && section && (
+    <meta property="article:section" content={section} />
+  )}
+  {type === 'article' && (
+    <meta property="article:publisher" content="https://www.vitalegeo.com.br/" />
+  )}
 
   <!-- Twitter / X Cards -->
   <meta name="twitter:card" content="summary_large_image" />
@@ -99,7 +120,11 @@ const fullImageUrl = image.startsWith('http')
           "Enclaves e Exclaves",
           "Chokepoints Marítimos",
           "Projeções Cartográficas",
-          "Geodésia"
+          "Geodésia",
+          "Geoeconomia",
+          "História Territorial",
+          "Urbanismo",
+          "Rankings Geográficos"
         ],
         "logo": {
           "@type": "ImageObject",

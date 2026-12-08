@@ -2,16 +2,24 @@
 import { getCollection, render } from 'astro:content';
 import PostLayout from '../../layouts/PostLayout.astro';
 import { parsePostDate } from '../../utils/dates';
+import { toolsDB } from '../../data/tools';
+import { gamesDB } from '../../data/games';
+import {
+  computeRelatedPosts,
+  extractFaqItems,
+  extractHeadings,
+  extractKeywords,
+  extractWordCount,
+  pickRelatedInteractive,
+  slugifyCategory
+} from '../../utils/seo';
 
 export async function getStaticPaths() {
   const allPosts = await getCollection('blog');
   const sorted = allPosts.sort((a, b) => parsePostDate(b.data.data) - parsePostDate(a.data.data));
 
   return sorted.map((post) => {
-    // 3 posts recomendados: preferencialmente da mesma categoria, excluindo o atual
-    const sameCategory = sorted.filter(p => p.id !== post.id && p.data.categoria === post.data.categoria);
-    const otherCategory = sorted.filter(p => p.id !== post.id && p.data.categoria !== post.data.categoria);
-    const related = [...sameCategory, ...otherCategory].slice(0, 3).map(p => ({
+    const related = computeRelatedPosts(post, sorted, 6).map(p => ({
       slug: p.id,
       titulo: p.data.titulo,
       resumo: p.data.resumo,
@@ -21,14 +29,47 @@ export async function getStaticPaths() {
       tempoLeitura: p.data.tempoLeitura || '5 min'
     }));
 
+    const body = post.body || '';
+    const wordCount = extractWordCount(body);
+    const headings = extractHeadings(body);
+    const faqItems = extractFaqItems(body);
+    const keywords = extractKeywords(post.data.titulo, post.data.categoria, headings);
+    const categorySlug = slugifyCategory(post.data.categoria);
+    const relatedInteractive = pickRelatedInteractive(
+      {
+        id: post.id,
+        titulo: post.data.titulo,
+        resumo: post.data.resumo,
+        categoria: post.data.categoria
+      },
+      toolsDB,
+      gamesDB
+    );
+
     return {
       params: { slug: post.id },
-      props: { post, related },
+      props: {
+        post,
+        related,
+        wordCount,
+        keywords,
+        faqItems,
+        categorySlug,
+        relatedInteractive
+      },
     };
   });
 }
 
-const { post, related } = Astro.props;
+const {
+  post,
+  related,
+  wordCount,
+  keywords,
+  faqItems,
+  categorySlug,
+  relatedInteractive
+} = Astro.props;
 const { Content } = await render(post);
 ---
 
@@ -41,6 +82,11 @@ const { Content } = await render(post);
   tempoLeitura={post.data.tempoLeitura}
   slug={post.id}
   relatedPosts={related}
+  wordCount={wordCount}
+  keywords={keywords}
+  faqItems={faqItems}
+  categorySlug={categorySlug}
+  relatedInteractive={relatedInteractive}
 >
   <Content />
 </PostLayout>

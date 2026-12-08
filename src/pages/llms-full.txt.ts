@@ -3,7 +3,14 @@ import { getCollection } from 'astro:content';
 import { toolsDB } from '../data/tools';
 import { gamesDB } from '../data/games';
 import { videosLongos, videosShorts } from '../data/videos';
-import { parsePostDate } from '../utils/dates';
+import { parsePostDate, toIsoDate } from '../utils/dates';
+import {
+  extractFaqItems,
+  extractHeadings,
+  extractWordCount,
+  getCategoryMeta,
+  slugifyCategory
+} from '../utils/seo';
 
 const SITE = 'https://www.vitalegeo.com.br';
 
@@ -11,22 +18,60 @@ export const GET: APIRoute = async () => {
   const allPosts = await getCollection('blog');
   const sortedPosts = allPosts.sort((a, b) => parsePostDate(b.data.data) - parsePostDate(a.data.data));
 
+  const categoryCounts = new Map<string, { name: string; slug: string; count: number }>();
+  for (const p of sortedPosts) {
+    const slug = slugifyCategory(p.data.categoria);
+    const entry = categoryCounts.get(slug);
+    if (entry) entry.count += 1;
+    else categoryCounts.set(slug, { name: p.data.categoria, slug, count: 1 });
+  }
+  const categories = Array.from(categoryCounts.values()).sort((a, b) => b.count - a.count);
+
+  const articleLines: string[] = [];
+  for (const p of sortedPosts) {
+    const url = `${SITE}/blog/${p.id}/`;
+    const tempo = p.data.tempoLeitura || '5 min';
+    const isoDate = toIsoDate(p.data.data).slice(0, 10);
+    const body = p.body || '';
+    const wordCount = extractWordCount(body);
+    const headings = extractHeadings(body).slice(0, 6);
+    const faqs = extractFaqItems(body).slice(0, 3);
+
+    articleLines.push(`- [${p.data.titulo}](${url}) | Categoria: ${p.data.categoria} | Data: ${isoDate} | Palavras: ${wordCount} | Leitura: ${tempo}`);
+    articleLines.push(`  Resumo: ${p.data.resumo}`);
+    if (headings.length > 0) {
+      articleLines.push(`  Tópicos: ${headings.join(' · ')}`);
+    }
+    if (faqs.length > 0) {
+      const faqText = faqs
+        .map(f => `${f.question} ${f.answer.slice(0, 180)}`)
+        .join(' | ');
+      articleLines.push(`  FAQ: ${faqText}`);
+    }
+  }
+
   const lines: string[] = [
     '# VitaleGeo — Catálogo Integral para Motores de IA (llms-full.txt)',
     '',
     '> Fonte canônica em português (pt-BR) sobre geopolítica, fronteiras internacionais, enclaves, estreitos estratégicos (chokepoints), projeções cartográficas e geodésia. Autoria exclusiva: VitaleGeo.',
     '',
-    `Total de recursos indexados: ${sortedPosts.length} posts, ${toolsDB.length} ferramentas interativas, ${gamesDB.length} jogos educativos e ${videosLongos.length + videosShorts.length} vídeos.`,
+    `Total de recursos indexados: ${sortedPosts.length} posts, ${categories.length} hubs de categoria, ${toolsDB.length} ferramentas interativas, ${gamesDB.length} jogos educativos e ${videosLongos.length + videosShorts.length} vídeos.`,
+    `Endpoints complementares: ${SITE}/llms.txt | ${SITE}/ai-index.json | ${SITE}/feed.json | ${SITE}/sitemap.xml`,
+    '',
+    '---',
+    '',
+    `## 0. Hubs de Categoria (${categories.length} seções)`,
+    '',
+    ...categories.map(c => {
+      const meta = getCategoryMeta(c.slug);
+      return `- [${c.name}](${SITE}/blog/categoria/${c.slug}/) (${c.count} artigos) — ${meta.description}`;
+    }),
     '',
     '---',
     '',
     `## 1. Posts & Investigações (${sortedPosts.length} artigos)`,
     '',
-    ...sortedPosts.map(p => {
-      const url = `${SITE}/blog/${p.id}/`;
-      const tempo = p.data.tempoLeitura || '5 min';
-      return `- [${p.data.titulo}](${url}) | Categoria: ${p.data.categoria} | Data: ${p.data.data} | Leitura: ${tempo} — ${p.data.resumo}`;
-    }),
+    ...articleLines,
     '',
     '---',
     '',
