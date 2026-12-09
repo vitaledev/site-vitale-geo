@@ -3,6 +3,86 @@
 
 const blogPosts = [
     {
+        titulo: "Como o Tratado de Saint-Germain de 1919 Encolheu um Império de 676 Mil km² nas Fronteiras Atuais da Áustria?",
+        categoria: "História",
+        data: "09 Dez 2026 - 07:30",
+        img: "/assets/img/blog/historia-da-austria-tratado-saint-germain-habsburgos-fronteiras.png",
+        link: "historia-da-austria-tratado-saint-germain-habsburgos-fronteiras/",
+        resumo: "De 676.615 km² no Império Austro-Húngaro a 83.879 km² sem saída para o mar após 10 de setembro de 1919: entenda como nasceu o mapa atual da Áustria."
+    },
+    {
+        titulo: "Por Que a Romênia Entre o Delta do Danúbio e o Mar Negro Virou a Principal Fortaleza da OTAN no Leste?",
+        categoria: "Geopolítica",
+        data: "09 Dez 2026 - 09:15",
+        img: "/assets/img/blog/geopolitica-da-romenia-delta-danubio-mar-negro-otan.jpg",
+        link: "geopolitica-da-romenia-delta-danubio-mar-negro-otan/",
+        resumo: "Com 245 km no Mar Negro, o Porto de Constanța, o Canal de Sulina no Delta do Danúbio e a megaexpansão da base Mihail Kogălniceanu, entenda a Romênia."
+    },
+    {
+        titulo: "Como a Maior Reserva de Bauxita do Mundo e o Megaprojeto de Simandou Transformam a Geoeconomia da Guiné?",
+        categoria: "Geoeconomia",
+        data: "09 Dez 2026 - 11:00",
+        img: "/assets/img/blog/geoeconomia-da-guine-bauxita-simandou-ferro-atlantico.jpg",
+        link: "geoeconomia-da-guine-bauxita-simandou-ferro-atlantico/",
+        resumo: "Com 7,4 bilhões de toneladas de bauxita segundo o USGS e a ferrovia Transguineana de 650 km até o Porto de Morébaya para escoar Simandou, entenda a Guiné."
+    },
+    {
+        titulo: "Por Que o Estreito de Karimata Liga o Mar da China Meridional ao Oceano Índico Longe de Malaca?",
+        categoria: "Geopolítica",
+        data: "09 Dez 2026 - 12:45",
+        img: "/assets/img/blog/estreito-de-karimata-mar-de-java-china-rotas-indonesias.png",
+        link: "estreito-de-karimata-mar-de-java-china-rotas-indonesias/",
+        resumo: "Com até 220 km de largura entre Sumatra e Bornéu e profundidade abaixo de 50 metros, entenda a rota arquipelágica do Estreito de Karimata fora de Malaca."
+    },
+    {
+        titulo: "Como Dezesseis Eclusas do Canal Reno–Meno–Danúbio Ligam o Mar do Norte ao Mar Negro Pelo Centro da Europa?",
+        categoria: "Geopolítica",
+        data: "09 Dez 2026 - 14:30",
+        img: "/assets/img/blog/canal-reno-meno-danubio-mar-do-norte-mar-negro-eclusas.jpg",
+        link: "canal-reno-meno-danubio-mar-do-norte-mar-negro-eclusas/",
+        resumo: "Com 171 km entre Bamberg e Kelheim, 16 eclusas que sobem a 406 metros de altitude e ligação contínua de 3.500 km de Roterdã ao Mar Negro, conheça o Canal."
+    },
+    {
+        titulo: "Por Que Três Ilhas no Meio do Estreito de Ormuz Mantêm Irã e Emirados Árabes em Disputa Desde 1971?",
+        categoria: "Fronteiras",
+        data: "09 Dez 2026 - 16:15",
+        img: "/assets/img/blog/ilhas-abu-musa-e-tunbs-estreito-de-ormuz-ira-emirados.png",
+        link: "ilhas-abu-musa-e-tunbs-estreito-de-ormuz-ira-emirados/",
+        resumo: "Com apenas 24,3 km² somados dentro das rotas de petróleo do Estreito de Ormuz, Abu Musa, Grande Tunb e Pequena Tunb dividem Irã e Emirados Árabes desde 1971."
+    },
+    {
+        titulo: "Por Que Um Campo de Golfe Entre a Suécia e a Finlândia Permite Jogar em Dois Países e Dois Fusos Horários?",
+        categoria: "Fronteiras",
+        data: "09 Dez 2026 - 18:00",
+        img: "/assets/img/blog/fronteira-tornio-haparanda-suecia-finlandia-campo-golfe.jpg",
+        link: "fronteira-tornio-haparanda-suecia-finlandia-campo-golfe/",
+        resumo: "Com 11 buracos na Suécia, 7 na Finlândia, quatro travessias de fronteira por partida e 1 hora de diferença no relógio no Buraco 6, conheça o Green Zone Golf."
+    },
+    {
+        titulo: "Por Que Romênia e Chade Usam Bandeiras Quase Idênticas e o Que Muda Entre Elas?",
+        categoria: "Curiosidades",
+        data: "09 Dez 2026 - 19:30",
+        img: "/assets/img/blog/bandeiras-identicas-romenia-chade-onu-vexilologia.png",
+        link: "bandeiras-identicas-romenia-chade-onu-vexilologia/",
+        resumo: "De 1959 no Chade à revolução romena de dezembro de 1989 que cortou o brasão comunista: entenda por que os dois países têm a mesma tricolor azul, amarela e vermelha."
+    },
+    {
+        titulo: "Por Que o Cazaquistão Transferiu Sua Capital de Almaty Para Astana no Meio da Estepe Gelada?",
+        categoria: "Urbanismo",
+        data: "09 Dez 2026 - 21:00",
+        img: "/assets/img/blog/astana-cazaquistao-capital-planejada-estepe-almaty-1997.jpg",
+        link: "astana-cazaquistao-capital-planejada-estepe-almaty-1997/",
+        resumo: "De cidade ferroviária de 280 mil moradores na estepe em 1997 a metrópole de mais de 1,4 milhão desenhada por Kisho Kurokawa a -40°C: entenda a mudança para Astana."
+    },
+    {
+        titulo: "Quais São os Dez Maiores Países Insulares do Mundo em Área Territorial?",
+        categoria: "Rankings",
+        data: "09 Dez 2026 - 22:30",
+        img: "/assets/img/blog/ranking-maiores-paises-insulares-do-mundo.png",
+        link: "ranking-maiores-paises-insulares-do-mundo/",
+        resumo: "Da Indonésia com 1,90 milhão de km² à República da Irlanda com 70.273 km², confira o ranking completo dos dez maiores Estados insulares soberanos da Terra."
+    },
+    {
         titulo: "Como a Coroa de Santo Estêvão e o Tratado de Trianon de 1920 Desenharam as Fronteiras da Hungria?",
         categoria: "História",
         data: "08 Dez 2026 - 07:30",

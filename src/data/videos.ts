@@ -94,6 +94,11 @@ export const videosLongos: VideoItem[] = [
 
 export const videosShorts: VideoItem[] = [
   {
+    "titulo": "Qual o país com mais carros eletricos no mundo?",
+    "id": "9lWKQ2h9SYg",
+    "link": "https://www.youtube.com/watch?v=9lWKQ2h9SYg"
+  },
+  {
     "titulo": "Qual país produz mais diamantes no mundo?",
     "id": "mD-fVOIcXxA",
     "link": "https://www.youtube.com/watch?v=mD-fVOIcXxA"

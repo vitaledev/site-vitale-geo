@@ -330,5 +330,16 @@ export const toolsDB: ToolItem[] = [
     categoria: "Cultura & Viagens",
     badge: "ETIMOLOGIA",
     tags: ["nomes literais", "etimologia", "toponimia", "significado dos paises", "brasil", "espanha", "argentina", "japao", "mapa etimologico", "linguas"]
+  },
+  {
+    id: "fusao-paises",
+    titulo: "Simulador de Fusão de Países",
+    desc: "Una de 2 a 6 países no mapa para calcular a nova capital de equilíbrio, gerar uma bandeira heráldica em SVG e consolidar PIB, população, área e idiomas.",
+    icon: "ph-bold ph-unite-square",
+    cover: "/assets/img/ferramentas/fusao-paises.svg",
+    link: "/ferramentas/fusao-paises/",
+    categoria: "Geopolítica & Blocos",
+    badge: "FUSÃO",
+    tags: ["fusao de paises", "uniao iberica", "gra colombia", "nova capital", "bandeira heraldica", "pib consolidado", "geopolitica", "historia alternativa"]
   }
 ];

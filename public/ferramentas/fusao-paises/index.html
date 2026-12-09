@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth bg-[#F5F2EB]">
+<head>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="canonical" href="https://www.vitalegeo.com.br/ferramentas/fusao-paises/">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Fusão de Países (Create-a-Country) | VitaleGeo</title>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="alternate" type="application/rss+xml" title="VitaleGeo | Feed RSS" href="https://www.vitalegeo.com.br/rss.xml">
+    <meta name="description" content="Funda de 2 a 6 países no mapa e descubra o nome sugerido, a nova capital pelo centro geográfico ou demográfico, bandeira heráldica em SVG, PIB consolidado, idiomas e posição no ranking mundial.">
+    <meta name="keywords" content="fusao de paises, simulador create a country, uniao iberica, gra colombia, nova capital geografica, gerador de bandeira, pib consolidado, geopolitica, vitalegeo">
+
+    <!-- Open Graph / Redes Sociais -->
+    <meta property="og:title" content="Simulador de Fusão de Países | VitaleGeo">
+    <meta property="og:description" content="E se Portugal e Espanha ou Brasil, Uruguai e Argentina se unissem? Calcule a nova capital, gere a bandeira heráldica e veja o ranking mundial.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.vitalegeo.com.br/ferramentas/fusao-paises/">
+    <meta property="og:image" content="https://www.vitalegeo.com.br/assets/img/ferramentas/fusao-paises.svg">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Simulador de Fusão de Países | VitaleGeo">
+    <meta name="twitter:description" content="Escolha de 2 a 6 países para fundir em uma única nação: capital de equilíbrio, bandeira heráldica, PIB, população e idiomas.">
+    <meta name="twitter:image" content="https://www.vitalegeo.com.br/assets/img/ferramentas/fusao-paises.svg">
+
+    <!-- Google AdSense Oficial VitaleGeo -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6879770260785828" crossorigin="anonymous"></script>
+
+    <!-- Tailwind CSS & Estilos VitaleGeo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/assets/css/style.css">
+
+    <!-- Tipografia Oficial VitaleGeo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- D3.js v7 & TopoJSON -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://unpkg.com/topojson-client@3"></script>
+
+    <!-- Cérebro Geográfico Local -->
+    <script src="/assets/js/cerebro-geo.js"></script>
+
+    <!-- Schema.org Estruturado -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Simulador de Fusão de Países",
+      "url": "https://www.vitalegeo.com.br/ferramentas/fusao-paises/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "pt-BR",
+      "description": "Simulador geopolítico interativo para fundir países, calcular o ponto de equilíbrio da nova capital, sintetizar bandeira heráldica e consolidar PIB, população, área e idiomas.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "VitaleGeo"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      }
+    }
+    </script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'system-ui', 'sans-serif'],
+                        heading: ['Montserrat', 'system-ui', 'sans-serif'],
+                        display: ['Orbitron', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    },
+                    colors: {
+                        geoBg: '#F5F2EB',
+                        geoCard: '#FFFFFF',
+                        geoNavy: '#0A192F',
+                        geoSage: '#A8C3A6',
+                        geoRed: '#C8102E',
+                        geoSlate: '#53647C'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .dropdown-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .dropdown-scroll::-webkit-scrollbar-thumb {
+            background: rgba(10, 25, 47, 0.25);
+            border-radius: 9999px;
+        }
+        .sphere-ocean {
+            fill: #EAF0F6;
+            stroke: #0A192F;
+            stroke-width: 1.2;
+            stroke-opacity: 0.3;
+        }
+        .graticule-line {
+            fill: none;
+            stroke: #0A192F;
+            stroke-width: 0.45;
+            stroke-opacity: 0.12;
+            pointer-events: none;
+        }
+        .country-poly {
+            fill: #FFFFFF;
+            stroke: #0A192F;
+            stroke-width: 0.5;
+            stroke-opacity: 0.35;
+            cursor: pointer;
+            transition: fill 0.16s ease, stroke-width 0.16s ease, opacity 0.16s ease;
+        }
+        .country-poly:hover {
+            fill: #EDE8DF;
+            stroke-opacity: 0.85;
+        }
+        .country-fused {
+            fill: #A8C3A6 !important;
+            stroke: #0A192F !important;
+            stroke-width: 1.05 !important;
+            stroke-opacity: 0.95 !important;
+        }
+        .country-fused:hover {
+            fill: #95B493 !important;
+        }
+        .geodesic-arc {
+            fill: none;
+            stroke: #C8102E;
+            stroke-width: 1.6;
+            stroke-dasharray: 4 3;
+            stroke-opacity: 0.8;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-[#F5F2EB] text-[#0A192F] font-sans antialiased selection:bg-[#C8102E] selection:text-white min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+    <!-- Navegação Flutuante em Pílula -->
+    <nav class="floating-pill-nav">
+        <div class="px-4 sm:px-6 h-16 flex justify-between items-center w-full">
+            <a href="/" class="flex items-center gap-2.5 group" aria-label="VitaleGeo Início">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center text-[#0A192F] group-hover:text-[#C8102E] group-hover:scale-105 transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" class="w-full h-full" fill="none">
+                        <path stroke="currentColor" stroke-width="15" stroke-linecap="butt" stroke-linejoin="miter" d="M 193 63 A 92 92 0 1 0 220 128 L 154 128" />
+                        <rect x="123" y="14" width="10" height="20" rx="2" fill="currentColor"/>
+                        <rect x="123" y="222" width="10" height="20" rx="2" fill="currentColor"/>
+                        <rect x="14" y="123" width="20" height="10" rx="2" fill="currentColor"/>
+                        <ellipse cx="128" cy="128" rx="48" ry="92" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5" opacity="0.4"/>
+                        <line x1="128" y1="36" x2="128" y2="220" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 5" opacity="0.35"/>
+                        <line x1="36" y1="128" x2="136" y2="128" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5" opacity="0.4"/>
+                        <path fill="currentColor" d="M 74 76 L 94 76 L 118 156 L 142 76 L 162 76 L 128 180 C 124 190 112 190 108 180 Z"/>
+                    </svg>
+                </div>
+                <span class="text-base sm:text-lg font-['Orbitron',sans-serif] font-black tracking-wider leading-none text-[#0A192F] group-hover:text-[#C8102E] transition">
+                    VITALEGEO
+                </span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-1 text-xs font-medium text-[#53647C] bg-white/75 p-1 rounded-full border border-[#0A192F]/10 shadow-sm">
+                <a href="/" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Início</a>
+                <a href="/blog" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Posts</a>
+                <a href="/ferramentas" class="px-3 py-1 rounded-full text-[#0A192F] bg-white font-semibold shadow-xs">Ferramentas</a>
+                <a href="/jogos" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Jogos</a>
+                <a href="/videos" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Vídeos</a>
+            </div>
+
+            <a href="/ferramentas" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0A192F] hover:text-[#C8102E] transition px-3 min-h-[44px] sm:min-h-[36px] rounded-full bg-white border border-[#0A192F]/10 shadow-sm">
+                <i class="ph-bold ph-arrow-left"></i>
+                <span class="hidden sm:inline">Ferramentas</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Grade Desktop 3 Colunas com AdSense Lateral Não Intrusivo -->
+    <div class="w-full max-w-[1700px] mx-auto flex justify-center gap-6 px-4 pt-28 sm:pt-32 pb-12">
+
+        <!-- Skyscraper AdSense Lateral Esquerdo (Desktop xl:) -->
+        <aside class="hidden xl:flex flex-col w-[160px] 2xl:w-[200px] shrink-0 sticky top-24 h-[600px] items-center justify-center bg-white/50 rounded-xl border border-[#0A192F]/10 overflow-hidden text-center text-xs text-[#53647C]">
+            <ins class="adsbygoogle"
+                 style="display:inline-block;width:160px;height:600px"
+                 data-ad-client="ca-pub-6879770260785828"
+                 data-ad-slot="5140105675"></ins>
+            <script>
+                 try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+            </script>
+        </aside>
+
+        <!-- Área Principal da Ferramenta -->
+        <main class="max-w-5xl flex-1 w-full min-w-0">
+
+            <!-- Cabeçalho Enxuto com Popover Explicativo -->
+            <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 pb-4 border-b border-[#0A192F]/12">
+                <div>
+                    <span class="text-[11px] font-mono font-semibold uppercase tracking-[0.15em] text-[#C8102E] block mb-1">
+                        Geopolítica &amp; História Alternativa
+                    </span>
+                    <h1 class="text-2xl sm:text-3xl font-heading font-extrabold text-[#0A192F] tracking-tight">
+                        Simulador de Fusão de Países
+                    </h1>
+                    <p class="text-xs sm:text-sm text-[#53647C] mt-1 max-w-2xl">
+                        Una de 2 a 6 países no mapa para calcular a nova capital de equilíbrio, gerar a bandeira heráldica e consolidar PIB, população e fronteiras.
+                    </p>
+                </div>
+
+                <div class="hover-info-container self-start sm:self-end shrink-0">
+                    <button type="button" id="btnInfoPopover" class="hover-info-trigger min-h-[44px] sm:min-h-[38px]" aria-label="Metodologia de cálculo">
+                        <i class="ph-bold ph-info text-[#C8102E]"></i>
+                        <span>Como funciona?</span>
+                    </button>
+                    <div class="hover-info-popover">
+                        <h4 class="font-heading font-bold text-[#0A192F] text-xs uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <i class="ph-fill ph-compass text-[#C8102E]"></i> Critérios de Fusão
+                        </h4>
+                        <p class="mb-2 text-[#1F334E]">
+                            A ferramenta converte as coordenadas geográficas dos membros para vetores cartesianos na esfera terrestre (3D) antes de calcular o baricentro:
+                        </p>
+                        <ul class="space-y-1.5 text-[11px] text-[#53647C] border-t border-[#0A192F]/10 pt-2">
+                            <li><strong>Centro Geográfico:</strong> Média vetorial ponderada pela extensão territorial (km²).</li>
+                            <li><strong>Centro Demográfico:</strong> Média vetorial ponderada pela população de cada país.</li>
+                            <li><strong>Contiguidade:</strong> Verificada por busca em grafo sobre fronteiras terrestres reais.</li>
+                            <li><strong>Bandeira Heráldica:</strong> Combina as cores oficiais das bandeiras escolhidas.</li>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Barra de Presets e Montagem da Fusão -->
+            <section class="bg-white p-4 sm:p-5 rounded-2xl border border-[#0A192F]/12 shadow-sm mb-5" aria-label="Seleção de países para fusão">
+                <div class="flex flex-wrap items-center gap-1.5 pb-4 mb-4 border-b border-[#0A192F]/10">
+                    <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#53647C] mr-1 flex items-center gap-1">
+                        <i class="ph-bold ph-sparkle text-[#C8102E]"></i> Uniões Históricas:
+                    </span>
+                    <button type="button" data-preset="iberica" class="preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#C8102E] text-white text-xs font-mono font-bold transition">
+                        União Ibérica
+                    </button>
+                    <button type="button" data-preset="prata" class="preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                        Cone Sul Unido
+                    </button>
+                    <button type="button" data-preset="gracolombia" class="preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                        Grã-Colômbia
+                    </button>
+                    <button type="button" data-preset="kalmar" class="preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                        União de Kalmar
+                    </button>
+                    <button type="button" data-preset="coreia" class="preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                        Coreia Reunificada
+                    </button>
+                    <button type="button" data-preset="alpina" class="preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                        Eixo Alpino
+                    </button>
+                    <button type="button" data-preset="lusofona" class="preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                        Lusofonia Atlântica
+                    </button>
+                </div>
+
+                <!-- Adicionar País + Nome Editável + Sortear Vizinhos -->
+                <div class="grid grid-cols-1 md:grid-cols-[1.2fr_1.2fr_auto] gap-3 items-end mb-4">
+                    <div class="relative" id="wrapSearchPais">
+                        <label for="inputSearchPais" class="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#0A192F] mb-1.5">
+                            Adicionar ou Remover País (2 a 6)
+                        </label>
+                        <div class="relative flex items-center">
+                            <i class="ph-bold ph-magnifying-glass text-[#53647C] absolute left-3.5 pointer-events-none"></i>
+                            <input id="inputSearchPais" type="text" autocomplete="off" placeholder="Buscar entre 198 países..."
+                                   class="w-full min-h-[44px] pl-10 pr-9 py-2 bg-[#F5F2EB]/65 border border-[#0A192F]/15 rounded-xl text-sm font-semibold text-[#0A192F] placeholder-[#53647C] focus:outline-none focus:ring-2 focus:ring-[#0A192F]/30 transition">
+                            <button type="button" id="btnToggleList" aria-label="Listar países"
+                                    class="absolute right-2 w-8 h-8 flex items-center justify-center rounded-lg text-[#53647C] hover:text-[#0A192F] hover:bg-white transition">
+                                <i class="ph-bold ph-caret-down"></i>
+                            </button>
+                        </div>
+                        <div id="dropdownPaisList" class="hidden absolute z-40 left-0 right-0 mt-1.5 max-h-72 overflow-y-auto dropdown-scroll bg-white border border-[#0A192F]/15 rounded-xl shadow-xl p-1.5"></div>
+                    </div>
+
+                    <div>
+                        <label for="inputNomeNacao" class="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#53647C] mb-1.5">
+                            Nome da Nova Nação
+                        </label>
+                        <div class="relative flex items-center">
+                            <input id="inputNomeNacao" type="text" maxlength="44" value="União Ibérica"
+                                   class="w-full min-h-[44px] pl-3.5 pr-10 py-2 bg-[#F5F2EB]/65 border border-[#0A192F]/15 rounded-xl text-sm font-bold text-[#0A192F] focus:outline-none focus:ring-2 focus:ring-[#0A192F]/30 transition">
+                            <button type="button" id="btnSugerirNome" title="Gerar sugestão automática de nome" aria-label="Gerar novo nome sugerido"
+                                    class="absolute right-2 w-8 h-8 flex items-center justify-center rounded-lg text-[#53647C] hover:text-[#C8102E] hover:bg-white transition">
+                                <i class="ph-bold ph-arrows-clockwise"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="button" id="btnSortearVizinhos"
+                            class="min-h-[44px] px-4 py-2 rounded-xl bg-[#0A192F] hover:bg-[#C8102E] text-white font-heading font-bold text-xs inline-flex items-center justify-center gap-2 transition shadow-sm shrink-0">
+                        <i class="ph-bold ph-shuffle text-base"></i>
+                        <span>Sortear Vizinhos</span>
+                    </button>
+                </div>
+
+                <!-- Chips dos Países Fundidos -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#0A192F]/10">
+                    <div id="chipsMembros" class="flex flex-wrap items-center gap-2"></div>
+                    <span id="statusAviso" class="text-[11px] font-mono text-[#53647C]">Toque em países no mapa ou use a busca</span>
+                </div>
+            </section>
+
+            <!-- Mapa Interativo + Ficha da Nova Nação -->
+            <div class="grid grid-cols-1 lg:grid-cols-[1.45fr_1fr] gap-5 mb-5">
+
+                <!-- Mapa D3.js (Planisfério Focado ou Globo 3D) -->
+                <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm overflow-hidden flex flex-col" aria-label="Mapa da fusão territorial">
+                    <div class="px-4 py-3 border-b border-[#0A192F]/10 flex flex-wrap items-center justify-between gap-2 bg-[#F5F2EB]/40">
+                        <div class="flex items-center gap-2">
+                            <i class="ph-bold ph-map-trifold text-[#C8102E] text-lg"></i>
+                            <div>
+                                <h2 class="font-heading font-bold text-sm text-[#0A192F]">Território Unificado</h2>
+                                <p id="lblSubtituloMapa" class="text-[11px] font-mono text-[#53647C]">Portugal + Espanha · Território contíguo</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <div class="inline-flex bg-white p-0.5 rounded-lg border border-[#0A192F]/12">
+                                <button type="button" id="btnZoomIn" aria-label="Aproximar mapa" class="min-h-[34px] w-8 flex items-center justify-center rounded-md text-[#0A192F] hover:bg-[#F5F2EB] font-mono text-xs font-bold transition">+</button>
+                                <button type="button" id="btnZoomOut" aria-label="Afastar mapa" class="min-h-[34px] w-8 flex items-center justify-center rounded-md text-[#0A192F] hover:bg-[#F5F2EB] font-mono text-xs font-bold transition">-</button>
+                                <button type="button" id="btnZoomFit" aria-label="Focar fusão" class="min-h-[34px] px-2 flex items-center justify-center rounded-md text-[#0A192F] hover:bg-[#F5F2EB] font-mono text-[10px] font-bold transition">Focar</button>
+                                <button type="button" id="btnZoomReset" aria-label="Visão global" class="min-h-[34px] px-2 flex items-center justify-center rounded-md text-[#53647C] hover:text-[#0A192F] hover:bg-[#F5F2EB] font-mono text-[10px] font-bold transition">Global</button>
+                            </div>
+
+                            <div class="inline-flex bg-white p-0.5 rounded-lg border border-[#0A192F]/12">
+                                <button type="button" data-view="flat" class="view-btn min-h-[34px] px-2.5 py-1 rounded-md bg-[#0A192F] text-white font-mono text-[10px] font-bold transition">Mapa</button>
+                                <button type="button" data-view="globe" class="view-btn min-h-[34px] px-2.5 py-1 rounded-md text-[#53647C] hover:text-[#0A192F] font-mono text-[10px] font-bold transition">Globo 3D</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative w-full h-[360px] sm:h-[460px] bg-[#F5F2EB]">
+                        <div id="loadingMap" class="absolute inset-0 flex flex-col items-center justify-center z-10 text-[#53647C] bg-[#F5F2EB]/90">
+                            <i class="ph-bold ph-spinner animate-spin text-2xl text-[#C8102E] mb-2"></i>
+                            <span class="text-xs font-mono">Carregando malha cartográfica local...</span>
+                        </div>
+                        <svg id="svgMapa" class="w-full h-full block"></svg>
+
+                        <!-- HUD Flutuante do Centro de Equilíbrio -->
+                        <div class="pointer-events-none absolute top-3 left-3 z-20 bg-white/92 backdrop-blur-sm border border-[#0A192F]/15 rounded-xl px-3 py-2 shadow-sm max-w-[260px]">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#C8102E] shrink-0"></span>
+                                <span id="hudCapitalTitle" class="font-heading font-bold text-xs text-[#0A192F] truncate">Capital: Região de Madri</span>
+                            </div>
+                            <span id="hudCoords" class="font-mono text-[10px] text-[#53647C] block mt-0.5">40.30° N, 4.44° O · Território Contíguo</span>
+                        </div>
+
+                        <!-- Tooltip de Hover -->
+                        <div id="mapTooltip" class="hidden pointer-events-none absolute bottom-3 right-3 z-20 bg-[#0A192F] text-white rounded-xl px-3 py-2 shadow-lg max-w-[240px]">
+                            <div class="flex items-center gap-2">
+                                <img id="ttFlag" src="" alt="" class="w-5 h-3.5 object-cover rounded-[2px] border border-white/20 hidden">
+                                <span id="ttNome" class="font-heading font-bold text-xs truncate"></span>
+                            </div>
+                            <span id="ttAction" class="font-mono text-[10px] text-[#A8C3A6] block mt-0.5"></span>
+                        </div>
+                    </div>
+
+                    <!-- Legenda Cartográfica -->
+                    <div class="px-4 py-2.5 border-t border-[#0A192F]/10 bg-[#F5F2EB]/40 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-[#53647C]">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-[#A8C3A6] border border-[#0A192F]/40 inline-block"></span> Na Fusão</span>
+                            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#C8102E] inline-block"></span> Nova Capital</span>
+                            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#0A192F] inline-block"></span> Capitais Originais</span>
+                        </div>
+                        <span id="lblAcessoMar" class="font-bold text-[#0A192F]">Acesso oceânico</span>
+                    </div>
+                </section>
+
+                <!-- Painel Lateral: Bandeira Heráldica, Nova Capital & Identidade -->
+                <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm p-4 sm:p-5 flex flex-col justify-between gap-4" aria-label="Identidade e bandeira da nova nação">
+                    <div>
+                        <div class="flex items-start justify-between gap-3 pb-3 mb-3 border-b border-[#0A192F]/10">
+                            <div class="min-w-0">
+                                <span id="badgeUniaoTipo" class="inline-block px-2 py-0.5 rounded bg-[#0A192F] text-white font-mono text-[10px] font-bold uppercase tracking-wider mb-1">UNIÃO CONTÍGUA</span>
+                                <h2 id="tituloNacao" class="font-heading font-extrabold text-lg text-[#0A192F] leading-snug truncate">União Ibérica</h2>
+                                <p id="subtituloMembros" class="text-[11px] font-mono text-[#53647C] mt-0.5 truncate">Portugal · Espanha</p>
+                            </div>
+
+                            <span id="badgeRankGlobal" class="font-display font-black text-base text-white bg-[#C8102E] px-2.5 py-1 rounded-lg shrink-0" title="Posição por PIB nominal">#10</span>
+                        </div>
+
+                        <!-- Bandeira Heráldica Gerada em SVG -->
+                        <div class="mb-3.5">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-[#53647C]">Bandeira Heráldica Sintetizada</span>
+                                <div id="paletteDots" class="flex items-center gap-1"></div>
+                            </div>
+                            <div class="w-full aspect-[3/2] rounded-xl border border-[#0A192F]/20 overflow-hidden bg-[#F5F2EB] shadow-xs" id="flagPreviewContainer"></div>
+
+                            <!-- Controles Heráldicos Compactos -->
+                            <div class="grid grid-cols-[1fr_1fr_auto] gap-1.5 mt-2">
+                                <select id="selectFlagLayout" aria-label="Divisão heráldica da bandeira"
+                                        class="min-h-[38px] px-2.5 py-1 bg-[#F5F2EB] border border-[#0A192F]/15 rounded-lg text-[11px] font-mono font-bold text-[#0A192F] focus:outline-none">
+                                    <option value="horizontal">Faixas Horizontais</option>
+                                    <option value="vertical">Faixas Verticais</option>
+                                    <option value="nordic">Cruz Nórdica</option>
+                                    <option value="diagonal">Bicolor Diagonal</option>
+                                    <option value="canton">Cantão &amp; Listra</option>
+                                </select>
+                                <select id="selectFlagEmblem" aria-label="Emblema central da bandeira"
+                                        class="min-h-[38px] px-2.5 py-1 bg-[#F5F2EB] border border-[#0A192F]/15 rounded-lg text-[11px] font-mono font-bold text-[#0A192F] focus:outline-none">
+                                    <option value="star">Estrela Federal</option>
+                                    <option value="compass">Rosa dos Ventos</option>
+                                    <option value="sun">Sol Radiante</option>
+                                    <option value="shield">Escudo Bipartido</option>
+                                    <option value="none">Sem Emblema</option>
+                                </select>
+                                <button type="button" id="btnCycleColors" title="Alternar ordem das cores" aria-label="Alternar ordem das cores"
+                                        class="min-h-[38px] px-2.5 py-1 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] text-[#0A192F] hover:text-white border border-[#0A192F]/15 text-xs transition flex items-center justify-center">
+                                    <i class="ph-bold ph-swap"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Card Hero Azul Marinho: Ponto de Equilíbrio & Nova Capital -->
+                        <div class="bg-[#0A192F] text-white rounded-xl p-3.5 mb-3">
+                            <div class="flex items-center justify-between gap-2 mb-1.5">
+                                <span class="font-mono text-[10px] uppercase tracking-widest text-[#A8C3A6]">Nova Capital Calculada</span>
+                                <div class="inline-flex bg-white/10 p-0.5 rounded-md">
+                                    <button type="button" data-cap-mode="area" class="cap-mode-btn px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#C8102E] text-white transition">Área</button>
+                                    <button type="button" data-cap-mode="pop" class="cap-mode-btn px-2 py-0.5 rounded text-[10px] font-mono font-bold text-slate-300 hover:text-white transition">População</button>
+                                </div>
+                            </div>
+                            <div id="valNovaCapital" class="font-heading font-extrabold text-base sm:text-lg text-white leading-snug">
+                                Ponto Central (Proximidade: Madri)
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-slate-300 mt-2 pt-2 border-t border-white/10">
+                                <span id="valCapCoords">40.30° N, 4.44° O</span>
+                                <span id="valCapDist">Média: 256 km das capitais</span>
+                            </div>
+                        </div>
+
+                        <!-- Idiomas Oficiais & Nota Histórica -->
+                        <div class="space-y-2">
+                            <div class="bg-[#F5F2EB] rounded-xl px-3 py-2.5 border border-[#0A192F]/10">
+                                <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-[#53647C] block">Idiomas Oficiais Consolidados</span>
+                                <span id="valIdiomas" class="text-xs font-bold text-[#0A192F] mt-0.5 block">Espanhol, Português</span>
+                            </div>
+                            <p id="txtNotaHistorica" class="text-[11px] text-[#1F334E] leading-relaxed bg-[#F5F2EB]/65 border-l-2 border-[#C8102E] pl-3 py-1.5 rounded-r-lg"></p>
+                        </div>
+                    </div>
+
+                    <!-- Botões de Compartilhamento Viral e Download -->
+                    <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[#0A192F]/10">
+                        <a id="btnShareWhatsApp" href="#" target="_blank" rel="noopener noreferrer"
+                           class="flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-[#0A192F] hover:bg-[#C8102E] text-white font-heading font-bold text-xs inline-flex items-center justify-center gap-1.5 transition shadow-sm">
+                            <i class="ph-bold ph-whatsapp-logo text-base"></i>
+                            <span>WhatsApp</span>
+                        </a>
+                        <button type="button" id="btnCopiarResumo"
+                                class="min-h-[44px] px-3 py-2 rounded-xl bg-[#F5F2EB] hover:bg-[#0A192F] text-[#0A192F] hover:text-white border border-[#0A192F]/15 font-mono font-bold text-xs inline-flex items-center justify-center gap-1.5 transition">
+                            <i class="ph-bold ph-copy"></i>
+                            <span id="txtCopiarResumo">Copiar</span>
+                        </button>
+                        <button type="button" id="btnDownloadCard"
+                                class="min-h-[44px] px-3 py-2 rounded-xl bg-[#F5F2EB] hover:bg-[#C8102E] text-[#0A192F] hover:text-white border border-[#0A192F]/15 font-mono font-bold text-xs inline-flex items-center justify-center gap-1.5 transition"
+                                aria-label="Baixar ficha em PNG">
+                            <i class="ph-bold ph-image"></i>
+                            <span>PNG</span>
+                        </button>
+                        <button type="button" id="btnDownloadSvg"
+                                class="min-h-[44px] px-3 py-2 rounded-xl bg-[#F5F2EB] hover:bg-[#C8102E] text-[#0A192F] hover:text-white border border-[#0A192F]/15 font-mono font-bold text-xs inline-flex items-center justify-center gap-1.5 transition"
+                                aria-label="Baixar bandeira em SVG">
+                            <i class="ph-bold ph-flag"></i>
+                            <span>SVG</span>
+                        </button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- 4 KPIs Consolidados da Nova Nação -->
+            <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5" aria-label="Indicadores consolidados da fusão">
+                <div class="bg-white rounded-xl p-4 border border-[#0A192F]/12 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-[#53647C]">População Unida</span>
+                        <span id="rankPop" class="font-mono font-bold text-[11px] px-1.5 py-0.5 rounded bg-[#0A192F] text-white">#—</span>
+                    </div>
+                    <div id="valPop" class="font-display font-black text-xl sm:text-2xl text-[#0A192F] mt-1.5">—</div>
+                    <span id="subPop" class="font-mono text-[11px] text-[#53647C] mt-1 block">—</span>
+                </div>
+
+                <div class="bg-white rounded-xl p-4 border border-[#0A192F]/12 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-[#53647C]">PIB Consolidado</span>
+                        <span id="rankGdp" class="font-mono font-bold text-[11px] px-1.5 py-0.5 rounded bg-[#C8102E] text-white">#—</span>
+                    </div>
+                    <div id="valGdp" class="font-display font-black text-xl sm:text-2xl text-[#0A192F] mt-1.5">—</div>
+                    <span id="subGdp" class="font-mono text-[11px] text-[#53647C] mt-1 block">—</span>
+                </div>
+
+                <div class="bg-white rounded-xl p-4 border border-[#0A192F]/12 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-[#53647C]">Área Territorial</span>
+                        <span id="rankArea" class="font-mono font-bold text-[11px] px-1.5 py-0.5 rounded bg-[#A8C3A6]/45 text-[#0A192F]">#—</span>
+                    </div>
+                    <div id="valArea" class="font-display font-black text-xl sm:text-2xl text-[#0A192F] mt-1.5">—</div>
+                    <span id="subArea" class="font-mono text-[11px] text-[#53647C] mt-1 block">—</span>
+                </div>
+
+                <div class="bg-white rounded-xl p-4 border border-[#0A192F]/12 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-[#53647C]">Fronteiras &amp; Defesa</span>
+                        <span id="rankMil" class="font-mono font-bold text-[11px] px-1.5 py-0.5 rounded bg-[#F5F2EB] text-[#0A192F] border border-[#0A192F]/15">#—</span>
+                    </div>
+                    <div id="valVizinhos" class="font-display font-black text-xl sm:text-2xl text-[#0A192F] mt-1.5">—</div>
+                    <span id="subMil" class="font-mono text-[11px] text-[#53647C] mt-1 block">—</span>
+                </div>
+            </section>
+
+            <!-- Composição por País Membro & Vizinhos Externos -->
+            <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm p-4 sm:p-5 mb-6" aria-label="Composição da nova nação">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-4 border-b border-[#0A192F]/10">
+                    <div>
+                        <h2 class="font-heading font-bold text-sm sm:text-base text-[#0A192F] flex items-center gap-2">
+                            <i class="ph-bold ph-chart-bar text-[#C8102E]"></i>
+                            <span>Peso de Cada País na Fusão</span>
+                        </h2>
+                        <p class="text-[11px] font-mono text-[#53647C] mt-0.5">Participação proporcional em população, economia e território</p>
+                    </div>
+                    <div id="badgeVizinhosExternos" class="text-[11px] font-mono text-[#0A192F] bg-[#F5F2EB] px-3 py-1.5 rounded-lg border border-[#0A192F]/10"></div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-[600px]">
+                        <thead>
+                            <tr class="text-[10px] font-mono uppercase tracking-wider text-[#53647C] border-b border-[#0A192F]/12">
+                                <th class="py-2 pr-3">País Fundido</th>
+                                <th class="py-2 px-2">Capital Original</th>
+                                <th class="py-2 px-2 text-right">População</th>
+                                <th class="py-2 px-2 text-right">PIB Nominal</th>
+                                <th class="py-2 px-2 text-right">Área</th>
+                                <th class="py-2 pl-3 text-right">Dist. à Nova Capital</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbodyMembros" class="divide-y divide-[#0A192F]/8 text-xs"></tbody>
+                    </table>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-[#0A192F]/10 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-[#53647C]">
+                    <span>Fontes: FMI / Banco Mundial · ONU · CIA World Factbook · CerebroGeo VitaleGeo</span>
+                    <span>Cálculo esférico WGS 84 em tempo real</span>
+                </div>
+            </section>
+
+            <!-- Banner AdSense Inferior Responsivo -->
+            <div class="w-full my-6 text-center min-h-[120px] sm:min-h-[250px] bg-white/50 rounded-xl border border-[#0A192F]/10 flex items-center justify-center overflow-hidden">
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-client="ca-pub-6879770260785828"
+                     data-ad-slot="5140105675"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"></ins>
+                <script>
+                     try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+                </script>
+            </div>
+
+            <!-- Box Discreto de Retenção -->
+            <div class="p-5 rounded-2xl bg-[#0A192F] text-white flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                    <h4 class="font-heading font-bold text-sm text-white">Quer testar blocos econômicos com dezenas de países?</h4>
+                    <p class="text-xs text-slate-300 mt-1">Simule BRICS+, OTAN, União Europeia e Mercosul no ranking global de superpotências.</p>
+                </div>
+                <a href="/ferramentas/simulador-blocos/" class="min-h-[44px] px-4 py-2 rounded-xl bg-[#C8102E] hover:bg-[#A00D24] text-white font-heading font-bold text-xs inline-flex items-center gap-2 transition shadow-sm shrink-0">
+                    <i class="ph-bold ph-buildings"></i>
+                    <span>Abrir Simulador de Blocos</span>
+                </a>
+            </div>
+
+        </main>
+
+        <!-- Skyscraper AdSense Lateral Direito (Desktop xl:) -->
+        <aside class="hidden xl:flex flex-col w-[160px] 2xl:w-[200px] shrink-0 sticky top-24 h-[600px] items-center justify-center bg-white/50 rounded-xl border border-[#0A192F]/10 overflow-hidden text-center text-xs text-[#53647C]">
+            <ins class="adsbygoogle"
+                 style="display:inline-block;width:160px;height:600px"
+                 data-ad-client="ca-pub-6879770260785828"
+                 data-ad-slot="5140105675"></ins>
+            <script>
+                 try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+            </script>
+        </aside>
+
+    </div>
+
+    <!-- Rodapé VitaleGeo -->
+    <footer class="border-t border-[#0A192F]/10 bg-white py-8 px-6 text-center text-xs text-[#53647C]">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <span class="font-mono">© 2026 VitaleGeo — Observatório &amp; Cartografia Independente</span>
+            <div class="flex items-center gap-4">
+                <a href="/sobre" class="hover:text-[#0A192F] transition">Sobre</a>
+                <a href="/politica" class="hover:text-[#0A192F] transition">Privacidade</a>
+                <a href="/ferramentas" class="hover:text-[#0A192F] transition">Ferramentas</a>
+                <a href="/jogos" class="hover:text-[#0A192F] transition">Jogos</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            const CEREBRO = (window.CerebroGeo && window.CerebroGeo.paises) ? window.CerebroGeo.paises : [];
+            const norm = (s) => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+            // Base macroeconômica & defesa (PIB Nominal US$ Bi · Efetivo Ativo Mil)
+            const MACRO = {
+                us: [29168, 1328], cn: [18533, 2035], de: [4660, 181], jp: [4070, 247], in: [3889, 1455],
+                gb: [3588, 184], fr: [3174, 200], it: [2376, 165], br: [2188, 360], ca: [2215, 68],
+                ru: [2184, 1320], mx: [1848, 242], kr: [1869, 500], au: [1797, 57], es: [1731, 133],
+                id: [1402, 400], tr: [1344, 355], nl: [1218, 41], sa: [1101, 257], ch: [942, 21],
+                pl: [863, 202], tw: [803, 169], be: [662, 24], se: [623, 24], ar: [604, 83],
+                ie: [564, 8], at: [536, 22], il: [531, 170], th: [529, 360], ae: [545, 65],
+                sg: [531, 51], no: [504, 25], ph: [472, 150], vn: [468, 482], bd: [451, 163],
+                my: [445, 113], dk: [421, 20], co: [417, 293], ir: [434, 610], za: [403, 73],
+                eg: [380, 440], ro: [381, 72], pk: [375, 654], cz: [343, 27], cl: [334, 80],
+                fi: [306, 24], pt: [303, 27], kz: [293, 39], pe: [283, 81], iq: [264, 193],
+                gr: [253, 142], dz: [260, 130], nz: [252, 9], hu: [228, 32], qa: [221, 16],
+                ua: [189, 900], kw: [162, 18], ma: [157, 195], et: [145, 162], sk: [142, 19],
+                do: [126, 56], ec: [121, 41], gt: [113, 21], om: [109, 42], bg: [108, 37],
+                ve: [106, 123], uz: [112, 48], ke: [116, 24], ao: [113, 107], cr: [95, 0],
+                lu: [91, 1], hr: [89, 15], pa: [87, 0], ci: [87, 27], lk: [84, 346],
+                lt: [83, 23], rs: [82, 28], uy: [83, 22], tz: [80, 27], gh: [75, 16],
+                by: [73, 48], cd: [72, 134], az: [75, 67], si: [73, 7], mm: [64, 406],
+                tm: [83, 37], tn: [53, 36], jo: [53, 100], cm: [53, 40], ug: [56, 45],
+                bh: [48, 8], bo: [48, 34], lv: [46, 17], py: [45, 14], ee: [43, 7],
+                np: [44, 96], ly: [45, 35], sv: [36, 24], hn: [37, 15], sn: [34, 19],
+                kh: [47, 124], zw: [35, 29], cy: [35, 12], ge: [33, 20], pg: [32, 4],
+                is: [33, 0], zm: [29, 16], ba: [29, 10], tt: [28, 4], sd: [28, 100],
+                gn: [25, 10], ht: [24, 2], am: [25, 44], al: [25, 8], mz: [23, 11],
+                bf: [22, 12], ml: [22, 21], mn: [23, 10], mt: [23, 2], bw: [21, 9],
+                la: [16, 29], jm: [20, 6], ni: [19, 12], ga: [21, 5], sy: [20, 169],
+                af: [17, 150], ne: [19, 10], md: [18, 5], gy: [24, 3], mg: [17, 14],
+                mk: [16, 8], td: [19, 33], ye: [17, 67], bn: [16, 7],
+                bj: [21, 7], ps: [18, 0], kg: [16, 11], rw: [14, 33], mu: [15, 0],
+                bs: [15, 2], na: [13, 9], tj: [13, 9], mr: [11, 16], mw: [11, 11],
+                so: [12, 20], gq: [11, 2], tg: [10, 5], xk: [11, 4], me: [8, 2],
+                mv: [7, 1], bb: [7, 1], ss: [7, 185], fj: [6, 4], sz: [5, 3],
+                cg: [15, 10], sr: [4, 2], sl: [5, 8], dj: [4, 10], lr: [5, 2],
+                bi: [3, 30], mc: [9, 0], li: [8, 0], ad: [4, 0], bt: [3, 6],
+                cf: [3, 9], er: [3, 201], bz: [3, 2], lc: [3, 0], gm: [3, 4],
+                sc: [2, 1], tl: [2, 2], gw: [2, 4], cv: [3, 1], ag: [2, 0],
+                sm: [2, 0], sb: [2, 0], km: [1.4, 0], gd: [1.4, 0], vu: [1.2, 0],
+                vc: [1.1, 0], kn: [1.1, 0], ws: [1.0, 0], dm: [0.7, 0], st: [0.7, 0],
+                to: [0.6, 0], fm: [0.5, 0], pw: [0.3, 0], mh: [0.3, 0], ki: [0.3, 0],
+                nr: [0.2, 0], tv: [0.1, 0], va: [0.05, 0], eh: [0.9, 0], kp: [18, 1280],
+                cu: [107, 49], lb: [22, 60]
+            };
+
+            // Idiomas oficiais principais por ISO2 (todos os 198 países)
+            const LANG_MAP = {
+                br: ['Português'], pt: ['Português'], ao: ['Português'], mz: ['Português'], gw: ['Português'], cv: ['Português'], st: ['Português'], tl: ['Português', 'Tétum'],
+                ar: ['Espanhol'], co: ['Espanhol'], pe: ['Espanhol', 'Quechua'], cl: ['Espanhol'], ve: ['Espanhol'], ec: ['Espanhol'], bo: ['Espanhol', 'Quechua', 'Aimará'], py: ['Espanhol', 'Guarani'], uy: ['Espanhol'], mx: ['Espanhol'], pa: ['Espanhol'], cr: ['Espanhol'], gt: ['Espanhol'], hn: ['Espanhol'], sv: ['Espanhol'], ni: ['Espanhol'], cu: ['Espanhol'], do: ['Espanhol'], es: ['Espanhol'], gq: ['Espanhol', 'Francês', 'Português'],
+                us: ['Inglês'], ca: ['Inglês', 'Francês'], gb: ['Inglês'], ie: ['Inglês', 'Irlandês'], au: ['Inglês'], nz: ['Inglês', 'Maori'], gy: ['Inglês'], bz: ['Inglês'], jm: ['Inglês'], tt: ['Inglês'], bs: ['Inglês'], bb: ['Inglês'], lc: ['Inglês'], vc: ['Inglês'], gd: ['Inglês'], ag: ['Inglês'], dm: ['Inglês'], kn: ['Inglês'], ng: ['Inglês'], gh: ['Inglês'], ke: ['Inglês', 'Suaíli'], ug: ['Inglês', 'Suaíli'], zm: ['Inglês'], zw: ['Inglês', 'Shona'], na: ['Inglês'], bw: ['Inglês', 'Tswana'], ls: ['Inglês', 'Sesoto'], sz: ['Inglês', 'Suázi'], gm: ['Inglês'], lr: ['Inglês'], sl: ['Inglês'], ss: ['Inglês'], mw: ['Inglês', 'Chichewa'], fj: ['Inglês', 'Fijiano'], sb: ['Inglês'], pg: ['Inglês', 'Tok Pisin'], pw: ['Inglês', 'Palauano'], mh: ['Inglês', 'Marshalês'], ki: ['Inglês', 'Gilbertês'], tv: ['Inglês', 'Tuvaluano'], nr: ['Inglês', 'Nauruano'], fm: ['Inglês'], ws: ['Samoano', 'Inglês'], to: ['Tonganês', 'Inglês'], vu: ['Bislamá', 'Inglês', 'Francês'],
+                fr: ['Francês'], be: ['Neerlandês', 'Francês', 'Alemão'], ch: ['Alemão', 'Francês', 'Italiano'], lu: ['Luxemburguês', 'Francês', 'Alemão'], mc: ['Francês'], ht: ['Francês', 'Crioulo Haitiano'], sn: ['Francês'], ci: ['Francês'], ml: ['Francês'], bf: ['Francês'], ne: ['Francês'], td: ['Francês', 'Árabe'], cd: ['Francês'], cg: ['Francês'], ga: ['Francês'], cm: ['Francês', 'Inglês'], cf: ['Francês', 'Sango'], gn: ['Francês'], tg: ['Francês'], bj: ['Francês'], mg: ['Malgaxe', 'Francês'], dj: ['Francês', 'Árabe'], km: ['Comoriano', 'Árabe', 'Francês'], sc: ['Crioulo', 'Inglês', 'Francês'], mu: ['Inglês', 'Francês'], rw: ['Kinyarwanda', 'Francês', 'Inglês'], bi: ['Kirundi', 'Francês'],
+                sr: ['Neerlandês'], nl: ['Neerlandês'],
+                de: ['Alemão'], at: ['Alemão'], li: ['Alemão'],
+                it: ['Italiano'], sm: ['Italiano'], va: ['Latim', 'Italiano'],
+                ad: ['Catalão'], mt: ['Maltês', 'Inglês'], gr: ['Grego'], cy: ['Grego', 'Turco'],
+                pl: ['Polonês'], cz: ['Tcheco'], sk: ['Eslovaco'], hu: ['Húngaro'], ro: ['Romeno'], bg: ['Búlgaro'], md: ['Romeno'],
+                no: ['Norueguês'], se: ['Sueco'], fi: ['Finlandês', 'Sueco'], dk: ['Dinamarquês'], is: ['Islandês'],
+                ee: ['Estoniano'], lv: ['Letão'], lt: ['Lituano'], ua: ['Ucraniano'], by: ['Bielorrusso', 'Russo'], ru: ['Russo'],
+                al: ['Albanês'], mk: ['Macedônio'], me: ['Montenegrino'], rs: ['Sérvio'], ba: ['Bósnio', 'Croata', 'Sérvio'], hr: ['Croata'], si: ['Esloveno'], xk: ['Albanês', 'Sérvio'],
+                cn: ['Mandarim'], tw: ['Mandarim'], sg: ['Inglês', 'Mandarim', 'Malaio'], jp: ['Japonês'], kr: ['Coreano'], kp: ['Coreano'],
+                in: ['Hindi', 'Inglês'], pk: ['Urdu', 'Inglês'], bd: ['Bengali'], lk: ['Cingalês', 'Tâmil'], np: ['Nepalês'], bt: ['Dzongkha'], mv: ['Dhivehi'],
+                id: ['Indonésio'], ph: ['Filipino', 'Inglês'], vn: ['Vietnamita'], th: ['Tailandês'], my: ['Malaio'], bn: ['Malaio'], mm: ['Birmanês'], kh: ['Khmer'], la: ['Lao'],
+                kz: ['Cazaque', 'Russo'], uz: ['Uzbeque'], tm: ['Turcomeno'], kg: ['Quirguiz', 'Russo'], tj: ['Tadjique'], mn: ['Mongol'],
+                sa: ['Árabe'], eg: ['Árabe'], dz: ['Árabe', 'Berbere'], ma: ['Árabe', 'Berbere'], tn: ['Árabe'], ly: ['Árabe'], mr: ['Árabe'], sd: ['Árabe', 'Inglês'], iq: ['Árabe', 'Curdo'], sy: ['Árabe'], jo: ['Árabe'], lb: ['Árabe'], ps: ['Árabe'], ae: ['Árabe'], qa: ['Árabe'], kw: ['Árabe'], om: ['Árabe'], ye: ['Árabe'], bh: ['Árabe'], eh: ['Árabe', 'Espanhol'],
+                ir: ['Persa'], af: ['Pachto', 'Dari'], tr: ['Turco'], il: ['Hebraico'], ge: ['Georgiano'], am: ['Armênio'], az: ['Azerbaijano'],
+                za: ['Inglês', 'Zulu', 'Xhosa'], et: ['Amárico'], tz: ['Suaíli', 'Inglês'], so: ['Somali', 'Árabe'], er: ['Tigrínia', 'Árabe']
+            };
+
+            // Paleta heráldica oficial de cada bandeira (primária, secundária, acento)
+            const FLAG_PALETTE = {
+                br: ['#009739', '#FEDD00', '#012169'], pt: ['#006600', '#DA291C', '#FFCC00'], es: ['#AA151B', '#F1BF00', '#AA151B'],
+                ar: ['#74ACDF', '#FFFFFF', '#F6B40E'], uy: ['#FFFFFF', '#0038A8', '#FCD116'], py: ['#D52B1E', '#FFFFFF', '#0038A8'],
+                bo: ['#DA291C', '#F4E400', '#007934'], cl: ['#0039A6', '#FFFFFF', '#D52B1E'], co: ['#FCD116', '#003893', '#CE1126'],
+                ve: ['#FCE300', '#00247D', '#CF142B'], ec: ['#FFD100', '#034EA2', '#ED1C24'], pe: ['#D91023', '#FFFFFF', '#D91023'],
+                gy: ['#009E49', '#FCD116', '#CE1126'], sr: ['#377E3F', '#FFFFFF', '#B40A2D'], us: ['#B22234', '#FFFFFF', '#3C3B6E'],
+                ca: ['#D80621', '#FFFFFF', '#D80621'], mx: ['#006341', '#FFFFFF', '#CE1126'], fr: ['#002395', '#FFFFFF', '#ED2939'],
+                de: ['#000000', '#DD0000', '#FFCE00'], it: ['#009246', '#FFFFFF', '#CE2B37'], gb: ['#012169', '#FFFFFF', '#C8102E'],
+                ie: ['#169B62', '#FFFFFF', '#FF883E'], nl: ['#AE1C28', '#FFFFFF', '#21468B'], be: ['#000000', '#FAE042', '#ED2939'],
+                lu: ['#EA141D', '#FFFFFF', '#00A1DE'], ch: ['#D52B1E', '#FFFFFF', '#D52B1E'], at: ['#ED2939', '#FFFFFF', '#ED2939'],
+                no: ['#BA0C2F', '#FFFFFF', '#00205B'], se: ['#006AA7', '#FECC02', '#006AA7'], dk: ['#C8102E', '#FFFFFF', '#C8102E'],
+                fi: ['#FFFFFF', '#002F6C', '#FFFFFF'], is: ['#02529C', '#FFFFFF', '#DC1E35'], pl: ['#FFFFFF', '#DC143C', '#FFFFFF'],
+                ua: ['#0057B7', '#FFD700', '#0057B7'], ru: ['#FFFFFF', '#0039A6', '#D52B1E'], by: ['#D22730', '#007A33', '#FFFFFF'],
+                cz: ['#FFFFFF', '#D7141A', '#11457E'], sk: ['#FFFFFF', '#0B4EA2', '#EE1C25'], hu: ['#CD2A3E', '#FFFFFF', '#436F4D'],
+                ro: ['#002B7F', '#FCD116', '#CE1126'], bg: ['#FFFFFF', '#00966E', '#D62612'], gr: ['#0D5EAF', '#FFFFFF', '#0D5EAF'],
+                tr: ['#E30A17', '#FFFFFF', '#E30A17'], cn: ['#EE1C25', '#FFFF00', '#EE1C25'], jp: ['#FFFFFF', '#BC002D', '#FFFFFF'],
+                kr: ['#FFFFFF', '#0047A0', '#CD2E3A'], kp: ['#024FA2', '#ED1C27', '#FFFFFF'], in: ['#FF9933', '#FFFFFF', '#138808'],
+                pk: ['#01411C', '#FFFFFF', '#01411C'], bd: ['#006A4E', '#F42A41', '#006A4E'], id: ['#FF0000', '#FFFFFF', '#FF0000'],
+                au: ['#00008B', '#FFFFFF', '#FF0000'], nz: ['#00247D', '#FFFFFF', '#CC142B'], za: ['#007749', '#FFB81C', '#DE3831'],
+                ao: ['#CC092F', '#000000', '#FFCB00'], mz: ['#007168', '#000000', '#FCE100'], eg: ['#CE1126', '#FFFFFF', '#000000'],
+                sa: ['#006C35', '#FFFFFF', '#006C35'], ir: ['#239F40', '#FFFFFF', '#DA0000'], il: ['#FFFFFF', '#0038B8', '#FFFFFF'],
+                ma: ['#C1272D', '#006233', '#C1272D'], dz: ['#006233', '#FFFFFF', '#D21034'], ng: ['#008751', '#FFFFFF', '#008751'],
+                ke: ['#000000', '#BB0000', '#006600'], tz: ['#1EB53A', '#FCD116', '#00A3DD'], et: ['#078930', '#FCDD09', '#DA121A'],
+                kz: ['#00AFCA', '#FEC50C', '#00AFCA'], uz: ['#0099B5', '#FFFFFF', '#1EB53A'], th: ['#A51931', '#FFFFFF', '#2D2A4A'],
+                vn: ['#DA251D', '#FFFF00', '#DA251D'], ph: ['#0038A8', '#CE1126', '#FCD116'], my: ['#010066', '#CC0001', '#FFCC00'],
+                sg: ['#EF3340', '#FFFFFF', '#EF3340'], tw: ['#FE0000', '#000095', '#FFFFFF'], cu: ['#002A8F', '#FFFFFF', '#CF142B'],
+                pa: ['#FFFFFF', '#DA121A', '#072357'], cr: ['#002B7F', '#FFFFFF', '#CE1126'], gt: ['#4997D0', '#FFFFFF', '#4997D0'],
+                sn: ['#00853F', '#FDEF42', '#E31B23'], gh: ['#CF0921', '#FCD20F', '#006B3D'], cm: ['#007A5E', '#CE1126', '#FCD116'],
+                ci: ['#F77F00', '#FFFFFF', '#009E60'], cd: ['#007FFF', '#F7D618', '#CE1021'], ae: ['#00732F', '#FFFFFF', '#FF0000'],
+                qa: ['#8A1538', '#FFFFFF', '#8A1538'], ua_: ['#0057B7', '#FFD700', '#0057B7']
+            };
+
+            // 44 Países Soberanos Sem Litoral + Kosovo
+            const LL_SET = new Set([
+                'af', 'ad', 'am', 'at', 'az', 'by', 'bt', 'bo', 'bw', 'bf', 'bi', 'cf', 'td', 'cz', 'sz', 'et',
+                'hu', 'kz', 'kg', 'la', 'ls', 'li', 'lu', 'mw', 'ml', 'md', 'mn', 'np', 'ne', 'mk', 'py', 'rw',
+                'sm', 'rs', 'sk', 'ss', 'ch', 'tj', 'tm', 'ug', 'uz', 'va', 'zm', 'zw', 'xk'
+            ]);
+
+            // Uniões históricas / geográficas célebres (chave ordenada)
+            const HISTORICAL_UNIONS = {
+                'es+pt': {
+                    nome: 'União Ibérica',
+                    nota: 'Reedição geopolítica da união dinástica que governou toda a Península Ibérica e seus impérios marítimos entre 1580 e 1640.'
+                },
+                'ar+br+uy': {
+                    nome: 'Federação do Prata',
+                    nota: 'União estratégica do Atlântico Sul combinando a bacia do Rio da Prata, a industrialização paulista e os pampas platinos.'
+                },
+                'ar+br+py+uy': {
+                    nome: 'União Meridional do Cone Sul',
+                    nota: 'Consolidação territorial dos países fundadores do Mercosul em um único Estado continental sul-americano.'
+                },
+                'co+ec+ve': {
+                    nome: 'Grã-Colômbia',
+                    nota: 'Reconstituição da república idealizada por Simón Bolívar entre 1819 e 1831, ligando o Mar do Caribe ao Oceano Pacífico.'
+                },
+                'co+ec+pa+pe+ve': {
+                    nome: 'Confederação Andina-Caribenha',
+                    nota: 'Bloco histórico andino que integraria a Cordilheira dos Andes, o Canal do Panamá e as reservas petrolíferas do Orinoco.'
+                },
+                'dk+no+se': {
+                    nome: 'União de Kalmar',
+                    nota: 'Reconstrução da união escandinava medieval (1397–1523) que controlava a saída do Mar Báltico e o Atlântico Norte.'
+                },
+                'dk+fi+is+no+se': {
+                    nome: 'Federação Nórdica',
+                    nota: 'Integração plena dos cinco países nórdicos, formando uma potência ártica com saída direta para o Mar do Norte e o Báltico.'
+                },
+                'kp+kr': {
+                    nome: 'Coreia Reunificada',
+                    nota: 'Reunificação da Península Coreana, somando a potência tecnológica de Seul aos recursos minerais e população do norte.'
+                },
+                'at+ch+de': {
+                    nome: 'Federação Alpino-Germânica',
+                    nota: 'União dos Estados de língua alemã no coração da Europa Central, conectando o Mar do Norte à cordilheira dos Alpes.'
+                },
+                'ao+br+pt': {
+                    nome: 'Comunidade Lusófona Atlântica',
+                    nota: 'Ponte tricontinental de língua portuguesa unindo América do Sul, Europa Ocidental e África Austral pelo Oceano Atlântico.'
+                },
+                'ca+mx+us': {
+                    nome: 'União Norte-Americana',
+                    nota: 'Fusão integral do bloco T-MEC, criando uma superpotência continental do Ártico ao Istmo de Tehuantepec.'
+                },
+                'bo+pe': {
+                    nome: 'Confederação Peru-Boliviana',
+                    nota: 'Referência à confederação andina que existiu entre 1836 e 1839, devolvendo saída direta ao Pacífico à Bolívia.'
+                },
+                'be+lu+nl': {
+                    nome: 'Benelux Soberano',
+                    nota: 'Fusão dos Países Baixos, Bélgica e Luxemburgo em uma potência comercial portuária e institucional no coração da Europa.'
+                },
+                'cz+sk': {
+                    nome: 'Tchecoslováquia',
+                    nota: 'Reunificação dos dois Estados que compartilharam uma república comum de 1918 até o Divórcio de Veludo em 1993.'
+                },
+                'au+nz': {
+                    nome: 'Federação da Australásia',
+                    nota: 'União trans-tasmaniana entre Austrália e Nova Zelândia dominando o Pacífico Sul e a Antártida oriental.'
+                },
+                'de+fr': {
+                    nome: 'União Franco-Germânica',
+                    nota: 'Fusão do motor industrial alemão com a potência nuclear e diplomática francesa no eixo fundador da União Europeia.'
+                },
+                'ke+tz+ug': {
+                    nome: 'Federação da África Oriental',
+                    nota: 'Projeto real de unificação política debatido na Comunidade da África Oriental ao redor do Lago Vitória.'
+                },
+                'ee+lt+lv': {
+                    nome: 'Federação Báltica',
+                    nota: 'União dos três países bálticos ao longo da costa oriental do Mar Báltico, ligando Tallinn, Riga e Vilnius.'
+                },
+                'md+ro': {
+                    nome: 'União Romena',
+                    nota: 'Reintegração linguística e histórica entre Romênia e Moldávia, unindo os dois lados do Rio Prut.'
+                },
+                'eg+sd': {
+                    nome: 'União do Vale do Nilo',
+                    nota: 'Fusão histórica das duas nações que compartilham quase toda a extensão navegável e agrícola do Rio Nilo.'
+                },
+                'bd+in+pk': {
+                    nome: 'União Indo-Gangética',
+                    nota: 'Reconstrução territorial do subcontinente indiano antes da Partição de 1947, ultrapassando 1,8 bilhão de habitantes.'
+                },
+                'cn+tw': {
+                    nome: 'China Unificada',
+                    nota: 'Integração completa dos dois lados do Estreito de Taiwan sob uma única entidade econômica e territorial.'
+                }
+            };
+
+            const PRESETS = {
+                iberica: { isos: ['pt', 'es'] },
+                prata: { isos: ['br', 'uy', 'ar'] },
+                gracolombia: { isos: ['co', 've', 'ec'] },
+                kalmar: { isos: ['no', 'se', 'dk'] },
+                coreia: { isos: ['kr', 'kp'] },
+                alpina: { isos: ['de', 'at', 'ch'] },
+                lusofona: { isos: ['br', 'pt', 'ao'] }
+            };
+
+            const PAISES = CEREBRO.map(c => {
+                const m = MACRO[c.iso2] || [2, 5];
+                return { ...c, iso2: c.iso2.toLowerCase(), gdp_bi: m[0], mil_k: m[1] };
+            });
+            const paisByIso = new Map(PAISES.map(p => [p.iso2, p]));
+
+            const TOTAL_MUNDO = {
+                gdp: PAISES.reduce((a, p) => a + p.gdp_bi, 0),
+                pop: PAISES.reduce((a, p) => a + (p.populacao || 0), 0),
+                area: PAISES.reduce((a, p) => a + (p.area_km2 || 0), 0),
+                mil: PAISES.reduce((a, p) => a + p.mil_k, 0)
+            };
+
+            // Grafo de adjacência simétrico
+            const adj = new Map();
+            PAISES.forEach(p => adj.set(p.iso2, new Set()));
+            const aliasTerritorio = (c) => (c === 'gf' ? 'fr' : (c === 'gi' ? 'gb' : c));
+            PAISES.forEach(p => {
+                (p.fronteiras || []).forEach(rawB => {
+                    const b = aliasTerritorio(rawB.toLowerCase());
+                    if (!paisByIso.has(b) || b === p.iso2) return;
+                    adj.get(p.iso2).add(b);
+                    adj.get(b).add(p.iso2);
+                });
+            });
+
+            // Estado da aplicação
+            const estado = {
+                selecionados: ['pt', 'es'],
+                nomeEditadoManual: false,
+                nomeNacao: 'União Ibérica',
+                capMode: 'area', // 'area' | 'pop'
+                flagLayout: 'horizontal',
+                flagEmblem: 'star',
+                colorShift: 0,
+                viewMode: 'flat', // 'flat' | 'globe'
+                currentRotation: [-4, -40],
+                currentZoomTransform: d3.zoomIdentity
+            };
+
+            // Utilitários de formatação
+            const fmtPop = (n) => {
+                if (n >= 1e9) return `${(n / 1e9).toLocaleString('pt-BR', { maximumFractionDigits: 2, minimumFractionDigits: 2 })} bi`;
+                if (n >= 1e6) return `${(n / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} mi`;
+                if (n >= 1e3) return `${Math.round(n / 1e3).toLocaleString('pt-BR')} mil`;
+                return n.toLocaleString('pt-BR');
+            };
+            const fmtGdp = (bi) => {
+                if (bi >= 1000) return `US$ ${(bi / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 2, minimumFractionDigits: 1 })} tri`;
+                if (bi >= 1) return `US$ ${Math.round(bi).toLocaleString('pt-BR')} bi`;
+                return `US$ ${Math.round(bi * 1000).toLocaleString('pt-BR')} mi`;
+            };
+            const fmtArea = (km2) => {
+                if (km2 >= 1e6) return `${(km2 / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 2 })} mi km²`;
+                return `${Math.round(km2).toLocaleString('pt-BR')} km²`;
+            };
+            const fmtCoord = (lat, lng) => {
+                const ns = lat >= 0 ? 'N' : 'S';
+                const eo = lng >= 0 ? 'L' : 'O';
+                return `${Math.abs(lat).toFixed(2)}° ${ns}, ${Math.abs(lng).toFixed(2)}° ${eo}`;
+            };
+            function haversineKm(lat1, lon1, lat2, lon2) {
+                const R = 6371;
+                const dLat = (lat2 - lat1) * Math.PI / 180;
+                const dLon = (lon2 - lon1) * Math.PI / 180;
+                const a = Math.sin(dLat / 2) ** 2 +
+                          Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                          Math.sin(dLon / 2) ** 2;
+                return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+            }
+
+            // Sugeridor inteligente de nome e nota histórica
+            function sugerirNomeENota(membros) {
+                const key = membros.map(p => p.iso2).sort().join('+');
+                if (HISTORICAL_UNIONS[key]) {
+                    return HISTORICAL_UNIONS[key];
+                }
+                const prefixos = ['República Unida de ', 'Federação ', 'União ', 'Confederação '];
+                const hash = membros.reduce((acc, p) => acc + p.iso2.charCodeAt(0) + p.iso2.charCodeAt(1), 0);
+                if (membros.length === 2) {
+                    const [a, b] = membros;
+                    const p1 = a.nome.replace(/\s+do\s+.*/i, '').slice(0, Math.min(5, Math.ceil(a.nome.length * 0.55)));
+                    const p2 = b.nome.replace(/^República\s+(da|do|de)\s+/i, '').slice(-Math.min(5, Math.ceil(b.nome.length * 0.55)));
+                    const hibrido = (p1 + p2.toLowerCase()).replace(/([aeiou])\1/gi, '$1');
+                    return {
+                        nome: `${prefixos[hash % prefixos.length]}${a.nome}–${b.nome}`,
+                        nota: `União hipotética entre ${a.nome} e ${b.nome} (nome alternativo sugerido: ${hibrido}), somando ${fmtPop(a.populacao + b.populacao)} habitantes.`
+                    };
+                }
+                const continentes = new Set(membros.map(p => p.continente));
+                const regiao = continentes.size === 1 ? Array.from(continentes)[0] : 'Transcontinental';
+                const lider = [...membros].sort((x, y) => y.gdp_bi - x.gdp_bi)[0];
+                return {
+                    nome: `Federação ${lider.nome} & Aliados (${membros.length})`,
+                    nota: `Fusão geopolítica ${regiao === 'Transcontinental' ? 'transcontinental' : 'da ' + regiao} reunindo ${membros.map(p => p.nome).join(', ')}.`
+                };
+            }
+
+            // Verificar se os países formam um território contíguo (BFS no grafo de fronteiras)
+            function ehContiguo(isos) {
+                if (isos.length <= 1) return true;
+                const set = new Set(isos);
+                const visitados = new Set([isos[0]]);
+                const fila = [isos[0]];
+                while (fila.length) {
+                    const cur = fila.shift();
+                    const viz = adj.get(cur) || new Set();
+                    for (const v of viz) {
+                        if (set.has(v) && !visitados.has(v)) {
+                            visitados.add(v);
+                            fila.push(v);
+                        }
+                    }
+                }
+                return visitados.size === set.size;
+            }
+
+            // Média vetorial esférica 3D ponderada
+            function calcularBaricentroEsferico(membros, weightGetter) {
+                let x = 0, y = 0, z = 0, totalW = 0;
+                membros.forEach(p => {
+                    const w = Math.max(0.01, weightGetter(p));
+                    const latR = p.lat * Math.PI / 180;
+                    const lngR = p.lng * Math.PI / 180;
+                    x += w * Math.cos(latR) * Math.cos(lngR);
+                    y += w * Math.cos(latR) * Math.sin(lngR);
+                    z += w * Math.sin(latR);
+                    totalW += w;
+                });
+                x /= totalW; y /= totalW; z /= totalW;
+                const hyp = Math.sqrt(x * x + y * y);
+                const lat = Math.atan2(z, hyp) * 180 / Math.PI;
+                const lng = Math.atan2(y, x) * 180 / Math.PI;
+                return { lat, lng };
+            }
+
+            // Cores heráldicas combinadas dos países selecionados
+            function obterPaletaHeraldica(membros) {
+                const defaultPal = ['#0A192F', '#F5F2EB', '#A8C3A6', '#C8102E'];
+                const coletadas = [];
+                membros.forEach(p => {
+                    const pal = FLAG_PALETTE[p.iso2] || ['#0A192F', '#FFFFFF', '#C8102E'];
+                    pal.forEach(hex => {
+                        if (!coletadas.includes(hex)) coletadas.push(hex);
+                    });
+                });
+                while (coletadas.length < 3) {
+                    const next = defaultPal[coletadas.length % defaultPal.length];
+                    if (!coletadas.includes(next)) coletadas.push(next);
+                    else coletadas.push('#0A192F');
+                }
+                const shift = estado.colorShift % coletadas.length;
+                const rotacionadas = [...coletadas.slice(shift), ...coletadas.slice(0, shift)];
+                return rotacionadas.slice(0, 4);
+            }
+
+            // Gerador de SVG da bandeira heráldica
+            function gerarSvgBandeira(colors, layout, emblem) {
+                const [c1, c2, c3, c4 = '#C8102E'] = colors;
+                // Garante contraste do emblema sobre c2/centro
+                const emblemColor = (c2 === '#FFFFFF' || c2 === '#F5F2EB' || c2 === '#FEDD00' || c2 === '#FFD700' || c2 === '#FCD116' || c2 === '#F1BF00')
+                    ? '#0A192F' : '#FFFFFF';
+                const accentColor = c4 || '#C8102E';
+
+                let baseShapes = '';
+                let cx = 150, cy = 100;
+
+                if (layout === 'horizontal') {
+                    baseShapes = `
+                        <rect x="0" y="0" width="300" height="67" fill="${c1}"/>
+                        <rect x="0" y="67" width="300" height="66" fill="${c2}"/>
+                        <rect x="0" y="133" width="300" height="67" fill="${c3}"/>
+                    `;
+                } else if (layout === 'vertical') {
+                    baseShapes = `
+                        <rect x="0" y="0" width="100" height="200" fill="${c1}"/>
+                        <rect x="100" y="0" width="100" height="200" fill="${c2}"/>
+                        <rect x="200" y="0" width="100" height="200" fill="${c3}"/>
+                    `;
+                } else if (layout === 'nordic') {
+                    baseShapes = `
+                        <rect x="0" y="0" width="300" height="200" fill="${c1}"/>
+                        <rect x="82" y="0" width="44" height="200" fill="${c2}"/>
+                        <rect x="0" y="78" width="300" height="44" fill="${c2}"/>
+                        <rect x="91" y="0" width="26" height="200" fill="${c3}"/>
+                        <rect x="0" y="87" width="300" height="26" fill="${c3}"/>
+                    `;
+                    cx = 104; cy = 100;
+                } else if (layout === 'diagonal') {
+                    baseShapes = `
+                        <polygon points="0,0 300,0 0,200" fill="${c1}"/>
+                        <polygon points="300,0 300,200 0,200" fill="${c3}"/>
+                        <polygon points="0,176 264,0 300,0 300,24 36,200 0,200" fill="${c2}"/>
+                    `;
+                } else if (layout === 'canton') {
+                    baseShapes = `
+                        <rect x="0" y="0" width="300" height="40" fill="${c1}"/>
+                        <rect x="0" y="40" width="300" height="40" fill="${c2}"/>
+                        <rect x="0" y="80" width="300" height="40" fill="${c1}"/>
+                        <rect x="0" y="120" width="300" height="40" fill="${c2}"/>
+                        <rect x="0" y="160" width="300" height="40" fill="${c1}"/>
+                        <rect x="0" y="0" width="132" height="120" fill="${c3}"/>
+                    `;
+                    cx = 66; cy = 60;
+                }
+
+                let emblemShape = '';
+                const symFill = (layout === 'nordic' || layout === 'canton') ? '#FFFFFF' : emblemColor;
+                if (emblem === 'star') {
+                    emblemShape = `<polygon transform="translate(${cx},${cy})" points="0,-28 7.5,-9 27,-9 11.5,3 17.5,22 0,10.5 -17.5,22 -11.5,3 -27,-9 -7.5,-9" fill="${symFill}" stroke="#0A192F" stroke-opacity="0.25" stroke-width="1"/>`;
+                } else if (emblem === 'compass') {
+                    emblemShape = `
+                        <g transform="translate(${cx},${cy})">
+                            <circle r="28" fill="none" stroke="${symFill}" stroke-width="2.5" opacity="0.9"/>
+                            <polygon points="0,-25 6,-6 25,0 6,6 0,25 -6,6 -25,0 -6,-6" fill="${symFill}"/>
+                            <circle r="5" fill="${accentColor}"/>
+                        </g>
+                    `;
+                } else if (emblem === 'sun') {
+                    emblemShape = `
+                        <g transform="translate(${cx},${cy})">
+                            <circle r="24" fill="${symFill}" opacity="0.25"/>
+                            <circle r="17" fill="${symFill}" stroke="#0A192F" stroke-opacity="0.2" stroke-width="1"/>
+                            <path d="M0,-28 L3,-19 L-3,-19 Z M0,28 L3,19 L-3,19 Z M-28,0 L-19,3 L-19,-3 Z M28,0 L19,3 L19,-3 Z M-20,-20 L-11,-15 L-15,-11 Z M20,20 L11,15 L15,11 Z M20,-20 L15,-11 L11,-15 Z M-20,20 L-15,11 L-11,15 Z" fill="${symFill}"/>
+                        </g>
+                    `;
+                } else if (emblem === 'shield') {
+                    emblemShape = `
+                        <g transform="translate(${cx},${cy})">
+                            <path d="M-20,-22 H20 V2 C20,16 0,26 0,26 C0,26 -20,16 -20,2 Z" fill="${symFill}" stroke="#0A192F" stroke-width="2"/>
+                            <path d="M0,-20 H18 V2 C18,14 0,23 0,23 Z" fill="${accentColor}" opacity="0.9"/>
+                        </g>
+                    `;
+                }
+
+                return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" class="w-full h-full block">${baseShapes}${emblemShape}</svg>`;
+            }
+
+            // Consolida todos os dados da fusão
+            function calcularFusao() {
+                const membros = estado.selecionados.map(iso => paisByIso.get(iso)).filter(Boolean);
+                const pop = membros.reduce((a, p) => a + (p.populacao || 0), 0);
+                const gdp = membros.reduce((a, p) => a + p.gdp_bi, 0);
+                const area = membros.reduce((a, p) => a + (p.area_km2 || 0), 0);
+                const mil = membros.reduce((a, p) => a + p.mil_k, 0);
+
+                const selSet = new Set(estado.selecionados);
+                const externos = PAISES.filter(p => !selSet.has(p.iso2));
+                const calcRank = (val, getter) => {
+                    const acima = externos.filter(p => getter(p) > val).length;
+                    return `#${acima + 1}`;
+                };
+
+                // Fronteiras externas únicas
+                const vizExternos = new Set();
+                membros.forEach(p => {
+                    (adj.get(p.iso2) || new Set()).forEach(v => {
+                        if (!selSet.has(v)) vizExternos.add(v);
+                    });
+                });
+
+                // Acesso ao mar
+                const temLitoral = membros.some(p => !LL_SET.has(p.iso2));
+                const contiguo = ehContiguo(estado.selecionados);
+
+                // Baricentro (Área ou População)
+                const baricentro = calcularBaricentroEsferico(
+                    membros,
+                    estado.capMode === 'pop' ? (p => p.populacao || 1) : (p => p.area_km2 || 1)
+                );
+
+                // Capital membro mais próxima do baricentro + distâncias
+                let maisProxima = membros[0];
+                let minD = Infinity;
+                const distancias = membros.map(p => {
+                    const d = haversineKm(p.lat, p.lng, baricentro.lat, baricentro.lng);
+                    if (d < minD) { minD = d; maisProxima = p; }
+                    return { iso2: p.iso2, dist: d };
+                });
+                const distMedia = Math.round(distancias.reduce((a, x) => a + x.dist, 0) / Math.max(1, distancias.length));
+
+                // Idiomas ponderados pela população
+                const langWeight = new Map();
+                membros.forEach(p => {
+                    const langs = LANG_MAP[p.iso2] || ['Idioma local'];
+                    langs.forEach((l, idx) => {
+                        const w = (p.populacao || 1000) / (idx + 1);
+                        langWeight.set(l, (langWeight.get(l) || 0) + w);
+                    });
+                });
+                const idiomasOrdenados = [...langWeight.entries()]
+                    .sort((a, b) => b[1] - a[1])
+                    .map(e => e[0])
+                    .slice(0, 5);
+
+                const sugestao = sugerirNomeENota(membros);
+                if (!estado.nomeEditadoManual) {
+                    estado.nomeNacao = sugestao.nome;
+                }
+
+                return {
+                    membros,
+                    pop,
+                    gdp,
+                    area,
+                    mil,
+                    ranks: {
+                        pop: calcRank(pop, p => p.populacao || 0),
+                        gdp: calcRank(gdp, p => p.gdp_bi),
+                        area: calcRank(area, p => p.area_km2 || 0),
+                        mil: calcRank(mil, p => p.mil_k)
+                    },
+                    vizExternos: [...vizExternos].map(v => paisByIso.get(v)).filter(Boolean),
+                    temLitoral,
+                    contiguo,
+                    baricentro,
+                    maisProxima,
+                    distancias: new Map(distancias.map(x => [x.iso2, x.dist])),
+                    distMedia,
+                    idiomas: idiomasOrdenados,
+                    notaHistorica: sugestao.nota
+                };
+            }
+
+            // Motor D3.js
+            const svg = d3.select('#svgMapa');
+            let worldCountries = null;
+            let featureByIso = new Map();
+            let isoByFeature = new Map();
+            let currentProjection = null;
+            let currentPath = null;
+            const MICROESTADOS_PINS = new Set(['li', 'sm', 'va', 'ad', 'lu', 'mc', 'mt', 'sg']);
+
+            function mapearFeatures(features) {
+                featureByIso.clear();
+                isoByFeature.clear();
+                const usados = new Set();
+                const fCyprus = features.find(f => String(f.id) === '196');
+                if (fCyprus) { featureByIso.set('cy', fCyprus); isoByFeature.set(fCyprus, 'cy'); usados.add(fCyprus); }
+                const fKosovo = features.find(f => f.properties && f.properties.name === 'Kosovo');
+                if (fKosovo) { featureByIso.set('xk', fKosovo); isoByFeature.set(fKosovo, 'xk'); usados.add(fKosovo); }
+
+                PAISES.forEach(p => {
+                    if (MICROESTADOS_PINS.has(p.iso2) || featureByIso.has(p.iso2)) return;
+                    let match = features.find(ft => !usados.has(ft) && d3.geoContains(ft, [p.lng, p.lat]));
+                    if (!match) {
+                        let best = null, bestD = Infinity;
+                        features.forEach(ft => {
+                            if (usados.has(ft)) return;
+                            const c = d3.geoCentroid(ft);
+                            const d = Math.hypot(c[0] - p.lng, c[1] - p.lat);
+                            if (d < bestD) { bestD = d; best = ft; }
+                        });
+                        if (bestD < 4.5) match = best;
+                    }
+                    if (match) {
+                        featureByIso.set(p.iso2, match);
+                        isoByFeature.set(match, p.iso2);
+                        usados.add(match);
+                    }
+                });
+            }
+
+            const zoomBehavior = d3.zoom()
+                .scaleExtent([1, 8])
+                .on('zoom', (event) => {
+                    if (estado.viewMode !== 'flat') return;
+                    estado.currentZoomTransform = event.transform;
+                    svg.select('g.map-viewport').attr('transform', event.transform);
+                });
+
+            function focarFusaoNoMapa(res) {
+                if (estado.viewMode !== 'flat' || !currentProjection) return;
+                const width = svg.node().clientWidth || 720;
+                const height = svg.node().clientHeight || 460;
+
+                const feats = res.membros.map(p => featureByIso.get(p.iso2)).filter(Boolean);
+                let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+
+                if (feats.length > 0) {
+                    feats.forEach(ft => {
+                        const b = currentPath.bounds(ft);
+                        if (isFinite(b[0][0]) && isFinite(b[1][0])) {
+                            x0 = Math.min(x0, b[0][0]);
+                            y0 = Math.min(y0, b[0][1]);
+                            x1 = Math.max(x1, b[1][0]);
+                            y1 = Math.max(y1, b[1][1]);
+                        }
+                    });
+                }
+
+                // Inclui baricentro nos bounds
+                const capPt = currentProjection([res.baricentro.lng, res.baricentro.lat]);
+                if (capPt) {
+                    x0 = Math.min(x0, capPt[0]);
+                    y0 = Math.min(y0, capPt[1]);
+                    x1 = Math.max(x1, capPt[0]);
+                    y1 = Math.max(y1, capPt[1]);
+                }
+
+                if (!isFinite(x0)) return;
+                const dx = Math.max(60, x1 - x0);
+                const dy = Math.max(60, y1 - y0);
+                const cx = (x0 + x1) / 2;
+                const cy = (y0 + y1) / 2;
+                const scale = Math.max(1.2, Math.min(5.2, 0.56 / Math.max(dx / width, dy / height)));
+                const tx = width / 2 - scale * cx;
+                const ty = height / 2 - scale * cy;
+                estado.currentZoomTransform = d3.zoomIdentity.translate(tx, ty).scale(scale);
+                svg.transition().duration(420).call(zoomBehavior.transform, estado.currentZoomTransform);
+            }
+
+            function drawMap(res, focar = false) {
+                if (!worldCountries) return;
+                const width = svg.node().clientWidth || 720;
+                const height = svg.node().clientHeight || 460;
+                svg.selectAll('*').remove();
+
+                if (estado.viewMode === 'globe') {
+                    const radius = Math.min(width, height) * 0.43;
+                    currentProjection = d3.geoOrthographic()
+                        .scale(radius)
+                        .translate([width / 2, height / 2])
+                        .rotate(estado.currentRotation)
+                        .clipAngle(90);
+                } else {
+                    currentProjection = d3.geoNaturalEarth1()
+                        .fitExtent([[18, 18], [width - 18, height - 18]], { type: 'Sphere' });
+                }
+
+                currentPath = d3.geoPath(currentProjection);
+                const viewport = svg.append('g').attr('class', 'map-viewport');
+                const selSet = new Set(estado.selecionados);
+
+                viewport.append('path')
+                    .datum({ type: 'Sphere' })
+                    .attr('class', 'sphere-ocean')
+                    .attr('d', currentPath);
+
+                viewport.append('path')
+                    .datum(d3.geoGraticule10())
+                    .attr('class', 'graticule-line')
+                    .attr('d', currentPath);
+
+                const tooltip = document.getElementById('mapTooltip');
+
+                viewport.selectAll('.country-poly')
+                    .data(worldCountries.features)
+                    .enter()
+                    .append('path')
+                    .attr('d', currentPath)
+                    .attr('class', d => {
+                        const iso = isoByFeature.get(d);
+                        return selSet.has(iso) ? 'country-poly country-fused' : 'country-poly';
+                    })
+                    .on('mouseenter', function(event, d) {
+                        const iso = isoByFeature.get(d);
+                        const cp = iso ? paisByIso.get(iso) : null;
+                        const ttFlag = document.getElementById('ttFlag');
+                        if (cp) {
+                            ttFlag.src = `/assets/flags/${cp.iso2}.svg`;
+                            ttFlag.classList.remove('hidden');
+                            document.getElementById('ttNome').textContent = cp.nome;
+                            document.getElementById('ttAction').textContent = selSet.has(cp.iso2)
+                                ? 'Na fusão (remover)'
+                                : 'Adicionar à fusão';
+                        } else {
+                            ttFlag.classList.add('hidden');
+                            document.getElementById('ttNome').textContent = (d.properties && d.properties.name) || 'Território';
+                            document.getElementById('ttAction').textContent = '';
+                        }
+                        tooltip.classList.remove('hidden');
+                    })
+                    .on('mouseleave', () => tooltip.classList.add('hidden'))
+                    .on('click', (event, d) => {
+                        const iso = isoByFeature.get(d);
+                        if (iso) togglePais(iso);
+                    });
+
+                // Arcos geodésicos das capitais originais até o centro de equilíbrio
+                res.membros.forEach(p => {
+                    const line = {
+                        type: 'LineString',
+                        coordinates: [[p.lng, p.lat], [res.baricentro.lng, res.baricentro.lat]]
+                    };
+                    viewport.append('path')
+                        .datum(line)
+                        .attr('class', 'geodesic-arc')
+                        .attr('d', currentPath);
+
+                    const pt = currentProjection([p.lng, p.lat]);
+                    if (pt && (estado.viewMode === 'flat' || d3.geoDistance([p.lng, p.lat], [-estado.currentRotation[0], -estado.currentRotation[1]]) < Math.PI / 2)) {
+                        viewport.append('circle')
+                            .attr('cx', pt[0])
+                            .attr('cy', pt[1])
+                            .attr('r', 3.4)
+                            .attr('fill', '#0A192F')
+                            .attr('stroke', '#FFFFFF')
+                            .attr('stroke-width', 1.2)
+                            .style('pointer-events', 'none');
+                    }
+                });
+
+                // Pin da Nova Capital Calculada
+                const capPt = currentProjection([res.baricentro.lng, res.baricentro.lat]);
+                if (capPt && (estado.viewMode === 'flat' || d3.geoDistance([res.baricentro.lng, res.baricentro.lat], [-estado.currentRotation[0], -estado.currentRotation[1]]) < Math.PI / 2)) {
+                    const gCap = viewport.append('g').style('pointer-events', 'none');
+                    gCap.append('circle')
+                        .attr('cx', capPt[0])
+                        .attr('cy', capPt[1])
+                        .attr('r', 10)
+                        .attr('fill', '#C8102E')
+                        .attr('fill-opacity', 0.22);
+                    gCap.append('circle')
+                        .attr('cx', capPt[0])
+                        .attr('cy', capPt[1])
+                        .attr('r', 5.2)
+                        .attr('fill', '#C8102E')
+                        .attr('stroke', '#FFFFFF')
+                        .attr('stroke-width', 1.8);
+                }
+
+                if (estado.viewMode === 'flat') {
+                    svg.call(zoomBehavior);
+                    if (focar) {
+                        focarFusaoNoMapa(res);
+                    } else {
+                        svg.call(zoomBehavior.transform, estado.currentZoomTransform);
+                    }
+                } else {
+                    svg.on('.zoom', null);
+                    const dragGlobe = d3.drag().on('drag', (event) => {
+                        const r = estado.currentRotation;
+                        estado.currentRotation = [r[0] + event.dx * 0.45, Math.max(-75, Math.min(75, r[1] - event.dy * 0.45))];
+                        drawMap(res, false);
+                    });
+                    svg.call(dragGlobe);
+                }
+            }
+
+            // Atualiza toda a interface
+            function atualizarUI(focarMapa = false) {
+                const res = calcularFusao();
+
+                // Input nome
+                document.getElementById('inputNomeNacao').value = estado.nomeNacao;
+                document.getElementById('tituloNacao').textContent = estado.nomeNacao || 'União Personalizada';
+                document.getElementById('subtituloMembros').textContent = res.membros.map(p => p.nome).join(' · ');
+
+                // Chips de países selecionados
+                const chipsWrap = document.getElementById('chipsMembros');
+                chipsWrap.innerHTML = res.membros.map(p => `
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#F5F2EB] border border-[#0A192F]/15 text-xs font-semibold text-[#0A192F]">
+                        <img src="/assets/flags/${p.iso2}.svg" alt="" class="w-4 h-3 object-cover rounded-[2px] border border-[#0A192F]/15">
+                        <span>${p.nome}</span>
+                        <button type="button" data-remove="${p.iso2}" aria-label="Remover ${p.nome}"
+                                class="w-4 h-4 rounded-full hover:bg-[#C8102E] hover:text-white flex items-center justify-center text-[#53647C] transition ml-0.5">
+                            <i class="ph-bold ph-x text-[10px]"></i>
+                        </button>
+                    </span>
+                `).join('');
+
+                chipsWrap.querySelectorAll('[data-remove]').forEach(btn => {
+                    btn.addEventListener('click', () => togglePais(btn.getAttribute('data-remove')));
+                });
+
+                // Badges de contiguidade e acesso ao mar
+                const statusContiguo = res.contiguo ? 'Território contíguo' : 'União descontínua / transoceânica';
+                document.getElementById('badgeUniaoTipo').textContent = res.contiguo ? 'UNIÃO CONTÍGUA' : 'UNIÃO TRANSOCEÂNICA';
+                document.getElementById('lblSubtituloMapa').textContent = `${res.membros.map(p => p.nome).join(' + ')} · ${statusContiguo}`;
+                document.getElementById('lblAcessoMar').textContent = res.temLitoral ? 'Acesso oceânico direto' : 'Nação sem litoral (encravada)';
+                document.getElementById('badgeRankGlobal').textContent = res.ranks.gdp;
+
+                // Bandeira heráldica
+                const cores = obterPaletaHeraldica(res.membros);
+                document.getElementById('flagPreviewContainer').innerHTML = gerarSvgBandeira(cores, estado.flagLayout, estado.flagEmblem);
+                document.getElementById('paletteDots').innerHTML = cores.slice(0, 3).map(hex =>
+                    `<span class="w-3 h-3 rounded-full border border-[#0A192F]/25 inline-block" style="background:${hex}" title="${hex}"></span>`
+                ).join('');
+
+                // Nova capital
+                const coordStr = fmtCoord(res.baricentro.lat, res.baricentro.lng);
+                const capProx = res.maisProxima ? res.maisProxima.capital : '—';
+                document.getElementById('valNovaCapital').textContent = `Centro de Equilíbrio (${capProx})`;
+                document.getElementById('valCapCoords').textContent = coordStr;
+                document.getElementById('valCapDist').textContent = `Média: ${res.distMedia.toLocaleString('pt-BR')} km das capitais`;
+                document.getElementById('hudCapitalTitle').textContent = `Capital: Eixo ${capProx}`;
+                document.getElementById('hudCoords').textContent = `${coordStr} · ${statusContiguo}`;
+
+                // Idiomas e nota histórica
+                document.getElementById('valIdiomas').textContent = res.idiomas.join(', ');
+                document.getElementById('txtNotaHistorica').textContent = res.notaHistorica;
+
+                // KPIs
+                document.getElementById('valPop').textContent = fmtPop(res.pop);
+                document.getElementById('rankPop').textContent = res.ranks.pop;
+                document.getElementById('subPop').textContent = `${((res.pop / TOTAL_MUNDO.pop) * 100).toFixed(2).replace('.', ',')}% da população mundial`;
+
+                document.getElementById('valGdp').textContent = fmtGdp(res.gdp);
+                document.getElementById('rankGdp').textContent = res.ranks.gdp;
+                const perCap = res.pop > 0 ? Math.round((res.gdp * 1e9) / res.pop) : 0;
+                document.getElementById('subGdp').textContent = `US$ ${perCap.toLocaleString('pt-BR')} per capita`;
+
+                document.getElementById('valArea').textContent = fmtArea(res.area);
+                document.getElementById('rankArea').textContent = res.ranks.area;
+                const dens = res.area > 0 ? Math.round(res.pop / res.area) : 0;
+                document.getElementById('subArea').textContent = `${dens.toLocaleString('pt-BR')} hab/km² · ${((res.area / TOTAL_MUNDO.area) * 100).toFixed(2).replace('.', ',')}% emersa`;
+
+                document.getElementById('valVizinhos').textContent = `${res.vizExternos.length} ${res.vizExternos.length === 1 ? 'vizinho' : 'vizinhos'}`;
+                document.getElementById('rankMil').textContent = res.ranks.mil;
+                document.getElementById('subMil').textContent = `${Math.round(res.mil).toLocaleString('pt-BR')} mil militares ativos`;
+
+                document.getElementById('badgeVizinhosExternos').textContent = res.vizExternos.length > 0
+                    ? `Fronteiras externas: ${res.vizExternos.slice(0, 5).map(v => v.nome).join(', ')}${res.vizExternos.length > 5 ? ` (+${res.vizExternos.length - 5})` : ''}`
+                    : 'Sem fronteiras terrestres externas (ilha/arquipélago)';
+
+                // Tabela de participação
+                const tbody = document.getElementById('tbodyMembros');
+                tbody.innerHTML = [...res.membros].sort((a, b) => b.gdp_bi - a.gdp_bi).map(p => {
+                    const pctPop = res.pop > 0 ? ((p.populacao / res.pop) * 100).toFixed(1).replace('.', ',') : '0';
+                    const pctGdp = res.gdp > 0 ? ((p.gdp_bi / res.gdp) * 100).toFixed(1).replace('.', ',') : '0';
+                    const pctArea = res.area > 0 ? ((p.area_km2 / res.area) * 100).toFixed(1).replace('.', ',') : '0';
+                    const distKm = res.distancias.get(p.iso2) || 0;
+                    return `
+                        <tr class="hover:bg-[#F5F2EB]/60 transition">
+                            <td class="py-2.5 pr-3 font-semibold text-[#0A192F]">
+                                <div class="flex items-center gap-2">
+                                    <img src="/assets/flags/${p.iso2}.svg" alt="" class="w-5 h-3.5 object-cover rounded-[2px] border border-[#0A192F]/15 shrink-0">
+                                    <span>${p.nome}</span>
+                                </div>
+                            </td>
+                            <td class="py-2.5 px-2 font-mono text-[11px] text-[#53647C]">${p.capital}</td>
+                            <td class="py-2.5 px-2 text-right font-mono">${fmtPop(p.populacao)} <span class="text-[#53647C]">(${pctPop}%)</span></td>
+                            <td class="py-2.5 px-2 text-right font-mono">${fmtGdp(p.gdp_bi)} <span class="text-[#53647C]">(${pctGdp}%)</span></td>
+                            <td class="py-2.5 px-2 text-right font-mono">${fmtArea(p.area_km2)} <span class="text-[#53647C]">(${pctArea}%)</span></td>
+                            <td class="py-2.5 pl-3 text-right font-mono font-bold text-[#C8102E]">${distKm.toLocaleString('pt-BR')} km</td>
+                        </tr>
+                    `;
+                }).join('');
+
+                // Link WhatsApp
+                const shareTxt = montarTextoCompartilhamento(res);
+                document.getElementById('btnShareWhatsApp').href = `https://wa.me/?text=${encodeURIComponent(shareTxt)}`;
+
+                // Atualiza preset ativo visualmente
+                const currentKey = [...estado.selecionados].sort().join('+');
+                document.querySelectorAll('.preset-btn').forEach(btn => {
+                    const pKey = [...PRESETS[btn.getAttribute('data-preset')].isos].sort().join('+');
+                    const ativo = pKey === currentKey;
+                    btn.className = ativo
+                        ? 'preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#C8102E] text-white text-xs font-mono font-bold transition'
+                        : 'preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition';
+                });
+
+                drawMap(res, focarMapa);
+            }
+
+            function montarTextoCompartilhamento(res) {
+                const capProx = res.maisProxima ? res.maisProxima.capital : '—';
+                return `*${estado.nomeNacao}* (${res.membros.map(p => p.nome).join(' + ')})\n`
+                    + `· Nova Capital (equilíbrio): Eixo ${capProx} (${fmtCoord(res.baricentro.lat, res.baricentro.lng)})\n`
+                    + `· População: ${fmtPop(res.pop)} (${res.ranks.pop} do mundo)\n`
+                    + `· PIB: ${fmtGdp(res.gdp)} (${res.ranks.gdp} do mundo)\n`
+                    + `· Área: ${fmtArea(res.area)} (${res.ranks.area} do mundo)\n`
+                    + `· Idiomas: ${res.idiomas.join(', ')}\n\n`
+                    + `Simule sua fusão no VitaleGeo:\nhttps://www.vitalegeo.com.br/ferramentas/fusao-paises/`;
+            }
+
+            function definirAviso(msg, isAlert = false) {
+                const el = document.getElementById('statusAviso');
+                el.textContent = msg;
+                el.className = isAlert
+                    ? 'text-[11px] font-mono font-bold text-[#C8102E]'
+                    : 'text-[11px] font-mono text-[#53647C]';
+            }
+
+            function togglePais(iso) {
+                const idx = estado.selecionados.indexOf(iso);
+                if (idx >= 0) {
+                    if (estado.selecionados.length <= 2) {
+                        definirAviso('A fusão exige no mínimo 2 países.', true);
+                        return;
+                    }
+                    estado.selecionados.splice(idx, 1);
+                } else {
+                    if (estado.selecionados.length >= 6) {
+                        definirAviso('Limite máximo de 6 países por fusão.', true);
+                        return;
+                    }
+                    estado.selecionados.push(iso);
+                }
+                estado.nomeEditadoManual = false;
+                definirAviso('Toque em países no mapa ou use a busca');
+                atualizarUI(true);
+            }
+
+            // Dropdown de busca
+            const inputSearch = document.getElementById('inputSearchPais');
+            const dropdown = document.getElementById('dropdownPaisList');
+            const wrapSearch = document.getElementById('wrapSearchPais');
+
+            function renderDropdown(filtro = '') {
+                const q = norm(filtro);
+                const lista = PAISES.filter(p => !q || norm(p.nome).includes(q) || norm(p.capital).includes(q) || p.iso2.includes(q))
+                    .slice(0, 60);
+                const selSet = new Set(estado.selecionados);
+
+                if (!lista.length) {
+                    dropdown.innerHTML = '<div class="px-3 py-2 text-xs font-mono text-[#53647C]">Nenhum país encontrado.</div>';
+                    return;
+                }
+                dropdown.innerHTML = lista.map(p => {
+                    const ativo = selSet.has(p.iso2);
+                    return `
+                        <button type="button" data-pick="${p.iso2}"
+                                class="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-left text-xs ${ativo ? 'bg-[#A8C3A6]/30 font-bold text-[#0A192F]' : 'hover:bg-[#F5F2EB] text-[#0A192F]'} transition">
+                            <span class="flex items-center gap-2 min-w-0">
+                                <img src="/assets/flags/${p.iso2}.svg" alt="" class="w-5 h-3.5 object-cover rounded-[2px] border border-[#0A192F]/15 shrink-0">
+                                <span class="truncate">${p.nome}</span>
+                                <span class="text-[10px] font-mono text-[#53647C] truncate">(${p.capital})</span>
+                            </span>
+                            <span class="font-mono text-[10px] font-bold ${ativo ? 'text-[#C8102E]' : 'text-[#53647C]'} shrink-0">${ativo ? 'Remover' : 'Unir'}</span>
+                        </button>
+                    `;
+                }).join('');
+
+                dropdown.querySelectorAll('[data-pick]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        togglePais(btn.getAttribute('data-pick'));
+                        inputSearch.value = '';
+                        dropdown.classList.add('hidden');
+                    });
+                });
+            }
+
+            inputSearch.addEventListener('focus', () => {
+                renderDropdown(inputSearch.value);
+                dropdown.classList.remove('hidden');
+            });
+            inputSearch.addEventListener('input', () => {
+                renderDropdown(inputSearch.value);
+                dropdown.classList.remove('hidden');
+            });
+            document.getElementById('btnToggleList').addEventListener('click', () => {
+                const hidden = dropdown.classList.contains('hidden');
+                if (hidden) {
+                    renderDropdown(inputSearch.value);
+                    dropdown.classList.remove('hidden');
+                } else {
+                    dropdown.classList.add('hidden');
+                }
+            });
+            document.addEventListener('click', (e) => {
+                if (!wrapSearch.contains(e.target)) dropdown.classList.add('hidden');
+            });
+
+            // Gerar Card PNG 1080x1080
+            function gerarCardPNG() {
+                const res = calcularFusao();
+                const cores = obterPaletaHeraldica(res.membros);
+                const svgStr = gerarSvgBandeira(cores, estado.flagLayout, estado.flagEmblem);
+                const img = new Image();
+                const svgBlob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+                const url = URL.createObjectURL(svgBlob);
+
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = 1080;
+                    canvas.height = 1080;
+                    const ctx = canvas.getContext('2d');
+
+                    // Fundo Bege Cartográfico
+                    ctx.fillStyle = '#F5F2EB';
+                    ctx.fillRect(0, 0, 1080, 1080);
+
+                    // Moldura sutil
+                    ctx.strokeStyle = 'rgba(10, 25, 47, 0.14)';
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(48, 48, 984, 984);
+
+                    // Marca
+                    ctx.fillStyle = '#53647C';
+                    ctx.font = '700 22px "JetBrains Mono", monospace';
+                    ctx.fillText('VITALEGEO · SIMULADOR DE FUSÃO DE PAÍSES', 88, 108);
+
+                    // Nome da Nova Nação
+                    ctx.fillStyle = '#0A192F';
+                    ctx.font = '800 50px "Montserrat", sans-serif';
+                    ctx.fillText(estado.nomeNacao.slice(0, 32), 88, 184);
+
+                    ctx.fillStyle = '#C8102E';
+                    ctx.font = '700 22px "JetBrains Mono", monospace';
+                    ctx.fillText(res.membros.map(p => p.nome).join(' + ').slice(0, 58), 88, 224);
+
+                    // Bandeira gerada
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.roundRect(88, 260, 420, 280, 16);
+                    ctx.clip();
+                    ctx.drawImage(img, 88, 260, 420, 280);
+                    ctx.restore();
+                    ctx.strokeStyle = '#0A192F';
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.roundRect(88, 260, 420, 280, 16);
+                    ctx.stroke();
+
+                    // Card Capital (à direita da bandeira)
+                    ctx.fillStyle = '#0A192F';
+                    ctx.beginPath();
+                    ctx.roundRect(540, 260, 452, 280, 16);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#A8C3A6';
+                    ctx.font = '700 18px "JetBrains Mono", monospace';
+                    ctx.fillText('NOVA CAPITAL CALCULADA', 572, 312);
+
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.font = '800 30px "Montserrat", sans-serif';
+                    ctx.fillText(`Eixo ${res.maisProxima ? res.maisProxima.capital : '—'}`, 572, 366);
+
+                    ctx.fillStyle = '#CBD5E1';
+                    ctx.font = '500 20px "JetBrains Mono", monospace';
+                    ctx.fillText(fmtCoord(res.baricentro.lat, res.baricentro.lng), 572, 412);
+                    ctx.fillText(res.contiguo ? 'Território contíguo' : 'União transoceânica', 572, 454);
+                    ctx.fillText(`Média: ${res.distMedia.toLocaleString('pt-BR')} km das capitais`, 572, 496);
+
+                    // 4 KPIs
+                    const kpis = [
+                        { label: 'POPULAÇÃO UNIDA', val: fmtPop(res.pop), rank: res.ranks.pop },
+                        { label: 'PIB CONSOLIDADO', val: fmtGdp(res.gdp), rank: res.ranks.gdp },
+                        { label: 'ÁREA TERRITORIAL', val: fmtArea(res.area), rank: res.ranks.area },
+                        { label: 'FRONTEIRAS EXTERNAS', val: `${res.vizExternos.length} vizinhos`, rank: res.ranks.mil }
+                    ];
+                    kpis.forEach((k, i) => {
+                        const col = i % 2;
+                        const row = Math.floor(i / 2);
+                        const x = 88 + col * 468;
+                        const y = 576 + row * 164;
+                        ctx.fillStyle = '#FFFFFF';
+                        ctx.beginPath();
+                        ctx.roundRect(x, y, 436, 140, 16);
+                        ctx.fill();
+                        ctx.strokeStyle = 'rgba(10, 25, 47, 0.14)';
+                        ctx.lineWidth = 2;
+                        ctx.stroke();
+
+                        ctx.fillStyle = '#53647C';
+                        ctx.font = '700 18px "JetBrains Mono", monospace';
+                        ctx.fillText(k.label, x + 28, y + 44);
+
+                        ctx.fillStyle = '#0A192F';
+                        ctx.font = '900 40px "Orbitron", sans-serif';
+                        ctx.fillText(k.val, x + 28, y + 102);
+
+                        ctx.fillStyle = '#C8102E';
+                        ctx.font = '700 22px "JetBrains Mono", monospace';
+                        ctx.fillText(k.rank, x + 356, y + 44);
+                    });
+
+                    // Idiomas e rodapé
+                    ctx.fillStyle = '#1F334E';
+                    ctx.font = '600 22px "Montserrat", sans-serif';
+                    ctx.fillText(`Idiomas: ${res.idiomas.join(', ')}`, 88, 932);
+
+                    ctx.fillStyle = '#53647C';
+                    ctx.font = '600 20px "JetBrains Mono", monospace';
+                    ctx.fillText('vitalegeo.com.br/ferramentas/fusao-paises/', 88, 992);
+
+                    URL.revokeObjectURL(url);
+                    const link = document.createElement('a');
+                    link.download = `vitalegeo-fusao-${estado.selecionados.join('-')}.png`;
+                    link.href = canvas.toDataURL('image/png');
+                    link.click();
+                };
+                img.src = url;
+            }
+
+            // Download Bandeira SVG
+            function baixarBandeiraSvg() {
+                const res = calcularFusao();
+                const cores = obterPaletaHeraldica(res.membros);
+                const svgStr = gerarSvgBandeira(cores, estado.flagLayout, estado.flagEmblem);
+                const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.download = `bandeira-${estado.selecionados.join('-')}.svg`;
+                link.href = url;
+                link.click();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+            }
+
+            // Event Listeners
+            document.querySelectorAll('.preset-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const p = PRESETS[btn.getAttribute('data-preset')];
+                    if (!p) return;
+                    estado.selecionados = [...p.isos];
+                    estado.nomeEditadoManual = false;
+                    definirAviso('Toque em países no mapa ou use a busca');
+                    atualizarUI(true);
+                });
+            });
+
+            document.getElementById('inputNomeNacao').addEventListener('input', (e) => {
+                estado.nomeEditadoManual = true;
+                estado.nomeNacao = e.target.value;
+                document.getElementById('tituloNacao').textContent = estado.nomeNacao || 'União Personalizada';
+            });
+
+            document.getElementById('btnSugerirNome').addEventListener('click', () => {
+                estado.nomeEditadoManual = false;
+                atualizarUI(false);
+            });
+
+            document.getElementById('btnSortearVizinhos').addEventListener('click', () => {
+                const comVizinhos = PAISES.filter(p => (adj.get(p.iso2) || new Set()).size > 0);
+                const semente = comVizinhos[Math.floor(Math.random() * comVizinhos.length)];
+                if (!semente) return;
+                const grupo = [semente.iso2];
+                const alvo = Math.random() < 0.55 ? 2 : 3;
+                while (grupo.length < alvo) {
+                    const candidatos = new Set();
+                    grupo.forEach(iso => (adj.get(iso) || new Set()).forEach(v => {
+                        if (!grupo.includes(v)) candidatos.add(v);
+                    }));
+                    if (!candidatos.size) break;
+                    const arr = [...candidatos];
+                    grupo.push(arr[Math.floor(Math.random() * arr.length)]);
+                }
+                estado.selecionados = grupo;
+                estado.nomeEditadoManual = false;
+                definirAviso('União vizinha sorteada aleatoriamente');
+                atualizarUI(true);
+            });
+
+            document.getElementById('selectFlagLayout').addEventListener('change', (e) => {
+                estado.flagLayout = e.target.value;
+                atualizarUI(false);
+            });
+            document.getElementById('selectFlagEmblem').addEventListener('change', (e) => {
+                estado.flagEmblem = e.target.value;
+                atualizarUI(false);
+            });
+            document.getElementById('btnCycleColors').addEventListener('click', () => {
+                estado.colorShift = (estado.colorShift + 1) % 6;
+                atualizarUI(false);
+            });
+
+            document.querySelectorAll('.cap-mode-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    estado.capMode = btn.getAttribute('data-cap-mode');
+                    document.querySelectorAll('.cap-mode-btn').forEach(b => {
+                        const active = b.getAttribute('data-cap-mode') === estado.capMode;
+                        b.className = active
+                            ? 'cap-mode-btn px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#C8102E] text-white transition'
+                            : 'cap-mode-btn px-2 py-0.5 rounded text-[10px] font-mono font-bold text-slate-300 hover:text-white transition';
+                    });
+                    atualizarUI(false);
+                });
+            });
+
+            document.querySelectorAll('.view-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    estado.viewMode = btn.getAttribute('data-view');
+                    document.querySelectorAll('.view-btn').forEach(b => {
+                        const active = b.getAttribute('data-view') === estado.viewMode;
+                        b.className = active
+                            ? 'view-btn min-h-[34px] px-2.5 py-1 rounded-md bg-[#0A192F] text-white font-mono text-[10px] font-bold transition'
+                            : 'view-btn min-h-[34px] px-2.5 py-1 rounded-md text-[#53647C] hover:text-[#0A192F] font-mono text-[10px] font-bold transition';
+                    });
+                    const res = calcularFusao();
+                    if (estado.viewMode === 'globe') {
+                        estado.currentRotation = [-res.baricentro.lng, -Math.max(-55, Math.min(55, res.baricentro.lat))];
+                    }
+                    drawMap(res, estado.viewMode === 'flat');
+                });
+            });
+
+            document.getElementById('btnZoomIn').addEventListener('click', () => {
+                if (estado.viewMode === 'flat') svg.transition().duration(240).call(zoomBehavior.scaleBy, 1.5);
+            });
+            document.getElementById('btnZoomOut').addEventListener('click', () => {
+                if (estado.viewMode === 'flat') svg.transition().duration(240).call(zoomBehavior.scaleBy, 0.67);
+            });
+            document.getElementById('btnZoomFit').addEventListener('click', () => {
+                const res = calcularFusao();
+                if (estado.viewMode === 'flat') focarFusaoNoMapa(res);
+                else {
+                    estado.currentRotation = [-res.baricentro.lng, -Math.max(-55, Math.min(55, res.baricentro.lat))];
+                    drawMap(res, false);
+                }
+            });
+            document.getElementById('btnZoomReset').addEventListener('click', () => {
+                estado.currentZoomTransform = d3.zoomIdentity;
+                const res = calcularFusao();
+                if (estado.viewMode === 'flat') svg.transition().duration(260).call(zoomBehavior.transform, d3.zoomIdentity);
+                else { estado.currentRotation = [-15, -15]; drawMap(res, false); }
+            });
+
+            document.getElementById('btnCopiarResumo').addEventListener('click', () => {
+                const res = calcularFusao();
+                navigator.clipboard.writeText(montarTextoCompartilhamento(res)).then(() => {
+                    const span = document.getElementById('txtCopiarResumo');
+                    span.textContent = 'Copiado';
+                    setTimeout(() => { span.textContent = 'Copiar'; }, 1800);
+                }).catch(() => {});
+            });
+
+            document.getElementById('btnDownloadCard').addEventListener('click', gerarCardPNG);
+            document.getElementById('btnDownloadSvg').addEventListener('click', baixarBandeiraSvg);
+
+            // Popover touch fallback
+            const btnInfo = document.getElementById('btnInfoPopover');
+            const popoverContainer = btnInfo ? btnInfo.closest('.hover-info-container') : null;
+            if (btnInfo && popoverContainer) {
+                btnInfo.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    popoverContainer.classList.toggle('active');
+                });
+                document.addEventListener('click', (e) => {
+                    if (!popoverContainer.contains(e.target)) popoverContainer.classList.remove('active');
+                });
+            }
+
+            window.addEventListener('resize', () => {
+                const res = calcularFusao();
+                drawMap(res, false);
+            });
+
+            // Carrega malha cartográfica local
+            d3.json('/data/maps/countries-110m.json').then(world => {
+                const feats = topojson.feature(world, world.objects.countries).features
+                    .filter(f => !(f.properties && f.properties.name === 'Antarctica'));
+                worldCountries = { type: 'FeatureCollection', features: feats };
+                mapearFeatures(feats);
+                const loader = document.getElementById('loadingMap');
+                if (loader) loader.style.display = 'none';
+                atualizarUI(true);
+            }).catch(() => {
+                const loader = document.getElementById('loadingMap');
+                if (loader) loader.innerHTML = '<span class="text-xs font-mono text-[#C8102E]">Erro ao carregar malha cartográfica local.</span>';
+            });
+        })();
+    </script>
+</body>
+</html>

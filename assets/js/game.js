@@ -1,6 +1,14 @@
 // BANCO DE DADOS DE JOGOS — VITALEGEO ARCADE
 const gamesDB = [
     {
+        titulo: "Bandeiras Gêmeas",
+        desc: "Chade ou Romênia? Indonésia ou Mônaco? Irlanda ou Costa do Marfim? Desmascare bandeiras quase idênticas pelo matiz, proporção oficial e ordem das faixas no mapa.",
+        icon: "ph-fill ph-flag-banner",
+        cover: "/assets/img/jogos/bandeiras-gemeas.svg",
+        link: "/jogos/bandeiras-gemeas/",
+        badge: "DESAFIO DIÁRIO"
+    },
+    {
         titulo: "Pratos do Mundo",
         desc: "Do khachapuri na Geórgia ao ceviche no Peru e ao thieboudienne no Senegal: identifique os pratos nacionais e clássicos culinários de 80 países no mapa.",
         icon: "ph-fill ph-fork-knife",

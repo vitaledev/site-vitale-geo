@@ -12,6 +12,17 @@ export interface GameItem {
 
 export const gamesDB: GameItem[] = [
   {
+    id: "bandeiras-gemeas",
+    titulo: "Bandeiras Gêmeas",
+    desc: "Chade ou Romênia? Indonésia ou Mônaco? Irlanda ou Costa do Marfim? Desmascare bandeiras quase idênticas pelo matiz, proporção oficial e ordem das faixas no mapa.",
+    icon: "ph-fill ph-flag-banner",
+    cover: "/assets/img/jogos/bandeiras-gemeas.svg",
+    link: "/jogos/bandeiras-gemeas/",
+    categoria: "Símbolos & Capitais",
+    badge: "DESAFIO DIÁRIO",
+    tags: ["bandeiras gemeas", "bandeiras parecidas", "vexilologia", "chade romenia", "indonesia monaco", "irlanda costa do marfim", "diario", "sobrevivencia", "blitz"]
+  },
+  {
     id: "pratos-do-mundo",
     titulo: "Pratos do Mundo",
     desc: "Do khachapuri na Geórgia ao ceviche no Peru e ao thieboudienne no Senegal: identifique os pratos nacionais e clássicos culinários de 80 países no mapa.",

@@ -202,5 +202,12 @@ const toolsDB = [
         icon: "ph-bold ph-translate",
         cover: "/assets/img/ferramentas/nomes-literais.svg",
         link: "/ferramentas/nomes-literais/"
+    },
+    {
+        titulo: "Simulador de Fusão de Países",
+        desc: "Una de 2 a 6 países no mapa para calcular a nova capital de equilíbrio, gerar uma bandeira heráldica em SVG e consolidar PIB, população, área e idiomas.",
+        icon: "ph-bold ph-unite-square",
+        cover: "/assets/img/ferramentas/fusao-paises.svg",
+        link: "/ferramentas/fusao-paises/"
     }
 ];
