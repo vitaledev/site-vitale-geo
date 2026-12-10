@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth bg-[#F5F2EB]">
+<head>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="canonical" href="https://www.vitalegeo.com.br/ferramentas/piramides-etarias/">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparador de Pirâmides Etárias (1950–2050) | VitaleGeo</title>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="alternate" type="application/rss+xml" title="VitaleGeo | Feed RSS" href="https://www.vitalegeo.com.br/rss.xml">
+    <meta name="description" content="Compare a pirâmide etária de dois países lado a lado ou sobrepostos entre 1950 e 2050. Veja idade mediana, jovens vs idosos, razão de dependência previdenciária e mapa global.">
+    <meta name="keywords" content="piramide etaria, comparador piramides etarias, brasil vs japao piramide etaria, envelhecimento populacional, transicao demografica, idade mediana, razao de dependencia, vitalegeo">
+
+    <!-- Open Graph / Redes Sociais -->
+    <meta property="og:title" content="Comparador de Pirâmides Etárias (1950–2050) | VitaleGeo">
+    <meta property="og:description" content="Compare a estrutura etária de 198 países de 1950 a 2050: Brasil vs Japão, Níger vs Alemanha, Coreia do Sul vs Nigéria e impacto previdenciário.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.vitalegeo.com.br/ferramentas/piramides-etarias/">
+    <meta property="og:image" content="https://www.vitalegeo.com.br/assets/img/ferramentas/piramides-etarias.svg">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Comparador de Pirâmides Etárias (1950–2050) | VitaleGeo">
+    <meta name="twitter:description" content="Simule a transição demográfica de 1950 a 2050 em 198 países com pirâmides etárias interativas e mapa mundial.">
+    <meta name="twitter:image" content="https://www.vitalegeo.com.br/assets/img/ferramentas/piramides-etarias.svg">
+
+    <!-- Google AdSense Oficial VitaleGeo -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6879770260785828" crossorigin="anonymous"></script>
+
+    <!-- Tailwind CSS & Estilos VitaleGeo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/assets/css/style.css">
+
+    <!-- Tipografia Oficial VitaleGeo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- D3.js v7 & TopoJSON -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://unpkg.com/topojson-client@3"></script>
+
+    <!-- Cérebro Geográfico Local -->
+    <script src="/assets/js/cerebro-geo.js"></script>
+
+    <!-- Schema.org Estruturado -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Comparador de Pirâmides Etárias",
+      "url": "https://www.vitalegeo.com.br/ferramentas/piramides-etarias/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "pt-BR",
+      "description": "Comparador demográfico interativo de pirâmides etárias para 198 países entre 1950 e 2050, com cálculo de idade mediana, razão de dependência e mapa global.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "VitaleGeo"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      }
+    }
+    </script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'system-ui', 'sans-serif'],
+                        heading: ['Montserrat', 'system-ui', 'sans-serif'],
+                        display: ['Orbitron', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    },
+                    colors: {
+                        geoBg: '#F5F2EB',
+                        geoCard: '#FFFFFF',
+                        geoNavy: '#0A192F',
+                        geoSage: '#A8C3A6',
+                        geoRed: '#C8102E',
+                        geoSlate: '#53647C'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .dropdown-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .dropdown-scroll::-webkit-scrollbar-thumb {
+            background: rgba(10, 25, 47, 0.25);
+            border-radius: 9999px;
+        }
+        .sphere-ocean {
+            fill: #EAF0F6;
+            stroke: #0A192F;
+            stroke-width: 1.1;
+            stroke-opacity: 0.25;
+        }
+        .graticule-line {
+            fill: none;
+            stroke: #0A192F;
+            stroke-width: 0.45;
+            stroke-opacity: 0.1;
+            pointer-events: none;
+        }
+        .country-poly {
+            stroke: #0A192F;
+            stroke-width: 0.45;
+            stroke-opacity: 0.32;
+            cursor: pointer;
+            transition: opacity 0.16s ease, stroke-width 0.16s ease;
+        }
+        .country-poly:hover {
+            opacity: 0.85;
+            stroke-width: 1.1;
+            stroke-opacity: 0.85;
+        }
+        .country-selected-a {
+            stroke: #0A192F !important;
+            stroke-width: 1.9 !important;
+            stroke-opacity: 1 !important;
+        }
+        .country-selected-b {
+            stroke: #C8102E !important;
+            stroke-width: 1.9 !important;
+            stroke-opacity: 1 !important;
+        }
+        .pyramid-row-hover:hover {
+            fill: rgba(10, 25, 47, 0.045);
+        }
+        input[type="range"].geo-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 6px;
+            border-radius: 9999px;
+            background: rgba(10, 25, 47, 0.15);
+            outline: none;
+        }
+        input[type="range"].geo-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 9999px;
+            background: #C8102E;
+            border: 3px solid #FFFFFF;
+            box-shadow: 0 2px 8px rgba(10, 25, 47, 0.35);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        input[type="range"].geo-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+        }
+        input[type="range"].geo-slider::-moz-range-thumb {
+            width: 22px;
+            height: 22px;
+            border-radius: 9999px;
+            background: #C8102E;
+            border: 3px solid #FFFFFF;
+            box-shadow: 0 2px 8px rgba(10, 25, 47, 0.35);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="bg-[#F5F2EB] text-[#0A192F] font-sans antialiased selection:bg-[#C8102E] selection:text-white min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+    <!-- Navegação Flutuante em Pílula -->
+    <nav class="floating-pill-nav">
+        <div class="px-4 sm:px-6 h-16 flex justify-between items-center w-full">
+            <a href="/" class="flex items-center gap-2.5 group" aria-label="VitaleGeo Início">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center text-[#0A192F] group-hover:text-[#C8102E] group-hover:scale-105 transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" class="w-full h-full" fill="none">
+                        <path stroke="currentColor" stroke-width="15" stroke-linecap="butt" stroke-linejoin="miter" d="M 193 63 A 92 92 0 1 0 220 128 L 154 128" />
+                        <rect x="123" y="14" width="10" height="20" rx="2" fill="currentColor"/>
+                        <rect x="123" y="222" width="10" height="20" rx="2" fill="currentColor"/>
+                        <rect x="14" y="123" width="20" height="10" rx="2" fill="currentColor"/>
+                        <ellipse cx="128" cy="128" rx="48" ry="92" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5" opacity="0.4"/>
+                        <line x1="128" y1="36" x2="128" y2="220" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 5" opacity="0.35"/>
+                        <line x1="36" y1="128" x2="136" y2="128" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5" opacity="0.4"/>
+                        <path fill="currentColor" d="M 74 76 L 94 76 L 118 156 L 142 76 L 162 76 L 128 180 C 124 190 112 190 108 180 Z"/>
+                    </svg>
+                </div>
+                <span class="text-base sm:text-lg font-['Orbitron',sans-serif] font-black tracking-wider leading-none text-[#0A192F] group-hover:text-[#C8102E] transition">
+                    VITALEGEO
+                </span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-1 text-xs font-medium text-[#53647C] bg-white/75 p-1 rounded-full border border-[#0A192F]/10 shadow-sm">
+                <a href="/" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Início</a>
+                <a href="/blog" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Posts</a>
+                <a href="/ferramentas" class="px-3 py-1 rounded-full text-[#0A192F] bg-white font-semibold shadow-xs">Ferramentas</a>
+                <a href="/jogos" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Jogos</a>
+                <a href="/videos" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Vídeos</a>
+            </div>
+
+            <a href="/ferramentas" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0A192F] hover:text-[#C8102E] transition px-3 min-h-[44px] sm:min-h-[36px] rounded-full bg-white border border-[#0A192F]/10 shadow-sm">
+                <i class="ph-bold ph-arrow-left"></i>
+                <span class="hidden sm:inline">Ferramentas</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Grade Desktop 3 Colunas com AdSense Lateral Não Intrusivo -->
+    <div class="w-full max-w-[1700px] mx-auto flex justify-center gap-6 px-4 pt-28 sm:pt-32 pb-12">
+
+        <!-- Skyscraper AdSense Lateral Esquerdo (Desktop xl:) -->
+        <aside class="hidden xl:flex flex-col w-[160px] 2xl:w-[200px] shrink-0 sticky top-24 h-[600px] items-center justify-center bg-white/50 rounded-xl border border-[#0A192F]/10 overflow-hidden text-center text-xs text-[#53647C]">
+            <ins class="adsbygoogle"
+                 style="display:inline-block;width:160px;height:600px"
+                 data-ad-client="ca-pub-6879770260785828"
+                 data-ad-slot="5140105675"></ins>
+            <script>
+                 try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+            </script>
+        </aside>
+
+        <!-- Área Principal da Ferramenta -->
+        <main class="max-w-5xl flex-1 w-full min-w-0">
+
+            <!-- Cabeçalho Enxuto com Popover Explicativo -->
+            <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 pb-4 border-b border-[#0A192F]/12">
+                <div>
+                    <span class="text-[11px] font-mono font-semibold uppercase tracking-[0.15em] text-[#C8102E] block mb-1">
+                        Geopolítica &amp; Demografia
+                    </span>
+                    <h1 class="text-2xl sm:text-3xl font-heading font-extrabold text-[#0A192F] tracking-tight">
+                        Comparador de Pirâmides Etárias
+                    </h1>
+                    <p class="text-xs sm:text-sm text-[#53647C] mt-1 max-w-2xl">
+                        Compare a distribuição por idade e sexo de 198 países entre 1950 e 2050 para visualizar o bônus demográfico e o impacto previdenciário.
+                    </p>
+                </div>
+
+                <div class="hover-info-container self-start sm:self-end shrink-0">
+                    <button type="button" id="btnInfoPopover" class="hover-info-trigger min-h-[44px] sm:min-h-[38px]" aria-label="Metodologia demográfica">
+                        <i class="ph-bold ph-info text-[#C8102E]"></i>
+                        <span>Como funciona?</span>
+                    </button>
+                    <div class="hover-info-popover">
+                        <h4 class="font-heading font-bold text-[#0A192F] text-xs uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <i class="ph-fill ph-users-three text-[#C8102E]"></i> Leitura da Pirâmide
+                        </h4>
+                        <p class="mb-2 text-[#1F334E]">
+                            O gráfico agrupa a população em faixas de 5 anos (0–4 na base até 80+ no topo), separando homens à esquerda e mulheres à direita.
+                        </p>
+                        <ul class="space-y-1.5 text-[11px] text-[#53647C] border-t border-[#0A192F]/10 pt-2">
+                            <li><strong>Base Larga (Expansiva):</strong> Alta natalidade e população jovem predominante.</li>
+                            <li><strong>Barriga Central (Bônus):</strong> Grande proporção em idade ativa (15–64 anos).</li>
+                            <li><strong>Topo Largo (Inverno):</strong> Baixa fecundidade e forte pressão sobre previdência.</li>
+                            <li><strong>Dependência:</strong> Dependentes (0–14 + 65+) por 100 adultos ativos (15–64).</li>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Painel de Seleção de Países, Presets & Linha do Tempo -->
+            <section class="bg-white p-4 sm:p-5 rounded-2xl border border-[#0A192F]/12 shadow-sm mb-5" aria-label="Controles de comparação demográfica">
+                <!-- Presets Virais -->
+                <div class="flex flex-wrap items-center gap-1.5 pb-4 mb-4 border-b border-[#0A192F]/10">
+                    <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#53647C] mr-1 flex items-center gap-1">
+                        <i class="ph-bold ph-sparkle text-[#C8102E]"></i> Duelos Clássicos:
+                    </span>
+                    <button type="button" data-preset="br-jp" class="preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#C8102E] text-white text-xs font-mono font-bold transition">
+                        Brasil vs Japão
+                    </button>
+                    <button type="button" data-preset="ne-jp" class="preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                        Níger vs Japão
+                    </button>
+                    <button type="button" data-preset="br-de" class="preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                        Brasil vs Alemanha
+                    </button>
+                    <button type="button" data-preset="kr-ng" class="preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                        Coreia do Sul vs Nigéria
+                    </button>
+                    <button type="button" data-preset="cn-in" class="preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                        China vs Índia
+                    </button>
+                    <button type="button" data-preset="pt-ao" class="preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                        Portugal vs Angola
+                    </button>
+                    <button type="button" data-preset="ae-it" class="preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition">
+                        Emirados Árabes vs Itália
+                    </button>
+                </div>
+
+                <!-- Seletores País A & País B -->
+                <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr_auto] gap-3 items-end mb-4">
+                    <!-- País A -->
+                    <div class="relative" id="wrapPaisA">
+                        <label for="inputPaisA" class="flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-[#0A192F] mb-1.5">
+                            <span class="w-2.5 h-2.5 rounded-xs bg-[#0A192F] inline-block"></span>
+                            <span>País A (Referência)</span>
+                        </label>
+                        <div class="relative flex items-center">
+                            <img id="flagInputA" src="/assets/flags/br.svg" alt="" class="w-5 h-3.5 object-cover rounded-[2px] border border-[#0A192F]/20 absolute left-3 pointer-events-none">
+                            <input id="inputPaisA" type="text" autocomplete="off" value="Brasil" placeholder="Buscar país A..."
+                                   class="w-full min-h-[44px] pl-10 pr-9 py-2 bg-[#F5F2EB]/65 border border-[#0A192F]/15 rounded-xl text-sm font-bold text-[#0A192F] placeholder-[#53647C] focus:outline-none focus:ring-2 focus:ring-[#0A192F]/30 transition">
+                            <button type="button" id="btnListA" aria-label="Listar países para País A"
+                                    class="absolute right-2 w-8 h-8 flex items-center justify-center rounded-lg text-[#53647C] hover:text-[#0A192F] hover:bg-white transition">
+                                <i class="ph-bold ph-caret-down"></i>
+                            </button>
+                        </div>
+                        <div id="dropListA" class="hidden absolute z-40 left-0 right-0 mt-1.5 max-h-72 overflow-y-auto dropdown-scroll bg-white border border-[#0A192F]/15 rounded-xl shadow-xl p-1.5"></div>
+                    </div>
+
+                    <!-- Botão Trocar -->
+                    <button type="button" id="btnSwap" title="Inverter países" aria-label="Inverter País A e País B"
+                            class="min-h-[44px] w-full md:w-11 px-3 rounded-xl bg-[#F5F2EB] hover:bg-[#0A192F] text-[#0A192F] hover:text-white border border-[#0A192F]/15 flex items-center justify-center transition">
+                        <i class="ph-bold ph-arrows-left-right text-base"></i>
+                    </button>
+
+                    <!-- País B -->
+                    <div class="relative" id="wrapPaisB">
+                        <label for="inputPaisB" class="flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-[#C8102E] mb-1.5">
+                            <span class="w-2.5 h-2.5 rounded-xs bg-[#C8102E] inline-block"></span>
+                            <span>País B (Comparado)</span>
+                        </label>
+                        <div class="relative flex items-center">
+                            <img id="flagInputB" src="/assets/flags/jp.svg" alt="" class="w-5 h-3.5 object-cover rounded-[2px] border border-[#0A192F]/20 absolute left-3 pointer-events-none">
+                            <input id="inputPaisB" type="text" autocomplete="off" value="Japão" placeholder="Buscar país B..."
+                                   class="w-full min-h-[44px] pl-10 pr-9 py-2 bg-[#F5F2EB]/65 border border-[#C8102E]/30 rounded-xl text-sm font-bold text-[#0A192F] placeholder-[#53647C] focus:outline-none focus:ring-2 focus:ring-[#C8102E]/30 transition">
+                            <button type="button" id="btnListB" aria-label="Listar países para País B"
+                                    class="absolute right-2 w-8 h-8 flex items-center justify-center rounded-lg text-[#53647C] hover:text-[#C8102E] hover:bg-white transition">
+                                <i class="ph-bold ph-caret-down"></i>
+                            </button>
+                        </div>
+                        <div id="dropListB" class="hidden absolute z-40 left-0 right-0 mt-1.5 max-h-72 overflow-y-auto dropdown-scroll bg-white border border-[#0A192F]/15 rounded-xl shadow-xl p-1.5"></div>
+                    </div>
+
+                    <!-- Sortear Duelo -->
+                    <button type="button" id="btnSortear"
+                            class="min-h-[44px] px-4 py-2 rounded-xl bg-[#0A192F] hover:bg-[#C8102E] text-white font-heading font-bold text-xs inline-flex items-center justify-center gap-2 transition shadow-sm shrink-0">
+                        <i class="ph-bold ph-shuffle text-base"></i>
+                        <span>Sortear</span>
+                    </button>
+                </div>
+
+                <!-- Linha do Tempo 1950–2050 + Modos de Visualização -->
+                <div class="pt-3.5 border-t border-[#0A192F]/10 grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-4 items-center">
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+                        <div class="flex items-center gap-2.5 shrink-0">
+                            <button type="button" id="btnPlayTimeline"
+                                    class="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#C8102E] hover:bg-[#0A192F] text-white font-heading font-bold text-xs inline-flex items-center gap-1.5 transition shadow-sm">
+                                <i id="iconPlay" class="ph-fill ph-play text-sm"></i>
+                                <span id="txtPlay">Simular 1950–2050</span>
+                            </button>
+                            <div class="px-3 py-1.5 rounded-xl bg-[#0A192F] text-white font-display font-black text-lg tracking-wider min-w-[82px] text-center" id="lblAnoAtual">
+                                2025
+                            </div>
+                        </div>
+
+                        <div class="flex-1 flex items-center gap-2.5">
+                            <span class="font-mono text-[11px] font-bold text-[#53647C]">1950</span>
+                            <input id="sliderAno" type="range" min="1950" max="2050" step="5" value="2025" aria-label="Ano da projeção demográfica" class="geo-slider w-full">
+                            <span class="font-mono text-[11px] font-bold text-[#C8102E]">2050</span>
+                        </div>
+
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button type="button" data-year="1950" class="year-jump min-h-[34px] px-2 py-1 rounded-md bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] font-mono text-[11px] font-bold transition">1950</button>
+                            <button type="button" data-year="1985" class="year-jump min-h-[34px] px-2 py-1 rounded-md bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] font-mono text-[11px] font-bold transition">1985</button>
+                            <button type="button" data-year="2025" class="year-jump min-h-[34px] px-2 py-1 rounded-md bg-[#0A192F] text-white font-mono text-[11px] font-bold transition">2025</button>
+                            <button type="button" data-year="2050" class="year-jump min-h-[34px] px-2 py-1 rounded-md bg-[#F5F2EB] hover:bg-[#C8102E] hover:text-white text-[#C8102E] font-mono text-[11px] font-bold transition">2050</button>
+                        </div>
+                    </div>
+
+                    <!-- Alternadores de Modo & Unidade -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="inline-flex bg-[#F5F2EB] p-1 rounded-xl border border-[#0A192F]/12">
+                            <button type="button" data-mode="side" class="mode-btn min-h-[36px] px-2.5 py-1 rounded-lg bg-[#0A192F] text-white font-mono text-[11px] font-bold transition">Lado a Lado</button>
+                            <button type="button" data-mode="overlay" class="mode-btn min-h-[36px] px-2.5 py-1 rounded-lg text-[#53647C] hover:text-[#0A192F] font-mono text-[11px] font-bold transition">Sobreposição</button>
+                        </div>
+                        <div class="inline-flex bg-[#F5F2EB] p-1 rounded-xl border border-[#0A192F]/12">
+                            <button type="button" data-unit="pct" class="unit-btn min-h-[36px] px-2.5 py-1 rounded-lg bg-[#0A192F] text-white font-mono text-[11px] font-bold transition">%</button>
+                            <button type="button" data-unit="abs" class="unit-btn min-h-[36px] px-2.5 py-1 rounded-lg text-[#53647C] hover:text-[#0A192F] font-mono text-[11px] font-bold transition">Milhões</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Palco Principal: Pirâmides Etárias SVG -->
+            <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm overflow-hidden mb-5" aria-label="Pirâmides etárias comparadas">
+                <div class="px-4 sm:px-5 py-3 border-b border-[#0A192F]/10 bg-[#F5F2EB]/45 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <i class="ph-bold ph-chart-bar-horizontal text-[#C8102E] text-lg"></i>
+                        <h2 class="font-heading font-bold text-sm sm:text-base text-[#0A192F]" id="lblTituloPalco">
+                            Brasil vs Japão — Estrutura Etária em 2025
+                        </h2>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3 text-[11px] font-mono text-[#53647C]" id="legendPalco">
+                        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 rounded-[2px] bg-[#0A192F] inline-block"></span> Homens</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 rounded-[2px] bg-[#C8102E] inline-block"></span> Mulheres</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 rounded-[2px] bg-[#A8C3A6] inline-block"></span> 0–14 anos</span>
+                    </div>
+                </div>
+
+                <div class="relative p-3 sm:p-5">
+                    <!-- Modo Lado a Lado -->
+                    <div id="gridLadoALado" class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+                        <!-- Card Pirâmide A -->
+                        <div class="bg-[#F5F2EB]/35 rounded-xl border border-[#0A192F]/10 p-3 sm:p-4">
+                            <div class="flex items-center justify-between gap-2 pb-2.5 mb-2 border-b border-[#0A192F]/10">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <img id="flagCardA" src="/assets/flags/br.svg" alt="" class="w-7 h-5 object-cover rounded-[3px] border border-[#0A192F]/20 shrink-0">
+                                    <div class="min-w-0">
+                                        <h3 id="nameCardA" class="font-heading font-extrabold text-sm sm:text-base text-[#0A192F] truncate">Brasil</h3>
+                                        <span id="popCardA" class="font-mono text-[11px] text-[#53647C] block">215,0 mi hab.</span>
+                                    </div>
+                                </div>
+                                <span id="stageCardA" class="px-2 py-0.5 rounded-md bg-[#0A192F] text-white font-mono text-[10px] font-bold uppercase tracking-wider shrink-0">Bônus Demográfico</span>
+                            </div>
+                            <svg id="svgPyramidA" class="w-full h-auto block" viewBox="0 0 460 390" role="img" aria-label="Pirâmide etária do País A"></svg>
+                            <!-- Barra de Composição Tripla A -->
+                            <div class="mt-2 pt-2 border-t border-[#0A192F]/10">
+                                <div class="h-2.5 w-full rounded-full overflow-hidden flex bg-[#EDE8DF]" id="barSplitA"></div>
+                                <div class="flex items-center justify-between text-[10px] font-mono text-[#53647C] mt-1.5" id="lblSplitA"></div>
+                            </div>
+                        </div>
+
+                        <!-- Card Pirâmide B -->
+                        <div class="bg-[#F5F2EB]/35 rounded-xl border border-[#C8102E]/18 p-3 sm:p-4">
+                            <div class="flex items-center justify-between gap-2 pb-2.5 mb-2 border-b border-[#0A192F]/10">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <img id="flagCardB" src="/assets/flags/jp.svg" alt="" class="w-7 h-5 object-cover rounded-[3px] border border-[#0A192F]/20 shrink-0">
+                                    <div class="min-w-0">
+                                        <h3 id="nameCardB" class="font-heading font-extrabold text-sm sm:text-base text-[#0A192F] truncate">Japão</h3>
+                                        <span id="popCardB" class="font-mono text-[11px] text-[#53647C] block">124,5 mi hab.</span>
+                                    </div>
+                                </div>
+                                <span id="stageCardB" class="px-2 py-0.5 rounded-md bg-[#C8102E] text-white font-mono text-[10px] font-bold uppercase tracking-wider shrink-0">Inverno Demográfico</span>
+                            </div>
+                            <svg id="svgPyramidB" class="w-full h-auto block" viewBox="0 0 460 390" role="img" aria-label="Pirâmide etária do País B"></svg>
+                            <!-- Barra de Composição Tripla B -->
+                            <div class="mt-2 pt-2 border-t border-[#0A192F]/10">
+                                <div class="h-2.5 w-full rounded-full overflow-hidden flex bg-[#EDE8DF]" id="barSplitB"></div>
+                                <div class="flex items-center justify-between text-[10px] font-mono text-[#53647C] mt-1.5" id="lblSplitB"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modo Sobreposição -->
+                    <div id="wrapOverlay" class="hidden bg-[#F5F2EB]/35 rounded-xl border border-[#0A192F]/12 p-3 sm:p-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-2 border-b border-[#0A192F]/10">
+                            <div class="flex flex-wrap items-center gap-4 text-xs font-bold">
+                                <span class="inline-flex items-center gap-2 text-[#0A192F]">
+                                    <img id="flagOvA" src="/assets/flags/br.svg" alt="" class="w-5 h-3.5 object-cover rounded-[2px] border border-[#0A192F]/20">
+                                    <span id="nameOvA">Brasil</span>
+                                    <span class="w-3 h-3 rounded-xs bg-[#0A192F] inline-block"></span>
+                                </span>
+                                <span class="text-[#53647C] font-mono text-[11px]">VS</span>
+                                <span class="inline-flex items-center gap-2 text-[#C8102E]">
+                                    <img id="flagOvB" src="/assets/flags/jp.svg" alt="" class="w-5 h-3.5 object-cover rounded-[2px] border border-[#0A192F]/20">
+                                    <span id="nameOvB">Japão</span>
+                                    <span class="w-3 h-3 rounded-xs bg-[#C8102E]/65 border border-[#C8102E] inline-block"></span>
+                                </span>
+                            </div>
+                            <span class="font-mono text-[11px] text-[#53647C]">Homens à esquerda · Mulheres à direita</span>
+                        </div>
+                        <svg id="svgPyramidOverlay" class="w-full max-w-3xl mx-auto h-auto block" viewBox="0 0 680 430" role="img" aria-label="Sobreposição das duas pirâmides etárias"></svg>
+                    </div>
+
+                    <!-- Tooltip Flutuante de Faixa Etária -->
+                    <div id="cohortTooltip" class="hidden pointer-events-none fixed z-50 bg-[#0A192F] text-white rounded-xl px-3.5 py-2.5 shadow-xl border border-white/10 text-xs min-w-[205px]">
+                        <div id="cttTitle" class="font-mono font-bold text-[#A8C3A6] text-[11px] mb-1"></div>
+                        <div id="cttBody" class="space-y-0.5 font-mono text-[11px]"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4 KPIs Demográficos Comparativos -->
+            <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5" aria-label="Indicadores demográficos comparativos">
+                <div class="bg-white rounded-xl p-4 border border-[#0A192F]/12 shadow-sm">
+                    <span class="font-mono text-[10px] uppercase tracking-wider text-[#53647C] block">Idade Mediana</span>
+                    <div class="mt-2 flex items-baseline justify-between gap-2">
+                        <span id="kpiMedA" class="font-display font-black text-xl sm:text-2xl text-[#0A192F]">—</span>
+                        <span class="font-mono text-[10px] text-[#53647C]">vs</span>
+                        <span id="kpiMedB" class="font-display font-black text-xl sm:text-2xl text-[#C8102E]">—</span>
+                    </div>
+                    <span id="kpiMedDiff" class="font-mono text-[11px] text-[#53647C] mt-1.5 block">—</span>
+                </div>
+
+                <div class="bg-white rounded-xl p-4 border border-[#0A192F]/12 shadow-sm">
+                    <span class="font-mono text-[10px] uppercase tracking-wider text-[#53647C] block">Base Jovem (0–14)</span>
+                    <div class="mt-2 flex items-baseline justify-between gap-2">
+                        <span id="kpiYouthA" class="font-display font-black text-xl sm:text-2xl text-[#0A192F]">—</span>
+                        <span class="font-mono text-[10px] text-[#53647C]">vs</span>
+                        <span id="kpiYouthB" class="font-display font-black text-xl sm:text-2xl text-[#C8102E]">—</span>
+                    </div>
+                    <span id="kpiYouthSub" class="font-mono text-[11px] text-[#53647C] mt-1.5 block">—</span>
+                </div>
+
+                <div class="bg-white rounded-xl p-4 border border-[#0A192F]/12 shadow-sm">
+                    <span class="font-mono text-[10px] uppercase tracking-wider text-[#53647C] block">Topo Idoso (65+)</span>
+                    <div class="mt-2 flex items-baseline justify-between gap-2">
+                        <span id="kpiOldA" class="font-display font-black text-xl sm:text-2xl text-[#0A192F]">—</span>
+                        <span class="font-mono text-[10px] text-[#53647C]">vs</span>
+                        <span id="kpiOldB" class="font-display font-black text-xl sm:text-2xl text-[#C8102E]">—</span>
+                    </div>
+                    <span id="kpiOldSub" class="font-mono text-[11px] text-[#53647C] mt-1.5 block">—</span>
+                </div>
+
+                <div class="bg-white rounded-xl p-4 border border-[#0A192F]/12 shadow-sm">
+                    <span class="font-mono text-[10px] uppercase tracking-wider text-[#53647C] block">Dependência Total</span>
+                    <div class="mt-2 flex items-baseline justify-between gap-2">
+                        <span id="kpiDepA" class="font-display font-black text-xl sm:text-2xl text-[#0A192F]">—</span>
+                        <span class="font-mono text-[10px] text-[#53647C]">vs</span>
+                        <span id="kpiDepB" class="font-display font-black text-xl sm:text-2xl text-[#C8102E]">—</span>
+                    </div>
+                    <span id="kpiDepSub" class="font-mono text-[11px] text-[#53647C] mt-1.5 block">por 100 ativos (15–64)</span>
+                </div>
+            </section>
+
+            <!-- Diagnóstico Demográfico + Compartilhamento Viral -->
+            <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm p-4 sm:p-5 mb-5" aria-label="Análise e compartilhamento">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="flex-1">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="px-2 py-0.5 rounded bg-[#0A192F] text-white font-mono text-[10px] font-bold uppercase tracking-wider">Diagnóstico Demográfico</span>
+                            <span id="lblGapAnos" class="font-mono text-[11px] font-bold text-[#C8102E]"></span>
+                        </div>
+                        <p id="txtDiagnostico" class="text-xs sm:text-sm text-[#1F334E] leading-relaxed"></p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <a id="btnShareWhatsApp" href="#" target="_blank" rel="noopener noreferrer"
+                           class="min-h-[44px] px-4 py-2 rounded-xl bg-[#0A192F] hover:bg-[#C8102E] text-white font-heading font-bold text-xs inline-flex items-center justify-center gap-1.5 transition shadow-sm">
+                            <i class="ph-bold ph-whatsapp-logo text-base"></i>
+                            <span>Compartilhar no WhatsApp</span>
+                        </a>
+                        <button type="button" id="btnCopiar"
+                                class="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F5F2EB] hover:bg-[#0A192F] text-[#0A192F] hover:text-white border border-[#0A192F]/15 font-mono font-bold text-xs inline-flex items-center justify-center gap-1.5 transition">
+                            <i class="ph-bold ph-copy"></i>
+                            <span id="txtCopiar">Copiar</span>
+                        </button>
+                        <button type="button" id="btnDownloadPNG"
+                                class="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F5F2EB] hover:bg-[#C8102E] text-[#0A192F] hover:text-white border border-[#0A192F]/15 font-mono font-bold text-xs inline-flex items-center justify-center gap-1.5 transition">
+                            <i class="ph-bold ph-image"></i>
+                            <span>Card PNG</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mapa Mundial Interativo de Idade Mediana (1950–2050) -->
+            <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm overflow-hidden mb-6" aria-label="Mapa global da idade mediana">
+                <div class="px-4 py-3 border-b border-[#0A192F]/10 bg-[#F5F2EB]/40 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <i class="ph-bold ph-globe-hemisphere-west text-[#C8102E] text-lg"></i>
+                        <div>
+                            <h2 class="font-heading font-bold text-sm text-[#0A192F]" id="lblTituloMapa">Mapa Global da Idade Mediana (2025)</h2>
+                            <p class="text-[11px] font-mono text-[#53647C]">Selecione qualquer país no mapa para comparar na hora</p>
+                        </div>
+                    </div>
+
+                    <div class="inline-flex bg-white p-0.5 rounded-xl border border-[#0A192F]/12">
+                        <button type="button" data-slot="A" class="slot-btn min-h-[36px] px-3 py-1 rounded-lg bg-[#0A192F] text-white font-mono text-[11px] font-bold transition">Definir País A</button>
+                        <button type="button" data-slot="B" class="slot-btn min-h-[36px] px-3 py-1 rounded-lg text-[#53647C] hover:text-[#C8102E] font-mono text-[11px] font-bold transition">Definir País B</button>
+                    </div>
+                </div>
+
+                <div class="relative w-full h-[320px] sm:h-[420px] bg-[#F5F2EB]">
+                    <div id="loadingMap" class="absolute inset-0 flex flex-col items-center justify-center z-10 text-[#53647C] bg-[#F5F2EB]/90">
+                        <i class="ph-bold ph-spinner animate-spin text-2xl text-[#C8102E] mb-2"></i>
+                        <span class="text-xs font-mono">Carregando mapa cartográfico local...</span>
+                    </div>
+                    <svg id="svgWorldMap" class="w-full h-full block"></svg>
+
+                    <!-- Tooltip do Mapa -->
+                    <div id="mapTooltip" class="hidden pointer-events-none absolute bottom-3 right-3 z-20 bg-[#0A192F] text-white rounded-xl px-3 py-2 shadow-lg max-w-[240px]">
+                        <div class="flex items-center gap-2">
+                            <img id="mttFlag" src="" alt="" class="w-5 h-3.5 object-cover rounded-[2px] border border-white/20 hidden">
+                            <span id="mttNome" class="font-heading font-bold text-xs truncate"></span>
+                        </div>
+                        <span id="mttStats" class="font-mono text-[10px] text-[#A8C3A6] block mt-0.5"></span>
+                    </div>
+                </div>
+
+                <div class="px-4 py-2.5 border-t border-[#0A192F]/10 bg-[#F5F2EB]/40 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-[#53647C]">
+                    <div class="flex flex-wrap items-center gap-3">
+                        <span class="inline-flex items-center gap-1"><span class="w-3 h-2.5 rounded-xs bg-[#A8C3A6] inline-block"></span> &lt; 22 anos (Jovem)</span>
+                        <span class="inline-flex items-center gap-1"><span class="w-3 h-2.5 rounded-xs bg-[#D8D3C6] inline-block"></span> 22–34 anos (Transição)</span>
+                        <span class="inline-flex items-center gap-1"><span class="w-3 h-2.5 rounded-xs bg-[#334A66] inline-block"></span> 35–44 anos (Maduro)</span>
+                        <span class="inline-flex items-center gap-1"><span class="w-3 h-2.5 rounded-xs bg-[#C8102E] inline-block"></span> 45+ anos (Inverno)</span>
+                    </div>
+                    <span>Fonte: ONU World Population Prospects · CerebroGeo</span>
+                </div>
+            </section>
+
+            <!-- Banner AdSense Inferior Responsivo -->
+            <div class="w-full my-6 text-center min-h-[120px] sm:min-h-[250px] bg-white/50 rounded-xl border border-[#0A192F]/10 flex items-center justify-center overflow-hidden">
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-client="ca-pub-6879770260785828"
+                     data-ad-slot="5140105675"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"></ins>
+                <script>
+                     try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+                </script>
+            </div>
+
+            <!-- Box Discreto de Retenção -->
+            <div class="p-5 rounded-2xl bg-[#0A192F] text-white flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                    <h4 class="font-heading font-bold text-sm text-white">Quer ver onde caberiam 8,2 bilhões de pessoas?</h4>
+                    <p class="text-xs text-slate-300 mt-1">Explore o Densômetro Mundial e compare a densidade demográfica de qualquer país ou metrópole.</p>
+                </div>
+                <a href="/ferramentas/densometro-mundial/" class="min-h-[44px] px-4 py-2 rounded-xl bg-[#C8102E] hover:bg-[#A00D24] text-white font-heading font-bold text-xs inline-flex items-center gap-2 transition shadow-sm shrink-0">
+                    <i class="ph-bold ph-users-three"></i>
+                    <span>Abrir Densômetro Mundial</span>
+                </a>
+            </div>
+
+        </main>
+
+        <!-- Skyscraper AdSense Lateral Direito (Desktop xl:) -->
+        <aside class="hidden xl:flex flex-col w-[160px] 2xl:w-[200px] shrink-0 sticky top-24 h-[600px] items-center justify-center bg-white/50 rounded-xl border border-[#0A192F]/10 overflow-hidden text-center text-xs text-[#53647C]">
+            <ins class="adsbygoogle"
+                 style="display:inline-block;width:160px;height:600px"
+                 data-ad-client="ca-pub-6879770260785828"
+                 data-ad-slot="5140105675"></ins>
+            <script>
+                 try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+            </script>
+        </aside>
+
+    </div>
+
+    <!-- Rodapé VitaleGeo -->
+    <footer class="border-t border-[#0A192F]/10 bg-white py-8 px-6 text-center text-xs text-[#53647C]">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <span class="font-mono">© 2026 VitaleGeo — Observatório &amp; Cartografia Independente</span>
+            <div class="flex items-center gap-4">
+                <a href="/sobre" class="hover:text-[#0A192F] transition">Sobre</a>
+                <a href="/politica" class="hover:text-[#0A192F] transition">Privacidade</a>
+                <a href="/ferramentas" class="hover:text-[#0A192F] transition">Ferramentas</a>
+                <a href="/jogos" class="hover:text-[#0A192F] transition">Jogos</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            const CEREBRO = (window.CerebroGeo && window.CerebroGeo.paises) ? window.CerebroGeo.paises : [];
+            const PAISES = CEREBRO.map(c => ({ ...c, iso2: c.iso2.toLowerCase() }));
+            const paisByIso = new Map(PAISES.map(p => [p.iso2, p]));
+            const norm = (s) => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+            const AGE_BANDS = [
+                '0–4', '5–9', '10–14', '15–19', '20–24', '25–29', '30–34', '35–39',
+                '40–44', '45–49', '50–54', '55–59', '60–64', '65–69', '70–74', '75–79', '80+'
+            ];
+
+            // Parâmetros calibrados (ONU WPP): [tfr1950, tfr1985, tfr2025, tfr2050, le1950, le2025, le2050, perfilEspecial]
+            // Perfil especial codifica choques históricos/migração realistas (baby booms, filho único, migração laboral Golfo, etc.)
+            const DEMO_COUNTRY = {
+                br: [6.15, 3.40, 1.62, 1.48, 50.8, 76.0, 81.2, 'br'],
+                jp: [3.65, 1.75, 1.20, 1.29, 61.0, 84.8, 88.2, 'jp'],
+                ne: [7.40, 7.60, 6.05, 4.15, 35.0, 62.5, 69.8, ''],
+                de: [2.10, 1.37, 1.44, 1.50, 66.5, 81.3, 85.4, 'eu'],
+                kr: [5.40, 1.68, 0.72, 0.92, 47.0, 84.3, 87.8, 'kr'],
+                ng: [6.35, 6.60, 4.50, 3.05, 36.0, 54.5, 63.0, ''],
+                cn: [6.10, 2.55, 1.02, 1.22, 43.5, 78.6, 83.4, 'cn'],
+                in: [5.90, 4.35, 1.96, 1.72, 41.0, 72.0, 77.5, ''],
+                pt: [3.15, 1.74, 1.44, 1.52, 59.0, 82.4, 86.2, 'eu'],
+                ao: [6.80, 7.20, 5.10, 3.35, 36.0, 64.5, 71.0, ''],
+                us: [3.35, 1.84, 1.62, 1.66, 68.1, 79.4, 83.2, 'us'],
+                fr: [2.85, 1.82, 1.68, 1.72, 66.8, 83.3, 86.8, 'eu'],
+                gb: [2.18, 1.79, 1.56, 1.62, 68.8, 81.5, 85.4, 'eu'],
+                it: [2.42, 1.41, 1.21, 1.32, 66.0, 83.8, 87.1, 'eu'],
+                es: [2.50, 1.64, 1.16, 1.29, 63.5, 84.0, 87.3, 'eu'],
+                ru: [2.85, 2.05, 1.41, 1.48, 58.0, 73.2, 78.0, 'ru'],
+                ua: [2.75, 2.02, 1.22, 1.38, 61.5, 72.5, 78.2, 'ru'],
+                mx: [6.75, 4.05, 1.88, 1.64, 49.5, 75.1, 80.3, ''],
+                ar: [3.15, 3.05, 1.52, 1.55, 62.0, 77.4, 81.8, ''],
+                co: [6.75, 3.35, 1.65, 1.54, 51.0, 77.7, 82.1, ''],
+                pe: [6.85, 4.35, 1.98, 1.72, 44.0, 77.5, 81.9, ''],
+                cl: [5.00, 2.65, 1.18, 1.35, 54.5, 81.2, 85.1, ''],
+                uy: [2.75, 2.55, 1.41, 1.48, 66.0, 78.2, 82.4, ''],
+                py: [6.50, 4.90, 2.38, 1.92, 62.0, 73.8, 78.5, ''],
+                bo: [6.75, 5.10, 2.55, 2.02, 40.5, 68.6, 74.5, ''],
+                ve: [6.45, 3.70, 2.08, 1.78, 55.0, 72.5, 77.8, ''],
+                ca: [3.65, 1.65, 1.32, 1.44, 68.5, 82.6, 86.2, 'us'],
+                au: [3.15, 1.87, 1.63, 1.66, 69.1, 83.9, 87.2, 'us'],
+                nz: [3.60, 1.93, 1.66, 1.68, 69.5, 82.1, 85.8, 'us'],
+                id: [5.50, 3.75, 2.12, 1.82, 41.5, 71.2, 76.5, ''],
+                ph: [7.40, 4.65, 1.92, 1.72, 55.0, 70.0, 75.5, ''],
+                vn: [5.40, 4.10, 1.91, 1.74, 52.0, 74.6, 79.5, ''],
+                th: [6.35, 2.55, 1.21, 1.32, 50.0, 76.4, 81.5, ''],
+                my: [6.25, 3.75, 1.56, 1.52, 54.0, 76.6, 81.4, ''],
+                sg: [6.40, 1.62, 0.97, 1.15, 60.0, 83.8, 87.4, 'kr'],
+                pk: [6.60, 6.45, 3.55, 2.45, 38.0, 67.6, 73.0, ''],
+                bd: [6.40, 5.45, 2.14, 1.80, 40.5, 74.7, 79.8, ''],
+                ir: [6.90, 6.10, 1.68, 1.56, 42.0, 77.6, 82.0, ''],
+                tr: [6.65, 3.60, 1.62, 1.54, 44.5, 77.2, 81.9, ''],
+                eg: [6.75, 5.15, 2.75, 2.12, 41.0, 71.6, 76.8, ''],
+                et: [7.15, 7.35, 3.98, 2.58, 35.0, 67.3, 73.2, ''],
+                cd: [6.00, 6.95, 6.05, 4.05, 38.5, 61.9, 68.5, ''],
+                ke: [7.45, 6.85, 3.22, 2.30, 42.0, 63.6, 70.2, ''],
+                za: [6.25, 4.35, 2.22, 1.86, 46.5, 66.1, 72.5, ''],
+                ma: [6.60, 4.90, 2.22, 1.84, 44.5, 75.3, 80.1, ''],
+                dz: [7.25, 5.90, 2.76, 2.08, 43.0, 76.3, 80.9, ''],
+                sa: [7.15, 6.60, 2.28, 1.86, 41.5, 78.7, 83.0, 'gulf'],
+                ae: [6.95, 5.05, 1.22, 1.35, 43.0, 82.9, 86.3, 'gulf_hi'],
+                qa: [6.95, 5.15, 1.72, 1.62, 53.0, 82.4, 85.9, 'gulf_hi'],
+                kw: [7.20, 4.35, 1.52, 1.50, 54.0, 80.4, 84.5, 'gulf_hi'],
+                pl: [3.65, 2.32, 1.24, 1.38, 61.5, 78.6, 83.2, 'eu'],
+                se: [2.28, 1.73, 1.48, 1.58, 71.5, 83.3, 86.6, 'eu'],
+                no: [2.52, 1.68, 1.41, 1.52, 72.5, 83.3, 86.7, 'eu'],
+                nl: [3.05, 1.51, 1.45, 1.55, 71.8, 82.2, 85.8, 'eu'],
+                ch: [2.38, 1.52, 1.36, 1.48, 69.2, 84.0, 87.3, 'eu'],
+                il: [4.25, 3.12, 2.85, 2.35, 68.5, 82.4, 86.0, ''],
+                cu: [4.10, 1.85, 1.44, 1.48, 59.5, 78.1, 82.3, ''],
+                td: [6.15, 7.05, 6.12, 4.10, 36.5, 55.1, 62.5, ''],
+                so: [7.25, 7.30, 6.12, 4.05, 34.0, 58.8, 65.5, '']
+            };
+
+            // Defaults por região/sub-região para os demais países entre os 198
+            function perfilRegional(p) {
+                if (DEMO_COUNTRY[p.iso2]) return DEMO_COUNTRY[p.iso2];
+                const sub = norm(p.subregiao);
+                const cont = norm(p.continente);
+                if (sub.includes('ocidental') || sub.includes('central') || sub.includes('nordic') || sub.includes('escandinav') || sub.includes('meridional') && cont === 'europa') {
+                    return [2.55, 1.62, 1.40, 1.48, 66.0, 82.0, 85.8, 'eu'];
+                }
+                if (cont === 'europa' || sub.includes('balcas') || sub.includes('balticos')) {
+                    return [2.90, 1.95, 1.38, 1.46, 61.0, 76.8, 81.8, 'ru'];
+                }
+                if (sub.includes('anglo')) return [3.30, 1.82, 1.58, 1.62, 68.5, 81.2, 85.0, 'us'];
+                if (cont === 'america do sul') return [5.80, 3.60, 1.92, 1.68, 53.0, 76.2, 81.0, ''];
+                if (sub.includes('caribe')) return [4.90, 2.80, 1.78, 1.62, 56.0, 74.5, 79.2, ''];
+                if (cont === 'america central') return [6.50, 4.20, 2.15, 1.78, 49.0, 75.0, 80.0, ''];
+                if (sub.includes('oriental') && cont === 'asia') return [5.20, 2.10, 1.25, 1.35, 52.0, 80.0, 84.5, ''];
+                if (sub.includes('sudeste')) return [6.00, 3.80, 2.05, 1.76, 48.0, 73.5, 78.6, ''];
+                if (sub.includes('sul da asia')) return [6.30, 4.80, 2.40, 1.90, 41.0, 71.5, 77.0, ''];
+                if (sub.includes('asia central')) return [5.40, 4.40, 2.85, 2.15, 53.0, 72.5, 77.8, ''];
+                if (sub.includes('oriente medio') || sub.includes('norte da africa')) return [6.90, 5.40, 2.50, 1.95, 45.0, 75.5, 80.4, ''];
+                if (cont === 'oceania') return [6.10, 4.60, 3.10, 2.30, 45.0, 69.0, 74.8, ''];
+                // África Subsaariana
+                return [6.65, 6.75, 4.45, 3.00, 37.5, 62.0, 69.0, ''];
+            }
+
+            // Motor de coortes demográficas 1875 -> 2050 (resolução 5 anos)
+            const simCache = new Map();
+
+            function interpKey(t, points) {
+                if (t <= points[0][0]) return points[0][1];
+                if (t >= points[points.length - 1][0]) return points[points.length - 1][1];
+                for (let i = 0; i < points.length - 1; i++) {
+                    const [t0, v0] = points[i];
+                    const [t1, v1] = points[i + 1];
+                    if (t >= t0 && t <= t1) {
+                        const u = (t - t0) / (t1 - t0);
+                        // Suavização hermítica
+                        const s = u * u * (3 - 2 * u);
+                        return v0 + (v1 - v0) * s;
+                    }
+                }
+                return points[0][1];
+            }
+
+            function survivalProb(ageMid, le) {
+                // Curva logística de sobrevivência calibrada à expectativa de vida ao nascer
+                const imr = Math.max(0.0025, Math.min(0.24, 0.42 * Math.exp(-0.062 * (le - 25))));
+                if (ageMid < 5) return 1 - imr * 0.72;
+                const inflect = Math.max(38, le * 1.045);
+                const slope = 0.068 + (le - 40) * 0.0011;
+                const adultSurv = 1 / (1 + Math.exp(slope * (ageMid - inflect)));
+                return Math.max(0.004, (1 - imr) * adultSurv);
+            }
+
+            function birthShockFactor(t, code) {
+                if (code === 'jp') {
+                    if (t >= 1945 && t <= 1950) return 1.24; // Dankai baby boom
+                    if (t >= 1970 && t <= 1975) return 1.15; // Dankai Jr echo
+                }
+                if (code === 'cn') {
+                    if (t >= 1958 && t <= 1962) return 0.72; // Fome 1959-61
+                    if (t >= 1963 && t <= 1970) return 1.16; // Rebote pós-fome
+                }
+                if (code === 'ru') {
+                    if (t >= 1941 && t <= 1946) return 0.64; // Segunda Guerra
+                    if (t >= 1991 && t <= 2002) return 0.80; // Colapso pós-URSS
+                }
+                if (code === 'us' || code === 'eu') {
+                    if (t >= 1946 && t <= 1964) return 1.16; // Baby Boom pós-guerra
+                }
+                if (code === 'br') {
+                    if (t >= 1955 && t <= 1970) return 1.08;
+                }
+                return 1.0;
+            }
+
+            function simularPais(iso2) {
+                if (simCache.has(iso2)) return simCache.get(iso2);
+                const p = paisByIso.get(iso2);
+                const [tfr50, tfr85, tfr25, tfr50f, le50, le25, le50f, code] = perfilRegional(p);
+
+                const tfrPts = [
+                    [1875, Math.min(7.8, tfr50 * 1.05)],
+                    [1925, Math.min(7.7, tfr50 * 1.03)],
+                    [1950, tfr50],
+                    [1985, tfr85],
+                    [2005, tfr85 * 0.42 + tfr25 * 0.58],
+                    [2025, tfr25],
+                    [2050, tfr50f]
+                ];
+                const lePts = [
+                    [1875, Math.max(26, le50 - 9)],
+                    [1925, Math.max(30, le50 - 5)],
+                    [1950, le50],
+                    [1985, le50 * 0.45 + le25 * 0.55],
+                    [2025, le25],
+                    [2050, le50f]
+                ];
+
+                // Estado inicial 1875: 17 coortes masculinas e femininas
+                let m = new Array(17).fill(0);
+                let f = new Array(17).fill(0);
+                const le0 = interpKey(1875, lePts);
+                const tfr0 = interpKey(1875, tfrPts);
+                const r0 = Math.log(Math.max(1.05, tfr0 / 2.1)) / 28;
+                for (let i = 0; i < 17; i++) {
+                    const age = i * 5 + 2.5;
+                    const base = Math.exp(-r0 * age);
+                    m[i] = 0.512 * base * survivalProb(age, le0 - 1.5);
+                    f[i] = 0.488 * base * survivalProb(age, le0 + 1.5);
+                }
+
+                // Pesos de fecundidade por idade feminina (15-19 .. 45-49 -> índices 3..9)
+                const fertWeights = [0.10, 0.27, 0.30, 0.19, 0.10, 0.03, 0.01];
+                const snapshots = new Map();
+
+                for (let t = 1880; t <= 2050; t += 5) {
+                    const le = interpKey(t, lePts);
+                    const tfr = interpKey(t, tfrPts);
+                    const leM = le - 2.3;
+                    const leF = le + 2.6;
+
+                    const nextM = new Array(17).fill(0);
+                    const nextF = new Array(17).fill(0);
+
+                    // Envelhecimento com sobrevivência condicional entre faixas
+                    for (let i = 1; i < 16; i++) {
+                        const aPrev = (i - 1) * 5 + 2.5;
+                        const aCurr = i * 5 + 2.5;
+                        const sM = Math.min(0.996, survivalProb(aCurr, leM) / Math.max(0.01, survivalProb(aPrev, leM)));
+                        const sF = Math.min(0.997, survivalProb(aCurr, leF) / Math.max(0.01, survivalProb(aPrev, leF)));
+                        nextM[i] = m[i - 1] * sM;
+                        nextF[i] = f[i - 1] * sF;
+                    }
+                    // Grupo aberto 80+
+                    const sM80 = Math.min(0.95, survivalProb(84, leM) / Math.max(0.01, survivalProb(77.5, leM)));
+                    const sF80 = Math.min(0.96, survivalProb(84, leF) / Math.max(0.01, survivalProb(77.5, leF)));
+                    nextM[16] = m[15] * sM80 + m[16] * 0.42 * (le / 75);
+                    nextF[16] = f[15] * sF80 + f[16] * 0.48 * (le / 75);
+
+                    // Nascimentos 0-4 a partir de mulheres em idade fértil (15-49)
+                    let effMothers = 0;
+                    for (let k = 0; k < 7; k++) {
+                        effMothers += f[3 + k] * fertWeights[k];
+                    }
+                    const shock = birthShockFactor(t, code);
+                    // Fator de escala de reprodução de 5 anos (~tfr / 2.05 ajustado pela janela fértil ponderada)
+                    const birthsTotal = effMothers * (tfr / 0.305) * 0.285 * shock;
+                    nextM[0] = birthsTotal * 0.512 * survivalProb(2.0, leM);
+                    nextF[0] = birthsTotal * 0.488 * survivalProb(2.0, leF);
+
+                    // Migração laboral (Países do Golfo) ou atração jovem (EUA/UE) após 1975
+                    if (t >= 1975 && (code === 'gulf_hi' || code === 'gulf')) {
+                        const mult = code === 'gulf_hi' ? 1.0 : 0.35;
+                        const avgPop = nextM.reduce((a, b) => a + b, 0) + nextF.reduce((a, b) => a + b, 0);
+                        [4, 5, 6, 7, 8].forEach((idx, j) => {
+                            const bump = avgPop * 0.014 * mult * [0.7, 1.2, 1.3, 1.0, 0.6][j];
+                            nextM[idx] += bump * 1.9;
+                            nextF[idx] += bump * 0.55;
+                        });
+                    } else if (t >= 1990 && (code === 'us' || code === 'eu')) {
+                        const avgPop = nextM.reduce((a, b) => a + b, 0) + nextF.reduce((a, b) => a + b, 0);
+                        [4, 5, 6].forEach(idx => {
+                            nextM[idx] += avgPop * 0.0028;
+                            nextF[idx] += avgPop * 0.0028;
+                        });
+                    }
+
+                    m = nextM;
+                    f = nextF;
+
+                    if (t >= 1950) {
+                        const sumRaw = m.reduce((a, b) => a + b, 0) + f.reduce((a, b) => a + b, 0);
+                        const mPct = m.map(v => (v / sumRaw) * 100);
+                        const fPct = f.map(v => (v / sumRaw) * 100);
+                        snapshots.set(t, { mPct, fPct, rawSum: sumRaw, tfr, le });
+                    }
+                }
+
+                const base2025 = snapshots.get(2025).rawSum || 1;
+                const pop2025 = p.populacao || 1000000;
+                const out = new Map();
+
+                for (const [yr, s] of snapshots.entries()) {
+                    const totalPop = pop2025 * (s.rawSum / base2025);
+                    let youth = 0, active = 0, elderly = 0;
+                    for (let i = 0; i < 17; i++) {
+                        const tot = s.mPct[i] + s.fPct[i];
+                        if (i <= 2) youth += tot;
+                        else if (i <= 12) active += tot;
+                        else elderly += tot;
+                    }
+                    // Idade mediana interpolada dentro da faixa onde cumulativo cruza 50%
+                    let cum = 0;
+                    let medianAge = 30;
+                    for (let i = 0; i < 17; i++) {
+                        const tot = s.mPct[i] + s.fPct[i];
+                        if (cum + tot >= 50) {
+                            const frac = (50 - cum) / Math.max(0.001, tot);
+                            medianAge = i * 5 + frac * 5;
+                            break;
+                        }
+                        cum += tot;
+                    }
+                    const depRatio = ((youth + elderly) / Math.max(1, active)) * 100;
+
+                    let stage = 'Estacionária';
+                    if (youth >= 35) stage = 'Expansiva Jovem';
+                    else if (elderly >= 20 || medianAge >= 43) stage = 'Inverno Demográfico';
+                    else if (elderly >= 14 || medianAge >= 36) stage = 'Envelhecimento';
+                    else if (active >= 63) stage = 'Bônus Demográfico';
+
+                    out.set(yr, {
+                        year: yr,
+                        mPct: s.mPct,
+                        fPct: s.fPct,
+                        totalPop,
+                        youth,
+                        active,
+                        elderly,
+                        medianAge,
+                        depRatio,
+                        stage,
+                        tfr: s.tfr,
+                        le: s.le
+                    });
+                }
+
+                simCache.set(iso2, out);
+                return out;
+            }
+
+            function getStats(iso2, year) {
+                return simularPais(iso2).get(year);
+            }
+
+            const PRESETS = {
+                'br-jp': ['br', 'jp'],
+                'ne-jp': ['ne', 'jp'],
+                'br-de': ['br', 'de'],
+                'kr-ng': ['kr', 'ng'],
+                'cn-in': ['cn', 'in'],
+                'pt-ao': ['pt', 'ao'],
+                'ae-it': ['ae', 'it']
+            };
+
+            const estado = {
+                isoA: 'br',
+                isoB: 'jp',
+                year: 2025,
+                mode: 'side', // 'side' | 'overlay'
+                unit: 'pct',  // 'pct' | 'abs'
+                mapSlot: 'A', // 'A' | 'B'
+                playing: false,
+                playTimer: null
+            };
+
+            const fmtNum = (n, dec = 1) => n.toLocaleString('pt-BR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+            const fmtPop = (n) => {
+                if (n >= 1e9) return `${(n / 1e9).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} bi`;
+                if (n >= 1e6) return `${(n / 1e6).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} mi`;
+                if (n >= 1e3) return `${Math.round(n / 1e3).toLocaleString('pt-BR')} mil`;
+                return Math.round(n).toLocaleString('pt-BR');
+            };
+
+            // Tooltip de faixa etária
+            const ctt = document.getElementById('cohortTooltip');
+            function showCohortTooltip(evt, title, lines) {
+                document.getElementById('cttTitle').textContent = title;
+                document.getElementById('cttBody').innerHTML = lines.map(l => `<div>${l}</div>`).join('');
+                ctt.classList.remove('hidden');
+                const x = Math.min(window.innerWidth - 230, evt.clientX + 14);
+                const y = Math.max(12, evt.clientY - 76);
+                ctt.style.left = `${x}px`;
+                ctt.style.top = `${y}px`;
+            }
+            function hideCohortTooltip() {
+                ctt.classList.add('hidden');
+            }
+
+            // Renderização de uma pirâmide individual (Lado a Lado)
+            function drawSinglePyramid(svgId, pais, stats, otherStats) {
+                const svgEl = document.getElementById(svgId);
+                const W = 460, H = 390;
+                const padTop = 26, padBot = 30, padSide = 14, centerGap = 44;
+                const plotW = (W - padSide * 2 - centerGap) / 2;
+                const plotH = H - padTop - padBot;
+                const rowH = plotH / 17;
+                const centerL = padSide + plotW;
+                const centerR = centerL + centerGap;
+
+                // Escala sincronizada entre os dois países!
+                const getVals = (st) => {
+                    if (estado.unit === 'pct') return [...st.mPct, ...st.fPct];
+                    return [
+                        ...st.mPct.map(v => (v / 100) * st.totalPop / 1e6),
+                        ...st.fPct.map(v => (v / 100) * st.totalPop / 1e6)
+                    ];
+                };
+                const rawMax = Math.max(...getVals(stats), ...getVals(otherStats), 0.1);
+                const maxVal = estado.unit === 'pct'
+                    ? Math.max(6, Math.ceil(rawMax / 2) * 2)
+                    : Math.max(0.5, rawMax * 1.12);
+
+                const ns = 'http://www.w3.org/2000/svg';
+                svgEl.innerHTML = '';
+                const el = (tag, attrs = {}, text = '') => {
+                    const node = document.createElementNS(ns, tag);
+                    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+                    if (text) node.textContent = text;
+                    return node;
+                };
+
+                // Cabeçalhos Homens / Mulheres
+                svgEl.appendChild(el('text', { x: centerL - 6, y: 16, 'text-anchor': 'end', fill: '#0A192F', 'font-family': 'JetBrains Mono, monospace', 'font-size': 10, 'font-weight': 700 }, 'HOMENS'));
+                svgEl.appendChild(el('text', { x: W / 2, y: 16, 'text-anchor': 'middle', fill: '#53647C', 'font-family': 'JetBrains Mono, monospace', 'font-size': 9, 'font-weight': 700 }, 'IDADE'));
+                svgEl.appendChild(el('text', { x: centerR + 6, y: 16, 'text-anchor': 'start', fill: '#C8102E', 'font-family': 'JetBrains Mono, monospace', 'font-size': 10, 'font-weight': 700 }, 'MULHERES'));
+
+                // Grade vertical
+                const ticks = [0.25, 0.5, 0.75, 1];
+                ticks.forEach(t => {
+                    const dx = plotW * t;
+                    svgEl.appendChild(el('line', { x1: centerL - dx, y1: padTop, x2: centerL - dx, y2: padTop + plotH, stroke: '#0A192F', 'stroke-opacity': 0.1, 'stroke-dasharray': '3 3' }));
+                    svgEl.appendChild(el('line', { x1: centerR + dx, y1: padTop, x2: centerR + dx, y2: padTop + plotH, stroke: '#0A192F', 'stroke-opacity': 0.1, 'stroke-dasharray': '3 3' }));
+                    const lbl = estado.unit === 'pct'
+                        ? `${fmtNum(maxVal * t, maxVal < 10 ? 1 : 0)}%`
+                        : `${fmtNum(maxVal * t, maxVal < 10 ? 1 : 0)}M`;
+                    if (t === 0.5 || t === 1) {
+                        svgEl.appendChild(el('text', { x: centerL - dx, y: H - 10, 'text-anchor': 'middle', fill: '#53647C', 'font-family': 'JetBrains Mono, monospace', 'font-size': 9 }, lbl));
+                        svgEl.appendChild(el('text', { x: centerR + dx, y: H - 10, 'text-anchor': 'middle', fill: '#53647C', 'font-family': 'JetBrains Mono, monospace', 'font-size': 9 }, lbl));
+                    }
+                });
+
+                // Linha divisória 65+ (entre índice 12 e 13) e 15+ (entre índice 2 e 3)
+                const y65 = padTop + (17 - 13) * rowH;
+                const y15 = padTop + (17 - 3) * rowH;
+                svgEl.appendChild(el('line', { x1: padSide, y1: y65, x2: W - padSide, y2: y65, stroke: '#C8102E', 'stroke-opacity': 0.4, 'stroke-width': 1, 'stroke-dasharray': '4 3' }));
+                svgEl.appendChild(el('line', { x1: padSide, y1: y15, x2: W - padSide, y2: y15, stroke: '#A8C3A6', 'stroke-opacity': 0.8, 'stroke-width': 1.2, 'stroke-dasharray': '4 3' }));
+
+                // Coortes (0-4 embaixo, 80+ em cima)
+                for (let i = 0; i < 17; i++) {
+                    const y = padTop + (16 - i) * rowH;
+                    const barH = Math.max(8, rowH - 3.2);
+                    const yBar = y + (rowH - barH) / 2;
+
+                    const valM = estado.unit === 'pct' ? stats.mPct[i] : (stats.mPct[i] / 100) * stats.totalPop / 1e6;
+                    const valF = estado.unit === 'pct' ? stats.fPct[i] : (stats.fPct[i] / 100) * stats.totalPop / 1e6;
+
+                    const wM = Math.max(1, (valM / maxVal) * plotW);
+                    const wF = Math.max(1, (valF / maxVal) * plotW);
+
+                    const fillM = i <= 2 ? '#3B6E5C' : (i >= 13 ? '#1F334E' : '#0A192F');
+                    const fillF = i <= 2 ? '#A8C3A6' : (i >= 13 ? '#C8102E' : '#D94358');
+
+                    // Hover strip
+                    const strip = el('rect', { x: padSide, y: y, width: W - padSide * 2, height: rowH, rx: 3, fill: 'transparent', class: 'pyramid-row-hover', style: 'cursor:crosshair' });
+                    const mAbs = (stats.mPct[i] / 100) * stats.totalPop;
+                    const fAbs = (stats.fPct[i] / 100) * stats.totalPop;
+                    strip.addEventListener('mousemove', (e) => {
+                        showCohortTooltip(e, `${pais.nome} (${stats.year}) · ${AGE_BANDS[i]} anos`, [
+                            `Homens: ${fmtNum(stats.mPct[i])}% (${fmtPop(mAbs)})`,
+                            `Mulheres: ${fmtNum(stats.fPct[i])}% (${fmtPop(fAbs)})`,
+                            `Total faixa: ${fmtNum(stats.mPct[i] + stats.fPct[i])}%`
+                        ]);
+                    });
+                    strip.addEventListener('mouseleave', hideCohortTooltip);
+
+                    svgEl.appendChild(el('rect', { x: centerL - wM, y: yBar, width: wM, height: barH, rx: 2, fill: fillM, 'pointer-events': 'none' }));
+                    svgEl.appendChild(el('rect', { x: centerR, y: yBar, width: wF, height: barH, rx: 2, fill: fillF, 'pointer-events': 'none' }));
+                    svgEl.appendChild(el('text', { x: W / 2, y: y + rowH * 0.7, 'text-anchor': 'middle', fill: i >= 13 ? '#C8102E' : '#0A192F', 'font-family': 'JetBrains Mono, monospace', 'font-size': 9.5, 'font-weight': 700, 'pointer-events': 'none' }, AGE_BANDS[i]));
+                    svgEl.appendChild(strip);
+                }
+
+                svgEl.appendChild(el('text', { x: W / 2, y: H - 10, 'text-anchor': 'middle', fill: '#53647C', 'font-family': 'JetBrains Mono, monospace', 'font-size': 9, 'font-weight': 700 }, estado.unit === 'pct' ? '% POPULAÇÃO' : 'MILHÕES'));
+            }
+
+            // Renderização em modo Sobreposição (País A #0A192F vs País B #C8102E)
+            function drawOverlayPyramid(paisA, statsA, paisB, statsB) {
+                const svgEl = document.getElementById('svgPyramidOverlay');
+                const W = 680, H = 430;
+                const padTop = 28, padBot = 32, padSide = 24, centerGap = 54;
+                const plotW = (W - padSide * 2 - centerGap) / 2;
+                const plotH = H - padTop - padBot;
+                const rowH = plotH / 17;
+                const centerL = padSide + plotW;
+                const centerR = centerL + centerGap;
+
+                const getVals = (st) => estado.unit === 'pct'
+                    ? [...st.mPct, ...st.fPct]
+                    : [...st.mPct.map(v => (v / 100) * st.totalPop / 1e6), ...st.fPct.map(v => (v / 100) * st.totalPop / 1e6)];
+
+                const rawMax = Math.max(...getVals(statsA), ...getVals(statsB), 0.1);
+                const maxVal = estado.unit === 'pct'
+                    ? Math.max(6, Math.ceil(rawMax / 2) * 2)
+                    : Math.max(0.5, rawMax * 1.12);
+
+                const ns = 'http://www.w3.org/2000/svg';
+                svgEl.innerHTML = '';
+                const el = (tag, attrs = {}, text = '') => {
+                    const node = document.createElementNS(ns, tag);
+                    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+                    if (text) node.textContent = text;
+                    return node;
+                };
+
+                svgEl.appendChild(el('text', { x: centerL - 8, y: 18, 'text-anchor': 'end', fill: '#0A192F', 'font-family': 'JetBrains Mono, monospace', 'font-size': 11, 'font-weight': 700 }, 'HOMENS'));
+                svgEl.appendChild(el('text', { x: W / 2, y: 18, 'text-anchor': 'middle', fill: '#53647C', 'font-family': 'JetBrains Mono, monospace', 'font-size': 10, 'font-weight': 700 }, 'FAIXA ETÁRIA'));
+                svgEl.appendChild(el('text', { x: centerR + 8, y: 18, 'text-anchor': 'start', fill: '#0A192F', 'font-family': 'JetBrains Mono, monospace', 'font-size': 11, 'font-weight': 700 }, 'MULHERES'));
+
+                [0.25, 0.5, 0.75, 1].forEach(t => {
+                    const dx = plotW * t;
+                    svgEl.appendChild(el('line', { x1: centerL - dx, y1: padTop, x2: centerL - dx, y2: padTop + plotH, stroke: '#0A192F', 'stroke-opacity': 0.1, 'stroke-dasharray': '3 3' }));
+                    svgEl.appendChild(el('line', { x1: centerR + dx, y1: padTop, x2: centerR + dx, y2: padTop + plotH, stroke: '#0A192F', 'stroke-opacity': 0.1, 'stroke-dasharray': '3 3' }));
+                    const lbl = estado.unit === 'pct'
+                        ? `${fmtNum(maxVal * t, maxVal < 10 ? 1 : 0)}%`
+                        : `${fmtNum(maxVal * t, maxVal < 10 ? 1 : 0)}M`;
+                    svgEl.appendChild(el('text', { x: centerL - dx, y: H - 10, 'text-anchor': 'middle', fill: '#53647C', 'font-family': 'JetBrains Mono, monospace', 'font-size': 10 }, lbl));
+                    svgEl.appendChild(el('text', { x: centerR + dx, y: H - 10, 'text-anchor': 'middle', fill: '#53647C', 'font-family': 'JetBrains Mono, monospace', 'font-size': 10 }, lbl));
+                });
+
+                for (let i = 0; i < 17; i++) {
+                    const y = padTop + (16 - i) * rowH;
+                    const barH = Math.max(9, rowH - 3.5);
+                    const yBar = y + (rowH - barH) / 2;
+
+                    const mA = estado.unit === 'pct' ? statsA.mPct[i] : (statsA.mPct[i] / 100) * statsA.totalPop / 1e6;
+                    const fA = estado.unit === 'pct' ? statsA.fPct[i] : (statsA.fPct[i] / 100) * statsA.totalPop / 1e6;
+                    const mB = estado.unit === 'pct' ? statsB.mPct[i] : (statsB.mPct[i] / 100) * statsB.totalPop / 1e6;
+                    const fB = estado.unit === 'pct' ? statsB.fPct[i] : (statsB.fPct[i] / 100) * statsB.totalPop / 1e6;
+
+                    const wMA = Math.max(1, (mA / maxVal) * plotW);
+                    const wFA = Math.max(1, (fA / maxVal) * plotW);
+                    const wMB = Math.max(1, (mB / maxVal) * plotW);
+                    const wFB = Math.max(1, (fB / maxVal) * plotW);
+
+                    // País A sólido escuro
+                    svgEl.appendChild(el('rect', { x: centerL - wMA, y: yBar, width: wMA, height: barH, rx: 2, fill: '#0A192F', 'fill-opacity': 0.86, 'pointer-events': 'none' }));
+                    svgEl.appendChild(el('rect', { x: centerR, y: yBar, width: wFA, height: barH, rx: 2, fill: '#0A192F', 'fill-opacity': 0.86, 'pointer-events': 'none' }));
+
+                    // País B contorno + preenchimento vermelho translúcido
+                    svgEl.appendChild(el('rect', { x: centerL - wMB, y: yBar + 1.5, width: wMB, height: barH - 3, rx: 2, fill: '#C8102E', 'fill-opacity': 0.42, stroke: '#C8102E', 'stroke-width': 1.3, 'pointer-events': 'none' }));
+                    svgEl.appendChild(el('rect', { x: centerR, y: yBar + 1.5, width: wFB, height: barH - 3, rx: 2, fill: '#C8102E', 'fill-opacity': 0.42, stroke: '#C8102E', 'stroke-width': 1.3, 'pointer-events': 'none' }));
+
+                    svgEl.appendChild(el('text', { x: W / 2, y: y + rowH * 0.72, 'text-anchor': 'middle', fill: '#0A192F', 'font-family': 'JetBrains Mono, monospace', 'font-size': 10, 'font-weight': 700, 'pointer-events': 'none' }, AGE_BANDS[i]));
+
+                    const strip = el('rect', { x: padSide, y: y, width: W - padSide * 2, height: rowH, rx: 3, fill: 'transparent', class: 'pyramid-row-hover', style: 'cursor:crosshair' });
+                    strip.addEventListener('mousemove', (e) => {
+                        showCohortTooltip(e, `Faixa ${AGE_BANDS[i]} anos (${statsA.year})`, [
+                            `${paisA.nome}: ${fmtNum(statsA.mPct[i] + statsA.fPct[i])}% (${fmtPop((statsA.mPct[i] + statsA.fPct[i]) / 100 * statsA.totalPop)})`,
+                            `${paisB.nome}: ${fmtNum(statsB.mPct[i] + statsB.fPct[i])}% (${fmtPop((statsB.mPct[i] + statsB.fPct[i]) / 100 * statsB.totalPop)})`
+                        ]);
+                    });
+                    strip.addEventListener('mouseleave', hideCohortTooltip);
+                    svgEl.appendChild(strip);
+                }
+            }
+
+            function renderSplitBar(barId, lblId, st) {
+                document.getElementById(barId).innerHTML = `
+                    <div style="width:${st.youth.toFixed(1)}%" class="bg-[#A8C3A6]" title="0–14 anos"></div>
+                    <div style="width:${st.active.toFixed(1)}%" class="bg-[#0A192F]" title="15–64 anos"></div>
+                    <div style="width:${st.elderly.toFixed(1)}%" class="bg-[#C8102E]" title="65+ anos"></div>
+                `;
+                document.getElementById(lblId).innerHTML = `
+                    <span>0–14: <strong class="text-[#0A192F]">${fmtNum(st.youth)}%</strong></span>
+                    <span>15–64: <strong class="text-[#0A192F]">${fmtNum(st.active)}%</strong></span>
+                    <span>65+: <strong class="text-[#C8102E]">${fmtNum(st.elderly)}%</strong></span>
+                `;
+            }
+
+            // Mapa mundial D3 + TopoJSON
+            const svgMap = d3.select('#svgWorldMap');
+            let worldFeatures = null;
+            const isoByFeature = new Map();
+
+            function mapearFeatures(features) {
+                isoByFeature.clear();
+                const usados = new Set();
+                const fCyprus = features.find(f => String(f.id) === '196');
+                if (fCyprus) { isoByFeature.set(fCyprus, 'cy'); usados.add(fCyprus); }
+                const fKosovo = features.find(f => f.properties && f.properties.name === 'Kosovo');
+                if (fKosovo) { isoByFeature.set(fKosovo, 'xk'); usados.add(fKosovo); }
+
+                PAISES.forEach(p => {
+                    let match = features.find(ft => !usados.has(ft) && d3.geoContains(ft, [p.lng, p.lat]));
+                    if (!match) {
+                        let best = null, bestD = Infinity;
+                        features.forEach(ft => {
+                            if (usados.has(ft)) return;
+                            const c = d3.geoCentroid(ft);
+                            const d = Math.hypot(c[0] - p.lng, c[1] - p.lat);
+                            if (d < bestD) { bestD = d; best = ft; }
+                        });
+                        if (bestD < 4.5) match = best;
+                    }
+                    if (match) {
+                        isoByFeature.set(match, p.iso2);
+                        usados.add(match);
+                    }
+                });
+            }
+
+            function colorByMedianAge(age) {
+                if (age < 22) return '#A8C3A6';
+                if (age < 30) return '#D8D3C6';
+                if (age < 36) return '#8CA1B5';
+                if (age < 44) return '#334A66';
+                return '#C8102E';
+            }
+
+            function drawWorldMap() {
+                if (!worldFeatures) return;
+                const width = svgMap.node().clientWidth || 720;
+                const height = svgMap.node().clientHeight || 420;
+                svgMap.selectAll('*').remove();
+
+                const projection = d3.geoNaturalEarth1().fitExtent([[14, 14], [width - 14, height - 14]], { type: 'Sphere' });
+                const path = d3.geoPath(projection);
+                const g = svgMap.append('g');
+
+                g.append('path').datum({ type: 'Sphere' }).attr('class', 'sphere-ocean').attr('d', path);
+                g.append('path').datum(d3.geoGraticule10()).attr('class', 'graticule-line').attr('d', path);
+
+                const tooltip = document.getElementById('mapTooltip');
+
+                g.selectAll('.country-poly')
+                    .data(worldFeatures)
+                    .enter()
+                    .append('path')
+                    .attr('d', path)
+                    .attr('class', d => {
+                        const iso = isoByFeature.get(d);
+                        if (iso === estado.isoA) return 'country-poly country-selected-a';
+                        if (iso === estado.isoB) return 'country-poly country-selected-b';
+                        return 'country-poly';
+                    })
+                    .attr('fill', d => {
+                        const iso = isoByFeature.get(d);
+                        if (!iso || !paisByIso.has(iso)) return '#ECE7DC';
+                        return colorByMedianAge(getStats(iso, estado.year).medianAge);
+                    })
+                    .on('mouseenter', (event, d) => {
+                        const iso = isoByFeature.get(d);
+                        const cp = iso ? paisByIso.get(iso) : null;
+                        const flag = document.getElementById('mttFlag');
+                        if (cp) {
+                            const st = getStats(cp.iso2, estado.year);
+                            flag.src = `/assets/flags/${cp.iso2}.svg`;
+                            flag.classList.remove('hidden');
+                            document.getElementById('mttNome').textContent = cp.nome;
+                            document.getElementById('mttStats').textContent = `Mediana ${fmtNum(st.medianAge)} anos · 65+: ${fmtNum(st.elderly)}%`;
+                        } else {
+                            flag.classList.add('hidden');
+                            document.getElementById('mttNome').textContent = (d.properties && d.properties.name) || 'Território';
+                            document.getElementById('mttStats').textContent = '';
+                        }
+                        tooltip.classList.remove('hidden');
+                    })
+                    .on('mouseleave', () => tooltip.classList.add('hidden'))
+                    .on('click', (event, d) => {
+                        const iso = isoByFeature.get(d);
+                        if (!iso || !paisByIso.has(iso)) return;
+                        if (estado.mapSlot === 'A') {
+                            estado.isoA = iso;
+                            document.getElementById('inputPaisA').value = paisByIso.get(iso).nome;
+                        } else {
+                            estado.isoB = iso;
+                            document.getElementById('inputPaisB').value = paisByIso.get(iso).nome;
+                        }
+                        atualizarPresetsUI();
+                        renderAll();
+                    });
+            }
+
+            function renderAll() {
+                const pA = paisByIso.get(estado.isoA) || PAISES[0];
+                const pB = paisByIso.get(estado.isoB) || PAISES[1];
+                const stA = getStats(pA.iso2, estado.year);
+                const stB = getStats(pB.iso2, estado.year);
+
+                document.getElementById('lblAnoAtual').textContent = estado.year;
+                document.getElementById('sliderAno').value = estado.year;
+                document.getElementById('lblTituloPalco').textContent = `${pA.nome} vs ${pB.nome} — Estrutura Etária em ${estado.year}`;
+                document.getElementById('lblTituloMapa').textContent = `Mapa Global da Idade Mediana (${estado.year})`;
+
+                document.getElementById('flagInputA').src = `/assets/flags/${pA.iso2}.svg`;
+                document.getElementById('flagInputB').src = `/assets/flags/${pB.iso2}.svg`;
+                document.getElementById('flagCardA').src = `/assets/flags/${pA.iso2}.svg`;
+                document.getElementById('flagCardB').src = `/assets/flags/${pB.iso2}.svg`;
+                document.getElementById('flagOvA').src = `/assets/flags/${pA.iso2}.svg`;
+                document.getElementById('flagOvB').src = `/assets/flags/${pB.iso2}.svg`;
+
+                document.getElementById('nameCardA').textContent = pA.nome;
+                document.getElementById('nameCardB').textContent = pB.nome;
+                document.getElementById('nameOvA').textContent = pA.nome;
+                document.getElementById('nameOvB').textContent = pB.nome;
+                document.getElementById('popCardA').textContent = `${fmtPop(stA.totalPop)} hab. · Mediana ${fmtNum(stA.medianAge)} anos`;
+                document.getElementById('popCardB').textContent = `${fmtPop(stB.totalPop)} hab. · Mediana ${fmtNum(stB.medianAge)} anos`;
+                document.getElementById('stageCardA').textContent = stA.stage;
+                document.getElementById('stageCardB').textContent = stB.stage;
+
+                // KPIs
+                document.getElementById('kpiMedA').textContent = `${fmtNum(stA.medianAge)}`;
+                document.getElementById('kpiMedB').textContent = `${fmtNum(stB.medianAge)}`;
+                const diffMed = Math.abs(stA.medianAge - stB.medianAge);
+                const maisVelho = stA.medianAge >= stB.medianAge ? pA.nome : pB.nome;
+                document.getElementById('kpiMedDiff').textContent = `${maisVelho} é ${fmtNum(diffMed)} anos mais velho`;
+
+                document.getElementById('kpiYouthA').textContent = `${fmtNum(stA.youth)}%`;
+                document.getElementById('kpiYouthB').textContent = `${fmtNum(stB.youth)}%`;
+                document.getElementById('kpiYouthSub').textContent = `${fmtPop(stA.totalPop * stA.youth / 100)} vs ${fmtPop(stB.totalPop * stB.youth / 100)}`;
+
+                document.getElementById('kpiOldA').textContent = `${fmtNum(stA.elderly)}%`;
+                document.getElementById('kpiOldB').textContent = `${fmtNum(stB.elderly)}%`;
+                document.getElementById('kpiOldSub').textContent = `${fmtPop(stA.totalPop * stA.elderly / 100)} vs ${fmtPop(stB.totalPop * stB.elderly / 100)}`;
+
+                document.getElementById('kpiDepA').textContent = `${Math.round(stA.depRatio)}`;
+                document.getElementById('kpiDepB').textContent = `${Math.round(stB.depRatio)}`;
+
+                // Barras de composição
+                renderSplitBar('barSplitA', 'lblSplitA', stA);
+                renderSplitBar('barSplitB', 'lblSplitB', stB);
+
+                // Desenho dos gráficos
+                if (estado.mode === 'side') {
+                    document.getElementById('gridLadoALado').classList.remove('hidden');
+                    document.getElementById('wrapOverlay').classList.add('hidden');
+                    drawSinglePyramid('svgPyramidA', pA, stA, stB);
+                    drawSinglePyramid('svgPyramidB', pB, stB, stA);
+                } else {
+                    document.getElementById('gridLadoALado').classList.add('hidden');
+                    document.getElementById('wrapOverlay').classList.remove('hidden');
+                    drawOverlayPyramid(pA, stA, pB, stB);
+                }
+
+                // Diagnóstico
+                document.getElementById('lblGapAnos').textContent = `Diferença etária: ${fmtNum(diffMed)} anos`;
+                let insight = '';
+                if (diffMed >= 15) {
+                    insight = `Em ${estado.year}, ${maisVelho} encontra-se ${fmtNum(diffMed)} anos à frente na transição demográfica. Enquanto ${pA.nome} tem ${fmtNum(stA.elderly)}% acima dos 65 anos (${Math.round(stA.depRatio)} dependentes/100 ativos), ${pB.nome} registra ${fmtNum(stB.elderly)}% (${Math.round(stB.depRatio)}/100).`;
+                } else if (stA.elderly > 20 && stB.elderly > 20) {
+                    insight = `Em ${estado.year}, ambos os países enfrentam envelhecimento avançado: ${pA.nome} (${fmtNum(stA.elderly)}% com 65+) e ${pB.nome} (${fmtNum(stB.elderly)}% com 65+) pressionam os sistemas previdenciários e a força de trabalho.`;
+                } else {
+                    insight = `Em ${estado.year}, ${pA.nome} apresenta ${fmtNum(stA.active)}% da população em idade ativa (15–64) contra ${fmtNum(stB.active)}% em ${pB.nome}. Arraste o controle até 2050 para observar a inversão da pirâmide.`;
+                }
+                document.getElementById('txtDiagnostico').textContent = insight;
+
+                // WhatsApp Share
+                const shareTxt = `Comparei as pirâmides etárias de ${pA.nome} e ${pB.nome} (${estado.year}) no VitaleGeo:\n• Idade mediana: ${fmtNum(stA.medianAge)} vs ${fmtNum(stB.medianAge)} anos\n• População 65+: ${fmtNum(stA.elderly)}% vs ${fmtNum(stB.elderly)}%\n• Jovens 0–14: ${fmtNum(stA.youth)}% vs ${fmtNum(stB.youth)}%\nSimule até 2050: https://www.vitalegeo.com.br/ferramentas/piramides-etarias/`;
+                document.getElementById('btnShareWhatsApp').href = `https://wa.me/?text=${encodeURIComponent(shareTxt)}`;
+
+                // Atualiza botões de salto de ano
+                document.querySelectorAll('.year-jump').forEach(b => {
+                    const y = Number(b.getAttribute('data-year'));
+                    const active = y === estado.year;
+                    b.className = active
+                        ? 'year-jump min-h-[34px] px-2 py-1 rounded-md bg-[#0A192F] text-white font-mono text-[11px] font-bold transition'
+                        : 'year-jump min-h-[34px] px-2 py-1 rounded-md bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] font-mono text-[11px] font-bold transition';
+                });
+
+                drawWorldMap();
+            }
+
+            // Dropdowns de busca de país
+            function setupSearch(inputId, listId, btnId, slot) {
+                const input = document.getElementById(inputId);
+                const list = document.getElementById(listId);
+                const btn = document.getElementById(btnId);
+
+                function renderList(filter) {
+                    const q = norm(filter);
+                    const filtered = PAISES.filter(p => !q || norm(p.nome).includes(q) || p.iso2.includes(q)).slice(0, 40);
+                    list.innerHTML = filtered.map(p => `
+                        <button type="button" data-iso="${p.iso2}" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-[#F5F2EB] text-left transition">
+                            <img src="/assets/flags/${p.iso2}.svg" alt="" class="w-5 h-3.5 object-cover rounded-[2px] border border-[#0A192F]/15 shrink-0">
+                            <span class="text-xs font-bold text-[#0A192F] flex-1 truncate">${p.nome}</span>
+                            <span class="text-[10px] font-mono text-[#53647C]">${p.continente}</span>
+                        </button>
+                    `).join('');
+                    list.querySelectorAll('button').forEach(item => {
+                        item.addEventListener('click', () => {
+                            const iso = item.getAttribute('data-iso');
+                            if (slot === 'A') estado.isoA = iso; else estado.isoB = iso;
+                            input.value = paisByIso.get(iso).nome;
+                            list.classList.add('hidden');
+                            atualizarPresetsUI();
+                            renderAll();
+                        });
+                    });
+                }
+
+                input.addEventListener('focus', () => {
+                    renderList('');
+                    list.classList.remove('hidden');
+                });
+                input.addEventListener('input', () => {
+                    renderList(input.value);
+                    list.classList.remove('hidden');
+                });
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const open = !list.classList.contains('hidden');
+                    document.getElementById('dropListA').classList.add('hidden');
+                    document.getElementById('dropListB').classList.add('hidden');
+                    if (!open) { renderList(''); list.classList.remove('hidden'); }
+                });
+                document.addEventListener('click', (e) => {
+                    if (!input.parentElement.parentElement.contains(e.target)) list.classList.add('hidden');
+                });
+            }
+
+            function atualizarPresetsUI() {
+                document.querySelectorAll('.preset-btn').forEach(b => {
+                    const pair = PRESETS[b.getAttribute('data-preset')];
+                    const active = pair && pair[0] === estado.isoA && pair[1] === estado.isoB;
+                    b.className = active
+                        ? 'preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#C8102E] text-white text-xs font-mono font-bold transition'
+                        : 'preset-btn min-h-[38px] px-2.5 py-1.5 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] hover:text-white text-[#0A192F] border border-[#0A192F]/12 text-xs font-mono font-bold transition';
+                });
+            }
+
+            function togglePlay() {
+                estado.playing = !estado.playing;
+                const icon = document.getElementById('iconPlay');
+                const txt = document.getElementById('txtPlay');
+                if (estado.playing) {
+                    if (estado.year >= 2050) estado.year = 1950;
+                    icon.className = 'ph-fill ph-pause text-sm';
+                    txt.textContent = 'Pausar';
+                    renderAll();
+                    estado.playTimer = setInterval(() => {
+                        if (estado.year >= 2050) {
+                            togglePlay();
+                            return;
+                        }
+                        estado.year += 5;
+                        renderAll();
+                    }, 480);
+                } else {
+                    clearInterval(estado.playTimer);
+                    icon.className = 'ph-fill ph-play text-sm';
+                    txt.textContent = 'Simular 1950–2050';
+                }
+            }
+
+            function gerarCardPNG() {
+                const pA = paisByIso.get(estado.isoA);
+                const pB = paisByIso.get(estado.isoB);
+                const stA = getStats(pA.iso2, estado.year);
+                const stB = getStats(pB.iso2, estado.year);
+
+                const canvas = document.createElement('canvas');
+                canvas.width = 1200;
+                canvas.height = 675;
+                const ctx = canvas.getContext('2d');
+
+                // Fundo Bege
+                ctx.fillStyle = '#F5F2EB';
+                ctx.fillRect(0, 0, 1200, 675);
+
+                // Cabeçalho
+                ctx.fillStyle = '#0A192F';
+                ctx.font = 'bold 18px "JetBrains Mono", monospace';
+                ctx.fillText(`VITALEGEO · PIRÂMIDES ETÁRIAS (${estado.year})`, 60, 64);
+
+                ctx.font = '900 36px "Montserrat", sans-serif';
+                ctx.fillText(`${pA.nome} vs ${pB.nome}`, 60, 112);
+
+                ctx.fillStyle = '#C8102E';
+                ctx.fillRect(60, 128, 120, 4);
+
+                // Desenhar mini-pirâmides vetoriais no Canvas
+                const drawMiniPyr = (ox, oy, w, h, st, title, accent) => {
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.strokeStyle = 'rgba(10,25,47,0.16)';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.roundRect(ox, oy, w, h, 16);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#0A192F';
+                    ctx.font = '800 22px "Montserrat", sans-serif';
+                    ctx.fillText(title, ox + 24, oy + 40);
+
+                    ctx.fillStyle = accent;
+                    ctx.font = 'bold 14px "JetBrains Mono", monospace';
+                    ctx.fillText(`Mediana: ${fmtNum(st.medianAge)} anos  ·  65+: ${fmtNum(st.elderly)}%`, ox + 24, oy + 66);
+
+                    const cx = ox + w / 2;
+                    const maxP = Math.max(...st.mPct, ...st.fPct, 8);
+                    const rowH = (h - 115) / 17;
+                    for (let i = 0; i < 17; i++) {
+                        const y = oy + 88 + (16 - i) * rowH;
+                        const wM = (st.mPct[i] / maxP) * (w / 2 - 42);
+                        const wF = (st.fPct[i] / maxP) * (w / 2 - 42);
+                        ctx.fillStyle = '#0A192F';
+                        ctx.fillRect(cx - 14 - wM, y, wM, rowH - 3);
+                        ctx.fillStyle = accent;
+                        ctx.fillRect(cx + 14, y, wF, rowH - 3);
+                    }
+                };
+
+                drawMiniPyr(60, 155, 520, 430, stA, pA.nome, '#3B6E5C');
+                drawMiniPyr(620, 155, 520, 430, stB, pB.nome, '#C8102E');
+
+                // Rodapé
+                ctx.fillStyle = '#53647C';
+                ctx.font = 'bold 15px "JetBrains Mono", monospace';
+                ctx.fillText('vitalegeo.com.br/ferramentas/piramides-etarias/', 60, 632);
+
+                const a = document.createElement('a');
+                a.download = `piramide-etaria-${pA.iso2}-vs-${pB.iso2}-${estado.year}-vitalegeo.png`;
+                a.href = canvas.toDataURL('image/png');
+                a.click();
+            }
+
+            // Listeners
+            setupSearch('inputPaisA', 'dropListA', 'btnListA', 'A');
+            setupSearch('inputPaisB', 'dropListB', 'btnListB', 'B');
+
+            document.querySelectorAll('.preset-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const pair = PRESETS[btn.getAttribute('data-preset')];
+                    if (!pair) return;
+                    estado.isoA = pair[0];
+                    estado.isoB = pair[1];
+                    document.getElementById('inputPaisA').value = paisByIso.get(pair[0]).nome;
+                    document.getElementById('inputPaisB').value = paisByIso.get(pair[1]).nome;
+                    atualizarPresetsUI();
+                    renderAll();
+                });
+            });
+
+            document.getElementById('btnSwap').addEventListener('click', () => {
+                const tmp = estado.isoA;
+                estado.isoA = estado.isoB;
+                estado.isoB = tmp;
+                document.getElementById('inputPaisA').value = paisByIso.get(estado.isoA).nome;
+                document.getElementById('inputPaisB').value = paisByIso.get(estado.isoB).nome;
+                atualizarPresetsUI();
+                renderAll();
+            });
+
+            document.getElementById('btnSortear').addEventListener('click', () => {
+                const a = PAISES[Math.floor(Math.random() * PAISES.length)];
+                let b = PAISES[Math.floor(Math.random() * PAISES.length)];
+                while (b.iso2 === a.iso2) b = PAISES[Math.floor(Math.random() * PAISES.length)];
+                estado.isoA = a.iso2;
+                estado.isoB = b.iso2;
+                document.getElementById('inputPaisA').value = a.nome;
+                document.getElementById('inputPaisB').value = b.nome;
+                atualizarPresetsUI();
+                renderAll();
+            });
+
+            document.getElementById('sliderAno').addEventListener('input', (e) => {
+                estado.year = Number(e.target.value);
+                renderAll();
+            });
+
+            document.querySelectorAll('.year-jump').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    estado.year = Number(btn.getAttribute('data-year'));
+                    renderAll();
+                });
+            });
+
+            document.getElementById('btnPlayTimeline').addEventListener('click', togglePlay);
+
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    estado.mode = btn.getAttribute('data-mode');
+                    document.querySelectorAll('.mode-btn').forEach(b => {
+                        const act = b.getAttribute('data-mode') === estado.mode;
+                        b.className = act
+                            ? 'mode-btn min-h-[36px] px-2.5 py-1 rounded-lg bg-[#0A192F] text-white font-mono text-[11px] font-bold transition'
+                            : 'mode-btn min-h-[36px] px-2.5 py-1 rounded-lg text-[#53647C] hover:text-[#0A192F] font-mono text-[11px] font-bold transition';
+                    });
+                    renderAll();
+                });
+            });
+
+            document.querySelectorAll('.unit-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    estado.unit = btn.getAttribute('data-unit');
+                    document.querySelectorAll('.unit-btn').forEach(b => {
+                        const act = b.getAttribute('data-unit') === estado.unit;
+                        b.className = act
+                            ? 'unit-btn min-h-[36px] px-2.5 py-1 rounded-lg bg-[#0A192F] text-white font-mono text-[11px] font-bold transition'
+                            : 'unit-btn min-h-[36px] px-2.5 py-1 rounded-lg text-[#53647C] hover:text-[#0A192F] font-mono text-[11px] font-bold transition';
+                    });
+                    renderAll();
+                });
+            });
+
+            document.querySelectorAll('.slot-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    estado.mapSlot = btn.getAttribute('data-slot');
+                    document.querySelectorAll('.slot-btn').forEach(b => {
+                        const act = b.getAttribute('data-slot') === estado.mapSlot;
+                        b.className = act
+                            ? 'slot-btn min-h-[36px] px-3 py-1 rounded-lg bg-[#0A192F] text-white font-mono text-[11px] font-bold transition'
+                            : 'slot-btn min-h-[36px] px-3 py-1 rounded-lg text-[#53647C] hover:text-[#C8102E] font-mono text-[11px] font-bold transition';
+                    });
+                });
+            });
+
+            document.getElementById('btnCopiar').addEventListener('click', () => {
+                const pA = paisByIso.get(estado.isoA);
+                const pB = paisByIso.get(estado.isoB);
+                const stA = getStats(pA.iso2, estado.year);
+                const stB = getStats(pB.iso2, estado.year);
+                const txt = `${pA.nome} vs ${pB.nome} (${estado.year}) — Idade mediana: ${fmtNum(stA.medianAge)} vs ${fmtNum(stB.medianAge)} anos | 65+: ${fmtNum(stA.elderly)}% vs ${fmtNum(stB.elderly)}% | VitaleGeo`;
+                navigator.clipboard.writeText(txt).then(() => {
+                    document.getElementById('txtCopiar').textContent = 'Copiado';
+                    setTimeout(() => { document.getElementById('txtCopiar').textContent = 'Copiar'; }, 1800);
+                }).catch(() => {});
+            });
+
+            document.getElementById('btnDownloadPNG').addEventListener('click', gerarCardPNG);
+
+            // Popover touch fallback
+            const btnInfo = document.getElementById('btnInfoPopover');
+            const popoverBox = btnInfo ? btnInfo.closest('.hover-info-container') : null;
+            if (btnInfo && popoverBox) {
+                btnInfo.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    popoverBox.classList.toggle('is-active');
+                });
+                document.addEventListener('click', (e) => {
+                    if (!popoverBox.contains(e.target)) popoverBox.classList.remove('is-active');
+                });
+            }
+
+            window.addEventListener('resize', drawWorldMap);
+
+            // Carrega malha cartográfica local
+            d3.json('/data/maps/countries-110m.json').then(world => {
+                const feats = topojson.feature(world, world.objects.countries).features
+                    .filter(f => !(f.properties && f.properties.name === 'Antarctica'));
+                worldFeatures = feats;
+                mapearFeatures(feats);
+                const loader = document.getElementById('loadingMap');
+                if (loader) loader.style.display = 'none';
+                renderAll();
+            }).catch(() => {
+                const loader = document.getElementById('loadingMap');
+                if (loader) loader.innerHTML = '<span class="text-xs font-mono text-[#C8102E]">Erro ao carregar malha cartográfica local.</span>';
+                renderAll();
+            });
+        })();
+    </script>
+</body>
+</html>

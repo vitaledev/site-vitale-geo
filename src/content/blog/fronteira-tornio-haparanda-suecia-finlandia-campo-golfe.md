@@ -78,8 +78,11 @@ Em uma única tacada no extremo norte do Golfo de Bótnia, uma bola de golfe sai
 </div>
 
 <h2>Um laboratório vivo de fronteira sem muros no norte da Europa</h2>
-<p>Mesmo após a separação de 1809, a troca de soberania russa de 1917 e os contrastes monetários da União Europeia, Tornio e Haparanda provam que uma linha desenhada em tratado antigo pode virar espaço compartilhado quando os dois lados cooperam.</p>
-<p>Em nenhum outro ponto da Europa é possível começar o dia em uma cidade da Zona do Euro, dar uma tacada por cima da fronteira internacional e recolher a bola uma hora depois no relógio — sem sair do mesmo gramado.</p>
+<p>Mesmo após a separação de 1809, a troca de soberania russa para a independência finlandesa em 1917 e os contrastes monetários entre coroa sueca e euro, Tornio e Haparanda provam que uma linha desenhada em tratado antigo pode virar espaço urbano compartilhado quando os dois lados cooperam.</p>
+<p>A cooperação vai muito além do lazer: os dois municípios administram conjuntamente projetos como a praça binacional Victoriatorget (construída sobre a divisa seca), sistemas integrados de aquecimento urbano, atendimento emergencial conjunto de ambulâncias e a única estação de ônibus internacional compartilhada na fronteira norte da União Europeia.</p>
+<p>Para a cartografia política, o delta do Rio Torne também guarda uma lição física curiosa: como o solo da Escandinávia sofre soerguimento pós-glacial contínuo de quase 8 milímetros por ano desde a última Era do Gelo, novas faixas de terra emergem gradualmente na foz do rio, exigindo revisões periódicas de marcos fronteiriços entre Suécia e Finlândia a cada vinte e cinco anos — atualizando inclusive os mapas topográficos oficiais de ambas as margens do Golfo de Bótnia.</p>
+<p>Além disso, quem observa o traçado do campo por satélite nota como a linha internacional serpenteia por canais aterrados entre antigos bancos de areia do século XIX, preservando exatamente a fronteira fluvial fixada pelos cartógrafos de 1809 mesmo onde hoje existem apenas gramados verdes e bancas de areia de golfe.</p>
+<p>Em nenhum outro ponto da Europa é possível começar a manhã em uma cidade da Zona do Euro pagando em euros, dar uma tacada sobre o Rio Torne através da fronteira internacional sem passaporte e recolher a bola uma hora depois no relógio local sueco ou finlandês — tudo sem sair do mesmo gramado.</p>
 
 <div class="my-8 p-6 bg-slate-900 border border-white/10 rounded-2xl not-prose text-center">
 <div class="w-10 h-10 rounded-full bg-amber-400/10 border border-amber-400/20 text-amber-400 flex items-center justify-center mx-auto mb-3">

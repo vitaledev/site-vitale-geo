@@ -209,5 +209,12 @@ const toolsDB = [
         icon: "ph-bold ph-unite-square",
         cover: "/assets/img/ferramentas/fusao-paises.svg",
         link: "/ferramentas/fusao-paises/"
+    },
+    {
+        titulo: "Comparador de Pirâmides Etárias",
+        desc: "Compare a pirâmide etária de dois países lado a lado ou sobrepostos entre 1950 e 2050, com idade mediana, razão de dependência e mapa global.",
+        icon: "ph-bold ph-chart-bar-horizontal",
+        cover: "/assets/img/ferramentas/piramides-etarias.svg",
+        link: "/ferramentas/piramides-etarias/"
     }
 ];

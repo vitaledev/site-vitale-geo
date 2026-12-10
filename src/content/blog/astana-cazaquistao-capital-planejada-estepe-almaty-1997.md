@@ -77,7 +77,9 @@ Em dezembro de 1997, o Cazaquistão abandonou Almaty — uma metrópole arboriza
 
 <h2>O resultado geopolítico quase trinta anos depois</h2>
 <p>Ao deslocar o centro de gravidade político quase 1.000 km para o norte, o Cazaquistão alterou de forma permanente seu equilíbrio demográfico e territorial: o norte ganhou infraestrutura de ponta, a participação populacional cazaque na região cresceu de forma contínua e Almaty manteve o papel de capital financeira e cultural sem o peso administrativo estatal.</p>
-<p>Como Brasília no planalto brasileiro e Camberra no vale australiano, Astana provou que redesenhar uma capital no mapa pode reorientar toda a geopolítica interna de um país continental.</p>
+<p>Além da segurança interna, a posição geográfica em 51°10'N conectou a capital diretamente aos novos corredores ferroviários da Eurásia entre a China Ocidental, a Sibéria e os portos do Mar Cáspio em Aktau, consolidando o Cazaquistão como ponte logística continental entre o Leste Asiático e a Europa.</p>
+<p>O crescimento acelerado também trouxe novos desafios urbanos: abastecer mais de 1,4 milhão de habitantes com água potável no meio da estepe semiárida exige captação regulada do Rio Ishim e bombeamento pelo canal Irtysh–Karaganda, provando que sustentar uma metrópole planejada depende tanto de infraestrutura hídrica quanto de arquitetura monumental.</p>
+<p>Como Brasília no planalto brasileiro e Camberra no vale australiano, Astana provou que redesenhar uma capital no mapa pode reorientar toda a geopolítica interna de um país continental, transformando uma antiga estação ferroviária da estepe fria no centro nervoso político da Ásia Central.</p>
 
 <div class="my-8 p-6 bg-slate-900 border border-white/10 rounded-2xl not-prose text-center">
 <div class="w-10 h-10 rounded-full bg-amber-400/10 border border-amber-400/20 text-amber-400 flex items-center justify-center mx-auto mb-3">

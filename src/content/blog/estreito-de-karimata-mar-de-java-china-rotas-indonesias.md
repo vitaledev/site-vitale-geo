@@ -76,10 +76,11 @@ Todo mapa de comércio asiático aponta o Estreito de Malaca como gargalo único
 <p class="text-sm text-slate-300 leading-relaxed">Logo ao norte do Estreito de Karimata fica o Arquipélago de Natuna e sua Zona Econômica Exclusiva rica em gás natural. Como o extremo sul da reivindicação chinesa da "linha de nove traços" tangencia águas próximas a Natuna, a Indonésia reforçou patrulhas navais e bases aéreas na entrada norte de Karimata para assegurar o controle soberano do acesso ao eixo ALKI I.</p>
 </div>
 
-<h2>A alternativa silenciosa se Malaca travar</h2>
+<h2>A alternativa silenciosa se Malaca travar e o futuro do comércio insular</h2>
 <p>Simulações de risco marítimo mostram que um fechamento prolongado de Malaca e Singapura não paralisaria o comércio do Pacífico por falta de passagem física, mas redirecionaria milhares de navios ao sul — dividindo o fluxo entre Lombok–Makassar para os superpetroleiros mais pesados e Sunda–Karimata para navios mercantes vindos do Índico rumo a Jacarta, Singapura oriental e China meridional.</p>
-<p>Esse desvio acrescentaria entre dois e quatro dias de viagem e bilhões de dólares anuais em combustível e seguros, colocando toda a rede portuária de Bornéu Ocidental e Sumatra sob vigilância estratégica direta de Jacarta.</p>
-<p>Mesmo discreto nos mapas escolares, o Estreito de Karimata funciona como a válvula de descompressão que impede o sudeste asiático de depender de um único canal de dois quilômetros de largura.</p>
+<p>Esse desvio acrescentaria entre dois e quatro dias de viagem e bilhões de dólares anuais em combustível e seguros, colocando toda a rede portuária de Bornéu Ocidental e Sumatra sob vigilância estratégica direta de Jacarta. Além disso, a transferência da capital administrativa da Indonésia para Nusantara, em Kalimantan Oriental, aumenta ainda mais o fluxo marítimo interno entre Java, Sumatra e Bornéu ao redor das águas de Karimata.</p>
+<p>A própria história marítima da região comprova o valor dessa passagem: desde os juncos comerciais da dinastia Song até os navios a vapor coloniais holandeses que ligavam Batávia (atual Jacarta) ao Mar da China, cruzar entre Bangka-Belitung e Bornéu sempre foi o eixo natural para evitar as águas piratas e estreitas da Península Malaia.</p>
+<p>Na geografia de alta precisão das cartas náuticas contemporâneas, o Estreito de Karimata funciona como a válvula de descompressão que impede o sudeste asiático de depender de um único canal de dois quilômetros de largura em Malaca — mantendo abertas as ligações energéticas entre o Golfo Pérsico, a Austrália, Java e os portos industriais do Mar da China Meridional.</p>
 
 <div class="my-8 p-6 bg-slate-900 border border-white/10 rounded-2xl not-prose text-center">
 <div class="w-10 h-10 rounded-full bg-amber-400/10 border border-amber-400/20 text-amber-400 flex items-center justify-center mx-auto mb-3">

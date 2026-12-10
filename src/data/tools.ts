@@ -341,5 +341,16 @@ export const toolsDB: ToolItem[] = [
     categoria: "Geopolítica & Blocos",
     badge: "FUSÃO",
     tags: ["fusao de paises", "uniao iberica", "gra colombia", "nova capital", "bandeira heraldica", "pib consolidado", "geopolitica", "historia alternativa"]
+  },
+  {
+    id: "piramides-etarias",
+    titulo: "Comparador de Pirâmides Etárias",
+    desc: "Compare a pirâmide etária de dois países lado a lado ou sobrepostos entre 1950 e 2050, com idade mediana, razão de dependência e mapa global.",
+    icon: "ph-bold ph-chart-bar-horizontal",
+    cover: "/assets/img/ferramentas/piramides-etarias.svg",
+    link: "/ferramentas/piramides-etarias/",
+    categoria: "Geopolítica & Economia",
+    badge: "1950–2050",
+    tags: ["piramide etaria", "demografia", "envelhecimento", "brasil vs japao", "idade mediana", "previdencia", "bonus demografico", "transicao demografica", "onu"]
   }
 ];

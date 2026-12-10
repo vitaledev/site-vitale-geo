@@ -12,6 +12,17 @@ export interface GameItem {
 
 export const gamesDB: GameItem[] = [
   {
+    id: "territorios-ultramarinos",
+    titulo: "De Quem é Este Território?",
+    desc: "Guiana Francesa, Groenlândia, Ilha da Páscoa, Socotra ou Península de Musandam: descubra qual país exerce soberania sobre 44 territórios ultramarinos, ilhas remotas e exclaves no mapa.",
+    icon: "ph-fill ph-island",
+    cover: "/assets/img/jogos/territorios-ultramarinos.svg",
+    link: "/jogos/territorios-ultramarinos/",
+    categoria: "Fronteiras & Território",
+    badge: "DESAFIO DIÁRIO",
+    tags: ["territorios ultramarinos", "de quem e este territorio", "ilhas remotas", "exclaves", "soberania", "guiana francesa", "groenlandia", "diario", "sobrevivencia", "blitz"]
+  },
+  {
     id: "bandeiras-gemeas",
     titulo: "Bandeiras Gêmeas",
     desc: "Chade ou Romênia? Indonésia ou Mônaco? Irlanda ou Costa do Marfim? Desmascare bandeiras quase idênticas pelo matiz, proporção oficial e ordem das faixas no mapa.",
