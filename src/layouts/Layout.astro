@@ -2,6 +2,7 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/global.css';
+import '../styles/atlas.css';
 
 interface Props {
   title?: string;
@@ -18,7 +19,7 @@ const {
   title = 'VitaleGeo | Geopolítica, Fronteiras & Cartografia',
   description = 'Investigações territoriais, anomalias de fronteiras, rotas navais estratégicas e simuladores interativos.',
   image = '/assets/img/publisher/logo-publisher-square-1000.png',
-  canonical = Astro.url.href,
+  canonical = new URL(Astro.url.pathname, Astro.site).href,
   type = 'website',
   publishedTime,
   modifiedTime,
@@ -42,8 +43,8 @@ const fullImageUrl = image.startsWith('http')
   <!-- Metatags Essenciais de Indexação & Google Discover -->
   <title>{title}</title>
   <meta name="description" content={description} />
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="robots" content={Astro.url.pathname.startsWith("/404") ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"} />
+  <meta name="googlebot" content={Astro.url.pathname.startsWith("/404") ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"} />
   <link rel="alternate" type="application/rss+xml" title="VitaleGeo | Feed RSS" href="https://www.vitalegeo.com.br/rss.xml" />
   <link rel="alternate" type="application/feed+json" title="VitaleGeo | JSON Feed" href="https://www.vitalegeo.com.br/feed.json" />
   <link rel="alternate" type="application/json" title="VitaleGeo | AI Search Index" href="https://www.vitalegeo.com.br/ai-index.json" />
@@ -143,14 +144,9 @@ const fullImageUrl = image.startsWith('http')
     ]
   })} />
 
-  <!-- Tipografia Oficial: Orbitron (Logótipo/Impacto), Montserrat (Corpo/Subtítulos) & JetBrains Mono (Dados/Telemetria) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
-  
-  <!-- Ícones Phosphor -->
-  <script src="https://unpkg.com/@phosphor-icons/web" defer></script>
-
+  <link rel="preload" as="font" href="/assets/fonts/montserrat-normal.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/atlas.css" />
+  <script is:inline defer src="/assets/js/measure.js"></script>
   <!-- Google AdSense Oficial -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6879770260785828" crossorigin="anonymous"></script>
 </head>

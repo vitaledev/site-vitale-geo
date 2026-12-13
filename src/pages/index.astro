@@ -1,233 +1,113 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
-import TopoLines from '../components/TopoLines.astro';
-import GlobeGridCorner from '../components/shapes/GlobeGridCorner.astro';
-import TopoRipplesCorner from '../components/shapes/TopoRipplesCorner.astro';
-import HomeBlogFilter from '../components/react/HomeBlogFilter';
+import Story from '../components/Story.astro';
+import Activity from '../components/Activity.astro';
 import { toolsDB } from '../data/tools';
 import { gamesDB } from '../data/games';
 import { videosLongos } from '../data/videos';
 import { parsePostDate } from '../utils/dates';
+import { thumbnail } from '../utils/images';
+import { slugifyCategory, safeJsonLd } from '../utils/seo';
 
-const allPosts = await getCollection('blog');
-const sortedPosts = allPosts.sort((a, b) => parsePostDate(b.data.data) - parsePostDate(a.data.data));
-const postsData = sortedPosts.map(p => ({
-  id: p.id,
-  slug: p.id,
-  titulo: p.data.titulo,
-  resumo: p.data.resumo,
-  categoria: p.data.categoria,
-  data: p.data.data,
-  img: p.data.img,
-  tempoLeitura: p.data.tempoLeitura,
-  destaque: p.data.destaque,
-}));
+const posts = (await getCollection('blog')).sort((a,b) => parsePostDate(b.data.data) - parsePostDate(a.data.data));
+const features = [
+  ['triplice-fronteira-monte-roraima', 'Três países no topo do Monte Roraima', 'No alto das falésias, um marco indica onde Brasil, Venezuela e Guiana se encontram.', 'Monte Roraima'],
+  ['triplice-fronteira-brasil-colombia-peru', 'Três países às margens do Solimões', 'Como é a vida na fronteira entre Brasil, Colômbia e Peru, onde as pessoas atravessam o rio para trabalhar e fazer compras?', 'Amazônia'],
+  ['nova-capital-administrativa-egito', 'Por que o Egito construiu uma capital no deserto?', 'A 45 quilômetros do Cairo, uma nova cidade recebe os ministérios e muda o mapa do poder no Egito.', 'Egito'],
+].flatMap(([slug,title,summary,place]) => {
+  const post = posts.find(p => p.id.startsWith(slug));
+  return post ? [{post, title, summary, place}] : [];
+});
+const latest = posts.slice(0,6);
+const topics = [...new Set(posts.map(p => p.data.categoria))].map(name => ({
+  name, slug:slugifyCategory(name), count:posts.filter(p => p.data.categoria === name).length
+})).sort((a,b) => b.count-a.count);
+const sections = [
+  {name:'Ferramentas', href:'/ferramentas/', list:toolsDB, ids:['comparador-paises','que-horas-sao','calculadora-distancia']},
+  {name:'Jogos de geografia', href:'/jogos/', list:gamesDB, ids:['bandeiras','onde-fica','silhueta-pais']}
+];
 ---
-
-<Layout
-  title="VitaleGeo | Geopolítica, Fronteiras & Cartografia"
-  description="Investigações territoriais, anomalias de fronteiras, rotas navais estratégicas e simuladores interativos."
-  canonical="https://www.vitalegeo.com.br/"
->
-  <script type="application/ld+json" is:inline set:html={JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "@id": "https://www.vitalegeo.com.br/#webpage",
-    "url": "https://www.vitalegeo.com.br/",
-    "name": "VitaleGeo | Geopolítica, Fronteiras & Cartografia",
-    "description": "Investigações territoriais, anomalias de fronteiras, rotas navais estratégicas e simuladores interativos.",
-    "inLanguage": "pt-BR",
-    "isPartOf": { "@id": "https://www.vitalegeo.com.br/#website" },
-    "about": { "@id": "https://www.vitalegeo.com.br/#organization" },
-    "speakable": {
-      "@type": "SpeakableSpecification",
-      "cssSelector": ["h1", "header p"]
-    }
-  })} />
-
+<Layout title="VitaleGeo | Geografia, geopolítica e mapas interativos"
+  description="Reportagens sobre países e fronteiras, mapas interativos e jogos de geografia. Compare territórios, calcule distâncias e explore o mundo."
+  image={thumbnail(features[0].post.data.img,1600)} canonical="https://www.vitalegeo.com.br/">
+  <script type="application/ld+json" is:inline set:html={safeJsonLd({
+    '@context':'https://schema.org', '@type':'CollectionPage', url: 'https://www.vitalegeo.com.br/', name:'VitaleGeo', inLanguage:'pt-BR',
+    isPartOf:{'@id':'https://www.vitalegeo.com.br/'+'#website'},
+    mainEntity:{'@type':'ItemList',itemListElement:[...new Set([...features.map(f=>f.post),...latest])].map(({id,data},i)=>({
+      '@type':'ListItem', position:i+1, name:data.titulo, url:new URL('/blog/'+id+'/','https://www.vitalegeo.com.br/')
+    }))}
+  })}/>
   <main class="page-content">
-    <!-- Hero Editorial Cartográfico Arejado sobre Fundo Bege -->
-    <header class="relative pt-36 sm:pt-44 pb-20 px-6 text-center overflow-hidden">
-      <TopoRipplesCorner position="top-left" size={460} opacity={0.22} />
-      <GlobeGridCorner position="top-right" size={380} opacity={0.18} />
-      <TopoLines strokeColor="#A8C3A6" />
-
-      <div class="max-w-4xl mx-auto relative z-10">
-        <h1 class="text-4xl sm:text-6xl md:text-7xl font-heading font-bold text-[#0A192F] max-w-4xl mx-auto leading-[1.1] tracking-[-0.03em]">
-          Geopolítica, fronteiras e as dimensões reais do mundo.
-        </h1>
-        
-        <p class="text-base sm:text-lg text-[#1F334E] max-w-2xl mx-auto font-normal leading-relaxed mt-6 mb-10">
-          Investigações territoriais, rotas marítimas estratégicas e as anomalias geográficas que os mapas convencionais omitem.
-        </p>
-        
-        <div class="flex items-center justify-center gap-3">
-          <a href="/blog/" class="btn-clean-primary">
-            Posts <i class="ph-bold ph-arrow-right text-xs"></i>
-          </a>
-          <a href="/ferramentas/" class="btn-clean-secondary">
-            <i class="ph-bold ph-compass text-[#0A192F]"></i> Ferramentas
-          </a>
-        </div>
-      </div>
-    </header>
-
-    <!-- Transição Editorial Cartográfica -->
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="h-px bg-gradient-to-r from-transparent via-[#0A192F]/10 to-transparent"></div>
-    </div>
-
-    <!-- Seção: Posts Recentes (Ilha React) -->
-    <section class="py-16 md:py-20 px-6 max-w-6xl mx-auto">
-      <div class="flex items-baseline justify-between mb-8">
-        <div>
-          <h2 class="text-2xl sm:text-3xl font-heading text-[#0A192F] font-bold tracking-tight">Posts em Destaque</h2>
-          <p class="text-xs sm:text-sm text-[#53647C] mt-1">Investigações sobre limites soberanos e disputas territoriais.</p>
-        </div>
-        <a href="/blog/" class="text-xs font-semibold text-[#C8102E] hover:text-[#0A192F] transition flex items-center gap-1">
-          Ver todos os posts <i class="ph-bold ph-arrow-right text-xs"></i>
-        </a>
-      </div>
-
-      <!-- Ilha de React: Filtro Dinâmico com Cards Limpos -->
-      <HomeBlogFilter client:visible={{ rootMargin: '200px' }} posts={postsData} />
-    </section>
-
-    <!-- Transição Editorial -->
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="h-px bg-gradient-to-r from-transparent via-[#0A192F]/10 to-transparent"></div>
-    </div>
-
-    <!-- Seção: Ferramentas & Simuladores -->
-    <section class="py-16 md:py-20 px-6 max-w-6xl mx-auto">
-      <div class="flex items-baseline justify-between mb-8">
-        <div>
-          <h2 class="text-2xl sm:text-3xl font-heading text-[#0A192F] font-bold tracking-tight">Ferramentas & Simuladores</h2>
-          <p class="text-xs sm:text-sm text-[#53647C] mt-1">Comparação de projeções e dimensões territoriais reais.</p>
-        </div>
-        <a href="/ferramentas/" class="text-xs font-semibold text-[#0A192F] hover:text-[#C8102E] transition flex items-center gap-1">
-          Ver todas <i class="ph-bold ph-arrow-right text-xs"></i>
-        </a>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {toolsDB.slice(0, 3).map(tool => (
-          <a href={tool.link} class="editorial-card minimal-card group overflow-hidden flex flex-col justify-between h-full">
-            <div>
-              {tool.cover ? (
-                <div class="aspect-[16/10] overflow-hidden bg-[#EDE8DF] relative">
-                  <img src={tool.cover} alt={tool.titulo} class="w-full h-full object-cover group-hover:scale-105 transition duration-500 ease-out" />
-                  <div class="absolute inset-0 bg-gradient-to-t from-[#0A192F]/60 via-transparent to-transparent pointer-events-none"></div>
-                  <div class="absolute top-3 left-3">
-                    <span class="category-pill">
-                      <i class="ph-bold ph-compass"></i> SIMULADOR
-                    </span>
-                  </div>
-                </div>
-              ) : null}
-              <div class="p-5">
-                <h3 class="text-base sm:text-lg font-heading text-[#0A192F] group-hover:text-[#C8102E] transition mb-1.5 leading-snug font-semibold">{tool.titulo}</h3>
-                <p class="text-xs sm:text-sm text-[#53647C] line-clamp-2 leading-relaxed">{tool.desc}</p>
+    <h1 class="sr-only">VitaleGeo — Geografia, geopolítica e mapas interativos</h1>
+    <section class="atlas-feature" aria-label="Reportagens em destaque" aria-roledescription="carrossel">
+      <div aria-live="polite">
+        {features.map(({post,title,summary,place},i) => (
+          <article class="atlas-feature-slide" hidden={i!==0}>
+            <img class="atlas-feature-image" src={thumbnail(post.data.img,1600)}
+              srcset={`${thumbnail(post.data.img)} 640w, ${thumbnail(post.data.img,1600)} 1600w`} sizes="(max-width:680px) 900px, 100vw"
+              fetchpriority={i===0?'high':'low'} loading={i===0?'eager':'lazy'} alt="" />
+            <div class="atlas-wrap">
+              <div class="atlas-feature-text">
+                <div class="kicker">{post.data.categoria} <span>·</span> {post.data.tempoLeitura} de leitura</div>
+                <h2>{title}</h2><p>{summary}</p>
+                <a class="read" href={`/blog/${post.id}/`}>Ler reportagem <i class="ph-bold ph-arrow-right"></i></a>
               </div>
+              <span class="location"><i class="ph-bold ph-map-pin"></i>{place}</span>
             </div>
-            <div class="px-5 pb-5 pt-0 text-xs font-semibold text-[#0A192F] flex items-center gap-1 group-hover:text-[#C8102E] transition">
-              Acessar simulador <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition"></i>
-            </div>
-          </a>
+          </article>
         ))}
       </div>
-    </section>
-
-    <!-- Transição Editorial -->
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="h-px bg-gradient-to-r from-transparent via-[#0A192F]/10 to-transparent"></div>
-    </div>
-
-    <!-- Seção: Simulações & Desafios -->
-    <section class="py-16 md:py-20 px-6 max-w-6xl mx-auto">
-      <div class="flex items-baseline justify-between mb-8">
-        <div>
-          <h2 class="text-2xl sm:text-3xl font-heading text-[#0A192F] font-bold tracking-tight">Desafios de Fronteira</h2>
-          <p class="text-xs sm:text-sm text-[#53647C] mt-1">Módulos interativos de reconhecimento territorial e soberania.</p>
-        </div>
-        <a href="/jogos/" class="text-xs font-semibold text-[#0A192F] hover:text-[#C8102E] transition flex items-center gap-1">
-          Ver todos <i class="ph-bold ph-arrow-right text-xs"></i>
-        </a>
+      <div class="atlas-wrap switcher">
+        <button aria-label="Reportagem anterior"><i class="ph-bold ph-arrow-left"></i></button>
+        <button aria-label="Próxima reportagem"><i class="ph-bold ph-arrow-right"></i></button>
+        <span id="position">01</span><span class="track"><span style={{width:100/features.length+'%'}}></span></span>{String(features.length).padStart(2,'0')}
       </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {gamesDB.slice(0, 3).map(game => (
-          <a href={game.link} class="editorial-card minimal-card group overflow-hidden flex flex-col justify-between h-full">
-            <div>
-              {game.cover ? (
-                <div class="aspect-[16/10] overflow-hidden bg-[#EDE8DF] relative">
-                  <img src={game.cover} alt={game.titulo} class="w-full h-full object-cover group-hover:scale-105 transition duration-500 ease-out" />
-                  <div class="absolute inset-0 bg-gradient-to-t from-[#0A192F]/60 via-transparent to-transparent pointer-events-none"></div>
-                  <div class="absolute top-3 left-3">
-                    <span class="category-pill">
-                      <i class="ph-bold ph-game-controller"></i> DESAFIO
-                    </span>
-                  </div>
-                </div>
-              ) : null}
-              <div class="p-5">
-                <h3 class="text-base sm:text-lg font-heading text-[#0A192F] group-hover:text-[#C8102E] transition mb-1.5 leading-snug font-semibold">{game.titulo}</h3>
-                <p class="text-xs sm:text-sm text-[#53647C] line-clamp-2 leading-relaxed">{game.desc}</p>
-              </div>
-            </div>
-            <div class="px-5 pb-5 pt-0 text-xs font-semibold text-[#0A192F] flex items-center gap-1 group-hover:text-[#C8102E] transition">
-              Iniciar desafio <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition"></i>
-            </div>
+    </section>
+    <div class="atlas-wrap">
+      <section class="shelf">
+        <div class="section-title"><h2>Últimas publicações</h2><a href="/blog/">Todos os artigos <i class="ph-bold ph-arrow-right"></i></a></div>
+        <div class="stories">{latest.map((post,i) => <Story post={post} eager={i<3} />)}</div>
+      </section>
+      <section class="subjects">
+        <h2>Explore por tema</h2>
+        <div>{topics.map(t=><a href={`/blog/categoria/${t.slug}/`}>{t.name} <sup>{t.count}</sup></a>)}</div>
+      </section>
+      {sections.map(({name,href,list,ids}) => (
+        <section class="shelf">
+          <div class="section-title"><h2>{name}</h2><a href={href}>{href==='/jogos/'?'Todos os jogos':'Todas as ferramentas'} <i class="ph-bold ph-arrow-right"></i></a></div>
+          <div class="stories">{ids.map(id => <Activity item={list.find(t=>t.id===id)} />)}</div>
+        </section>
+      ))}
+      <section class="shelf">
+        <div class="section-title"><h2>Em vídeo</h2><a href="/videos/">Todos os vídeos <i class="ph-bold ph-arrow-right"></i></a></div>
+        <div class="stories">{videosLongos.slice(0,3).map(v => (
+          <a class="story" href={v.link} target="_blank" rel="noopener noreferrer">
+            <div class="photo"><img src={`https://img.youtube.com/vi/${v.id}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360"/><i class="ph-fill ph-play"></i></div>
+            <h3>{v.titulo}</h3>
           </a>
-        ))}
-      </div>
-    </section>
-
-    <!-- Transição Editorial -->
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="h-px bg-gradient-to-r from-transparent via-[#0A192F]/10 to-transparent"></div>
+        ))}</div>
+      </section>
     </div>
-
-    <!-- Seção: Vídeos do Canal -->
-    <section class="py-16 md:py-20 px-6 max-w-6xl mx-auto pb-28">
-      <div class="flex items-baseline justify-between mb-8">
-        <div>
-          <h2 class="text-2xl sm:text-3xl font-heading text-[#0A192F] font-bold tracking-tight">Vídeos & Documentários</h2>
-          <p class="text-xs sm:text-sm text-[#53647C] mt-1">Análises cartográficas e investigações em vídeo do canal VitaleGeo.</p>
-        </div>
-        <a href="/videos/" class="text-xs font-semibold text-[#C8102E] hover:text-[#0A192F] transition flex items-center gap-1">
-          Ver galeria <i class="ph-bold ph-arrow-right text-xs"></i>
-        </a>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {videosLongos.slice(0, 3).map(video => (
-          <a href={video.link} target="_blank" rel="noopener noreferrer" class="editorial-card minimal-card group overflow-hidden block">
-            <div class="aspect-video relative bg-[#EDE8DF] overflow-hidden">
-              <img
-                src={`https://img.youtube.com/vi/${video.id}/maxresdefault.jpg`}
-                alt={video.titulo}
-                loading="lazy"
-                decoding="async"
-                width="640"
-                height="360"
-                class="w-full h-full object-cover group-hover:scale-105 transition duration-500 ease-out"
-              />
-              <div class="absolute inset-0 flex items-center justify-center bg-[#0A192F]/20 group-hover:bg-[#0A192F]/10 transition">
-                <div class="w-10 h-10 rounded-full bg-white text-[#C8102E] flex items-center justify-center shadow-lg group-hover:scale-110 transition duration-300">
-                  <i class="ph-fill ph-play text-lg ml-0.5 text-[#C8102E]"></i>
-                </div>
-              </div>
-            </div>
-            <div class="p-4">
-              <h3 class="text-sm sm:text-base font-heading text-[#0A192F] group-hover:text-[#C8102E] transition line-clamp-2 leading-snug font-semibold">
-                {video.titulo}
-              </h3>
-            </div>
-          </a>
-        ))}
-      </div>
-    </section>
   </main>
 </Layout>
+<script>
+  const slides = document.querySelectorAll<HTMLElement>('.atlas-feature-slide');
+  const controls = document.querySelectorAll('.switcher button');
+  let current=0;
+  function change(delta:number) {
+    slides[current].hidden=true;
+    current=(current+delta+slides.length)%slides.length;
+    slides[current].hidden=false;
+    document.querySelector('#position')!.textContent=String(current+1).padStart(2,'0');
+    document.querySelector<HTMLElement>('.track span')!.style.transform='translateX('+current*100+'%)';
+  }
+  controls.forEach((button,i)=>button.addEventListener('click',()=>change(i?1:-1)));
+  const lead = document.querySelector<HTMLElement>('.atlas-feature')!;
+  let start=0;
+  lead.addEventListener('touchstart',e=>start=e.touches[0].clientX,{passive:true});
+  lead.addEventListener('touchend',e=>{
+    const dx=e.changedTouches[0].clientX-start;
+    if(Math.abs(dx)>80) change(dx<0?1:-1);
+  });
+</script>

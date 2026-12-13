@@ -1,0 +1,56 @@
+---
+import Activity from './Activity.astro';
+import type { ToolItem } from '../data/tools';
+import type { GameItem } from '../data/games';
+interface Props { items:(GameItem|ToolItem)[]; title:string; intro:string; noun:string }
+const {items, title, intro, noun} = Astro.props;
+const categories = Array.from(new Set<string>(items.map((item:{categoria:string}) => item.categoria)));
+---
+<main class="page-content atlas-wrap catalog">
+  <header>
+    <h1>{title}</h1>
+    <p>{intro}</p>
+  </header>
+  <form class="catalog-filters" role="search">
+    <label><i class="ph-bold ph-magnifying-glass"></i><input type="search" name="q" aria-label={'Buscar '+noun} placeholder={'Buscar '+noun+'…'}/></label>
+    <select name="cat" aria-label="Filtrar por categoria">
+      <option value="all">Todas as categorias</option>
+      {categories.map(c=><option>{c}</option>)}
+    </select>
+    <output aria-live="polite">{items.length} {noun}</output>
+  </form>
+  <div class="stories">{items.map(item => <Activity item={item}/>)}</div>
+  <div class="no-results" hidden>Nenhum resultado. <button type="button">Limpar filtros</button></div>
+</main>
+<script>
+  const form = document.querySelector<HTMLFormElement>('.catalog-filters')!;
+  const search=form.querySelector('input')!;
+  const category=form.querySelector('select')!;
+  const url=new URL(location.href);
+  const normalize=(s:string)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const cards=Array.from(document.querySelectorAll<HTMLElement>('.catalog .activity'));
+  const keys=cards.map(c=>normalize(c.textContent+' '+(c.dataset.key||'')+' '+c.dataset.category));
+  search.value=url.searchParams.get('q')||'';
+  category.value=Array.from(category.options).find(o=>normalize(o.value)===normalize(url.searchParams.get('cat')||''))?.value||'all';
+  function filter() {
+    const terms=normalize(search.value.trim()).split(/\s+/);
+    let count=0;
+    cards.forEach((card,i)=>{
+      card.hidden=(category.value!=='all' && card.dataset.category!==category.value) || !terms.every(t=>keys[i].includes(t));
+      if(!card.hidden) count++;
+    });
+    form.querySelector('output')!.textContent=count+' de '+cards.length;
+    document.querySelector<HTMLElement>('.no-results')!.hidden=!!count;
+    if (search.value) url.searchParams.set('q',search.value); else url.searchParams.delete('q');
+    if (category.value!=='all') url.searchParams.set('cat',category.value); else url.searchParams.delete('cat');
+    history.replaceState(null,'',url);
+  }
+  form.addEventListener('input',filter);
+  form.addEventListener('submit',e=>{e.preventDefault();filter()});
+  document.querySelector('.no-results button')!.addEventListener('click',()=>{
+    form.reset(); filter(); search.focus();
+  });
+  filter();
+  const p=Number(url.searchParams.get('p'));
+  if(p>1) cards.filter(card=>!card.hidden)[(p-1)*6]?.scrollIntoView();
+</script>

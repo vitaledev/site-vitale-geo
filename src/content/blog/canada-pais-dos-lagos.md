@@ -36,7 +36,7 @@ Ao contrário de regiões sedimentares onde a água da chuva e do degelo se infi
 <p class="text-sm text-slate-300 mb-4">
 Teste seu conhecimento de fronteiras, capitais e relevo no simulador interativo de mapas do VitaleGeo:
 </p>
-<a href="/jogos/mapa-mundi-interativo/" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-geoNavy bg-geoGold px-4 py-2 rounded hover:bg-white transition">
+<a href="/jogos/onde-fica/" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-geoNavy bg-geoGold px-4 py-2 rounded hover:bg-white transition">
 <i class="ph-bold ph-game-controller"></i> Jogar Simulador de Fronteiras
 </a>
 </div>

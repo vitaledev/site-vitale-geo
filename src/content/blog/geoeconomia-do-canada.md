@@ -116,7 +116,7 @@ Essa energia abundante e de custo irrisório criou uma vantagem competitiva imba
 
 
 ## Continue a leitura
-Leia também <a href="/blog/geoeconomia-do-noruega/" class="text-[#C8102E] underline underline-offset-2">A geoeconomia da Noruega</a>. Para comparar dimensões territoriais entre países, use o <a href="/ferramentas/comparador-paises/" class="text-[#C8102E] underline underline-offset-2">comparador de países do VitaleGeo</a>.
+Leia também <a href="/blog/geoeconomia-da-noruega/" class="text-[#C8102E] underline underline-offset-2">A geoeconomia da Noruega</a>. Para comparar dimensões territoriais entre países, use o <a href="/ferramentas/comparador-paises/" class="text-[#C8102E] underline underline-offset-2">comparador de países do VitaleGeo</a>.
 
 ## Perguntas rápidas
 

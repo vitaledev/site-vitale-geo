@@ -1,17 +1,14 @@
 ---
+import Catalog from '../../components/Catalog.astro';
 import Layout from '../../layouts/Layout.astro';
-import TopoLines from '../../components/TopoLines.astro';
-import GlobeGridCorner from '../../components/shapes/GlobeGridCorner.astro';
-import TopoRipplesCorner from '../../components/shapes/TopoRipplesCorner.astro';
-import ToolsArchive from '../../components/react/ToolsArchive';
 import { toolsDB } from '../../data/tools';
 
 const canonicalUrl = 'https://www.vitalegeo.com.br/ferramentas/';
 ---
 
 <Layout
-  title="Ferramentas & Simuladores Cartográficos | VitaleGeo"
-  description="Simuladores de projeção, comparadores territoriais e métricas geoespaciais interativas organizadas por categoria e busca."
+  title="Ferramentas de geografia | VitaleGeo"
+  description="Compare territórios, trace rotas e descubra a hora local em outros países."
   canonical={canonicalUrl}
 >
   <script type="application/ld+json" is:inline set:html={JSON.stringify({
@@ -34,6 +31,7 @@ const canonicalUrl = 'https://www.vitalegeo.com.br/ferramentas/';
             "item": {
               "@type": "WebApplication",
               "name": t.titulo,
+              "image": new URL(t.cover, 'https://www.vitalegeo.com.br/'),
               "description": t.desc,
               "url": `https://www.vitalegeo.com.br${t.link}`,
               "applicationCategory": "EducationalApplication",
@@ -58,30 +56,5 @@ const canonicalUrl = 'https://www.vitalegeo.com.br/ferramentas/';
     ]
   })} />
 
-  <main class="page-content">
-    <header class="relative pt-36 sm:pt-44 pb-12 px-6 text-center overflow-hidden">
-      <TopoRipplesCorner position="top-left" size={360} opacity={0.20} />
-      <GlobeGridCorner position="top-right" size={320} opacity={0.16} />
-      <TopoLines strokeColor="#A8C3A6" />
-
-      <div class="max-w-3xl mx-auto relative z-10">
-        <h1 class="text-3xl sm:text-5xl md:text-6xl font-heading font-bold text-[#0A192F] tracking-tight leading-tight">
-          Ferramentas & Simuladores
-        </h1>
-        <p class="text-sm sm:text-base text-[#1F334E] mt-3 max-w-xl mx-auto font-normal leading-relaxed">
-          Simuladores interativos para comparar a área real de países, analisar a distorção de Mercator e calcular distâncias geodésicas.
-        </p>
-      </div>
-    </header>
-
-    <!-- Transição Editorial -->
-    <div class="max-w-6xl mx-auto px-6 mb-6">
-      <div class="h-px bg-gradient-to-r from-transparent via-[#0A192F]/10 to-transparent"></div>
-    </div>
-
-    <!-- Seção de Ferramentas com Filtro por Categoria em Hover e Busca Rápida -->
-    <section class="py-2 px-6 max-w-6xl mx-auto pb-24">
-      <ToolsArchive client:load tools={toolsDB} />
-    </section>
-  </main>
+  <Catalog items={toolsDB} title="Ferramentas de geografia" intro="Compare territórios, trace rotas e descubra a hora local em outros países." noun="ferramentas" />
 </Layout>

@@ -84,6 +84,7 @@ export const GET: APIRoute = async () => {
     tools: toolsDB.map(t => ({
       id: t.id,
       title: t.titulo,
+      image: new URL(t.cover, SITE).href,
       description: t.desc,
       category: t.categoria,
       url: `${SITE}${t.link}`,
@@ -92,6 +93,7 @@ export const GET: APIRoute = async () => {
     games: gamesDB.map(g => ({
       id: g.id,
       title: g.titulo,
+      image: new URL(g.cover, SITE).href,
       description: g.desc,
       category: g.categoria,
       url: `${SITE}${g.link}`,

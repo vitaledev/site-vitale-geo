@@ -146,10 +146,10 @@ A implementação em larga escala de Cidades-Esponja deixou de ser teoria acadê
 Utilize a calculadora cartográfica do VitaleGeo para traçar distâncias entre capitais e explorar as coordenadas dos grandes rios globais.
 </p>
 <div class="flex flex-wrap justify-center gap-3">
-<a href="/ferramentas/distancia-coordenadas/" class="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-xs transition uppercase tracking-wider">
+<a href="/ferramentas/calculadora-distancia/" class="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-xs transition uppercase tracking-wider">
 <i class="ph-bold ph-compass text-base"></i> Abrir Calculadora Geodésica
 </a>
-<a href="/jogos/quiz-capitais/" class="inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-white font-semibold px-5 py-2.5 rounded-xl text-xs transition border border-white/10">
+<a href="/jogos/capitais/" class="inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-white font-semibold px-5 py-2.5 rounded-xl text-xs transition border border-white/10">
 <i class="ph-bold ph-game-controller text-base"></i> Quiz de Capitais Mundiais
 </a>
 </div>

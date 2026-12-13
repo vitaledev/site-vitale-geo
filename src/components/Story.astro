@@ -1,0 +1,11 @@
+---
+import { thumbnail } from '../utils/images';
+import { toIsoDate } from '../utils/dates';
+const {post, eager = false} = Astro.props;
+const {titulo, img, categoria, data, tempoLeitura} = post.data;
+---
+<a class="story" href={`/blog/${post.id}/`}>
+  <div class="photo"><img width="640" height="360" loading={eager ? 'eager' : 'lazy'} decoding="async" src={thumbnail(img)} alt="" /></div>
+  <div class="byline"><b>{categoria}</b><time datetime={toIsoDate(data)}>{data.split(' - ')[0]}</time>{tempoLeitura && <span>{tempoLeitura}</span>}</div>
+  <h3>{titulo}</h3>
+</a>

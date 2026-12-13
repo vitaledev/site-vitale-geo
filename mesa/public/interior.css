@@ -1,0 +1,70 @@
+/* This stylesheet is served only inside the local preview. */
+.edition{display:inline-flex;align-items:center;gap:1px;padding:3px;border-radius:24px;border:1px solid #7e71584d;white-space:nowrap;margin:0 6px;font-family:Montserrat,sans-serif;background:#e9decb70}
+body .edition a{padding:8px 12px;border:0;font-size:12px;line-height:1.25;font-weight:600;color:#332820;min-height:0;border-radius:22px;display:block}
+body .edition a[aria-current=true]{background:#162e2d;color:#fff6e6}
+.edition a:hover{background:#fff5e6}
+body[data-view=mesa]{--text-primary:#192f30;--text-secondary:#3c423e;--bg-base:#f5edde;--color-red:#9b3924;--text-muted:#625844;--font-heading:Georgia,serif}
+body[data-view=mesa].page-shell:not([data-atlas]),body[data-view=mesa][data-atlas]{color:#192f30;background-color:#f6edda;background-image:linear-gradient(105deg,#ede0c544,transparent 35%,#dbc7a52e),url(/mesa/paper.webp);background-size:auto,256px 256px}
+body[data-view=mesa] :is(.masthead,.floating-pill-nav,.site-header){background:linear-gradient(#180f09df,#20170fe8),url(/mesa/madeira.webp) center/cover;color:#ffefcf;border:0;box-shadow:0 2px 8px #26160526}
+body[data-view=mesa] .atlas-logo img{content:url(/brand/vitalegeo-icone-bege-transp.svg)}
+body[data-view=mesa] .atlas-actions>a{display:none}
+body[data-view=mesa] .edition{background:#0c0e0e50;border-color:#fff3d55e}
+body[data-view=mesa] .edition a{color:#fff2db}
+body[data-view=mesa] .edition a[aria-current=true],body[data-view=mesa] .edition a:hover{background:#ffedc5;color:#231a13}
+body[data-view=mesa] #primary-links a:after{background:#daa660}
+body[data-view=mesa] :is(#primary-links.is-open,#atlas-search){color:#192f30;background:#fff6e6}
+body[data-view=mesa] :is(.atlas-actions button:hover,.floating-pill-nav>div>a:first-child *,.floating-pill-nav .md\:flex>a,.main-nav a,.brand-logo){color:#ffefd1}
+body[data-view=mesa] .floating-pill-nav>div>div.md\:flex>a:hover{color:#fff;background:#fff2}
+body[data-view=mesa] .floating-pill-nav>div>div.md\:flex>a.font-semibold{box-shadow:inset 0 -2px #e6b460}
+body[data-view=mesa] .floating-pill-nav>div>div:not(.md\:flex):not(.edition){color:#192f30}
+body[data-view=mesa] .floating-pill-nav>div>a:last-child:not(:first-child){color:#192f30}
+body[data-view=mesa] :is(.catalog header,.page-content>header.relative:not(:has(.article-summary))){background-image:none}
+body[data-view=mesa] .page-content :is(h1,h2,h3),body[data-view=mesa] main header h1,body[data-view=mesa] #stage-active #question-title,body[data-view=mesa] .game-name{font-family:Georgia,'Times New Roman',serif!important;letter-spacing:-.028em;color:#1b3433;font-weight:normal;line-height:1.11}
+body[data-view=mesa] .page-content h1{font-size:clamp(36px,4.3vw,70px)}
+body[data-view=mesa] .page-content .activity h3{font-size:clamp(22px,1.75vw,32px)}
+body[data-view=mesa] .page-content .article-body p{font-family:Georgia,serif;font-size:clamp(18px,1.38vw,21px)!important;line-height:1.74!important}
+body[data-view=mesa] .catalog-filters{border-color:#96764880}
+body[data-view=mesa] .page-content .photo{border:4px solid #fffaed;border-radius:1px;box-shadow:0 2px 6px #33190722,0 0 0 1px #493c2324}
+body[data-view=mesa] :is(.topic-link,.activity i,.share-post){color:#943a1e}
+body[data-view=mesa] :is(.minimal-card,.editorial-card,section.bg-white){background-color:#fffaf0;border-color:#5d441e36;border-radius:5px}
+body[data-view=mesa] :is(.game-name,#stage-active #question-title){font-size:clamp(22px,2vw,32px)}
+body[data-view=mesa] #stage-active{border-top:3px solid #996b34}
+body[data-view=mesa] .site-footer{background-color:#192e2d}
+@media(min-width:961px) and (max-width:1250px){.masthead .atlas-actions>a{display:none}body .edition a{padding:7px 9px}.masthead .atlas-wrap{width:96%}body #primary-links{gap:14px}}
+@media(max-width:1100px){body[data-atlas] .floating-pill-nav .md\:flex{display:none}}
+@media(max-width:760px){
+  .masthead .atlas-actions>a{display:none}
+  .masthead .atlas-wrap{width:94%}
+  body .edition{margin:0 3px;padding:2px}
+  body .edition a{padding:7px 8px;min-width:0!important;font-size:10px}
+  .masthead .atlas-logo{font-size:13px}
+  .masthead .atlas-logo img{width:28px}
+  .masthead .atlas-actions button{width:32px}
+  body[data-atlas] .floating-pill-nav .edition a[aria-current]{display:none}
+  body[data-atlas] .floating-pill-nav .edition a{padding:8px}
+  body[data-atlas] .floating-pill-nav .edition{border-color:#94744c}
+}
+@media(max-width:520px){
+  body[data-atlas] .floating-pill-nav a[aria-label="VitaleGeo Início"]>span{display:none}
+  body[data-view=mesa] .page-content h1{font-size:34px}
+}
+@media(max-width:370px){.masthead .edition a[aria-current]{display:none}}
+@media(max-width:540px){
+  body[data-atlas] .floating-pill-nav>div>a:first-child>span{display:none}
+  body :is(nav,section):has(>.pagination-nav-btn){flex-wrap:wrap;gap:4px}
+  body .pagination-nav-btn{font-size:0!important;gap:0!important;padding:0!important;min-width:30px;width:30px;height:36px}
+  body .pagination-nav-btn i{font-size:16px}
+  body .pagination-num-btn{width:30px!important;min-width:26px!important;padding:0!important}
+  body :is(section,nav):has(>.pagination-nav-btn)>div{gap:2px;flex-wrap:wrap;justify-content:center}
+}
+@media(max-width:370px){
+  body .pagination-num-btn{width:26px!important}
+  .masthead .atlas-logo{gap:4px}
+}
+body.embedded .floating-pill-nav,body.embedded .masthead,body.embedded .site-footer,body.embedded .site-header{display:none!important}
+body.embedded{padding-top:0!important}
+body.embedded main{padding-top:14px!important;margin-top:0!important}
+body.embedded :is(aside,.editorial-card):has(.adsbygoogle),body.embedded .adsbygoogle{display:none!important}
+body.embedded>div:has(>main){padding-top:0!important}
+body.embedded .embedded-settings{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:0 0 8px}
+body.embedded .embedded-settings button{display:inline-flex!important;align-items:center;justify-content:center;min-width:34px;min-height:34px;color:#172f30}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#191409">
+<title>Mesa do cartógrafo · VitaleGeo</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts/atlas.css">
+<link rel="stylesheet" href="./src/desk.css">
+</head>
+<body>
+<main id="desk" data-active="" class="flat">
+  <h1 class="sr">Mesa do cartógrafo — VitaleGeo</h1>
+  <div id="preview" aria-hidden="true"></div>
+  <canvas id="world" aria-hidden="true"></canvas>
+  <div class="sun"></div>
+  <div class="vignette"></div>
+  <header>
+    <a class="brand" aria-label="VitaleGeo" href="/"><img src="/brand/vitalegeo-icone-bege-transp.svg" width="44" height="44" alt="">VITALEGEO</a>
+    <nav class="toggle" aria-label="Visual do site">
+      <a href="/?modo=editorial"><i class="ph-bold ph-newspaper"></i>Editorial</a>
+      <a href="/" aria-current="page"><i class="ph-bold ph-compass"></i>Mesa 3D</a>
+    </nav>
+    <div class="quick">
+      <a href="/sobre/">Sobre</a><button id="search" aria-label="Buscar no acervo" title="Buscar no acervo"><i class="ph-bold ph-magnifying-glass"></i></button>
+      <button id="menu" aria-label="Abrir menu" title="Menu" aria-expanded="false" aria-controls="links"><i class="ph-bold ph-list"></i></button>
+    </div>
+    <nav id="links" hidden aria-label="Acesso direto">
+      <a href="/blog/">Artigos</a><a href="/ferramentas/">Ferramentas</a><a href="/jogos/">Jogos</a><a href="/videos/">Vídeos</a><a href="/sobre/">Sobre o VitaleGeo</a>
+    </nav>
+  </header>
+  <nav class="points" aria-label="Objetos da mesa">
+    <a href="/blog/" data-key="paises"><span>Países</span></a>
+    <a href="/blog/" data-key="artigos"><span>Artigos</span></a>
+    <a href="/videos/" data-key="videos"><span>Vídeos</span></a>
+    <a href="/jogos/" data-key="jogos"><span>Jogos</span></a>
+    <a href="/ferramentas/" data-key="ferramentas"><span>Ferramentas</span></a>
+  </nav>
+  <div class="foot">
+    <div class="signature"><span>Mesa do cartógrafo</span><small>Selecione um objeto para explorar</small></div>
+    <button id="random" title="Abrir um artigo ao acaso"><i class="ph-bold ph-shuffle"></i> <span>Surpreenda-me</span></button>
+    <div class="controls"><button id="sound" aria-label="Ativar som" title="Som" aria-pressed="false"><i class="ph-bold ph-speaker-slash"></i></button>
+    <button id="full" aria-label="Tela cheia" title="Tela cheia"><i class="ph-bold ph-arrows-out"></i></button></div>
+  </div>
+  <p id="load" role="status">Preparando a mesa…</p>
+  <section id="stage" hidden>
+    <div id="work"></div><nav id="transport" aria-label="Navegar"></nav>
+    <span class="sr" id="announce" aria-live="polite"></span>
+  </section>
+  <div id="actionbar" hidden>
+    <button id="back" aria-label="Voltar"><i class="ph-bold ph-arrow-left"></i><span>Voltar à mesa</span></button>
+    <div id="station-name"></div>
+    <div class="actions">
+      <button id="listBtn" hidden></button>
+      <a id="paperLink" title="Abrir na versão Editorial"><i class="ph-bold ph-newspaper"></i>Editorial</a>
+      <button id="expand" title="Tela cheia" aria-label="Tela cheia"><i class="ph-bold ph-arrows-out"></i></button>
+    </div>
+  </div>
+  <div id="spinbox"><button id="spin" aria-pressed="false"><i class="ph-bold ph-play"></i> Girar</button>
+    <button id="north" title="Posição inicial" aria-label="Posição inicial"><i class="ph-bold ph-arrow-counter-clockwise"></i></button></div>
+  <button id="shade" hidden aria-label="Fechar lista"></button>
+  <p id="globetip">Arraste para girar · Selecione um país</p>
+  <section id="drawer" aria-labelledby="panel-title" hidden>
+    <div class="panel-head">
+      <div class="panel-tools"><span id="eyebrow"></span><button aria-label="Fechar" id="close"><i class="ph-bold ph-x"></i></button></div>
+      <h2 id="panel-title" tabindex="-1"></h2>
+      <form id="filters" role="search"><label><i class="ph-bold ph-magnifying-glass"></i><input type="search" id="query" autocomplete="off"></label><select id="category" aria-label="Categoria"></select></form>
+    </div>
+    <div class="scroll"><div id="country-card"></div><div id="count" aria-live="polite"></div><div id="results"></div>
+      <button id="more">Mostrar mais</button>
+    </div>
+    <a id="to-page">Ver página completa <i class="ph-bold ph-arrow-up-right"></i></a>
+  </section>
+  <noscript><a href="/?modo=editorial">Acessar o site editorial</a></noscript>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+---
+const {item} = Astro.props;
+---
+<a class="activity" href={item.link} data-key={item.tags?.join(' ')} data-category={item.categoria}>
+  <div class="photo"><img width="640" height="360" src={item.cover} alt="" loading="lazy" decoding="async"/></div>
+  <div class="activity-copy">
+    <h3>{item.titulo}<i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i></h3>
+    <p>{item.desc}</p>
+  </div>
+</a>

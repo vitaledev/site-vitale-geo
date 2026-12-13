@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-br" class="bg-[#F5F2EB]">
 <head>
+    <link rel="stylesheet" href="/assets/css/utilities.css">
+    <link rel="stylesheet" href="/assets/fonts/atlas.css">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="canonical" href="https://www.vitalegeo.com.br/jogos/territorios-ultramarinos/">
     <meta charset="UTF-8">
@@ -16,18 +18,13 @@
     <meta property="og:description" content="44 territórios ultramarinos, ilhas remotas e exclaves estratégicos no mapa. Você sabe qual nação governa cada um deles?">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.vitalegeo.com.br/jogos/territorios-ultramarinos/">
-    <meta property="og:image" content="https://www.vitalegeo.com.br/assets/img/jogos/territorios-ultramarinos.svg">
+    <meta property="og:image" content="https://www.vitalegeo.com.br/assets/img/atlas/jogos/territorios-ultramarinos.webp">
 
     <!-- Google AdSense Oficial VitaleGeo -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6879770260785828" crossorigin="anonymous"></script>
 
-    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="/assets/css/style.css">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <script src="https://d3js.org/d3.v7.min.js"></script>
     <script src="https://unpkg.com/topojson-client@3"></script>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
@@ -35,29 +32,7 @@
     <!-- Banco de Dados Geográfico Mestre (CerebroGeo - 198 Nações) -->
     <script src="/assets/js/cerebro-geo.js"></script>
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Montserrat', 'system-ui', 'sans-serif'],
-                        heading: ['Montserrat', 'system-ui', 'sans-serif'],
-                        display: ['Orbitron', 'system-ui', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace']
-                    },
-                    colors: {
-                        geoBg: '#F5F2EB',
-                        geoCard: '#FFFFFF',
-                        geoNavy: '#0A192F',
-                        geoNavyDark: '#112236',
-                        geoSage: '#A8C3A6',
-                        geoRed: '#C8102E',
-                        geoSlate: '#53647C'
-                    }
-                }
-            }
-        }
-    </script>
+
 
     <style>
         .sovereign-card {
@@ -127,7 +102,7 @@
       "name": "De Quem é Este Território? | Arcade VitaleGeo",
       "description": "Groenlândia, Guiana Francesa, Ilha da Páscoa, Socotra, Kaliningrado ou Península de Musandam: descubra qual país exerce soberania sobre 44 territórios ultramarinos, ilhas remotas e exclaves no mapa.",
       "url": "https://www.vitalegeo.com.br/jogos/territorios-ultramarinos/",
-      "image": "https://www.vitalegeo.com.br/assets/img/jogos/territorios-ultramarinos.svg",
+      "image": "https://www.vitalegeo.com.br/assets/img/atlas/jogos/territorios-ultramarinos.webp",
       "genre": [
         "Educational",
         "Geography",
@@ -175,8 +150,11 @@
   ]
 }
     </script>
+    <link rel="stylesheet" href="/assets/css/workspace.css">
+    <script defer src="/assets/js/workspace.js"></script>
+    <script defer src="/assets/js/measure.js"></script>
 </head>
-<body class="bg-[#F5F2EB] text-[#1F334E] select-none min-h-screen flex flex-col justify-between overflow-x-hidden font-sans antialiased selection:bg-[#C8102E] selection:text-white">
+<body data-atlas="jogos" data-module="territorios-ultramarinos" class="bg-[#F5F2EB] text-[#1F334E] select-none min-h-screen flex flex-col justify-between overflow-x-hidden font-sans antialiased selection:bg-[#C8102E] selection:text-white">
 
     <!-- Navegação Flutuante em Pílula -->
     <nav class="floating-pill-nav">
@@ -201,10 +179,10 @@
 
             <div class="hidden md:flex items-center gap-1 text-xs font-medium text-[#53647C] bg-white/70 p-1 rounded-full border border-[#0A192F]/10 shadow-sm">
                 <a href="/" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Início</a>
-                <a href="/blog" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Posts</a>
-                <a href="/ferramentas" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Ferramentas</a>
-                <a href="/jogos" class="px-3 py-1 rounded-full text-[#0A192F] bg-white font-semibold shadow-xs">Jogos</a>
-                <a href="/videos" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Vídeos</a>
+                <a href="/blog/" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Posts</a>
+                <a href="/ferramentas/" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Ferramentas</a>
+                <a href="/jogos/" class="px-3 py-1 rounded-full text-[#0A192F] bg-white font-semibold shadow-xs">Jogos</a>
+                <a href="/videos/" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Vídeos</a>
             </div>
 
             <!-- Controles do Jogo no Header -->
@@ -215,7 +193,7 @@
                 <button type="button" onclick="alternarTelaCheia()" class="p-1.5 sm:p-2 rounded-full bg-white hover:bg-[#FAF8F5] text-[#0A192F] border border-[#0A192F]/10 text-sm transition hidden sm:inline-flex shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E]" title="Tela Cheia" aria-label="Tela Cheia">
                     <i class="ph-bold ph-arrows-out-simple"></i>
                 </button>
-                <a href="/jogos" class="inline-flex items-center gap-1 text-xs font-semibold text-[#53647C] hover:text-[#0A192F] transition px-2.5 py-1.5 rounded-full bg-white border border-[#0A192F]/10 shadow-xs">
+                <a href="/jogos/" class="inline-flex items-center gap-1 text-xs font-semibold text-[#53647C] hover:text-[#0A192F] transition px-2.5 py-1.5 rounded-full bg-white border border-[#0A192F]/10 shadow-xs">
                     <i class="ph-bold ph-arrow-left"></i>
                     <span class="hidden sm:inline">Jogos</span>
                 </a>
@@ -279,7 +257,7 @@
                         </div>
 
                         <div class="flex items-center gap-2 pl-2 border-l border-[#0A192F]/10">
-                            <span class="text-[#53647C]">Streak:</span>
+                            <span class="text-[#53647C]">Sequência</span>
                             <span id="score-val" class="font-bold text-[#0A192F] text-sm">0</span>
                             <span class="text-slate-300 hidden sm:inline">|</span>
                             <span class="text-emerald-700 font-bold hidden sm:inline" id="record-display">Rec: 0</span>
@@ -537,6 +515,7 @@
     </div>
 
     <!-- Rodapé Oficial VitaleGeo em Azul Marinho -->
+    <aside class="atlas-read"><span>Leitura relacionada</span><a href="/blog/enclaves/">Como um país pode ficar dentro de outro? <i class="ph-bold ph-arrow-right"></i></a></aside>
     <footer class="site-footer">
         <div class="max-w-5xl mx-auto">
             <div class="site-footer__social">

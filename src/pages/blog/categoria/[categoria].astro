@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
+import { thumbnail } from '../../../utils/images';
 import Layout from '../../../layouts/Layout.astro';
-import TopoLines from '../../../components/TopoLines.astro';
 import { parsePostDate } from '../../../utils/dates';
 import { getCategoryMeta, slugifyCategory, safeJsonLd } from '../../../utils/seo';
 
@@ -85,8 +85,7 @@ const pageTitle = `${meta.name} | Posts e Investigações | VitaleGeo`;
   })} />
 
   <main class="page-content">
-    <header class="relative pt-36 sm:pt-44 pb-10 px-6 overflow-hidden">
-      <TopoLines strokeColor="#A8C3A6" />
+    <header class="relative pt-10 sm:pt-14 pb-10 px-6 overflow-hidden">
 
       <div class="max-w-6xl mx-auto relative z-10">
         <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs text-[#53647C] mb-5">
@@ -143,7 +142,7 @@ const pageTitle = `${meta.name} | Posts e Investigações | VitaleGeo`;
             <div>
               <div class="aspect-[16/10] overflow-hidden bg-[#EDE8DF] relative">
                 <img
-                  src={post.data.img}
+                  src={thumbnail(post.data.img)}
                   alt={post.data.titulo}
                   loading="lazy"
                   decoding="async"

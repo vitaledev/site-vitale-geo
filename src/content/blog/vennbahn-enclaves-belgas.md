@@ -40,7 +40,7 @@ Durante décadas, essa configuração exigiu acordos binacionais complexos para 
 <p class="text-sm text-slate-300 mb-4">
 Explore os mapas de fronteiras mais complexos da Europa no simulador do VitaleGeo:
 </p>
-<a href="/jogos/mapa-mundi-interativo/" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-geoNavy bg-geoGold px-4 py-2 rounded hover:bg-white transition">
+<a href="/jogos/onde-fica/" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-geoNavy bg-geoGold px-4 py-2 rounded hover:bg-white transition">
 <i class="ph-bold ph-globe"></i> Explorar Simulador Interativo
 </a>
 </div>

@@ -47,7 +47,7 @@ Mais impressionante ainda era o chamado <em>Caminho do Privilégio</em> (em gale
 <p class="text-sm text-slate-300 mb-4">
 Descubra outras anomalias cartográficas e fronteiras históricas no Mapa-Múndi Interativo do VitaleGeo:
 </p>
-<a href="/jogos/mapa-mundi-interativo/" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black bg-amber-400 px-4 py-2 rounded-lg hover:bg-white transition">
+<a href="/jogos/onde-fica/" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black bg-amber-400 px-4 py-2 rounded-lg hover:bg-white transition">
 <i class="ph-bold ph-compass"></i> Abrir Simulador Interativo
 </a>
 </div>

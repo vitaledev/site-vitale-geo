@@ -82,7 +82,7 @@ export default function BlogArchive({ posts }: Props) {
         return response.json() as Promise<BodySearchIndex>;
       })
       .then(setBodyIndex)
-      .catch(() => setBodyIndex({}))
+      .catch(() => setBodyIndex({ slugs: [], words: {} }))
       .finally(() => setIsBodyIndexLoading(false));
   }, [searchTerm, bodyIndex]);
 
@@ -241,17 +241,17 @@ export default function BlogArchive({ posts }: Props) {
         <div className="mb-12">
           <a href={`/blog/${featured.slug || featured.id}/`} className="minimal-card block overflow-hidden group">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
-              <div className="lg:col-span-7 aspect-[16/10] lg:aspect-auto overflow-hidden bg-[#EDE8DF] relative min-h-[260px] lg:min-h-[340px]">
+              <div className="lg:col-span-7 aspect-[16/10] lg:aspect-[16/9] overflow-hidden bg-[#EDE8DF] relative min-h-[210px] lg:min-h-[320px]">
                 <img
                   src={featured.img}
                   alt={featured.titulo}
                   referrerPolicy="no-referrer"
                   onError={(e) => {
-                    (e.target as HTMLImageElement).src = '/assets/img/blog/etiopia-sem-mar.jpg';
+                    (e.target as HTMLImageElement).src = '/assets/img/publisher/logo-publisher-square-1000.png';
                   }}
                   className="w-full h-full object-cover group-hover:scale-105 transition duration-500 ease-out"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0A192F]/60 via-transparent to-transparent pointer-events-none"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0A192F]/10 via-transparent to-transparent pointer-events-none"></div>
                 <div className="absolute top-4 left-4">
                   <span className="category-pill">{featured.categoria}</span>
                 </div>
@@ -272,7 +272,7 @@ export default function BlogArchive({ posts }: Props) {
                 </div>
                 <div className="mt-6 pt-4 border-t border-[#0A192F]/10 flex items-center justify-between text-xs font-semibold text-[#C8102E]">
                   <span className="flex items-center gap-1 group-hover:text-[#9b0b21]">
-                    Ler investigação <i className="ph-bold ph-arrow-right group-hover:translate-x-1 transition duration-150"></i>
+                    Ler artigo <i className="ph-bold ph-arrow-right group-hover:translate-x-1 transition duration-150"></i>
                   </span>
                   <span className="text-xs text-[#53647C] font-mono font-normal">{featured.tempoLeitura || '5 min'}</span>
                 </div>
@@ -286,7 +286,7 @@ export default function BlogArchive({ posts }: Props) {
       <div ref={gridAnchorRef} className="scroll-mt-28"></div>
 
       {/* Camada 2: Barra de Filtros e Busca com Seletor em Hover */}
-      <div className="sticky top-20 z-30 bg-[#F5F2EB]/95 backdrop-blur-md border-y border-[#0A192F]/10 py-3 mb-8">
+      <div className="sticky top-0 z-30 bg-[#F5F2EB]/95 backdrop-blur-md border-y border-[#0A192F]/10 py-3 mb-8">
         <div className="flex flex-col md:flex-row justify-between items-center gap-3">
           {/* Seletor Compacto em Hover */}
           <div 
@@ -430,7 +430,7 @@ export default function BlogArchive({ posts }: Props) {
           <div className="col-span-full py-10 text-center text-sm text-[#53647C]" role="status">Buscando nos artigos…</div>
         ) : paginatedPosts.length === 0 ? (
           <div className="col-span-full text-center py-16 text-[#53647C] bg-white rounded-2xl border border-[#0A192F]/10 p-8 shadow-sm">
-            <i className="ph-duotone ph-map-pin-line text-3xl mb-2 block text-[#C8102E]/60"></i>
+            <i className="ph-bold ph-map-pin-line text-3xl mb-2 block text-[#C8102E]/60"></i>
             <p className="text-base font-heading font-semibold text-[#0A192F] mb-1">Nenhum post localizado.</p>
             <p className="text-xs text-[#53647C] mb-4">Tente buscar por termos mais genéricos.</p>
             <button
@@ -458,11 +458,11 @@ export default function BlogArchive({ posts }: Props) {
                     decoding="async"
                     referrerPolicy="no-referrer"
                     onError={(e) => {
-                      (e.target as HTMLImageElement).src = '/assets/img/blog/etiopia-sem-mar.jpg';
+                      (e.target as HTMLImageElement).src = '/assets/img/publisher/logo-publisher-square-1000.png';
                     }}
                     className="w-full h-full object-cover group-hover:scale-105 transition duration-500 ease-out"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A192F]/60 via-transparent to-transparent pointer-events-none"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A192F]/10 via-transparent to-transparent pointer-events-none"></div>
 
                   <div className="absolute top-3 left-3 z-10">
                     <button
