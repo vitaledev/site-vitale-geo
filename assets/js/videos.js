@@ -1,5 +1,5 @@
 // BANCO DE DADOS DE VÍDEOS - VITALEGEO
-// Total: 17 Longos + 200 Shorts
+// Total: 17 Longos + 202 Shorts
 
 // 1. VÍDEOS LONGOS (Análises, Documentários - Formato 16:9)
 const videosLongos = [
@@ -24,6 +24,8 @@ const videosLongos = [
 
 // 2. SHORTS (Vídeos Curtos Verticais - Formato 9:16)
 const videosShorts = [
+    { titulo: "Qual o país com mais satélites no espaço?", id: "fHrFK6ynkv0", link: "https://www.youtube.com/watch?v=fHrFK6ynkv0" },
+    { titulo: "Qual o país que mais produz diamantes no mundo?", id: "k2VkO4lrI1o", link: "https://www.youtube.com/watch?v=k2VkO4lrI1o" },
     { titulo: "Qual o país com mais carros eletricos no mundo?", id: "9lWKQ2h9SYg", link: "https://www.youtube.com/watch?v=9lWKQ2h9SYg" },
     { titulo: "Qual país produz mais diamantes no mundo?", id: "mD-fVOIcXxA", link: "https://www.youtube.com/watch?v=mD-fVOIcXxA" },
     { titulo: "Qual o pais com mais tornados do mundo?", id: "GBcsg1k5bu8", link: "https://www.youtube.com/watch?v=GBcsg1k5bu8" },
