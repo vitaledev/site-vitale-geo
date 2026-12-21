@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth bg-[#F5F2EB]">
+<head>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="canonical" href="https://www.vitalegeo.com.br/ferramentas/reconhecimento-territorios/">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa de Reconhecimento de Territórios Disputados | VitaleGeo</title>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="alternate" type="application/rss+xml" title="VitaleGeo | Feed RSS" href="https://www.vitalegeo.com.br/rss.xml">
+    <meta name="description" content="Explore no mapa quais membros da ONU reconhecem formalmente Taiwan, Kosovo, Palestina, Saara Ocidental, Israel, Somalilândia, Chipre do Norte, Abecásia, Ossétia do Sul e Transnístria.">
+    <meta name="keywords" content="territorios disputados, reconhecimento diplomatico, taiwan onu, kosovo reconhecimento, palestina onu, saara ocidental, somalilandia, chipre do norte, transnistria, geopolitica, vitalegeo">
+
+    <!-- Open Graph / Redes Sociais -->
+    <meta property="og:title" content="Mapa de Reconhecimento de Territórios Disputados | VitaleGeo">
+    <meta property="og:description" content="Veja quais dos 193 membros da ONU e do Conselho de Segurança reconhecem Taiwan, Kosovo, Palestina, Saara Ocidental, Somalilândia e outros territórios contestados.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.vitalegeo.com.br/ferramentas/reconhecimento-territorios/">
+    <meta property="og:image" content="https://www.vitalegeo.com.br/assets/img/ferramentas/reconhecimento-territorios.svg">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Mapa de Reconhecimento de Territórios Disputados | VitaleGeo">
+    <meta name="twitter:description" content="Mapa interativo de reconhecimento diplomático na ONU para 10 territórios disputados, incluindo a posição do Brasil e do Conselho de Segurança.">
+    <meta name="twitter:image" content="https://www.vitalegeo.com.br/assets/img/ferramentas/reconhecimento-territorios.svg">
+
+    <!-- Google AdSense Oficial VitaleGeo -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6879770260785828" crossorigin="anonymous"></script>
+
+    <!-- Tailwind CSS & Estilos VitaleGeo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/assets/css/style.css">
+
+    <!-- Tipografia Oficial VitaleGeo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- D3.js v7 & TopoJSON -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://unpkg.com/topojson-client@3"></script>
+
+    <!-- Cérebro Geográfico Local & Telemetria -->
+    <script src="/assets/js/cerebro-geo.js"></script>
+    <script defer src="/assets/js/measure.js"></script>
+
+    <!-- Schema.org Estruturado -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Mapa de Reconhecimento de Territórios Disputados",
+      "url": "https://www.vitalegeo.com.br/ferramentas/reconhecimento-territorios/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "pt-BR",
+      "description": "Ferramenta cartográfica interativa que mapeia o reconhecimento diplomático entre os 193 membros da ONU para 10 territórios com soberania contestada.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "VitaleGeo"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      }
+    }
+    </script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'system-ui', 'sans-serif'],
+                        heading: ['Montserrat', 'system-ui', 'sans-serif'],
+                        display: ['Orbitron', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    },
+                    colors: {
+                        geoBg: '#F5F2EB',
+                        geoCard: '#FFFFFF',
+                        geoNavy: '#0A192F',
+                        geoSage: '#A8C3A6',
+                        geoRed: '#C8102E',
+                        geoSlate: '#53647C'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .dropdown-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .dropdown-scroll::-webkit-scrollbar-thumb {
+            background: rgba(10, 25, 47, 0.25);
+            border-radius: 9999px;
+        }
+        .sphere-ocean {
+            fill: #EAF0F6;
+            stroke: #0A192F;
+            stroke-width: 1.1;
+            stroke-opacity: 0.28;
+        }
+        .graticule-line {
+            fill: none;
+            stroke: #0A192F;
+            stroke-width: 0.45;
+            stroke-opacity: 0.1;
+            pointer-events: none;
+        }
+        .country-poly {
+            stroke: #0A192F;
+            stroke-width: 0.5;
+            stroke-opacity: 0.38;
+            cursor: pointer;
+            transition: opacity 0.16s ease, stroke-width 0.16s ease;
+        }
+        .country-poly:hover {
+            opacity: 0.86;
+            stroke-width: 1.2;
+            stroke-opacity: 0.9;
+        }
+        .country-inspected {
+            stroke: #C8102E !important;
+            stroke-width: 1.9 !important;
+            stroke-opacity: 1 !important;
+        }
+    </style>
+</head>
+<body data-atlas="ferramentas" class="bg-[#F5F2EB] text-[#0A192F] font-sans antialiased selection:bg-[#C8102E] selection:text-white min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+    <!-- Navegação Flutuante em Pílula -->
+    <nav class="floating-pill-nav">
+        <div class="px-4 sm:px-6 h-16 flex justify-between items-center w-full">
+            <a href="/" class="flex items-center gap-2.5 group" aria-label="VitaleGeo Início">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center text-[#0A192F] group-hover:text-[#C8102E] group-hover:scale-105 transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" class="w-full h-full" fill="none">
+                        <path stroke="currentColor" stroke-width="15" stroke-linecap="butt" stroke-linejoin="miter" d="M 193 63 A 92 92 0 1 0 220 128 L 154 128" />
+                        <rect x="123" y="14" width="10" height="20" rx="2" fill="currentColor"/>
+                        <rect x="123" y="222" width="10" height="20" rx="2" fill="currentColor"/>
+                        <rect x="14" y="123" width="20" height="10" rx="2" fill="currentColor"/>
+                        <ellipse cx="128" cy="128" rx="48" ry="92" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5" opacity="0.4"/>
+                        <line x1="128" y1="36" x2="128" y2="220" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 5" opacity="0.35"/>
+                        <line x1="36" y1="128" x2="136" y2="128" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5" opacity="0.4"/>
+                        <path fill="currentColor" d="M 74 76 L 94 76 L 118 156 L 142 76 L 162 76 L 128 180 C 124 190 112 190 108 180 Z"/>
+                    </svg>
+                </div>
+                <span class="text-base sm:text-lg font-['Orbitron',sans-serif] font-black tracking-wider leading-none text-[#0A192F] group-hover:text-[#C8102E] transition">
+                    VITALEGEO
+                </span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-1 text-xs font-medium text-[#53647C] bg-white/75 p-1 rounded-full border border-[#0A192F]/10 shadow-sm">
+                <a href="/" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Início</a>
+                <a href="/blog" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Posts</a>
+                <a href="/ferramentas" class="px-3 py-1 rounded-full text-[#0A192F] bg-white font-semibold shadow-xs">Ferramentas</a>
+                <a href="/jogos" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Jogos</a>
+                <a href="/videos" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Vídeos</a>
+            </div>
+
+            <a href="/ferramentas" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0A192F] hover:text-[#C8102E] transition px-3 min-h-[44px] sm:min-h-[36px] rounded-full bg-white border border-[#0A192F]/10 shadow-sm">
+                <i class="ph-bold ph-arrow-left"></i>
+                <span class="hidden sm:inline">Ferramentas</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Grade Desktop 3 Colunas com AdSense Lateral Não Intrusivo -->
+    <div class="w-full max-w-[1700px] mx-auto flex justify-center gap-6 px-4 pt-28 sm:pt-32 pb-12">
+
+        <!-- Skyscraper AdSense Lateral Esquerdo (Desktop xl:) -->
+        <aside class="hidden xl:flex flex-col w-[160px] 2xl:w-[200px] shrink-0 sticky top-24 h-[600px] items-center justify-center bg-white/50 rounded-xl border border-[#0A192F]/10 overflow-hidden text-center text-xs text-[#53647C]">
+            <ins class="adsbygoogle"
+                 style="display:inline-block;width:160px;height:600px"
+                 data-ad-client="ca-pub-6879770260785828"
+                 data-ad-slot="5140105675"></ins>
+            <script>
+                 try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+            </script>
+        </aside>
+
+        <!-- Área Principal da Ferramenta -->
+        <main class="max-w-5xl flex-1 w-full min-w-0">
+
+            <!-- Cabeçalho Enxuto com Popover Explicativo -->
+            <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 pb-4 border-b border-[#0A192F]/12">
+                <div>
+                    <span class="text-[11px] font-mono font-semibold uppercase tracking-[0.15em] text-[#C8102E] block mb-1">
+                        Geopolítica &amp; Soberania
+                    </span>
+                    <h1 class="text-2xl sm:text-3xl font-heading font-extrabold text-[#0A192F] tracking-tight">
+                        Mapa de Reconhecimento de Territórios Disputados
+                    </h1>
+                    <p class="text-xs sm:text-sm text-[#53647C] mt-1 max-w-2xl">
+                        Selecione um território com soberania contestada para ver no mapa quais dos 193 membros da ONU o reconhecem formalmente.
+                    </p>
+                </div>
+
+                <div class="hover-info-container self-start sm:self-end shrink-0">
+                    <button type="button" id="btnInfoPopover" class="hover-info-trigger min-h-[44px] sm:min-h-[38px]" aria-label="Critérios de reconhecimento diplomático">
+                        <i class="ph-bold ph-info text-[#C8102E]"></i>
+                        <span>Como funciona?</span>
+                    </button>
+                    <div class="hover-info-popover">
+                        <h4 class="font-heading font-bold text-[#0A192F] text-xs uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <i class="ph-fill ph-bank text-[#C8102E]"></i> Critérios Diplomáticos
+                        </h4>
+                        <p class="mb-2 text-[#1F334E]">
+                            O reconhecimento estatal mede quantos dos <strong>193 Estados-membros da ONU</strong> mantêm reconhecimento diplomático formal da soberania declarada.
+                        </p>
+                        <ul class="space-y-1.5 text-[11px] text-[#53647C] border-t border-[#0A192F]/10 pt-2">
+                            <li><strong>Reconhece formalmente:</strong> Ato oficial ou relações diplomáticas plenas no nível de Estado.</li>
+                            <li><strong>Escritórios informais:</strong> Países que mantêm comércio ou consulados sem reconhecimento estatal (ex: Taiwan).</li>
+                            <li><strong>Conselho de Segurança (P5):</strong> EUA, China, Rússia, Reino Unido e França têm poder de veto para novos membros na ONU.</li>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Seletor de Território Disputado + Verificador Rápido de País -->
+            <section class="bg-white p-4 sm:p-5 rounded-2xl border border-[#0A192F]/12 shadow-sm mb-5" aria-label="Seleção de território disputado">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-[#0A192F]/10">
+                    <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#53647C] flex items-center gap-1.5">
+                        <i class="ph-bold ph-flag-banner text-[#C8102E]"></i> Escolha o território disputado
+                    </span>
+                    <span class="text-[11px] font-mono text-[#53647C]" id="lblTerritorioResumoHeader">10 casos mapeados · Base 193 membros ONU</span>
+                </div>
+
+                <div id="gridTerritorios" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
+
+                <!-- Verificador Rápido de Posição de um País -->
+                <div class="mt-4 pt-3.5 border-t border-[#0A192F]/10 grid grid-cols-1 md:grid-cols-[1fr_auto] gap-3 items-center">
+                    <div class="relative" id="wrapPaisCheck">
+                        <label for="inputPaisCheck" class="sr-only">Consultar posição diplomática de um país específico</label>
+                        <div class="relative flex items-center">
+                            <img id="flagCheck" src="/assets/flags/br.svg" alt="" class="w-5 h-3.5 object-cover rounded-[2px] border border-[#0A192F]/20 absolute left-3 pointer-events-none">
+                            <input id="inputPaisCheck" type="text" autocomplete="off" value="Brasil" placeholder="Consultar posição de qualquer país (ex: Brasil, EUA, Japão)..."
+                                   class="w-full min-h-[44px] pl-10 pr-9 py-2 bg-[#F5F2EB]/65 border border-[#0A192F]/15 rounded-xl text-xs sm:text-sm font-bold text-[#0A192F] placeholder-[#53647C] focus:outline-none focus:ring-2 focus:ring-[#0A192F]/30 transition">
+                            <button type="button" id="btnListCheck" aria-label="Listar países"
+                                    class="absolute right-2 w-8 h-8 flex items-center justify-center rounded-lg text-[#53647C] hover:text-[#0A192F] hover:bg-white transition">
+                                <i class="ph-bold ph-caret-down"></i>
+                            </button>
+                        </div>
+                        <div id="dropListCheck" class="hidden absolute z-40 left-0 right-0 mt-1.5 max-h-64 overflow-y-auto dropdown-scroll bg-white border border-[#0A192F]/15 rounded-xl shadow-xl p-1.5"></div>
+                    </div>
+
+                    <div id="boxStatusPais" class="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F5F2EB] border border-[#0A192F]/12 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span id="dotStatusPais" class="w-2.5 h-2.5 rounded-full bg-[#0A192F] shrink-0"></span>
+                            <span id="txtStatusPais" class="text-xs font-bold text-[#0A192F] truncate">Brasil: —</span>
+                        </div>
+                        <span id="badgeStatusPais" class="px-2 py-0.5 rounded bg-[#0A192F] text-white font-mono text-[10px] font-bold uppercase shrink-0">—</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Palco Principal: Mapa Mundi & Globo 3D -->
+            <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm overflow-hidden mb-5" aria-label="Mapa de reconhecimento diplomático">
+                <div class="px-4 sm:px-5 py-3 border-b border-[#0A192F]/10 bg-[#F5F2EB]/45 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <span id="badgeFlagTerritorio" class="w-7 h-5 rounded-[3px] border border-[#0A192F]/20 overflow-hidden shrink-0 flex items-center justify-center bg-white"></span>
+                        <div class="min-w-0">
+                            <h2 class="font-heading font-bold text-sm sm:text-base text-[#0A192F] truncate" id="lblTituloMapa">
+                                Taiwan (República da China)
+                            </h2>
+                            <p class="text-[11px] font-mono text-[#53647C] truncate" id="lblSubMapa">
+                                11 / 193 membros da ONU reconhecem formalmente
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="inline-flex bg-white p-0.5 rounded-xl border border-[#0A192F]/12">
+                            <button type="button" data-view="flat" class="view-btn min-h-[38px] px-3 py-1 rounded-lg bg-[#0A192F] text-white font-mono text-[11px] font-bold transition">Planisfério</button>
+                            <button type="button" data-view="globe" class="view-btn min-h-[38px] px-3 py-1 rounded-lg text-[#53647C] hover:text-[#0A192F] font-mono text-[11px] font-bold transition">Globo 3D</button>
+                        </div>
+                        <button type="button" id="btnFocarTerritorio"
+                                class="min-h-[38px] px-3 py-1 rounded-xl bg-white hover:bg-[#C8102E] text-[#0A192F] hover:text-white border border-[#0A192F]/12 font-mono text-[11px] font-bold inline-flex items-center gap-1.5 transition">
+                            <i class="ph-bold ph-crosshair"></i>
+                            <span>Focar</span>
+                        </button>
+                        <button type="button" id="btnResetMapa"
+                                class="min-h-[38px] px-3 py-1 rounded-xl bg-white hover:bg-[#0A192F] text-[#0A192F] hover:text-white border border-[#0A192F]/12 font-mono text-[11px] font-bold inline-flex items-center gap-1.5 transition">
+                            <i class="ph-bold ph-arrows-out-simple"></i>
+                            <span>Global</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="relative w-full h-[380px] sm:h-[470px] bg-[#F5F2EB]">
+                    <div id="loadingMap" class="absolute inset-0 flex flex-col items-center justify-center z-10 text-[#53647C] bg-[#F5F2EB]/90">
+                        <i class="ph-bold ph-spinner animate-spin text-2xl text-[#C8102E] mb-2"></i>
+                        <span class="text-xs font-mono">Carregando malha cartográfica local...</span>
+                    </div>
+                    <svg id="svgMapa" class="w-full h-full block"></svg>
+
+                    <!-- Coordenadas do Território no Canto Superior Esquerdo -->
+                    <div class="pointer-events-none absolute top-3 left-3 z-10 bg-white/90 backdrop-blur-xs border border-[#0A192F]/12 rounded-lg px-2.5 py-1.5 font-mono text-[10px] text-[#0A192F] shadow-xs">
+                        <span id="lblCoordsTerritorio" class="font-bold">23.70° N, 120.96° E</span>
+                    </div>
+
+                    <!-- Tooltip do Mapa -->
+                    <div id="mapTooltip" class="hidden pointer-events-none absolute bottom-3 right-3 z-20 bg-[#0A192F] text-white rounded-xl px-3.5 py-2.5 shadow-lg max-w-[260px]">
+                        <div class="flex items-center gap-2">
+                            <img id="mttFlag" src="" alt="" class="w-5 h-3.5 object-cover rounded-[2px] border border-white/20 hidden">
+                            <span id="mttNome" class="font-heading font-bold text-xs truncate"></span>
+                        </div>
+                        <span id="mttStatus" class="font-mono text-[10px] block mt-1"></span>
+                    </div>
+                </div>
+
+                <!-- Legenda do Mapa -->
+                <div class="px-4 py-2.5 border-t border-[#0A192F]/10 bg-[#F5F2EB]/40 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-[#53647C]">
+                    <div class="flex flex-wrap items-center gap-3.5">
+                        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 rounded-xs bg-[#C8102E] inline-block"></span> Território em foco</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 rounded-xs bg-[#A8C3A6] border border-[#0A192F]/35 inline-block"></span> Reconhece formalmente</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 rounded-xs bg-[#0A192F] inline-block"></span> Contestador / Reivindicante</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 rounded-xs bg-white border border-[#0A192F]/35 inline-block"></span> Não reconhece formalmente</span>
+                    </div>
+                    <span>Arraste no Globo 3D ou use o zoom no Planisfério</span>
+                </div>
+            </section>
+
+            <!-- 4 KPIs Diplomáticos -->
+            <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5" aria-label="Indicadores de reconhecimento">
+                <div class="bg-white rounded-xl p-4 border border-[#0A192F]/12 shadow-sm">
+                    <span class="font-mono text-[10px] uppercase tracking-wider text-[#53647C] block">Membros da ONU</span>
+                    <div class="mt-2 flex items-baseline gap-1.5">
+                        <span id="kpiOnuCount" class="font-display font-black text-2xl text-[#0A192F]">—</span>
+                        <span class="font-mono text-xs text-[#53647C]">/ 193</span>
+                    </div>
+                    <div class="mt-2 h-1.5 w-full rounded-full bg-[#EDE8DF] overflow-hidden">
+                        <div id="barOnuPct" class="h-full bg-[#A8C3A6] transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <span id="kpiOnuPct" class="font-mono text-[11px] text-[#53647C] mt-1.5 block">—</span>
+                </div>
+
+                <div class="bg-white rounded-xl p-4 border border-[#0A192F]/12 shadow-sm">
+                    <span class="font-mono text-[10px] uppercase tracking-wider text-[#53647C] block">Posição do Brasil</span>
+                    <div class="mt-2 flex items-center gap-2">
+                        <img src="/assets/flags/br.svg" alt="Brasil" class="w-6 h-4 object-cover rounded-[2px] border border-[#0A192F]/20 shrink-0">
+                        <span id="kpiBrasilStatus" class="font-heading font-extrabold text-base text-[#0A192F]">—</span>
+                    </div>
+                    <span id="kpiBrasilNota" class="font-mono text-[10.5px] text-[#53647C] mt-2 block leading-snug">—</span>
+                </div>
+
+                <div class="bg-white rounded-xl p-4 border border-[#0A192F]/12 shadow-sm">
+                    <span class="font-mono text-[10px] uppercase tracking-wider text-[#53647C] block">Conselho de Segurança (P5)</span>
+                    <div id="kpiP5Grid" class="mt-2.5 grid grid-cols-5 gap-1"></div>
+                    <span id="kpiP5Sub" class="font-mono text-[10.5px] text-[#53647C] mt-2 block">—</span>
+                </div>
+
+                <div class="bg-white rounded-xl p-4 border border-[#0A192F]/12 shadow-sm">
+                    <span class="font-mono text-[10px] uppercase tracking-wider text-[#53647C] block">Declaração &amp; Status</span>
+                    <div class="mt-2 font-display font-black text-xl text-[#C8102E]" id="kpiAno">—</div>
+                    <span id="kpiOnuStatus" class="font-mono text-[10.5px] text-[#53647C] mt-1.5 block leading-snug">—</span>
+                </div>
+            </section>
+
+            <!-- Síntese Geopolítica + Compartilhamento Viral -->
+            <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm p-4 sm:p-5 mb-5" aria-label="Resumo e compartilhamento">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="flex-1">
+                        <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                            <span class="px-2 py-0.5 rounded bg-[#0A192F] text-white font-mono text-[10px] font-bold uppercase tracking-wider">Contexto Territorial</span>
+                            <span id="lblContestador" class="font-mono text-[11px] font-bold text-[#C8102E]"></span>
+                        </div>
+                        <p id="txtResumo" class="text-xs sm:text-sm text-[#1F334E] leading-relaxed"></p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <a id="btnShareWhatsApp" href="#" target="_blank" rel="noopener noreferrer"
+                           class="min-h-[44px] px-4 py-2 rounded-xl bg-[#0A192F] hover:bg-[#C8102E] text-white font-heading font-bold text-xs inline-flex items-center justify-center gap-1.5 transition shadow-sm">
+                            <i class="ph-bold ph-whatsapp-logo text-base"></i>
+                            <span>Compartilhar no WhatsApp</span>
+                        </a>
+                        <button type="button" id="btnCopiar"
+                                class="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F5F2EB] hover:bg-[#0A192F] text-[#0A192F] hover:text-white border border-[#0A192F]/15 font-mono font-bold text-xs inline-flex items-center justify-center gap-1.5 transition">
+                            <i class="ph-bold ph-copy"></i>
+                            <span id="txtCopiar">Copiar</span>
+                        </button>
+                        <button type="button" id="btnDownloadPNG"
+                                class="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F5F2EB] hover:bg-[#C8102E] text-[#0A192F] hover:text-white border border-[#0A192F]/15 font-mono font-bold text-xs inline-flex items-center justify-center gap-1.5 transition">
+                            <i class="ph-bold ph-image"></i>
+                            <span>Card PNG</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Lista Pesquisável de Países por Posição Diplomática -->
+            <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm overflow-hidden mb-6" aria-label="Lista de países por reconhecimento">
+                <div class="px-4 sm:px-5 py-3.5 border-b border-[#0A192F]/10 bg-[#F5F2EB]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <button type="button" data-filter="all" class="roster-filter-btn min-h-[38px] px-3 py-1 rounded-lg bg-[#0A192F] text-white font-mono text-[11px] font-bold transition">Todos (193)</button>
+                        <button type="button" data-filter="yes" class="roster-filter-btn min-h-[38px] px-3 py-1 rounded-lg bg-white hover:bg-[#A8C3A6]/30 text-[#0A192F] border border-[#0A192F]/12 font-mono text-[11px] font-bold transition">Reconhecem</button>
+                        <button type="button" data-filter="no" class="roster-filter-btn min-h-[38px] px-3 py-1 rounded-lg bg-white hover:bg-[#0A192F]/10 text-[#0A192F] border border-[#0A192F]/12 font-mono text-[11px] font-bold transition">Não reconhecem</button>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <select id="selectContinente" aria-label="Filtrar por continente"
+                                class="min-h-[38px] px-2.5 py-1 rounded-lg bg-white border border-[#0A192F]/15 font-mono text-[11px] font-bold text-[#0A192F] focus:outline-none">
+                            <option value="all">Todos os continentes</option>
+                            <option value="América do Sul">América do Sul</option>
+                            <option value="América Central">América Central &amp; Caribe</option>
+                            <option value="América do Norte">América do Norte</option>
+                            <option value="Europa">Europa</option>
+                            <option value="Ásia">Ásia</option>
+                            <option value="África">África</option>
+                            <option value="Oceania">Oceania</option>
+                        </select>
+                        <input id="inputBuscaLista" type="text" placeholder="Filtrar país..."
+                               class="min-h-[38px] w-36 sm:w-44 px-3 py-1 rounded-lg bg-white border border-[#0A192F]/15 text-xs font-medium text-[#0A192F] placeholder-[#53647C] focus:outline-none focus:ring-2 focus:ring-[#0A192F]/25">
+                    </div>
+                </div>
+
+                <div id="gridRosterPaises" class="p-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 max-h-[340px] overflow-y-auto dropdown-scroll"></div>
+            </section>
+
+            <!-- Banner AdSense Inferior Responsivo -->
+            <div class="w-full my-6 text-center min-h-[120px] sm:min-h-[250px] bg-white/50 rounded-xl border border-[#0A192F]/10 flex items-center justify-center overflow-hidden">
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-client="ca-pub-6879770260785828"
+                     data-ad-slot="5140105675"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"></ins>
+                <script>
+                     try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+                </script>
+            </div>
+
+            <!-- Box Discreto de Retenção -->
+            <div class="p-5 rounded-2xl bg-[#0A192F] text-white flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                    <h4 class="font-heading font-bold text-sm text-white">Curte anomalias de fronteira e enclaves bizarros?</h4>
+                    <p class="text-xs text-slate-300 mt-1">Explore 30 fronteiras incomuns no planeta, incluindo terras sem dono e condomínios alternados.</p>
+                </div>
+                <a href="/ferramentas/fronteiras-estranhas/" class="min-h-[44px] px-4 py-2 rounded-xl bg-[#C8102E] hover:bg-[#A00D24] text-white font-heading font-bold text-xs inline-flex items-center gap-2 transition shadow-sm shrink-0">
+                    <i class="ph-bold ph-map-pin-line"></i>
+                    <span>Explorar Fronteiras Estranhas</span>
+                </a>
+            </div>
+
+        </main>
+
+        <!-- Skyscraper AdSense Lateral Direito (Desktop xl:) -->
+        <aside class="hidden xl:flex flex-col w-[160px] 2xl:w-[200px] shrink-0 sticky top-24 h-[600px] items-center justify-center bg-white/50 rounded-xl border border-[#0A192F]/10 overflow-hidden text-center text-xs text-[#53647C]">
+            <ins class="adsbygoogle"
+                 style="display:inline-block;width:160px;height:600px"
+                 data-ad-client="ca-pub-6879770260785828"
+                 data-ad-slot="5140105675"></ins>
+            <script>
+                 try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+            </script>
+        </aside>
+
+    </div>
+
+    <!-- Rodapé VitaleGeo -->
+    <footer class="border-t border-[#0A192F]/10 bg-white py-8 px-6 text-center text-xs text-[#53647C]">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <span class="font-mono">© 2026 VitaleGeo — Observatório &amp; Cartografia Independente</span>
+            <div class="flex items-center gap-4">
+                <a href="/sobre" class="hover:text-[#0A192F] transition">Sobre</a>
+                <a href="/politica" class="hover:text-[#0A192F] transition">Privacidade</a>
+                <a href="/ferramentas" class="hover:text-[#0A192F] transition">Ferramentas</a>
+                <a href="/jogos" class="hover:text-[#0A192F] transition">Jogos</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            const CEREBRO = (window.CerebroGeo && window.CerebroGeo.paises) ? window.CerebroGeo.paises : [];
+            const PAISES = CEREBRO.map(c => ({ ...c, iso2: c.iso2.toLowerCase() }));
+            const paisByIso = new Map(PAISES.map(p => [p.iso2, p]));
+            const NON_UN = new Set(['tw', 'xk', 'ps', 'eh', 'va']);
+            const UN_MEMBERS = PAISES.filter(p => !NON_UN.has(p.iso2));
+            const UN_SET = new Set(UN_MEMBERS.map(p => p.iso2));
+            const norm = (s) => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+            // 10 Territórios com reconhecimento diplomático disputado ou parcial
+            // mode: 'include' (lista explícita de quem reconhece) | 'exclude' (todos os 193 ONU exceto lista)
+            const TERRITORIOS = [
+                {
+                    id: 'palestina',
+                    nome: 'Palestina',
+                    nomeLongo: 'Estado da Palestina',
+                    isoFlag: 'ps',
+                    featureKey: 'ps',
+                    lat: 31.9522,
+                    lng: 35.2332,
+                    ano: '1988',
+                    onuStatus: 'Estado observador não-membro na ONU',
+                    contestador: 'il',
+                    contestadorLabel: 'Território reivindicado em disputa com Israel',
+                    mode: 'exclude',
+                    list: ['us', 'ca', 'mx', 'pa', 'gb', 'fr', 'de', 'it', 'nl', 'be', 'lu', 'ch', 'at', 'dk', 'fi', 'pt', 'gr', 'hr', 'ee', 'lv', 'lt', 'ad', 'mc', 'li', 'sm', 'md', 'mk', 'au', 'nz', 'jp', 'kr', 'sg', 'mm', 'il', 'er', 'cm', 'fm', 'ki', 'mh', 'nr', 'pw', 'ws', 'sb', 'to', 'tv', 'fj', 'pg'],
+                    brasilNota: 'Reconheceu o Estado da Palestina em dezembro de 2010 (fronteiras de 1967).',
+                    resumo: 'Proclamada em 1988 pela OLP, a Palestina possui status de Estado observador na ONU desde 2012 e reconhecimento formal da maioria dos países da América Latina, África, Ásia e Leste Europeu, além de Espanha, Irlanda e Noruega.'
+                },
+                {
+                    id: 'israel',
+                    nome: 'Israel',
+                    nomeLongo: 'Estado de Israel',
+                    isoFlag: 'il',
+                    featureKey: 'il',
+                    lat: 31.0461,
+                    lng: 34.8516,
+                    ano: '1948',
+                    onuStatus: 'Membro pleno da ONU desde 1949',
+                    contestador: 'ps',
+                    contestadorLabel: 'Não reconhecido por 28 membros da ONU',
+                    mode: 'exclude',
+                    list: ['af', 'dz', 'bd', 'bn', 'km', 'cu', 'dj', 'id', 'ir', 'iq', 'kw', 'lb', 'ly', 'my', 'mv', 'ml', 'mr', 'ne', 'kp', 'om', 'pk', 'qa', 'sa', 'so', 'sy', 'tn', 've', 'ye'],
+                    brasilNota: 'Reconheceu em 1949; mantém embaixada plena em Tel Aviv.',
+                    resumo: 'Membro pleno das Nações Unidas desde 1949, Israel é reconhecido por cerca de 85% dos países do planeta, mas 28 Estados-membros — majoritariamente no Oriente Médio, Norte da África e Sul da Ásia — não mantêm reconhecimento formal.'
+                },
+                {
+                    id: 'kosovo',
+                    nome: 'Kosovo',
+                    nomeLongo: 'República do Kosovo',
+                    isoFlag: 'xk',
+                    featureKey: 'xk',
+                    lat: 42.6026,
+                    lng: 20.903,
+                    ano: '2008',
+                    onuStatus: 'Não-membro (impasse no Conselho de Segurança)',
+                    contestador: 'rs',
+                    contestadorLabel: 'Reivindicado pela Sérvia como província autônoma',
+                    mode: 'include',
+                    list: ['us', 'ca', 'co', 'pe', 'cr', 'pa', 'do', 'ht', 'hn', 'sv', 'bz', 'gy', 'sr', 'ag', 'bb', 'gd', 'kn', 'lc', 'gb', 'fr', 'de', 'it', 'pt', 'nl', 'be', 'lu', 'ch', 'at', 'ie', 'dk', 'no', 'se', 'fi', 'is', 'ee', 'lv', 'lt', 'pl', 'cz', 'hu', 'si', 'hr', 'ba', 'me', 'mk', 'al', 'bg', 'tr', 'mt', 'ad', 'mc', 'li', 'sm', 'jp', 'kr', 'il', 'sa', 'ae', 'qa', 'kw', 'bh', 'om', 'jo', 'ye', 'bd', 'pk', 'af', 'my', 'bn', 'sg', 'th', 'tl', 'mv', 'eg', 'ly', 'tn', 'mr', 'sn', 'gm', 'gw', 'gn', 'sl', 'lr', 'ci', 'bf', 'ne', 'td', 'dj', 'so', 'tz', 'mw', 'sz', 'ls', 'km', 'ga', 'cf', 'tg', 'bj', 'au', 'nz', 'fj', 'fm', 'ki', 'mh', 'nr', 'pw', 'ws', 'to', 'tv', 'vu'],
+                    brasilNota: 'Não reconhece; defende solução negociada entre Belgrado e Pristina sob a Res. 1244.',
+                    resumo: 'Declarou independência unilateral da Sérvia em 2008. Tem amplo reconhecimento na América do Norte, Europa Ocidental e Japão, mas Rússia, China, Brasil, Índia e cinco países da própria União Europeia não o reconhecem.'
+                },
+                {
+                    id: 'saara-ocidental',
+                    nome: 'Saara Ocidental',
+                    nomeLongo: 'República Árabe Saaraui Democrática (RASD)',
+                    isoFlag: 'eh',
+                    featureKey: 'eh',
+                    lat: 24.2155,
+                    lng: -12.8858,
+                    ano: '1976',
+                    onuStatus: 'Território não-autônomo listado pela ONU',
+                    contestador: 'ma',
+                    contestadorLabel: 'Cerca de 80% administrado e reivindicado pelo Marrocos',
+                    mode: 'include',
+                    list: ['dz', 'za', 'ao', 'na', 'mz', 'zw', 'bw', 'ls', 'ng', 'et', 'ke', 'ug', 'tz', 'rw', 'gh', 'ml', 'mr', 'ly', 'ss', 'mu', 'sc', 'mx', 'cu', 've', 'uy', 'bo', 'ec', 'ni', 'bz', 'pa', 'gy', 'tt', 'vc', 'gd', 'ir', 'sy', 'ye', 'la', 'vn', 'kh', 'tl', 'kp', 'vu', 'pg'],
+                    brasilNota: 'Não reconhece formalmente a RASD nem a anexação marroquina; apoia referendo da ONU.',
+                    resumo: 'Ex-colônia espanhola dividida desde 1975: o Marrocos controla a faixa costeira e os depósitos de fosfato, enquanto a Frente Polisário governa os acampamentos em Tindouf e integra a União Africana com apoio de Argélia e África do Sul.'
+                },
+                {
+                    id: 'taiwan',
+                    nome: 'Taiwan',
+                    nomeLongo: 'Taiwan (República da China)',
+                    isoFlag: 'tw',
+                    featureKey: 'tw',
+                    lat: 23.6978,
+                    lng: 120.9605,
+                    ano: '1949 / 1971',
+                    onuStatus: 'Substituída na ONU em 1971 (Resolução 2758)',
+                    contestador: 'cn',
+                    contestadorLabel: 'Reivindicada pela República Popular da China (Pequim)',
+                    mode: 'include',
+                    list: ['bz', 'gt', 'ht', 'kn', 'lc', 'vc', 'py', 'sz', 'mh', 'pw', 'tv'],
+                    extrasObs: ['va'],
+                    brasilNota: 'Adota o princípio de "Uma Só China"; mantém escritório comercial em Taipé.',
+                    resumo: 'Governa de fato a ilha de Formosa com constituição, moeda e eleições próprias, mas mantém relações diplomáticas oficiais com apenas 11 membros da ONU (entre eles o Paraguai) e a Santa Sé devido à condição diplomática de Pequim.'
+                },
+                {
+                    id: 'abecasia',
+                    nome: 'Abecásia',
+                    nomeLongo: 'República da Abecásia',
+                    isoFlag: null,
+                    customBadge: 'AB',
+                    featureKey: null,
+                    lat: 43.0015,
+                    lng: 41.0234,
+                    ano: '1999 / 2008',
+                    onuStatus: 'Reconhecida pela ONU como parte da Geórgia',
+                    contestador: 'ge',
+                    contestadorLabel: 'Região separatista na costa do Mar Negro (Geórgia)',
+                    mode: 'include',
+                    list: ['ru', 'ni', 've', 'nr', 'sy'],
+                    brasilNota: 'Não reconhece; reconhece a integridade territorial da Geórgia.',
+                    resumo: 'Faixa litorânea no Cáucaso separada da Geórgia desde a guerra de 1992–1993. Após o conflito russo-georgiano de 2008, recebeu reconhecimento diplomático formal de Rússia, Nicarágua, Venezuela, Nauru e Síria.'
+                },
+                {
+                    id: 'ossetia-do-sul',
+                    nome: 'Ossétia do Sul',
+                    nomeLongo: 'República da Ossétia do Sul',
+                    isoFlag: null,
+                    customBadge: 'OS',
+                    featureKey: null,
+                    lat: 42.2257,
+                    lng: 43.9701,
+                    ano: '1991 / 2008',
+                    onuStatus: 'Reconhecida pela ONU como parte da Geórgia',
+                    contestador: 'ge',
+                    contestadorLabel: 'Região montanhosa separatista no norte da Geórgia',
+                    mode: 'include',
+                    list: ['ru', 'ni', 've', 'nr', 'sy'],
+                    brasilNota: 'Não reconhece; alinha-se à resolução de integridade territorial georgiana.',
+                    resumo: 'Território encravado nas montanhas do Cáucaso ligado à Rússia pelo Túnel de Roki. Assim como a Abecásia, é reconhecido formalmente por apenas 5 membros da ONU e depende economicamente de Moscou.'
+                },
+                {
+                    id: 'chipre-do-norte',
+                    nome: 'Chipre do Norte',
+                    nomeLongo: 'República Turca do Chipre do Norte',
+                    isoFlag: null,
+                    customBadge: 'CN',
+                    featureKey: 'nc',
+                    lat: 35.1856,
+                    lng: 33.3823,
+                    ano: '1983',
+                    onuStatus: 'Declarada inválida pela Resolução 541 da ONU',
+                    contestador: 'cy',
+                    contestadorLabel: 'Dividida da República de Chipre pela Linha Verde',
+                    mode: 'include',
+                    list: ['tr'],
+                    brasilNota: 'Não reconhece; reconhece apenas a República de Chipre como governo da ilha.',
+                    resumo: 'Ocupa o terço setentrional da ilha de Chipre desde a intervenção turca de 1974 e a declaração unilateral de 1983. Apenas a Turquia reconhece o Estado, enquanto o restante da comunidade internacional reconhece toda a ilha sob a República de Chipre.'
+                },
+                {
+                    id: 'somalilandia',
+                    nome: 'Somalilândia',
+                    nomeLongo: 'República da Somalilândia',
+                    isoFlag: null,
+                    customBadge: 'SL',
+                    featureKey: 'sl_disp',
+                    lat: 9.56,
+                    lng: 44.065,
+                    ano: '1991',
+                    onuStatus: 'Sem reconhecimento formal na ONU',
+                    contestador: 'so',
+                    contestadorLabel: 'Reivindicada pela Somália como estado federal do norte',
+                    mode: 'include',
+                    list: [],
+                    informalNote: 'Mantém escritórios de ligação com Etiópia, Taiwan, Emirados Árabes e Reino Unido.',
+                    brasilNota: 'Não reconhece; reconhece o governo federal da Somália em Mogadíscio.',
+                    resumo: 'Antigo protetorado britânico que declarou restauração da independência em 1991. Possui governo estável, eleições, forças armadas e moeda própria (xelim), mas nenhum dos 193 membros da ONU a reconhece formalmente.'
+                },
+                {
+                    id: 'transnistria',
+                    nome: 'Transnístria',
+                    nomeLongo: 'República Moldava da Transnístria',
+                    isoFlag: null,
+                    customBadge: 'PM',
+                    featureKey: null,
+                    lat: 46.8403,
+                    lng: 29.6433,
+                    ano: '1990',
+                    onuStatus: 'Reconhecida pela ONU como região da Moldávia',
+                    contestador: 'md',
+                    contestadorLabel: 'Margem leste do rio Dniestre reivindicada pela Moldávia',
+                    mode: 'include',
+                    list: [],
+                    brasilNota: 'Não reconhece; reconhece a soberania plena da Moldávia.',
+                    resumo: 'Estreita faixa industrial na fronteira entre a Moldávia e a Ucrânia que se separou após a dissolução da URSS. Opera com moeda própria (rublo transnistriano) e presença militar russa, sem reconhecimento de nenhum membro da ONU.'
+                }
+            ];
+
+            const P5 = [
+                { iso2: 'us', sigla: 'EUA', nome: 'Estados Unidos' },
+                { iso2: 'cn', sigla: 'CHN', nome: 'China' },
+                { iso2: 'ru', sigla: 'RUS', nome: 'Rússia' },
+                { iso2: 'gb', sigla: 'GBR', nome: 'Reino Unido' },
+                { iso2: 'fr', sigla: 'FRA', nome: 'França' }
+            ];
+
+            const estado = {
+                territorioId: 'palestina',
+                checkIso: 'br',
+                viewMode: 'flat',
+                rosterFilter: 'all',
+                continente: 'all',
+                busca: '',
+                rotation: [-20, -25, 0],
+                zoomTransform: d3.zoomIdentity
+            };
+
+            function getTerritorio() {
+                return TERRITORIOS.find(t => t.id === estado.territorioId) || TERRITORIOS[0];
+            }
+
+            function getRecognitionSet(t) {
+                if (t.mode === 'include') {
+                    return new Set(t.list.filter(iso => UN_SET.has(iso)));
+                }
+                const ex = new Set(t.list);
+                return new Set(UN_MEMBERS.map(p => p.iso2).filter(iso => !ex.has(iso)));
+            }
+
+            function getCountryStatus(t, iso2, recSet) {
+                if (iso2 === t.contestador) return 'contestador';
+                if (recSet.has(iso2)) return 'reconhece';
+                if (t.extrasObs && t.extrasObs.includes(iso2)) return 'reconhece';
+                return 'nao';
+            }
+
+            function flagHtml(t, sizeClass = 'w-6 h-4') {
+                if (t.isoFlag) {
+                    return `<img src="/assets/flags/${t.isoFlag}.svg" alt="" class="${sizeClass} object-cover rounded-[2px] border border-[#0A192F]/20 shrink-0">`;
+                }
+                return `<span class="${sizeClass} rounded-[2px] bg-[#0A192F] text-white font-mono text-[9px] font-bold flex items-center justify-center shrink-0">${t.customBadge || 'TD'}</span>`;
+            }
+
+            function renderTerritorySelector() {
+                const container = document.getElementById('gridTerritorios');
+                container.innerHTML = TERRITORIOS.map(t => {
+                    const count = getRecognitionSet(t).size;
+                    const active = t.id === estado.territorioId;
+                    return `
+                        <button type="button" data-tid="${t.id}"
+                                class="territory-btn min-h-[48px] px-2.5 py-2 rounded-xl border text-left transition flex items-center justify-between gap-2 ${active ? 'bg-[#0A192F] text-white border-[#0A192F] shadow-sm' : 'bg-[#F5F2EB]/65 hover:bg-[#EDE8DF] text-[#0A192F] border-[#0A192F]/12'}">
+                            <div class="flex items-center gap-2 min-w-0">
+                                ${flagHtml(t, 'w-5 h-3.5')}
+                                <span class="text-xs font-bold truncate">${t.nome}</span>
+                            </div>
+                            <span class="font-mono text-[10px] font-bold shrink-0 ${active ? 'text-[#A8C3A6]' : 'text-[#53647C]'}">${count}</span>
+                        </button>
+                    `;
+                }).join('');
+
+                container.querySelectorAll('.territory-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        estado.territorioId = btn.getAttribute('data-tid');
+                        renderAll(true);
+                    });
+                });
+            }
+
+            function updateCountryInspector(t, recSet) {
+                const p = paisByIso.get(estado.checkIso) || paisByIso.get('br');
+                document.getElementById('flagCheck').src = `/assets/flags/${p.iso2}.svg`;
+                const st = getCountryStatus(t, p.iso2, recSet);
+                const dot = document.getElementById('dotStatusPais');
+                const txt = document.getElementById('txtStatusPais');
+                const badge = document.getElementById('badgeStatusPais');
+
+                if (p.iso2 === t.isoFlag) {
+                    dot.className = 'w-2.5 h-2.5 rounded-full bg-[#C8102E] shrink-0';
+                    txt.textContent = `${p.nome}: Território em foco`;
+                    badge.className = 'px-2 py-0.5 rounded bg-[#C8102E] text-white font-mono text-[10px] font-bold uppercase shrink-0';
+                    badge.textContent = 'EM FOCO';
+                } else if (st === 'contestador') {
+                    dot.className = 'w-2.5 h-2.5 rounded-full bg-[#0A192F] shrink-0';
+                    txt.textContent = `${p.nome} reivindica ou contesta a soberania`;
+                    badge.className = 'px-2 py-0.5 rounded bg-[#0A192F] text-white font-mono text-[10px] font-bold uppercase shrink-0';
+                    badge.textContent = 'CONTESTADOR';
+                } else if (st === 'reconhece') {
+                    dot.className = 'w-2.5 h-2.5 rounded-full bg-[#A8C3A6] border border-[#0A192F]/30 shrink-0';
+                    txt.textContent = `${p.nome} reconhece ${t.nome} formalmente`;
+                    badge.className = 'px-2 py-0.5 rounded bg-[#A8C3A6] text-[#0A192F] font-mono text-[10px] font-bold uppercase shrink-0';
+                    badge.textContent = 'RECONHECE';
+                } else {
+                    dot.className = 'w-2.5 h-2.5 rounded-full bg-white border border-[#0A192F]/40 shrink-0';
+                    txt.textContent = `${p.nome} não reconhece formalmente`;
+                    badge.className = 'px-2 py-0.5 rounded bg-white text-[#53647C] border border-[#0A192F]/20 font-mono text-[10px] font-bold uppercase shrink-0';
+                    badge.textContent = 'NÃO RECONHECE';
+                }
+            }
+
+            function renderKPIs(t, recSet) {
+                const count = recSet.size;
+                const pct = ((count / 193) * 100).toFixed(1).replace('.', ',');
+                document.getElementById('kpiOnuCount').textContent = count;
+                document.getElementById('barOnuPct').style.width = `${Math.max(count === 0 ? 0 : 2, (count / 193) * 100)}%`;
+                document.getElementById('kpiOnuPct').textContent = `${pct}% dos 193 membros`;
+
+                const brReconhece = recSet.has('br');
+                const brEl = document.getElementById('kpiBrasilStatus');
+                brEl.textContent = brReconhece ? 'Reconhece' : 'Não reconhece';
+                brEl.className = brReconhece
+                    ? 'font-heading font-extrabold text-base text-[#1E523A]'
+                    : 'font-heading font-extrabold text-base text-[#C8102E]';
+                document.getElementById('kpiBrasilNota').textContent = t.brasilNota;
+
+                const p5Grid = document.getElementById('kpiP5Grid');
+                let p5Yes = 0;
+                p5Grid.innerHTML = P5.map(m => {
+                    const ok = recSet.has(m.iso2);
+                    if (ok) p5Yes++;
+                    return `
+                        <div title="${m.nome}: ${ok ? 'Reconhece' : 'Não reconhece'}"
+                             class="py-1.5 rounded-lg border text-center font-mono text-[10px] font-bold ${ok ? 'bg-[#A8C3A6]/45 border-[#0A192F]/25 text-[#0A192F]' : 'bg-[#F5F2EB] border-[#0A192F]/12 text-[#53647C]'}">
+                            <div>${m.sigla}</div>
+                            <i class="ph-bold ${ok ? 'ph-check text-[#0A192F]' : 'ph-x text-[#C8102E]'} text-[10px]"></i>
+                        </div>
+                    `;
+                }).join('');
+                document.getElementById('kpiP5Sub').textContent = `${p5Yes} de 5 permanentes reconhecem`;
+
+                document.getElementById('kpiAno').textContent = t.ano;
+                document.getElementById('kpiOnuStatus').textContent = t.onuStatus;
+            }
+
+            function renderHeaderAndSummary(t, recSet) {
+                const count = recSet.size;
+                document.getElementById('badgeFlagTerritorio').innerHTML = flagHtml(t, 'w-full h-full');
+                document.getElementById('lblTituloMapa').textContent = t.nomeLongo;
+                document.getElementById('lblSubMapa').textContent = `${count} / 193 membros da ONU reconhecem formalmente`;
+
+                const latStr = `${Math.abs(t.lat).toFixed(2)}° ${t.lat >= 0 ? 'N' : 'S'}`;
+                const lngStr = `${Math.abs(t.lng).toFixed(2)}° ${t.lng >= 0 ? 'E' : 'O'}`;
+                document.getElementById('lblCoordsTerritorio').textContent = `${latStr}, ${lngStr}`;
+
+                document.getElementById('lblContestador').textContent = t.contestadorLabel;
+                document.getElementById('txtResumo').textContent = t.resumo + (t.informalNote ? ` ${t.informalNote}` : '');
+
+                const brPos = recSet.has('br') ? 'reconhece formalmente' : 'não reconhece formalmente';
+                const shareText = `${t.nomeLongo}: reconhecido por ${count} de 193 países da ONU. O Brasil ${brPos}. Veja o mapa completo no VitaleGeo: https://www.vitalegeo.com.br/ferramentas/reconhecimento-territorios/`;
+                document.getElementById('btnShareWhatsApp').href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+            }
+
+            function renderRoster(t, recSet) {
+                const q = norm(estado.busca);
+                const list = UN_MEMBERS.filter(p => {
+                    const ok = recSet.has(p.iso2);
+                    if (estado.rosterFilter === 'yes' && !ok) return false;
+                    if (estado.rosterFilter === 'no' && ok) return false;
+                    if (estado.continente !== 'all' && p.continente !== estado.continente) return false;
+                    if (q && !norm(p.nome).includes(q) && !p.iso2.includes(q)) return false;
+                    return true;
+                }).sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+
+                const grid = document.getElementById('gridRosterPaises');
+                if (list.length === 0) {
+                    grid.innerHTML = `<div class="col-span-full py-8 text-center text-xs font-mono text-[#53647C]">Nenhum país encontrado com este filtro.</div>`;
+                    return;
+                }
+
+                grid.innerHTML = list.map(p => {
+                    const st = getCountryStatus(t, p.iso2, recSet);
+                    const isSelected = p.iso2 === estado.checkIso;
+                    const badge = st === 'contestador'
+                        ? `<span class="px-1.5 py-0.5 rounded bg-[#0A192F] text-white font-mono text-[9px] font-bold">CONTESTA</span>`
+                        : st === 'reconhece'
+                        ? `<span class="px-1.5 py-0.5 rounded bg-[#A8C3A6]/60 text-[#0A192F] font-mono text-[9px] font-bold">RECONHECE</span>`
+                        : `<span class="px-1.5 py-0.5 rounded bg-[#F5F2EB] text-[#53647C] font-mono text-[9px] font-bold">NÃO</span>`;
+
+                    return `
+                        <button type="button" data-iso="${p.iso2}"
+                                class="roster-country-item flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-left transition ${isSelected ? 'bg-[#F5F2EB] border-[#C8102E]' : 'bg-white hover:bg-[#F5F2EB]/60 border-[#0A192F]/10'}">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <img src="/assets/flags/${p.iso2}.svg" alt="" class="w-5 h-3.5 object-cover rounded-[2px] border border-[#0A192F]/15 shrink-0">
+                                <span class="text-xs font-bold text-[#0A192F] truncate">${p.nome}</span>
+                            </div>
+                            ${badge}
+                        </button>
+                    `;
+                }).join('');
+
+                grid.querySelectorAll('.roster-country-item').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        estado.checkIso = btn.getAttribute('data-iso');
+                        const p = paisByIso.get(estado.checkIso);
+                        if (p) document.getElementById('inputPaisCheck').value = p.nome;
+                        renderAll(false, p);
+                    });
+                });
+            }
+
+            // Motor Cartográfico D3 + TopoJSON
+            const svg = d3.select('#svgMapa');
+            let worldFeatures = null;
+            const isoByFeature = new Map();
+            const featureByKey = new Map();
+            let currentProjection = null;
+            let currentPath = null;
+
+            function mapearFeatures(features) {
+                isoByFeature.clear();
+                featureByKey.clear();
+                const usados = new Set();
+
+                const specials = [
+                    { match: f => f.properties && f.properties.name === 'N. Cyprus', key: 'nc' },
+                    { match: f => f.properties && f.properties.name === 'Somaliland', key: 'sl_disp' },
+                    { match: f => f.properties && f.properties.name === 'Kosovo', key: 'xk' },
+                    { match: f => String(f.id) === '158', key: 'tw' },
+                    { match: f => String(f.id) === '275', key: 'ps' },
+                    { match: f => String(f.id) === '376', key: 'il' },
+                    { match: f => String(f.id) === '732', key: 'eh' },
+                    { match: f => String(f.id) === '196', key: 'cy' }
+                ];
+
+                specials.forEach(s => {
+                    const ft = features.find(f => !usados.has(f) && s.match(f));
+                    if (ft) {
+                        isoByFeature.set(ft, s.key);
+                        featureByKey.set(s.key, ft);
+                        usados.add(ft);
+                    }
+                });
+
+                PAISES.forEach(p => {
+                    if (featureByKey.has(p.iso2)) return;
+                    let match = features.find(ft => !usados.has(ft) && d3.geoContains(ft, [p.lng, p.lat]));
+                    if (!match) {
+                        let best = null, bestD = Infinity;
+                        features.forEach(ft => {
+                            if (usados.has(ft)) return;
+                            const c = d3.geoCentroid(ft);
+                            const d = Math.hypot(c[0] - p.lng, c[1] - p.lat);
+                            if (d < bestD) { bestD = d; best = ft; }
+                        });
+                        if (bestD < 4.5) match = best;
+                    }
+                    if (match) {
+                        isoByFeature.set(match, p.iso2);
+                        featureByKey.set(p.iso2, match);
+                        usados.add(match);
+                    }
+                });
+            }
+
+            const zoomBehavior = d3.zoom()
+                .scaleExtent([1, 8])
+                .on('zoom', (event) => {
+                    if (estado.viewMode !== 'flat') return;
+                    estado.zoomTransform = event.transform;
+                    svg.select('g.map-viewport').attr('transform', event.transform);
+                });
+
+            function focusPointOnMap(lng, lat, scaleLevel = 3.2) {
+                if (estado.viewMode === 'globe') {
+                    estado.rotation = [-lng, -lat, 0];
+                    drawMap();
+                    return;
+                }
+                if (!currentProjection) return;
+                const width = svg.node().clientWidth || 720;
+                const height = svg.node().clientHeight || 470;
+                const pt = currentProjection([lng, lat]);
+                if (!pt) return;
+                const tx = width / 2 - scaleLevel * pt[0];
+                const ty = height / 2 - scaleLevel * pt[1];
+                estado.zoomTransform = d3.zoomIdentity.translate(tx, ty).scale(scaleLevel);
+                svg.transition().duration(420).call(zoomBehavior.transform, estado.zoomTransform);
+            }
+
+            function drawMap() {
+                if (!worldFeatures) return;
+                const t = getTerritorio();
+                const recSet = getRecognitionSet(t);
+                const width = svg.node().clientWidth || 720;
+                const height = svg.node().clientHeight || 470;
+                svg.selectAll('*').remove();
+
+                if (estado.viewMode === 'globe') {
+                    const radius = Math.min(width, height) * 0.43;
+                    currentProjection = d3.geoOrthographic()
+                        .scale(radius)
+                        .translate([width / 2, height / 2])
+                        .rotate(estado.rotation)
+                        .clipAngle(90);
+                } else {
+                    currentProjection = d3.geoNaturalEarth1()
+                        .fitExtent([[16, 16], [width - 16, height - 16]], { type: 'Sphere' });
+                }
+
+                currentPath = d3.geoPath(currentProjection);
+                const vp = svg.append('g').attr('class', 'map-viewport');
+                vp.append('path').datum({ type: 'Sphere' }).attr('class', 'sphere-ocean').attr('d', currentPath);
+                vp.append('path').datum(d3.geoGraticule10()).attr('class', 'graticule-line').attr('d', currentPath);
+
+                const tooltip = document.getElementById('mapTooltip');
+
+                vp.selectAll('.country-poly')
+                    .data(worldFeatures)
+                    .enter()
+                    .append('path')
+                    .attr('d', currentPath)
+                    .attr('class', d => {
+                        const key = isoByFeature.get(d);
+                        return key === estado.checkIso ? 'country-poly country-inspected' : 'country-poly';
+                    })
+                    .attr('fill', d => {
+                        const key = isoByFeature.get(d);
+                        if (!key) return '#FFFFFF';
+                        // Território em foco
+                        if (t.featureKey && key === t.featureKey) return '#C8102E';
+                        // Caso Somalilândia no mapa quando outro território está ativo: segue Somália
+                        const effectiveIso = key === 'sl_disp' ? 'so' : (key === 'nc' ? 'cy' : key);
+                        if (effectiveIso === t.contestador) return '#0A192F';
+                        if (recSet.has(effectiveIso) || (t.extrasObs && t.extrasObs.includes(effectiveIso))) return '#A8C3A6';
+                        return '#FFFFFF';
+                    })
+                    .on('mouseenter', (event, d) => {
+                        const key = isoByFeature.get(d);
+                        const flag = document.getElementById('mttFlag');
+                        if (t.featureKey && key === t.featureKey) {
+                            if (t.isoFlag) { flag.src = `/assets/flags/${t.isoFlag}.svg`; flag.classList.remove('hidden'); }
+                            else flag.classList.add('hidden');
+                            document.getElementById('mttNome').textContent = t.nomeLongo;
+                            document.getElementById('mttStatus').textContent = `Território em foco (${recSet.size} / 193 ONU)`;
+                            document.getElementById('mttStatus').className = 'font-mono text-[10px] text-[#C8102E] block mt-1';
+                        } else {
+                            const effectiveIso = key === 'sl_disp' ? 'so' : (key === 'nc' ? 'cy' : key);
+                            const cp = effectiveIso ? paisByIso.get(effectiveIso) : null;
+                            if (cp) {
+                                flag.src = `/assets/flags/${cp.iso2}.svg`;
+                                flag.classList.remove('hidden');
+                                document.getElementById('mttNome').textContent = cp.nome;
+                                const st = getCountryStatus(t, cp.iso2, recSet);
+                                const statusEl = document.getElementById('mttStatus');
+                                if (st === 'contestador') {
+                                    statusEl.textContent = 'Contestador / Reivindicante direto';
+                                    statusEl.className = 'font-mono text-[10px] text-slate-300 block mt-1';
+                                } else if (st === 'reconhece') {
+                                    statusEl.textContent = `Reconhece ${t.nome} formalmente`;
+                                    statusEl.className = 'font-mono text-[10px] text-[#A8C3A6] block mt-1';
+                                } else {
+                                    statusEl.textContent = `Não reconhece ${t.nome} formalmente`;
+                                    statusEl.className = 'font-mono text-[10px] text-slate-300 block mt-1';
+                                }
+                            } else {
+                                flag.classList.add('hidden');
+                                document.getElementById('mttNome').textContent = (d.properties && d.properties.name) || 'Território';
+                                document.getElementById('mttStatus').textContent = '';
+                            }
+                        }
+                        tooltip.classList.remove('hidden');
+                    })
+                    .on('mouseleave', () => tooltip.classList.add('hidden'))
+                    .on('click', (event, d) => {
+                        const key = isoByFeature.get(d);
+                        const effectiveIso = key === 'sl_disp' ? 'so' : (key === 'nc' ? 'cy' : key);
+                        if (effectiveIso && paisByIso.has(effectiveIso)) {
+                            estado.checkIso = effectiveIso;
+                            document.getElementById('inputPaisCheck').value = paisByIso.get(effectiveIso).nome;
+                            renderAll(false);
+                        }
+                    });
+
+                // Marcador de precisão para o território em foco
+                const geoPt = { type: 'Point', coordinates: [t.lng, t.lat] };
+                const visible = estado.viewMode === 'flat'
+                    ? true
+                    : d3.geoDistance([t.lng, t.lat], [-estado.rotation[0], -estado.rotation[1]]) < Math.PI / 2;
+                if (visible) {
+                    const pt = currentProjection(geoPt.coordinates);
+                    if (pt && isFinite(pt[0]) && isFinite(pt[1])) {
+                        const pinG = vp.append('g').attr('transform', `translate(${pt[0]}, ${pt[1]})`).style('pointer-events', 'none');
+                        pinG.append('circle').attr('r', 11).attr('fill', 'none').attr('stroke', '#C8102E').attr('stroke-width', 1.6);
+                        pinG.append('circle').attr('r', 4.2).attr('fill', '#C8102E').attr('stroke', '#FFFFFF').attr('stroke-width', 1.5);
+                    }
+                }
+
+                if (estado.viewMode === 'flat') {
+                    svg.call(zoomBehavior);
+                    svg.call(zoomBehavior.transform, estado.zoomTransform);
+                } else {
+                    svg.on('.zoom', null);
+                    const dragGlobe = d3.drag().on('drag', (event) => {
+                        const k = 75 / currentProjection.scale();
+                        estado.rotation = [
+                            estado.rotation[0] + event.dx * k,
+                            Math.max(-80, Math.min(80, estado.rotation[1] - event.dy * k)),
+                            0
+                        ];
+                        drawMap();
+                    });
+                    svg.call(dragGlobe);
+                }
+            }
+
+            function renderAll(refocusTerritory = false, focusCountry = null) {
+                const t = getTerritorio();
+                const recSet = getRecognitionSet(t);
+                renderTerritorySelector();
+                updateCountryInspector(t, recSet);
+                renderKPIs(t, recSet);
+                renderHeaderAndSummary(t, recSet);
+                renderRoster(t, recSet);
+                drawMap();
+                if (refocusTerritory && estado.viewMode === 'globe') {
+                    focusPointOnMap(t.lng, t.lat, 3.2);
+                } else if (focusCountry) {
+                    focusPointOnMap(focusCountry.lng, focusCountry.lat, 2.5);
+                }
+            }
+
+            // Autocomplete do Verificador de País
+            (function setupCountryCheck() {
+                const input = document.getElementById('inputPaisCheck');
+                const list = document.getElementById('dropListCheck');
+                const btn = document.getElementById('btnListCheck');
+
+                function renderList(filter) {
+                    const q = norm(filter);
+                    const filtered = PAISES.filter(p => !q || norm(p.nome).includes(q) || p.iso2.includes(q)).slice(0, 45);
+                    list.innerHTML = filtered.map(p => `
+                        <button type="button" data-iso="${p.iso2}" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-[#F5F2EB] text-left transition">
+                            <img src="/assets/flags/${p.iso2}.svg" alt="" class="w-5 h-3.5 object-cover rounded-[2px] border border-[#0A192F]/15 shrink-0">
+                            <span class="text-xs font-bold text-[#0A192F] flex-1 truncate">${p.nome}</span>
+                            <span class="text-[10px] font-mono text-[#53647C]">${p.continente}</span>
+                        </button>
+                    `).join('');
+                    list.querySelectorAll('button').forEach(item => {
+                        item.addEventListener('click', () => {
+                            estado.checkIso = item.getAttribute('data-iso');
+                            const cp = paisByIso.get(estado.checkIso);
+                            input.value = cp ? cp.nome : '';
+                            list.classList.add('hidden');
+                            renderAll(false, cp);
+                        });
+                    });
+                }
+
+                input.addEventListener('focus', () => { renderList(''); list.classList.remove('hidden'); });
+                input.addEventListener('input', () => { renderList(input.value); list.classList.remove('hidden'); });
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const open = !list.classList.contains('hidden');
+                    if (open) list.classList.add('hidden'); else { renderList(''); list.classList.remove('hidden'); }
+                });
+                document.addEventListener('click', (e) => {
+                    if (!document.getElementById('wrapPaisCheck').contains(e.target)) list.classList.add('hidden');
+                });
+            })();
+
+            // Listeners de Visualização & Filtros
+            document.querySelectorAll('.view-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    estado.viewMode = btn.getAttribute('data-view');
+                    document.querySelectorAll('.view-btn').forEach(b => {
+                        const act = b.getAttribute('data-view') === estado.viewMode;
+                        b.className = act
+                            ? 'view-btn min-h-[38px] px-3 py-1 rounded-lg bg-[#0A192F] text-white font-mono text-[11px] font-bold transition'
+                            : 'view-btn min-h-[38px] px-3 py-1 rounded-lg text-[#53647C] hover:text-[#0A192F] font-mono text-[11px] font-bold transition';
+                    });
+                    const t = getTerritorio();
+                    if (estado.viewMode === 'globe') estado.rotation = [-t.lng, -t.lat, 0];
+                    drawMap();
+                });
+            });
+
+            document.getElementById('btnFocarTerritorio').addEventListener('click', () => {
+                const t = getTerritorio();
+                focusPointOnMap(t.lng, t.lat, 3.6);
+            });
+
+            document.getElementById('btnResetMapa').addEventListener('click', () => {
+                estado.zoomTransform = d3.zoomIdentity;
+                estado.rotation = [-20, -25, 0];
+                if (estado.viewMode === 'flat') {
+                    svg.transition().duration(360).call(zoomBehavior.transform, d3.zoomIdentity);
+                } else {
+                    drawMap();
+                }
+            });
+
+            document.querySelectorAll('.roster-filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    estado.rosterFilter = btn.getAttribute('data-filter');
+                    document.querySelectorAll('.roster-filter-btn').forEach(b => {
+                        const act = b.getAttribute('data-filter') === estado.rosterFilter;
+                        b.className = act
+                            ? 'roster-filter-btn min-h-[38px] px-3 py-1 rounded-lg bg-[#0A192F] text-white font-mono text-[11px] font-bold transition'
+                            : 'roster-filter-btn min-h-[38px] px-3 py-1 rounded-lg bg-white hover:bg-[#EDE8DF] text-[#0A192F] border border-[#0A192F]/12 font-mono text-[11px] font-bold transition';
+                    });
+                    renderRoster(getTerritorio(), getRecognitionSet(getTerritorio()));
+                });
+            });
+
+            document.getElementById('selectContinente').addEventListener('change', (e) => {
+                estado.continente = e.target.value;
+                renderRoster(getTerritorio(), getRecognitionSet(getTerritorio()));
+            });
+
+            document.getElementById('inputBuscaLista').addEventListener('input', (e) => {
+                estado.busca = e.target.value;
+                renderRoster(getTerritorio(), getRecognitionSet(getTerritorio()));
+            });
+
+            document.getElementById('btnCopiar').addEventListener('click', () => {
+                const t = getTerritorio();
+                const recSet = getRecognitionSet(t);
+                const brPos = recSet.has('br') ? 'reconhece' : 'não reconhece';
+                const txt = `${t.nomeLongo}: ${recSet.size}/193 membros da ONU reconhecem formalmente. O Brasil ${brPos}. Fonte: VitaleGeo`;
+                navigator.clipboard.writeText(txt).then(() => {
+                    document.getElementById('txtCopiar').textContent = 'Copiado';
+                    setTimeout(() => { document.getElementById('txtCopiar').textContent = 'Copiar'; }, 1800);
+                }).catch(() => {});
+            });
+
+            document.getElementById('btnDownloadPNG').addEventListener('click', () => {
+                const t = getTerritorio();
+                const recSet = getRecognitionSet(t);
+                const count = recSet.size;
+                const pct = ((count / 193) * 100).toFixed(1);
+
+                const canvas = document.createElement('canvas');
+                canvas.width = 1200;
+                canvas.height = 675;
+                const ctx = canvas.getContext('2d');
+
+                ctx.fillStyle = '#F5F2EB';
+                ctx.fillRect(0, 0, 1200, 675);
+
+                ctx.fillStyle = '#53647C';
+                ctx.font = 'bold 18px "JetBrains Mono", monospace';
+                ctx.fillText('VITALEGEO · GEOPOLÍTICA & SOBERANIA', 70, 74);
+
+                ctx.fillStyle = '#0A192F';
+                ctx.font = '900 48px "Montserrat", sans-serif';
+                ctx.fillText(t.nomeLongo, 70, 140);
+
+                ctx.fillStyle = '#C8102E';
+                ctx.fillRect(70, 162, 130, 5);
+
+                // Painel Central
+                ctx.fillStyle = '#FFFFFF';
+                ctx.strokeStyle = 'rgba(10,25,47,0.16)';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.roundRect(70, 198, 1060, 360, 20);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#0A192F';
+                ctx.font = '900 84px "Orbitron", sans-serif';
+                ctx.fillText(`${count}`, 115, 305);
+                ctx.fillStyle = '#53647C';
+                ctx.font = 'bold 34px "JetBrains Mono", monospace';
+                ctx.fillText(`/ 193 ONU (${pct}%)`, 290, 300);
+
+                // Barra de Progresso
+                ctx.fillStyle = '#EDE8DF';
+                ctx.beginPath();
+                ctx.roundRect(115, 336, 970, 22, 11);
+                ctx.fill();
+                if (count > 0) {
+                    ctx.fillStyle = '#A8C3A6';
+                    ctx.beginPath();
+                    ctx.roundRect(115, 336, Math.max(24, (count / 193) * 970), 22, 11);
+                    ctx.fill();
+                }
+
+                // Brasil e P5
+                ctx.fillStyle = '#0A192F';
+                ctx.font = 'bold 20px "JetBrains Mono", monospace';
+                ctx.fillText(`BRASIL: ${recSet.has('br') ? 'RECONHECE FORMALMENTE' : 'NÃO RECONHECE FORMALMENTE'}`, 115, 412);
+
+                const p5Labels = P5.map(m => `${m.sigla}: ${recSet.has(m.iso2) ? 'SIM' : 'NÃO'}`).join('   ·   ');
+                ctx.fillStyle = '#53647C';
+                ctx.font = 'bold 18px "JetBrains Mono", monospace';
+                ctx.fillText(`CSNU (P5):  ${p5Labels}`, 115, 462);
+
+                ctx.fillStyle = '#C8102E';
+                ctx.font = 'bold 18px "JetBrains Mono", monospace';
+                ctx.fillText(`${t.ano}  ·  ${t.onuStatus}`, 115, 512);
+
+                ctx.fillStyle = '#53647C';
+                ctx.font = 'bold 16px "JetBrains Mono", monospace';
+                ctx.fillText('vitalegeo.com.br/ferramentas/reconhecimento-territorios/', 70, 622);
+
+                const a = document.createElement('a');
+                a.download = `reconhecimento-${t.id}-vitalegeo.png`;
+                a.href = canvas.toDataURL('image/png');
+                a.click();
+            });
+
+            // Popover touch fallback
+            const btnInfo = document.getElementById('btnInfoPopover');
+            const popoverBox = btnInfo ? btnInfo.closest('.hover-info-container') : null;
+            if (btnInfo && popoverBox) {
+                btnInfo.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    popoverBox.classList.toggle('is-active');
+                });
+                document.addEventListener('click', (e) => {
+                    if (!popoverBox.contains(e.target)) popoverBox.classList.remove('is-active');
+                });
+            }
+
+            window.addEventListener('resize', drawMap);
+
+            d3.json('/data/maps/countries-110m.json').then(world => {
+                const feats = topojson.feature(world, world.objects.countries).features
+                    .filter(f => !(f.properties && f.properties.name === 'Antarctica'));
+                worldFeatures = feats;
+                mapearFeatures(feats);
+                const loader = document.getElementById('loadingMap');
+                if (loader) loader.style.display = 'none';
+                renderAll();
+            }).catch(() => {
+                const loader = document.getElementById('loadingMap');
+                if (loader) loader.innerHTML = '<span class="text-xs font-mono text-[#C8102E]">Erro ao carregar malha cartográfica local.</span>';
+                renderAll();
+            });
+        })();
+    </script>
+</body>
+</html>

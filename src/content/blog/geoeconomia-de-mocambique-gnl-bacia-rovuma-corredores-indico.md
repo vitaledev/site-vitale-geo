@@ -84,6 +84,7 @@ Estendido por 2.470 km ao longo da costa sudeste da África, Moçambique funcion
 <p>A transformação de potencial geológico em renda contínua enfrenta dois gargalos claros no mapa moçambicano. O primeiro é a distância de quase dois mil quilômetros entre Maputo, no extremo sul, e os campos de gás e grafite de Cabo Delgado, no extremo norte, sem uma espinha dorsal ferroviária costeira contínua unindo os três corredores.</p>
 <p>O segundo é a vulnerabilidade climática e de segurança: ciclones tropicais recorrentes no Canal de Moçambique testam a infraestrutura portuária da Beira e de Nacala, enquanto a estabilidade de Cabo Delgado define o ritmo final de entrada dos megaprojetos terrestres de gás.</p>
 <p>Ainda assim, nenhum outro país da costa leste africana combina gás em águas profundas, grafite de nível mundial, titânio, energia hidrelétrica no Zambeze e três saídas marítimas vitais para seis economias vizinhas.</p>
+<p>Com a entrada gradual de capacidade de liquefação flutuante em Coral Norte, a expansão das rotas minerais para Malawi e Zâmbia e o avanço da demanda asiática por gás fora do Oriente Médio, o eixo Nacala–Rovuma tende a consolidar Moçambique como um dos principais nós energéticos e portuários do Oceano Índico até a próxima década.</p>
 
 <div class="my-8 p-6 bg-slate-900 border border-white/10 rounded-2xl not-prose text-center">
 <div class="w-10 h-10 rounded-full bg-amber-400/10 border border-amber-400/20 text-amber-400 flex items-center justify-center mx-auto mb-3">

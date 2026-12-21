@@ -3,6 +3,166 @@
 
 const blogPosts = [
     {
+        titulo: "Como a Noruega Perdeu Metade do Atlântico Norte Até Fixar Suas Fronteiras Atuais?",
+        categoria: "História",
+        data: "21 Dez 2026 - 07:30",
+        img: "/assets/img/blog/historia-da-noruega-kalmar-kiel-karlstad-barents-fronteiras.png",
+        link: "historia-da-noruega-kalmar-kiel-karlstad-barents-fronteiras/",
+        resumo: "Do domínio medieval sobre Islândia e Groenlândia ao Tratado de Kiel (1814), Karlstad (1905), Svalbard (1920) e Mar de Barents (2010): conheça o mapa norueguês."
+    },
+    {
+        titulo: "Por Que a Malásia Dividida Pelo Mar Controla Uma das Rotas Mais Sensíveis da Ásia?",
+        categoria: "Geopolítica",
+        data: "21 Dez 2026 - 09:15",
+        img: "/assets/img/blog/geopolitica-da-malasia-territorio-dividido-malaca-mar-da-china.png",
+        link: "geopolitica-da-malasia-territorio-dividido-malaca-mar-da-china/",
+        resumo: "Partida entre a Península Malaia e a Ilha de Bornéu por 640 km de mar, a Malásia guarda o Estreito de Malaca e disputa as águas dos bancos de Luconia com a China."
+    },
+    {
+        titulo: "Como o Cinturão do Cobre e o Corredor do Lobito Transformam a Geoeconomia da Zâmbia?",
+        categoria: "Geoeconomia",
+        data: "21 Dez 2026 - 11:00",
+        img: "/assets/img/blog/geoeconomia-da-zambia-cinturao-do-cobre-corredor-lobito.png",
+        link: "geoeconomia-da-zambia-cinturao-do-cobre-corredor-lobito/",
+        resumo: "Sem saída para o mar e cercada por oito vizinhos, a Zâmbia usa as jazidas do Copperbelt e a ferrovia de 830 km rumo ao Atlântico em Angola para redefinir suas rotas."
+    },
+    {
+        titulo: "Por Que o México Construiu Um Corredor Ferroviário de 303 km Para Competir Com o Canal do Panamá?",
+        categoria: "Geopolítica",
+        data: "21 Dez 2026 - 12:45",
+        img: "/assets/img/blog/corredor-interoceanico-tehuantepec-mexico-alternativa-panama.jpg",
+        link: "corredor-interoceanico-tehuantepec-mexico-alternativa-panama/",
+        resumo: "Ligando Salina Cruz no Pacífico a Coatzacoalcos no Golfo do México em apenas 303 km de trilhos, o Corredor Interoceânico do Istmo de Tehuantepec testa alternativa a Panamá."
+    },
+    {
+        titulo: "Como o Corredor IMEC Quer Ligar a Índia à Europa Cruzando o Deserto da Arábia Sem Passar Por Suez?",
+        categoria: "Geopolítica",
+        data: "21 Dez 2026 - 14:30",
+        img: "/assets/img/blog/corredor-imec-india-oriente-medio-europa-rotas-suez.jpg",
+        link: "corredor-imec-india-oriente-medio-europa-rotas-suez/",
+        resumo: "Combinando portos indianos e emiradenses, ferrovias pela Arábia Saudita e Jordânia e embarque em Haifa para a Europa, o IMEC busca encurtar o comércio em até 40%."
+    },
+    {
+        titulo: "Por Que Uma Ilha de 2,58 Quilômetros Quadrados Divide Brasil e Bolívia Há Mais de Um Século?",
+        categoria: "Fronteiras",
+        data: "21 Dez 2026 - 16:15",
+        img: "/assets/img/blog/ilha-suarez-guajara-mirim-fronteira-brasil-bolivia-petropolis.png",
+        link: "ilha-suarez-guajara-mirim-fronteira-brasil-bolivia-petropolis/",
+        resumo: "No Rio Mamoré diante de Guajará-Mirim, a Ilha Suárez fica mais perto da margem boliviana, mas pertence juridicamente ao Brasil desde o Tratado de Petrópolis de 1903."
+    },
+    {
+        titulo: "Por Que Estados Unidos e Canadá Ainda Disputam Uma Pequena Ilha Rochedo no Atlântico Norte?",
+        categoria: "Fronteiras",
+        data: "21 Dez 2026 - 18:00",
+        img: "/assets/img/blog/ilha-machias-seal-fronteira-disputada-estados-unidos-canada.jpg",
+        link: "ilha-machias-seal-fronteira-disputada-estados-unidos-canada/",
+        resumo: "Com apenas 8 hectares na boca da Baía de Fundy, Machias Seal Island abriga faroleiros da Guarda Costeira canadense em uma Zona Cinzenta reivindicada por Washington."
+    },
+    {
+        titulo: "Por Que a Índia Inteira Usa Um Único Fuso Horário Quebrado em Meia Hora?",
+        categoria: "Curiosidades",
+        data: "21 Dez 2026 - 19:30",
+        img: "/assets/img/blog/fuso-horario-unico-india-utc-530-mirzapur-chaibagaan.png",
+        link: "fuso-horario-unico-india-utc-530-mirzapur-chaibagaan/",
+        resumo: "Calculado sobre o meridiano 82°30'E perto de Mirzapur, o fuso UTC+5:30 cobre quase 3.000 km da Índia e faz o sol nascer às quatro da manhã nos campos de chá de Assam."
+    },
+    {
+        titulo: "Por Que Mianmar Construiu Uma Capital Gigante Com Avenidas de 20 Faixas no Meio do Interior?",
+        categoria: "Urbanismo",
+        data: "21 Dez 2026 - 21:00",
+        img: "/assets/img/blog/naypyidaw-capital-planejada-mianmar-avenidas-20-faixas.jpg",
+        link: "naypyidaw-capital-planejada-mianmar-avenidas-20-faixas/",
+        resumo: "Com 7.054 km² de território — seis vezes a área de Nova York — e vias de até 20 faixas quase vazias, Naypyidaw substituiu Yangon em 2005 por cálculo militar e geográfico."
+    },
+    {
+        titulo: "Quais São os Dez Países Com Mais Aeroportos e Pistas de Pouso do Mundo?",
+        categoria: "Rankings",
+        data: "21 Dez 2026 - 22:30",
+        img: "/assets/img/blog/ranking-paises-com-mais-aeroportos-do-mundo-factbook.png",
+        link: "ranking-paises-com-mais-aeroportos-do-mundo-factbook/",
+        resumo: "Dos mais de 16 mil campos de pouso dos Estados Unidos ao segundo lugar do Brasil com 5.297 pistas e à surpresa da China fora do Top 10: veja os dados do CIA Factbook."
+    },
+    {
+        titulo: "Como a Suécia Perdeu um Império Báltico e a Finlândia Até Fixar Suas Fronteiras Atuais?",
+        categoria: "História",
+        data: "10 Dez 2026 - 07:30",
+        img: "/assets/img/blog/historia-da-suecia-tratado-roskilde-fredrikshamn-fronteiras.png",
+        link: "historia-da-suecia-tratado-roskilde-fredrikshamn-fronteiras/",
+        resumo: "Do domínio do Báltico no Tratado de Roskilde (1658) à perda de um terço do território em Fredrikshamn (1809) e à separação da Noruega em 1905: conheça o mapa sueco."
+    },
+    {
+        titulo: "Por Que a Colômbia Entre Dois Oceanos e o Caribe Virou a Peça-Chave do Norte Sul-Americano?",
+        categoria: "Geopolítica",
+        data: "10 Dez 2026 - 09:15",
+        img: "/assets/img/blog/geopolitica-da-colombia-dois-oceanos-darien-san-andres-caribe.png",
+        link: "geopolitica-da-colombia-dois-oceanos-darien-san-andres-caribe/",
+        resumo: "Único país da América do Sul com costas no Caribe e no Pacífico, 2.219 km de fronteira com a Venezuela e o arquipélago de San Andrés: entenda a geopolítica colombiana."
+    },
+    {
+        titulo: "Como o Gás da Bacia do Rovuma e Três Corredores Portuários Transformam a Geoeconomia de Moçambique?",
+        categoria: "Geoeconomia",
+        data: "10 Dez 2026 - 11:00",
+        img: "/assets/img/blog/geoeconomia-de-mocambique-gnl-bacia-rovuma-corredores-indico.jpg",
+        link: "geoeconomia-de-mocambique-gnl-bacia-rovuma-corredores-indico/",
+        resumo: "Com 2.470 km no Canal de Moçambique, até 160 trilhões de pés cúbicos de gás em Cabo Delgado, grafite em Balama e três ferrovias para seis vizinhos, entenda Moçambique."
+    },
+    {
+        titulo: "Por Que o Estreito de Vilkitsky É o Gargalo Mais Gelado e Decisivo da Rota do Mar do Norte?",
+        categoria: "Geopolítica",
+        data: "10 Dez 2026 - 12:45",
+        img: "/assets/img/blog/estreito-de-vilkitsky-artico-russia-rota-mar-do-norte.png",
+        link: "estreito-de-vilkitsky-artico-russia-rota-mar-do-norte/",
+        resumo: "Com 55 km de largura a 77°57'N entre a Península de Taymyr e Severnaya Zemlya, entenda por que o Estreito de Vilkitsky dita o ritmo dos comboios no Ártico russo."
+    },
+    {
+        titulo: "Por Que o Projeto do Canal de Istambul Ameaça Abrir uma Brecha na Convenção de Montreux de 1936?",
+        categoria: "Geopolítica",
+        data: "10 Dez 2026 - 14:30",
+        img: "/assets/img/blog/canal-de-istambul-turquia-bosforo-convencao-montreux.png",
+        link: "canal-de-istambul-turquia-bosforo-convencao-montreux/",
+        resumo: "Com 45 km de extensão e 20,75 m de profundidade paralelos ao Bósforo, entenda por que o Canal de Istambul divide a Turquia, a Rússia e a OTAN sobre Montreux."
+    },
+    {
+        titulo: "Por Que a Tríplice Fronteira de Schengen no Rio Mosela Tem Um Trecho Sem Dono Único Entre Três Países?",
+        categoria: "Fronteiras",
+        data: "10 Dez 2026 - 16:15",
+        img: "/assets/img/blog/ponto-triplice-schengen-rio-mosela-luxemburgo-alemanha-franca.png",
+        link: "ponto-triplice-schengen-rio-mosela-luxemburgo-alemanha-franca/",
+        resumo: "Em 49°28'N no Rio Mosela, Luxemburgo, Alemanha e França não se tocam em um ponto fixo, mas em um segmento de 114 metros onde nasceu o Espaço Schengen em 1985."
+    },
+    {
+        titulo: "Por Que Três Ilhotas na Baía de Corisco Levaram Gabão e Guiné Equatorial a Uma Decisão Histórica em Haia?",
+        categoria: "Fronteiras",
+        data: "10 Dez 2026 - 18:00",
+        img: "/assets/img/blog/ilhas-mbane-gabao-guine-equatorial-golfo-da-guine.png",
+        link: "ilhas-mbane-gabao-guine-equatorial-golfo-da-guine/",
+        resumo: "Menores que um quilômetro quadrado, Mbanié, Cocotiers e Conga motivaram ocupação em 1972 e uma sentença da Corte Internacional de Justiça em 19 de maio de 2025."
+    },
+    {
+        titulo: "Por Que a Bandeira do Nepal É a Única Bandeira Nacional Não Retangular do Planeta?",
+        categoria: "Curiosidades",
+        data: "10 Dez 2026 - 19:30",
+        img: "/assets/img/blog/bandeira-do-nepal-unica-nao-retangular-matematica-constituicao.png",
+        link: "bandeira-do-nepal-unica-nao-retangular-matematica-constituicao/",
+        resumo: "Em vez de uma proporção simples como 2:3, a Constituição do Nepal traz um algoritmo geométrico de 24 passos para desenhar os dois triângulos herdados dos estandartes do Himalaia."
+    },
+    {
+        titulo: "Por Que o Egito Ergueu Uma Nova Capital no Deserto a 45 Quilômetros do Cairo?",
+        categoria: "Urbanismo",
+        data: "10 Dez 2026 - 21:00",
+        img: "/assets/img/blog/nova-capital-administrativa-egito-cairo-deserto-urbanismo.jpg",
+        link: "nova-capital-administrativa-egito-cairo-deserto-urbanismo/",
+        resumo: "Com cerca de 714 km² de área planejada, a Torre Icônica de 393,8 m e trens elétricos rumo ao Canal de Suez, entenda por que o Egito transfere ministérios para o deserto."
+    },
+    {
+        titulo: "Quais São os Dez Países Com as Maiores Malhas Rodoviárias do Mundo?",
+        categoria: "Rankings",
+        data: "10 Dez 2026 - 22:30",
+        img: "/assets/img/blog/ranking-maiores-malhas-rodoviarias-do-mundo.png",
+        link: "ranking-maiores-malhas-rodoviarias-do-mundo/",
+        resumo: "Da Índia (~6,7 milhões de km) e Estados Unidos (6,58 milhões) ao México (836 mil km) e ao contraste de pavimentação no Brasil e China, confira o Top 10 rodoviário."
+    },
+    {
         titulo: "Como o Tratado de Saint-Germain de 1919 Encolheu um Império de 676 Mil km² nas Fronteiras Atuais da Áustria?",
         categoria: "História",
         data: "09 Dez 2026 - 07:30",

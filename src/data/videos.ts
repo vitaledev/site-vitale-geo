@@ -94,6 +94,21 @@ export const videosLongos: VideoItem[] = [
 
 export const videosShorts: VideoItem[] = [
   {
+    "titulo": "Qual o país com a maior rede de metro do mundo?",
+    "id": "TfYahta_JZA",
+    "link": "https://www.youtube.com/watch?v=TfYahta_JZA"
+  },
+  {
+    "titulo": "Qual o país com mais satélites no espaço?",
+    "id": "fHrFK6ynkv0",
+    "link": "https://www.youtube.com/watch?v=fHrFK6ynkv0"
+  },
+  {
+    "titulo": "Qual o país que mais produz diamantes no mundo?",
+    "id": "k2VkO4lrI1o",
+    "link": "https://www.youtube.com/watch?v=k2VkO4lrI1o"
+  },
+  {
     "titulo": "Qual o país com mais carros eletricos no mundo?",
     "id": "9lWKQ2h9SYg",
     "link": "https://www.youtube.com/watch?v=9lWKQ2h9SYg"

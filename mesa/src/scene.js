@@ -1,31 +1,30 @@
 import {press} from './printing.js';
 import * as T from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import {studio} from './optics.js';
 import { arrange } from './objects.js';
 const rads=Math.PI/180;
 const clamp=(v,lo,hi)=>Math.min(hi,Math.max(lo,v));
 const blend=(a,b,p)=>a+(b-a)*p;
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
 export async function sceneView(canvas,actions){
-  const scene=new T.Scene(),cam=new T.OrthographicCamera(-8,8,5,-5,.1,100);
+  const distance=26;
+  const scene=new T.Scene(),cam=new T.PerspectiveCamera(2*Math.atan(5/distance)/rads,1,.1,85);
   const render=new T.WebGLRenderer({canvas,alpha:false,antialias:true,powerPreference:'high-performance'});
   render.shadowMap.enabled=true;render.shadowMap.type=T.PCFShadowMap;render.shadowMap.autoUpdate=false;
   render.toneMapping=T.ACESFilmicToneMapping;render.toneMappingExposure=.97;
   const loader=new T.TextureLoader();
   const textures={};
-  await Promise.all(['madeira','terra','atlas','rosa','capa','bilhete','badge'].map(async name=>{
+  await Promise.all(['grain','madeira','terra','atlas','rosa','capa','bilhete','badge'].map(async name=>{
     const t=await loader.loadAsync('/mesa/'+name+'.webp');t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;textures[name]=t;
   }));
-  const pmrem=new T.PMREMGenerator(render),room=new RoomEnvironment();
-  scene.environment=pmrem.fromScene(room,.05).texture;scene.environmentIntensity=.38;
-  pmrem.dispose();room.dispose();
-  const light=new T.DirectionalLight(0xffe1b6,2.43);light.position.set(-8,12,-4);
+  scene.environment=studio(render);scene.environmentIntensity=.8;
+  const light=new T.DirectionalLight(0xffe5c2,2.11);light.position.set(-6,10,-6);
   light.castShadow=true;light.shadow.mapSize.setScalar(innerWidth<700?1024:2048);
   Object.assign(light.shadow.camera,{left:-11,right:11,top:10,bottom:-10,near:.5,far:34});
   light.shadow.normalBias=.012;light.shadow.bias=-.00016;light.shadow.radius=4;
-  scene.add(light,new T.HemisphereLight(0xfff6e8,0xad7957,.38));
-  const fill=new T.DirectionalLight(0xaacfea,.35);fill.position.set(2,5,4);scene.add(fill);
-  const {paper,roots,models,extras,earth,pivot,pin,needle,spools,latitude}=arrange(scene,textures);
+  scene.add(light,new T.HemisphereLight(0xfff5df,0x896a52,.27));
+  const fill=new T.DirectionalLight(0x90c2ff,.54);fill.position.set(2,5,4);scene.add(fill);
+  const {atlasShade,atlasShadow,passShade,axis,beam,led,flap,curl,paper,roots,models,extras,earth,pivot,pin,needle,spools,latitude}=arrange(scene,textures);
   const input=new T.Vector2(),ray=new T.Raycaster();
   const layouts={},anim={},parallax={x:0,y:0};
   const sin=.407,cos=Math.sqrt(1-sin*sin);
@@ -65,15 +64,17 @@ export async function sceneView(canvas,actions){
     scale=portrait?Math.min(W/7.28,H/13.62):Math.min(W/15.8,H/10.32);
     render.setPixelRatio(Math.min(devicePixelRatio,innerWidth<850?1.65:1.5,Math.sqrt(3000000/(innerWidth*innerHeight))));
     render.setSize(innerWidth,innerHeight,false);
-    cam.left=-W/2;cam.right=W/2;cam.updateProjectionMatrix();
+    cam.aspect=aspect;cam.updateProjectionMatrix();
     const sx=portrait?Math.min(W,6.65):Math.min(W,17.7);
     for(const [key,d] of Object.entries(def)){
       const k=portrait?2:0,sc=scale*d[5]*(portrait&&['videos','paises'].includes(key) ? .91 : 1);
       const x=(d[k]-.5)*sx;
       const y=(d[k+1]-.5)*H;
       const z=(y+d[4]*sc*sin)/cos;
-      roots[key].position.set(x,0,z);roots[key].scale.setScalar(sc);
-      layouts[key]={x,y,z,sc};
+      // Preserve the projected footprint as perspective changes the distance.
+      const q=distance/(distance+(d[4]*sc+y*sin)/cos);
+      roots[key].position.set(x*q,0,z*q);roots[key].scale.setScalar(sc*q);
+      layouts[key]={x:x*q,y:y*q,z:z*q,sc:sc*q};
       const off=({paises:1.76,artigos:2.10,videos:1.48,ferramentas:1.49,jogos:1.55})[key]*sc;
       dimensions[key]={x:.5+x/W,y:.5+y/H,w:sc/W,h:sc/H,l:Math.min(.891,.5+(y+off)/H)};
     }
@@ -94,7 +95,11 @@ export async function sceneView(canvas,actions){
   }
   function hit(e){
     setPointer(e);
-    const h=ray.intersectObjects(Object.values(models),true).find(h=>!h.object.material.transparent);
+    const near=Object.keys(models).filter(k=>{
+      const d=dimensions[k];
+      return Math.abs(e.clientX/innerWidth-d.x)<d.w*(k==='artigos'?3.55:2.6)&&Math.abs(e.clientY/innerHeight-d.y)<d.h*2.8;
+    });
+    const h=ray.intersectObjects(near.map(k=>models[k]),true).find(h=>!h.object.material.transparent);
     let node=h?.object;
     while(node&&!node.userData.item)node=node.parent;
     return node?.userData.item||'';
@@ -151,7 +156,8 @@ export async function sceneView(canvas,actions){
     }else if(!active){const key=hit(e);if(key)actions.select(key)}
   });
   function invalidate(){if(!frame)frame=requestAnimationFrame(draw)}
-  let dx=0,dy=0;
+  let dx=0,dy=0, reelAngle=0, speed=0, compassTime=0, lastCompass=0, lastCurl=-1;
+  const origin=new T.Vector3(),offset=new T.Vector3();
   function draw(time){
     frame=0;
     const dt=Math.min(.07,(time-(prev||time-16))/1000);prev=time;
@@ -172,7 +178,7 @@ export async function sceneView(canvas,actions){
       if(u!==end)moving=true;
       models[k].position.y=u*.105;
     }
-    bookAngle();
+    if(bookAngle(dt))moving=true;
     const vx=active?0:parallax.x,vy=active?0:parallax.y;
     dx=blend(dx,vx,mix);dy=blend(dy,vy,mix);
     if(Math.abs(dx-vx)+Math.abs(dy-vy)>.002)moving=true;
@@ -195,7 +201,7 @@ export async function sceneView(canvas,actions){
       latitude.rotation.x=lat;
     }
     const r=progress*progress*(3-2*progress);
-    let x=dx,z=dy,zoom=1-angle*.082;
+    let x=0,z=0,height=0,zoom=1-angle*.065;
     if(focus){
       const f=layouts[focus];
       const side=innerWidth>=820 || (innerWidth>innerHeight&&innerHeight<=540);
@@ -203,20 +209,49 @@ export async function sceneView(canvas,actions){
       const magnify=fit/(focusWidth[focus]*f.sc);
       zoom=blend(zoom,magnify,r);
       x+=r*(f.x+(side?2.42*aspect/zoom:0));
-      z+=r*(f.z-(def[focus][4]+.10)*f.sc*sin/cos+(side?0:2.30/zoom/cos));
+      z=r*(f.z+(side?0:2.30*cos/zoom));
+      height=r*((def[focus][4]+.105)*f.sc-(side?0:2.30*sin/zoom));
     }
-    cam.zoom=zoom;cam.updateProjectionMatrix();cam.position.set(x,18*cos,z+18*sin);cam.lookAt(x,0,z);cam.updateMatrixWorld();
+    origin.set(x,height,z);
+    offset.set(dx*1.03,cos-angle*.045,sin+dy+angle*.118).normalize().multiplyScalar(distance/zoom);
+    cam.position.copy(origin).add(offset);cam.lookAt(origin);cam.updateMatrixWorld();
+    // Align the meridian normal with the centre ray in the country view.
+    const side=innerWidth>=820||(innerWidth>innerHeight&&innerHeight<=540);
+    const face=axis.parent;
+    const close=focus==='paises'?r:0;
+    face.rotation.order='XYZ';
+    face.rotation.x=-Math.acos(sin)+(side?0:Math.atan(2.30/distance)*close);
+    face.rotation.y=side?Math.atan(2.42*aspect/distance)*close:0;
     if(dirty)render.shadowMap.needsUpdate=true;
     render.render(scene,cam);
     if(moving)invalidate();
   }
-  function bookAngle(){
+  function bookAngle(dt){
+    let live=false;
+    const u=anim.artigos;
+    if(lastCurl!==u){curl(u);lastCurl=u}
+    flap.rotation.z=anim.jogos*.183;
+    if(hover==='ferramentas'&&!lastCompass)compassTime=1.3;
+    lastCompass=hover==='ferramentas';
+    compassTime=reduced.matches?0:Math.max(0,compassTime-dt);
+    const t=1.3-compassTime;
+    const wobble=compassTime>0?1.17*Math.exp(-3.55*t)*Math.sin(t*13.7):0;
+    if(compassTime>0)live=true;
+    const running=hover==='videos'&&!active;
+    speed=reduced.matches?0:blend(speed,running?3.1:0,1-Math.exp(-dt*(running?7:5)));
+    if(speed>.02){reelAngle=(reelAngle+speed*dt)%(2*Math.PI);live=true}
+    beam.visible=anim.videos>.015;
+    beam.material.uniforms.power.value=anim.videos*(.92+.08*Math.cos(reelAngle*19));
+    led.emissiveIntensity=.2+anim.videos*3.7;
     models.artigos.rotation.y=.095-.084*anim.artigos;
     models.jogos.rotation.y=-.235+.18*anim.jogos;
-    needle.rotation.y=-.21+.34*anim.ferramentas+1.34*Math.sin(anim.ferramentas*Math.PI);
-    for(const spool of spools)spool.rotation.y=-2.67*anim.videos;
+    atlasShade.rotation.y=atlasShadow.rotation.y=models.artigos.rotation.y;
+    passShade.rotation.y=models.jogos.rotation.y;
+    needle.rotation.y=-.21+.34*anim.ferramentas+wobble;
+    for(const spool of spools)spool.rotation.y=-reelAngle;
     if(!active&&anim.paises>0)goalLon=-.84-.55*anim.paises;
     else if(!active){goalLon=-.84;goalLat=0}
+    return live;
   }
   window.addEventListener('resize',layout);layout();
   return {
@@ -242,6 +277,7 @@ export async function sceneView(canvas,actions){
       if(free)orient(goalLat,goalLon);
       pivot.add(pin);
       pin.position.set(Math.cos(goalLat)*Math.cos(p.lng*rads),Math.sin(goalLat),-Math.cos(goalLat)*Math.sin(p.lng*rads)).multiplyScalar(1.441);
+      pin.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),pin.position.clone().normalize());
       pin.visible=true;invalidate()
     }
   }

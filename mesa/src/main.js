@@ -210,7 +210,12 @@ function fullUI(){
   }
   desk.classList.toggle('wide',expanded);
 }
-$('#expand').onclick=$('#full').onclick=fullscreen;
+$('#full').onclick=fullscreen;
+$('#expand').onclick=()=>{
+  if(active==='videos'&&!devices.tv.playing&&!document.fullscreenElement)devices.tv.toggle();
+  else if(active==='videos'&&devices.tv.playing)devices.tv.leave();
+  else fullscreen()
+};
 document.addEventListener('fullscreenchange',fullUI);
 
 for(const link of points){

@@ -1,6 +1,14 @@
 // BANCO DE DADOS DE JOGOS — VITALEGEO ARCADE
 const gamesDB = [
     {
+        titulo: "Duelo de Longitudes",
+        desc: "Santiago fica mais a leste que Nova York? Reno fica mais a oeste que Los Angeles? Desmascare as ilusões de meridianos do planeta no mapa interativo.",
+        icon: "ph-fill ph-compass",
+        cover: "/assets/img/jogos/duelo-longitudes.svg",
+        link: "/jogos/duelo-longitudes/",
+        badge: "DESAFIO DIÁRIO"
+    },
+    {
         titulo: "De Quem é Este Território?",
         desc: "Guiana Francesa, Groenlândia, Ilha da Páscoa, Socotra ou Península de Musandam: descubra qual país exerce soberania sobre 44 territórios ultramarinos, ilhas remotas e exclaves no mapa.",
         icon: "ph-fill ph-island",

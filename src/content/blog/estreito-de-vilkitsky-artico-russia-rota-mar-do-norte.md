@@ -76,6 +76,11 @@ Quase na latitude de 78° Norte, um canal de apenas 55 quilômetros separa a pon
 <p class="text-sm text-slate-300 leading-relaxed">Apenas cem quilômetros ao norte de Vilkitsky corre o Estreito de Shokalsky, entre as ilhas Bolchevique e Revolução de Outubro. Com largura próxima de 19 km e maior retenção de gelo preso nas enseadas insulares, ele serve apenas como rota secundária quando ventos de sul empurram temporariamente a banquisa de Vilkitsky contra o arquipélago.</p>
 </div>
 
+<h2>Militarização ártica, radares e rotas submarinas sob o gelo</h2>
+<p>Além dos comboios comerciais, o Estreito de Vilkitsky ocupa papel central na defesa ártica russa entre as Frotas do Norte (Murmansk) e do Pacífico (Vladivostok/Vilyuchinsk). Durante a Guerra Fria e após 2014, Moscou reativou e modernizou estações de radar, pistas aéreas e baterias costeiras ao longo das ilhas de Severnaya Zemlya, Franz Josef Land e Nova Zembla, transformando o corredor em área monitorada contra navios de superfície não autorizados.</p>
+<p>Do ponto de vista hidrográfico, o fundo irregular do estreito atinge profundidades máximas próximas a 210 metros no canal central, mas cai rapidamente junto aos baixios litorâneos das ilhas Geiberg e Maly Taymyr. Isso obriga embarcações de grande calado e submarinos nucleares em trânsito entre o Atlântico e o Pacífico a seguirem faixas estreitas previamente levantadas por batimetria militar.</p>
+<p>Mesmo com navios quebra-gelos cada vez mais potentes e satélites de monitoramento em tempo real, o verão ártico nunca oferece passagem totalmente previsível: ventos do quadrante norte podem fechar o canal de 55 quilômetros em menos de vinte e quatro horas com placas de gelo comprimido.</p>
+
 <h2>Por que o gargalo de 55 quilômetros define a estratégia polar</h2>
 <p>Enquanto o degelo sazonal alonga o calendário de navegação ártica, o Estreito de Vilkitsky permanece como o ponto onde se mede a viabilidade real da Rota do Mar do Norte fora do verão. Quem controla os comboios nucleares, as estações de radar e a hidrografia desse estreito de 55 quilômetros controla a passagem marítima mais curta entre o Atlântico Norte e o Pacífico.</p>
 

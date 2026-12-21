@@ -1,3 +1,5 @@
+import {television} from './television.js';
+import {turnLeaf} from './folio.js';
 import './devices.css';
 import './hardware.css';
 const $=s=>document.querySelector(s);
@@ -12,7 +14,9 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 export function createDevices({records,tone,print,openList,closeList}){
   const desk=$('#desk'),stage=$('#stage'),work=$('#work'),bar=$('#actionbar');
   const memory={};
-  let mode='',pos=0,request,playing=false,launched=false,touch=null;
+  const tv=television({desk,work,tune:d=>go(pos+d,d),openList});
+  let land;
+  let mode='',pos=0,request,launched=false,touch=null;
   const list=()=>records[mode];
   const item=()=>list()[pos];
   const wrap=i=>(i+list().length)%list().length;
@@ -22,7 +26,8 @@ export function createDevices({records,tone,print,openList,closeList}){
     try{sessionStorage.setItem('mesa-origin',JSON.stringify({path:url.pathname,hash:location.hash,channel:url.searchParams.get('canal')}))}catch{}
   });
   function end(){
-    request?.abort();playing=false;launched=false;mode='';
+    land?.();land=null;
+    request?.abort();tv.dispose();launched=false;mode='';
     stage.hidden=true;stage.inert=false;desk.classList.remove('station','listing','running');
     work.replaceChildren();$('#transport').replaceChildren();bar.hidden=true;
   }
@@ -50,6 +55,7 @@ export function createDevices({records,tone,print,openList,closeList}){
     pos=next;draw(dir);
   }
   function draw(dir=0){
+    land?.();land=null;
     request?.abort();desk.classList.toggle('running',launched);
     const r=item();memory[mode]=pos;
     const returnButton=$('#back');
@@ -59,49 +65,32 @@ export function createDevices({records,tone,print,openList,closeList}){
     $('#announce').textContent=r.title;
     $('#listBtn').hidden=launched;
     const nav=$('#transport');
+    const oldNumber=nav.querySelector('.counter')?.textContent;
     nav.replaceChildren();
     if(mode==='artigos'){
       const old=$('.spread');
-      const scrollTop=old?.querySelector('article')?.scrollTop||0;
-      const leaf=old&&dir?old.querySelector(dir>0?'.page-text':'.page-title').cloneNode(true):null;
+      const offset=old&&{right:old.querySelector('article').scrollTop,left:old.firstElementChild.scrollTop};
       work.innerHTML=`<div class="binding"><div class="spread">
         <div class="page-title"><div class="folio"><span>VitaleGeo</span>${html(r.category)}</div>
         <h2>${html(r.title)}</h2><figure><img src="${r.image||r.original||'/mesa/atlas.webp'}" alt=""></figure>
         <p>${html(r.description||'')}</p><small>${icon('clock')} ${r.readingTime||''}</small></div>
         <div class="page-text"><div class="folio"><span>Atlas</span>${pad(pos+1)} / ${list().length}</div>
-          <article tabindex="0" aria-label="Texto do artigo"><div class="single"></div><div id="copy">Abrindo o artigo…</div></article>
+          <article tabindex="0" aria-label="Texto do artigo"><div class="single"></div><div class="article-copy" id="copy">Abrindo o artigo…</div></article>
           <button class="corner" data-do="next" aria-label="Virar página"></button>
         </div>
       </div></div>`;
       $('.single').innerHTML=$('.page-title').innerHTML;
-      if(leaf&&!reduced.matches){
-        const sheet=document.createElement('div');sheet.className='turn '+(dir<0?'reverse':'');
-        leaf.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
-        sheet.inert=true;sheet.append(leaf);$('.spread').append(sheet);
-        const paragraph=sheet.querySelector('article');
-        if(paragraph)paragraph.scrollTop=scrollTop;
-        sheet.onanimationend=()=>sheet.remove();
-      }
       nav.innerHTML=button('prev','Artigo anterior','arrow-left','<span>Anterior</span>')+
         `<span class="counter">${pad(pos+1)} / ${list().length}</span>`+button('next','Próximo artigo','','<span>Próximo</span>'+icon('arrow-right'));
+      if(old&&dir&&!reduced.matches){
+        const counter=nav.querySelector('.counter');
+        const newNumber=counter.textContent;
+        counter.textContent=oldNumber;
+        land=turnLeaf(old,$('.spread'),dir,offset,()=>{counter.textContent=newNumber});
+      }
       readArticle(r);print(pos);
     }else if(mode==='videos'){
-      const poster=`<button class="poster" data-do="play" aria-label="Assistir ao vídeo"><img src="https://i.ytimg.com/vi/${r.id}/hqdefault.jpg" alt="">
-        <span>${icon('play')}</span><b>CH ${pad(pos+1)}</b></button>`;
-      work.innerHTML=`<div class="broadcast">
-        <div class="television"><div class="tube">${poster}</div>
-        <div class="dial-panel">${brand}<div class="display">CH ${pad(pos+1)}</div>
-          <button class="dial" data-do="next" style="--turn:${pos*32-45}deg" aria-label="Girar seletor de canal"></button><div class="speaker"></div>
-          <div class="led"></div></div></div>
-        <div class="remote">${brand}<div class="rocker">${button('next','Próximo canal','plus')}<span>CH</span>${button('prev','Canal anterior','minus')}</div>
-          ${button('play','Assistir ou parar','','<span>'+icon(playing?'stop':'play')+'</span>')}
-          ${button('list','Lista de canais','list')}</div></div>
-        <div class="now"><small>CANAL ${pad(pos+1)} · ${r.category}</small><h2>${html(r.title)}</h2><a href="${r.url}" target="_blank" rel="noopener noreferrer">YouTube ${icon('arrow-up-right')}</a></div>`;
-      if(playing)playVideo();
-      nav.innerHTML=Array.from({length:5},(_,i)=>{
-        const n=wrap(pos+i-2),v=list()[n];
-        return `<button class="channel" data-pos="${n}" title="${html(v.title)}" aria-label="Canal ${n+1}, ${html(v.title)}" aria-current="${pos===n}"><img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt=""><span>${pad(n+1)}</span></button>`
-      }).join('');
+      tv.face(r,pos+1);
     }else{
       const game=mode==='jogos';
       const thumb=(n)=>`<img loading="lazy" alt="" src="${list()[n].image}">`;
@@ -155,20 +144,7 @@ export function createDevices({records,tone,print,openList,closeList}){
       if(e.name!=='AbortError')copy.textContent='O texto não carregou. Abra a versão Editorial para ler.'
     }
   }
-  function playVideo(){
-    playing=true;
-    const v=item(),player=document.createElement('iframe');
-    player.src='https://www.youtube-nocookie.com/embed/'+v.id+'?autoplay=1&playsinline=1&rel=0';
-    player.title=v.title;player.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
-    player.referrerPolicy='strict-origin-when-cross-origin';player.allowFullscreen=true;
-    $('.tube').replaceChildren(player);
-    $('.remote [data-do="play"]').innerHTML=icon('stop');
-  }
   function play(){
-    if(mode==='videos'){
-      if(playing){playing=false;draw()}else playVideo();
-      return
-    }
     if(!['jogos','ferramentas'].includes(mode))return;
     $('#back').setAttribute('aria-label','Voltar à seleção');
     const frame=document.createElement('iframe');frame.title=item().title;
@@ -188,6 +164,7 @@ export function createDevices({records,tone,print,openList,closeList}){
     $('#back').focus({preventScroll:true});
   }
   function exitLive(){
+    if(mode==='videos')return tv.leave();
     if(!launched)return false;
     launched=false;$('#station-name').textContent=titles[mode];draw();return true
   }
@@ -221,6 +198,6 @@ export function createDevices({records,tone,print,openList,closeList}){
     }
   });
   $('#listBtn').onclick=openList;
-  return {start,go,exitLive,get current(){return mode},get index(){return pos}}
+  return {start,go,exitLive,tv,get current(){return mode},get index(){return pos}}
 }
 

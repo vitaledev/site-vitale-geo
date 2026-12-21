@@ -352,5 +352,16 @@ export const toolsDB: ToolItem[] = [
     categoria: "Geopolítica & Economia",
     badge: "1950–2050",
     tags: ["piramide etaria", "demografia", "envelhecimento", "brasil vs japao", "idade mediana", "previdencia", "bonus demografico", "transicao demografica", "onu"]
+  },
+  {
+    id: "reconhecimento-territorios",
+    titulo: "Mapa de Reconhecimento de Territórios Disputados",
+    desc: "Veja no mapa quais dos 193 membros da ONU reconhecem formalmente Taiwan, Kosovo, Palestina, Saara Ocidental, Somalilândia, Chipre do Norte e outros territórios.",
+    icon: "ph-bold ph-flag-banner",
+    cover: "/assets/img/atlas/ferramentas/reconhecimento-territorios.webp",
+    link: "/ferramentas/reconhecimento-territorios/",
+    categoria: "Geopolítica & Blocos",
+    badge: "SOBERANIA",
+    tags: ["territorios disputados", "reconhecimento diplomatico", "taiwan", "kosovo", "palestina", "saara ocidental", "somalilandia", "chipre do norte", "onu", "soberania"]
   }
 ];

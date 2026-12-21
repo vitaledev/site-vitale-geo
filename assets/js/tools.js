@@ -216,5 +216,12 @@ const toolsDB = [
         icon: "ph-bold ph-chart-bar-horizontal",
         cover: "/assets/img/ferramentas/piramides-etarias.svg",
         link: "/ferramentas/piramides-etarias/"
+    },
+    {
+        titulo: "Mapa de Reconhecimento de Territórios Disputados",
+        desc: "Veja no mapa quais dos 193 membros da ONU reconhecem formalmente Taiwan, Kosovo, Palestina, Saara Ocidental, Somalilândia, Chipre do Norte e outros territórios.",
+        icon: "ph-bold ph-flag-banner",
+        cover: "/assets/img/ferramentas/reconhecimento-territorios.svg",
+        link: "/ferramentas/reconhecimento-territorios/"
     }
 ];

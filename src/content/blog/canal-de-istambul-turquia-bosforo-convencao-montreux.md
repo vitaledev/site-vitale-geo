@@ -77,6 +77,10 @@ Se um canal artificial de 45 quilômetros for escavado a oeste de Istambul, o co
 <p class="text-sm text-slate-300 leading-relaxed">Mesmo que o Canal de Istambul fosse aberto no futuro entre o Mar Negro e o Mar de Mármara, qualquer navio precisaria obrigatoriamente atravessar o Estreito dos Dardanelos ao sul para alcançar o Mar Egeu e o Mediterrâneo. Como os Dardanelos continuam 100% regidos pela Convenção de Montreux de 1936, a brecha jurídica esbarraria na segunda porta do sistema de estreitos.</p>
 </div>
 
+<h2>A ilha artificial de Istambul e o impacto urbano de oito milhões de moradores</h2>
+<p>Se escavado na íntegra, o Canal de Istambul cortaria a metrópole em duas faixas na margem europeia, criando uma ilha de aproximadamente 650 quilômetros quadrados entre o Bósforo e o novo corredor de Küçükçekmece–Durusu. Cerca de oito milhões de habitantes residiriam nessa porção insular, dependentes de túneis rodoviários, linhas de metrô e pontes de grande vão para manter o deslocamento diário entre bairros periféricos e o centro histórico.</p>
+<p>Além da mobilidade, relatórios técnicos da prefeitura alertam que a escavação destruiria áreas florestais ao norte que funcionam como barreira térmica e reservatório de recarga hídrica, além de abrir terras agrícolas protegidas à especulação imobiliária ao longo das duas margens do canal. Esse contraste entre ambição geopolítica nacional e custo urbano local explica por que o projeto se tornou um dos temas mais polarizadores da política turca contemporânea.</p>
+
 <h2>O dilema entre receita portuária e estabilidade do Mar Negro</h2>
 <p>Na prática, o Canal de Istambul revelou-se menos uma obra iminente de engenharia e mais uma alavanca estratégica sobre quem controla a entrada do Mar Negro. Mesmo sem um metro cúbico escavado na calha principal, o projeto já obrigou Moscou, Washington e os aliados da OTAN a reafirmarem o peso da Convenção de Montreux para manter o equilíbrio naval na bacia.</p>
 

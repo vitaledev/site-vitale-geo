@@ -1,9 +1,11 @@
+import {foot,batchRigidParts} from './contact.js';
+import {finish,glass,projectorLight} from './optics.js';
 import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 const PI=Math.PI,TAU=PI*2;
 export function arrange(scene,tex){
   const mat=(color,metalness=0,roughness=.68,map=null)=>new T.MeshStandardMaterial({color,metalness,roughness,map});
-  const gold=mat(0xeaba66,.78,.28),brass=mat(0x986039,.75,.38),steel=mat(0x9da399,.81,.39),edge=mat(0xe5d6b6,.65,.32),black=mat(0x151817,.35,.33),caseMat=mat(0x394f48,.41,.54),leather=mat(0x4e221b),ivory=mat(0xf0dfb8),navy=mat(0x102645),red=mat(0xc8221c,.17,.32);
+  const gold=mat(0xffc66e,.83,.21),brass=mat(0xb17539,.8,.29),steel=mat(0x9da399,.81,.39),edge=mat(0xf3e5ce,.8,.26),black=mat(0x151817,.35,.33),caseMat=mat(0x294544,.41,.33),leather=mat(0x4e221b),ivory=mat(0xf0dfb8),navy=mat(0x102645),red=mat(0xc8221c,.17,.32);
   function group(parent,x=0,y=0,z=0,angle=0){const g=new T.Group();parent.add(g);g.position.set(x,y,z);g.rotation.y=angle;return g}
   function mesh(parent,geo,m,x=0,y=0,z=0,shadow=true){
     const o=new T.Mesh(geo,m);parent.add(o);o.position.set(x,y,z);o.castShadow=shadow;o.receiveShadow=true;return o
@@ -41,9 +43,14 @@ export function arrange(scene,tex){
     const o=plane(g,x,y,z,w,d,new T.MeshBasicMaterial({map:shadowMap,transparent:true,depthWrite:false,opacity,toneMapped:false}));o.receiveShadow=false;return o
   }
   tex.madeira.wrapS=tex.madeira.wrapT=T.RepeatWrapping;
-  tex.madeira.repeat.set(3,3);
-  const wood=mat(0xb2aaa0,.06,.61,tex.madeira);wood.bumpMap=tex.madeira;wood.bumpScale=.035;
-  const table=plane(scene,0,0,0,54,40.5,wood);table.rotation.order='YXZ';table.rotation.y=.047;
+  tex.madeira.repeat.set(3.42,3.42);
+  tex.grain.wrapS=tex.grain.wrapT=T.RepeatWrapping;
+  tex.grain.colorSpace=T.NoColorSpace;
+  tex.grain.repeat.set(2,2);
+  caseMat.bumpMap=leather.bumpMap=tex.grain;
+  leather.bumpScale=.013;caseMat.bumpScale=.004;
+  const wood=mat(0xc0b4a5,.035,.50,tex.madeira);wood.bumpMap=tex.madeira;wood.bumpScale=.055;
+  const table=plane(scene,0,0,0,54,40.5,wood);table.rotation.order='YXZ';table.rotation.y=.085;
   const roots={},models={};
   for(const key of ['paises','artigos','jogos','ferramentas','videos']){
     const root=roots[key]=group(scene);root.userData.key=key;
@@ -51,7 +58,8 @@ export function arrange(scene,tex){
   }
   // Brass meridian ring, turned base and independent terrestrial axis.
   const globe=models.paises;
-  contact(roots.paises,.16,.32,4.0,3.9,.94);contact(roots.paises,.67,.57,4.5,4.1,.50);
+  foot(roots.paises,2.32,2.32,1.16,.06,.07,0,.18,.96);
+  foot(roots.paises,3.17,3.16,1.58,.67,.75,0,.48,.70);
   const turned=mat(0x4c271b,.13,.32);
   for(const [y,r,t,h,m] of [[.07,1.07,1.05,.13,turned],[.15,1.04,1.04,.06,gold],[.23,1.02,.9,.11,turned],[.33,.9,.74,.09,turned],[.405,.74,.45,.06,brass],[.48,.41,.22,.11,gold],[.64,.2,.15,.26,brass]]) cyl(globe,0,y,0,r,h,m,t);
   ring(globe,0,.35,0,.83,.026,gold);
@@ -73,13 +81,27 @@ export function arrange(scene,tex){
     cyl(axis,0,s*1.68,0,.091,.031,gold);
     cyl(axis,0,s*1.565,0,.121,.025,black);
   }
+  const yoke=group(globe,0,2.15,0);
+  yoke.rotation.x=.105;
+  ring(yoke,0,0,0,1.49,.029,brass);
+  ring(yoke,0,.029,0,1.49,.011,gold);
+  ring(yoke,0,-.027,0,1.49,.011,gold);
+  for(const side of [-1,1]){
+    const ax=group(globe,side*1.462,2.15,0);
+    cyl(ax,0,0,0,.051,.19,gold).rotation.z=PI/2;
+    cyl(ax,side*.11,0,0,.076,.057,brass).rotation.z=PI/2;
+  }
   const latitude=group(axis),pivot=group(latitude),earth=mesh(pivot,new T.SphereGeometry(1.414,128,80),mat(0xeaffff,.095,.37,tex.terra));
   earth.material.bumpMap=tex.terra;earth.material.bumpScale=.009;
-  const pin=mesh(axis,new T.SphereGeometry(.042,16,10),red,0,0,1.435);pin.visible=false;
+  const pin=group(pivot);
+  cyl(pin,0,.045,0,.011,.14,brass).rotation.x=0;
+  mesh(pin,new T.SphereGeometry(.047,24,18),red,0,.103,0);
+  ring(pin,0,-.022,0,.067,.009,gold);pin.visible=false;
   pivot.rotation.y=-.72;
   // Bound atlas. Both leaves share the same printed chart and curved spine.
   const book=models.artigos;
-  contact(roots.artigos,.14,.15,9.4,6.58,.98);
+  const atlasShade=foot(roots.artigos,6.32,4.38,.09,.061,.088,.095,.126,.83);
+  const atlasShadow=foot(roots.artigos,6.28,4.31,.16,.248,.237,.095,.25,.54);
   book.rotation.y=.095;
   box(book,0,.118,0,6.25,.16,4.38,leather,.07);
   box(book,0,.19,0,.26,.21,4.46,leather,.09);
@@ -94,32 +116,54 @@ export function arrange(scene,tex){
       leaf.rotation.y=side*(i%3)*.003;
     }
   }
-  const geo=new T.PlaneGeometry(6.08,4.2,120,18);
+  const geo=new T.PlaneGeometry(6.08,4.2,104,50);
   const v=geo.attributes.position;
   for(let i=0;i<v.count;i++){
     const x=Math.abs(v.getX(i)),z=v.getY(i);
-    v.setZ(i,.445+.25*(1-Math.exp(-x*6))*Math.exp(-x*.77)+.02*Math.sin(z*4+x*2)*x/3)
+    v.setZ(i,.433+.37*(1-Math.exp(-x*5.5))*Math.exp(-x*.80)+.013*Math.sin(z*4+x*2)*x/3+.054*Math.pow(Math.max(0,x-2.62+Math.abs(z)*.26),3))
   }
   geo.computeVertexNormals();
   const paper=image('atlas',0xe3dcc7);paper.side=T.DoubleSide;
   const pages=mesh(book,geo,paper);pages.rotation.x=-PI/2;
-  box(book,.04,.249,2.45,.21,.025,.99,mat(0x9a201a),.005).rotation.y=-.07;
+  const flatLeaf=v.array.slice();
+  function curl(u){
+    for(let i=0;i<v.count;i++){
+      const x=flatLeaf[3*i],y=flatLeaf[3*i+1],corner=Math.max(0,x-y*.62-2.8);
+      const lift=corner*corner*u*.226;
+      v.setXYZ(i,x-lift*.42,y+lift*.21,flatLeaf[3*i+2]+lift)
+    }
+    v.needsUpdate=true;geo.computeVertexNormals()
+  }
+  // Satin bookmark, wrapped over the block and cut into a swallowtail.
+  const silk=mat(0x9b1815,.07,.38);
+  const weave=new T.PlaneGeometry(.228,1,8,32),wv=weave.attributes.position;
+  for(let i=0;i<wv.count;i++){
+    const x=wv.getX(i),t=.5-wv.getY(i);
+    const tail=Math.max(0,t-.85)*(1-Math.abs(x)*8.78);
+    wv.setXYZ(i,x+.05+t*.13,.022+.268*(1-Math.tanh((t-.33)*9))*.5+.006*Math.sin(x*35),1.99+t-.78*tail)
+  }
+  weave.computeVertexNormals();silk.side=T.DoubleSide;mesh(book,weave,silk);
   box(book,1.61,.25,-2.19,.24,.05,.49,red,.008);
   // A partially slipped boarding pass and gold-stamped leather passport.
   const pass=models.jogos;pass.rotation.y=-.235;
-  contact(roots.jogos,0,.1,3.7,4.5);
+  const passShade=foot(roots.jogos,2.19,2.93,.08,.088,.116,-.235,.177,.82);
+  foot(roots.jogos,3.54,1.86,.02,.51,.07,.385,.07,.62);
   const ticket=group(pass,.45,.045,-.1,.62);
   box(ticket,0,0,0,3.54,.036,1.86,ivory,.012);plane(ticket,0,.021,0,3.54,1.86,image('bilhete'));
   box(pass,0,.11,0,2.15,.08,2.94,navy,.04);
   box(pass,.008,.19,0,2.08,.103,2.87,ivory,.04);
-  box(pass,0,.273,0,2.16,.086,2.95,navy,.04);
+  const flap=group(pass,-1.056,.27,0);
+  box(flap,1.056,.003,0,2.16,.086,2.95,navy,.04);
   box(pass,-1.058,.195,0,.098,.22,2.92,navy,.044);
   for(let i=0;i<3;i++)box(pass,-1.070,.222,(i-1)*1.186,.072,.186,.048,brass);
-  const cover=image('capa');cover.roughness=.52;cover.metalness=.1;cover.bumpMap=tex.capa;cover.bumpScale=.015;
-  plane(pass,.008,.319,0,2.10,2.89,cover);
+  const cover=image('capa');cover.roughness=.52;cover.metalness=.1;cover.bumpMap=tex.grain;cover.bumpScale=.015;
+  plane(flap,1.064,.049,0,2.10,2.89,cover);
+  box(flap,1.024,-.039,0,2.02,.013,2.83,ivory,.005);
+  for(const x of [-.98,.97])box(pass,x,.156,1.459,.066,.11,.012,brass,.003);
   // Pocket compass with inset printed dial, magnetic needle and bail.
   const compass=models.ferramentas;compass.rotation.y=-.24;
-  contact(roots.ferramentas,0,.08,3.98,3.92);
+  foot(roots.ferramentas,2.75,2.75,1.375,.08,.11,0,.148,.91);
+  foot(roots.ferramentas,2.72,2.72,1.36,.29,.33,0,.23,.62);
   const R=1.30;
   ring(compass,0,.23,-1.65,.265,.058,gold);
   rod(compass,[0,.22,-1.20],[0,.22,-1.51],.131,brass);
@@ -129,7 +173,7 @@ export function arrange(scene,tex){
   ring(compass,0,.12,0,R,.04,gold);
   cyl(compass,0,.43,0,1.33,.084,gold);
   cyl(compass,0,.486,0,1.225,.055,black);
-  decal(compass,0,.518,0,1.174,image('rosa'));
+
   ring(compass,0,.525,0,1.192,.022,gold);
   ring(compass,0,.491,0,1.287,.029,brass);
   marks(compass,1.30,.478,136,.061,.013,brass);
@@ -139,12 +183,20 @@ export function arrange(scene,tex){
     cyl(compass,x,.494,z,.028,.022,steel,.028,12);
     box(compass,x,.506,z,.04,.005,.008,black,0).rotation.y=a;
   }
-  const needle=group(compass,0,.571,0);
+  cyl(compass,0,.544,0,1.197,.047,brass);
+  decal(compass,0,.569,0,1.16,image('rosa'));
+  ring(compass,0,.584,0,1.158,.023,gold);
+  ring(compass,0,.553,0,1.219,.017,edge);
+  const needle=group(compass,0,.62,0);
   for(const sign of [-1,1])rod(needle,[0,0,0],[0,0,sign*.93],.113,sign<0?red:navy,.001,4);
   cyl(needle,0,.083,0,.108,.13,gold);cyl(needle,0,.159,0,.051,.03,black);
+  glass(compass);
+  ring(needle,0,.148,0,.092,.009,edge);
+  for(let i=0;i<3;i++)ring(compass,0,.284,-1.65,.246+.017*i,.005,brass);
   // 16mm projector. Reel apertures are cut through the rotating spools.
   const projector=models.videos;projector.rotation.y=-.28;
-  contact(roots.videos,.15,.21,5.6,3.75,.95);contact(roots.videos,.50,.39,5.6,3.54,.62);
+  foot(roots.videos,3.04,1.86,.21,.18,.15,-.28,.215,.97);
+  foot(roots.videos,3.27,2.34,.55,.6,.38,-.28,.38,.70);
   for(const x of [-1.07,1.07])for(const z of [-.48,.54])cyl(projector,x,.15,z,.156,.24,black);
   box(projector,0,.27,0,2.92,.16,1.59,black,.065);
   box(projector,0,.74,0,2.87,.94,1.52,caseMat,.14);
@@ -174,6 +226,9 @@ export function arrange(scene,tex){
   }
   for(const [x,r,len,m] of [[-1.49,.525,.36,black],[-1.69,.46,.16,brass],[-1.89,.412,.32,black],[-2.07,.47,.094,gold],[-2.14,.439,.091,black],[-2.2,.36,.048,mat(0x476782,.4,.18)]])rod(projector,[x-len/2,.78,.115],[x+len/2,.78,.115],r,m,r,48);
   for(let i=0;i<7;i++)rod(projector,[-1.73-i*.041,.78,.115],[-1.749-i*.041,.78,.115],.426,steel,.426,48);
+  const beam=projectorLight(projector);
+  const led=mat(0xef6424,.11,.25);led.emissive.set(0xff510a);led.emissiveIntensity=.16;
+  cyl(projector,.293,1.316,.566,.030,.038,led);
   const spools=[];
   for(const s of [-1,1]){
     const reel=group(projector,s*.849,1.41,-.515);spools.push(reel);
@@ -186,6 +241,11 @@ export function arrange(scene,tex){
     }
     const disk=mesh(reel,new T.ExtrudeGeometry(shape,{depth:.04,bevelSize:.01,bevelThickness:.012,bevelSegments:2,curveSegments:32}),edge,0,.232,0);disk.rotation.x=-PI/2;
     ring(reel,0,.28,0,.77,.017,steel);ring(reel,0,.28,0,.224,.018,brass);
+    for(let j=0;j<6;j++){
+      const a=j*TAU/6;
+      ring(reel,.502*Math.cos(a),.279,.502*Math.sin(a),.191,.012,steel);
+    }
+    marks(reel,.708,.279,48,.052,.012,brass);
     cyl(reel,0,.3,0,.19,.095,black);cyl(reel,0,.36,0,.125,.055,gold);cyl(reel,0,.405,0,.049,.067,steel);
   }
   // Desk edges. The map leaves, pencil, straightedge and clips frame the controls.
@@ -228,5 +288,7 @@ export function arrange(scene,tex){
     box(g,1.32,.2,0,.18,.395,4.26,i===1?leather:caseMat,.065);
     for(const z of [-1.8,-1.63,1.63,1.8])box(g,1.32,.2,z,.204,.413,.045,gold);
   }
-  return {paper,roots,models,extras,axis,earth,pivot,pin,needle,spools,latitude};
+  batchRigidParts([projector,...spools,book,pass,compass,globe,axis,dividers, ...edgeStack.children]);
+  finish(scene,{paper,edge,wood,earth,cover});
+  return {atlasShade,atlasShadow,passShade,beam,led,flap,curl,paper,roots,models,extras,axis,earth,pivot,pin,needle,spools,latitude};
 }

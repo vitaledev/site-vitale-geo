@@ -52,7 +52,7 @@
 @media(max-width:819px){
   #desk{--bar:65px}
   #actionbar{padding:0 3vw}
-  #actionbar #back,#actionbar .actions>*,#transport button:not(.channel){font-size:12px;gap:6px;padding-inline:13px;height:40px}
+  #actionbar #back,#actionbar .actions>*,#transport button{font-size:12px;gap:6px;padding-inline:13px;height:40px}
   #actionbar #expand{width:40px}
   #desk:not(.station) #actionbar{width:100%}
   #spinbox{left:auto;right:3vw;top:calc(var(--bar) + 2px);bottom:auto;transform:none}
@@ -65,13 +65,10 @@
   .page-title h2{font-size:25px}
   .page-title p{font-size:15px}
   .page-text>article{padding-right:8px;margin-right:-9px}
-  .now h2{font-size:23px}
-  .now small{font-size:10px}
-  .channel{width:16vw}
 }
 @media(max-width:680px),(max-aspect-ratio:7/9){
-  #actionbar #back span,.running #back:after,#transport button:not(.channel) span{display:none}
-  #actionbar #back,#transport button:not(.channel):not([data-do=list]){width:42px;padding:0}
+  #actionbar #back span,.running #back:after,#transport button span{display:none}
+  #actionbar #back,#transport button:not([data-do=list]){width:42px;padding:0}
   #actionbar .actions{gap:5px}
   #actionbar .actions>*{font-size:11px;padding:0 10px}
   #actionbar #listBtn i{display:none}
@@ -84,16 +81,6 @@
   .turn{width:100%}.turn>.page-title{display:flex}
   .binding{max-height:none}
   #transport .counter{min-width:120px}
-  .broadcast{flex-direction:column;gap:4.4vh}
-  .television{width:100%;grid-template-columns:minmax(0,1fr) 13%;border-radius:14px}
-  .remote{width:min(94%,440px);height:72px;flex-direction:row;transform:rotate(-2deg);border-radius:22px;padding:6px 8px;background:linear-gradient(#424442,#272929 40%,#191a19)}
-  .remote .device-logo{width:18%}
-  .remote button,.remote>button{width:44px;height:44px;font-size:17px}
-  .rocker{width:auto;display:flex;align-items:center;flex-direction:row-reverse}
-  .rocker span{font-size:12px}
-  .display{font-size:2cqw}
-  .channel{width:16vw}
-  .channel span{font-size:10px}
   .handheld,.instrument{grid-template-columns:100%;padding:0 3vw 3vw;border-radius:22px;width:min(100%,54vh)}
   .handheld{padding-top:3vw;row-gap:2.8vh}
   .glass{grid-row:1;grid-column:1;padding:0 2.4cqw 2.4cqw;border-radius:16px}
@@ -128,20 +115,12 @@
 @media(max-height:550px) and (orientation:landscape){
   #desk,#desk.wide{--bar:48px}
   #stage,#desk.wide #stage{padding-bottom:6px;gap:10px}
-  #transport button:not(.channel),#actionbar #back,#actionbar .actions>*{height:36px;font-size:11px}
+  #transport button,#actionbar #back,#actionbar .actions>*{height:36px;font-size:11px}
   #desk:not(.station) #actionbar{width:50%}
   #spinbox{top:auto;bottom:12%;left:25.8%;right:auto;transform:translateX(-50%)}
   #globetip{top:auto;bottom:1%;background:none}
   .station.listing #drawer{height:100%}
-  #desk[data-active=videos] #transport{display:none}
-  .now small,.spec p,.instrument .spec p{display:none}
-  .now h2{font-size:16px}
-  .broadcast,.wide .broadcast{width:min(85%,136vh);gap:3vw;flex-direction:row}
-  .remote{width:11%;height:36cqw;flex-direction:column;transform:rotate(4deg);padding:0}
-  .remote .device-logo,.remote [data-do=list]{display:none}
-  .remote button,.remote>button{width:8cqw;height:8cqw;font-size:14px}
-  .rocker{flex-direction:column}
-  .television{width:81%}
+  .spec p,.instrument .spec p{display:none}
   .binding:after{display:none}
   .spec h2,.instrument .spec h2{font-size:18px}
   .spec button{font-size:12px;padding:.6em 1em}
@@ -158,15 +137,9 @@
 #desk.running #station-name{font-size:clamp(17px,1.4vw,24px);max-width:43%}
 #desk:not(.station) #actionbar #back{width:auto;padding-inline:15px}
 @media(max-width:680px){#desk:not(.station) #actionbar #back span{display:inline}}
-#desk.wide[data-active=videos] .broadcast{width:min(100%,157vh)}
 @media(max-width:680px){
- #desk.wide .television{display:block;width:100%;padding:0;border-radius:0;box-shadow:none}
- #desk.wide .dial-panel,#desk.wide .television:before,#desk.wide .television:after{display:none}
- #desk.wide .tube{border-radius:0;box-shadow:none}
- #desk.wide[data-active=videos] .broadcast{width:100%}
 }
 @media(max-height:550px) and (orientation:landscape){
- #desk.wide[data-active=videos] .broadcast{width:min(100%,139vh)}
 }
 @media(max-width:680px) and (orientation:landscape){
  .handheld,.instrument,#desk.wide :is(.handheld,.instrument){grid-template-columns:100%;width:min(100%,138vh);padding:6px}
