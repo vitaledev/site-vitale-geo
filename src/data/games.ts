@@ -12,6 +12,17 @@ export interface GameItem {
 
 export const gamesDB: GameItem[] = [
   {
+    id: "duelo-distancias",
+    titulo: "Duelo de Distâncias",
+    desc: "Recife fica mais perto de Cabo Verde ou de Porto Alegre? Tóquio fica mais perto de Moscou ou de São Francisco? Desmascare as ilusões de distância do globo no mapa interativo.",
+    icon: "ph-fill ph-path",
+    cover: "/assets/img/atlas/jogos/duelo-distancias.webp",
+    link: "/jogos/duelo-distancias/",
+    categoria: "Mapa Mudo & Localização",
+    badge: "DESAFIO DIÁRIO",
+    tags: ["duelo de distancias", "qual fica mais perto", "distancia geodesica", "ortodromia", "recife cabo verde", "mercator", "diario", "sobrevivencia", "blitz"]
+  },
+  {
     id: "duelo-longitudes",
     titulo: "Duelo de Longitudes",
     desc: "Santiago fica mais a leste que Nova York? Reno fica mais a oeste que Los Angeles? Desmascare as ilusões de meridianos do planeta no mapa interativo.",

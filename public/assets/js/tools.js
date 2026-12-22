@@ -223,5 +223,12 @@ const toolsDB = [
         icon: "ph-bold ph-flag-banner",
         cover: "/assets/img/ferramentas/reconhecimento-territorios.svg",
         link: "/ferramentas/reconhecimento-territorios/"
+    },
+    {
+        titulo: "Quem Tem Mais Vizinhos?",
+        desc: "Explore o ranking mundial de fronteiras terrestres de 198 países, conexões ultramarinas como França e Brasil e comparador lado a lado.",
+        icon: "ph-bold ph-signpost",
+        cover: "/assets/img/ferramentas/quem-tem-mais-vizinhos.svg",
+        link: "/ferramentas/quem-tem-mais-vizinhos/"
     }
 ];

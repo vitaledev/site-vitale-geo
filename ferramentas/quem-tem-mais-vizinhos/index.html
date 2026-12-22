@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth bg-[#F5F2EB]">
+<head>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="canonical" href="https://www.vitalegeo.com.br/ferramentas/quem-tem-mais-vizinhos/">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quem Tem Mais Vizinhos? Ranking de Fronteiras Terrestres | VitaleGeo</title>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="alternate" type="application/rss+xml" title="VitaleGeo | Feed RSS" href="https://www.vitalegeo.com.br/rss.xml">
+    <meta name="description" content="Explore o ranking mundial de países com mais vizinhos terrestres, descubra por que a França faz fronteira com o Brasil e compare as conexões de 198 nações no mapa.">
+    <meta name="keywords" content="quem tem mais vizinhos, ranking fronteiras terrestres, paises com mais fronteiras, russia china 14 vizinhos, brasil 10 vizinhos, franca fronteira brasil, fronteiras do mundo, geopolitica, vitalegeo">
+
+    <!-- Open Graph / Redes Sociais -->
+    <meta property="og:title" content="Quem Tem Mais Vizinhos? Ranking de Fronteiras Terrestres | VitaleGeo">
+    <meta property="og:description" content="Descubra quais países têm mais vizinhos no planeta, explore as conexões no mapa e no globo 3D e compare fronteiras lado a lado.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.vitalegeo.com.br/ferramentas/quem-tem-mais-vizinhos/">
+    <meta property="og:image" content="https://www.vitalegeo.com.br/assets/img/ferramentas/quem-tem-mais-vizinhos.svg">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Quem Tem Mais Vizinhos? | VitaleGeo">
+    <meta name="twitter:description" content="Ranking interativo de fronteiras terrestres de 198 países, com mapa, globo 3D e comparador de vizinhos em comum.">
+    <meta name="twitter:image" content="https://www.vitalegeo.com.br/assets/img/ferramentas/quem-tem-mais-vizinhos.svg">
+
+    <!-- Google AdSense Oficial VitaleGeo -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6879770260785828" crossorigin="anonymous"></script>
+
+    <!-- Tailwind CSS & Estilos VitaleGeo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/assets/css/style.css">
+
+    <!-- Tipografia Oficial VitaleGeo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- D3.js v7 & TopoJSON -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://unpkg.com/topojson-client@3"></script>
+
+    <!-- Cérebro Geográfico Local & Telemetria -->
+    <script src="/assets/js/cerebro-geo.js"></script>
+    <script defer src="/assets/js/measure.js"></script>
+
+    <!-- Schema.org Estruturado -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Quem Tem Mais Vizinhos? Ranking de Fronteiras Terrestres",
+      "url": "https://www.vitalegeo.com.br/ferramentas/quem-tem-mais-vizinhos/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "pt-BR",
+      "description": "Ferramenta cartográfica interativa que calcula e ranqueia todos os países pelo número de fronteiras terrestres internacionais, com mapa mundial, globo 3D e comparador.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "VitaleGeo"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      }
+    }
+    </script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'system-ui', 'sans-serif'],
+                        heading: ['Montserrat', 'system-ui', 'sans-serif'],
+                        display: ['Orbitron', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    },
+                    colors: {
+                        geoBg: '#F5F2EB',
+                        geoCard: '#FFFFFF',
+                        geoNavy: '#0A192F',
+                        geoSage: '#A8C3A6',
+                        geoRed: '#C8102E',
+                        geoSlate: '#53647C'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .dropdown-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .dropdown-scroll::-webkit-scrollbar-thumb {
+            background: rgba(10, 25, 47, 0.25);
+            border-radius: 9999px;
+        }
+        .sphere-ocean {
+            fill: #EAF0F6;
+            stroke: #0A192F;
+            stroke-width: 1.1;
+            stroke-opacity: 0.28;
+        }
+        .graticule-line {
+            fill: none;
+            stroke: #0A192F;
+            stroke-width: 0.45;
+            stroke-opacity: 0.1;
+            pointer-events: none;
+        }
+        .country-poly {
+            stroke: #0A192F;
+            stroke-width: 0.5;
+            stroke-opacity: 0.36;
+            cursor: pointer;
+            transition: opacity 0.16s ease, stroke-width 0.16s ease;
+        }
+        .country-poly:hover {
+            opacity: 0.86;
+            stroke-width: 1.25;
+            stroke-opacity: 0.9;
+        }
+        .country-focus {
+            stroke: #0A192F !important;
+            stroke-width: 1.4 !important;
+            stroke-opacity: 1 !important;
+        }
+        .border-arc {
+            fill: none;
+            stroke: #C8102E;
+            stroke-width: 1.6;
+            stroke-dasharray: 4 3;
+            stroke-opacity: 0.72;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body data-atlas="ferramentas" class="bg-[#F5F2EB] text-[#0A192F] font-sans antialiased selection:bg-[#C8102E] selection:text-white min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+    <!-- Navegação Flutuante em Pílula -->
+    <nav class="floating-pill-nav">
+        <div class="px-4 sm:px-6 h-16 flex justify-between items-center w-full">
+            <a href="/" class="flex items-center gap-2.5 group" aria-label="VitaleGeo Início">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center text-[#0A192F] group-hover:text-[#C8102E] group-hover:scale-105 transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" class="w-full h-full" fill="none">
+                        <path stroke="currentColor" stroke-width="15" stroke-linecap="butt" stroke-linejoin="miter" d="M 193 63 A 92 92 0 1 0 220 128 L 154 128" />
+                        <rect x="123" y="14" width="10" height="20" rx="2" fill="currentColor"/>
+                        <rect x="123" y="222" width="10" height="20" rx="2" fill="currentColor"/>
+                        <rect x="14" y="123" width="20" height="10" rx="2" fill="currentColor"/>
+                        <ellipse cx="128" cy="128" rx="48" ry="92" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5" opacity="0.4"/>
+                        <line x1="128" y1="36" x2="128" y2="220" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 5" opacity="0.35"/>
+                        <line x1="36" y1="128" x2="136" y2="128" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5" opacity="0.4"/>
+                        <path fill="currentColor" d="M 74 76 L 94 76 L 118 156 L 142 76 L 162 76 L 128 180 C 124 190 112 190 108 180 Z"/>
+                    </svg>
+                </div>
+                <span class="text-base sm:text-lg font-['Orbitron',sans-serif] font-black tracking-wider leading-none text-[#0A192F] group-hover:text-[#C8102E] transition">
+                    VITALEGEO
+                </span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-1 text-xs font-medium text-[#53647C] bg-white/75 p-1 rounded-full border border-[#0A192F]/10 shadow-sm">
+                <a href="/" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Início</a>
+                <a href="/blog" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Posts</a>
+                <a href="/ferramentas" class="px-3 py-1 rounded-full text-[#0A192F] bg-white font-semibold shadow-xs">Ferramentas</a>
+                <a href="/jogos" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Jogos</a>
+                <a href="/videos" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Vídeos</a>
+            </div>
+
+            <a href="/ferramentas" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0A192F] hover:text-[#C8102E] transition px-3 min-h-[44px] sm:min-h-[36px] rounded-full bg-white border border-[#0A192F]/10 shadow-sm">
+                <i class="ph-bold ph-arrow-left"></i>
+                <span class="hidden sm:inline">Ferramentas</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Grade Desktop 3 Colunas com AdSense Lateral Não Intrusivo -->
+    <div class="w-full max-w-[1700px] mx-auto flex justify-center gap-6 px-4 pt-28 sm:pt-32 pb-12">
+
+        <!-- Skyscraper AdSense Lateral Esquerdo (Desktop xl:) -->
+        <aside class="hidden xl:flex flex-col w-[160px] 2xl:w-[200px] shrink-0 sticky top-24 h-[600px] items-center justify-center bg-white/50 rounded-xl border border-[#0A192F]/10 overflow-hidden text-center text-xs text-[#53647C]">
+            <ins class="adsbygoogle"
+                 style="display:inline-block;width:160px;height:600px"
+                 data-ad-client="ca-pub-6879770260785828"
+                 data-ad-slot="5140105675"></ins>
+            <script>
+                 try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+            </script>
+        </aside>
+
+        <!-- Área Principal da Ferramenta -->
+        <main class="max-w-5xl flex-1 w-full min-w-0">
+
+            <!-- Cabeçalho Enxuto com Popover Explicativo -->
+            <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 pb-4 border-b border-[#0A192F]/12">
+                <div>
+                    <span class="text-[11px] font-mono font-semibold uppercase tracking-[0.15em] text-[#C8102E] block mb-1">
+                        Geopolítica &amp; Fronteiras
+                    </span>
+                    <h1 class="text-2xl sm:text-3xl font-heading font-extrabold text-[#0A192F] tracking-tight">
+                        Quem Tem Mais Vizinhos?
+                    </h1>
+                    <p class="text-xs sm:text-sm text-[#53647C] mt-1 max-w-2xl">
+                        Explore o ranking mundial de fronteiras terrestres, descubra conexões ultramarinas e compare os vizinhos de 198 países no mapa.
+                    </p>
+                </div>
+
+                <div class="hover-info-container self-start sm:self-end shrink-0">
+                    <button type="button" id="btnInfoPopover" class="hover-info-trigger min-h-[44px] sm:min-h-[38px]" aria-label="Critérios de contagem de fronteiras">
+                        <i class="ph-bold ph-info text-[#C8102E]"></i>
+                        <span>Como funciona?</span>
+                    </button>
+                    <div class="hover-info-popover">
+                        <h4 class="font-heading font-bold text-[#0A192F] text-xs uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <i class="ph-fill ph-signpost text-[#C8102E]"></i> Critérios de Fronteira
+                        </h4>
+                        <p class="mb-2 text-[#1F334E]">
+                            Contabiliza fronteiras <strong>terrestres internacionais soberanas</strong> entre países e territórios ultramarinos integrados.
+                        </p>
+                        <ul class="space-y-1.5 text-[11px] text-[#53647C] border-t border-[#0A192F]/10 pt-2">
+                            <li><strong>Territórios ultramarinos:</strong> A França faz fronteira com o Brasil e o Suriname através da Guiana Francesa; a Espanha toca o Marrocos via Ceuta e Melilla.</li>
+                            <li><strong>Recorde global:</strong> Rússia e China lideram empatadas com 14 vizinhos terrestres cada.</li>
+                            <li><strong>Estados insulares:</strong> Ilhas sem divisa em terra firme registram 0 vizinhos terrestres.</li>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Seletor de País + Destaques Rápidos -->
+            <section class="bg-white p-4 sm:p-5 rounded-2xl border border-[#0A192F]/12 shadow-sm mb-5" aria-label="Seleção de país">
+                <div class="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-3 items-center">
+                    <div class="relative" id="wrapPaisInput">
+                        <label for="inputPais" class="sr-only">Selecionar país para explorar fronteiras</label>
+                        <div class="relative flex items-center">
+                            <img id="flagInput" src="/assets/flags/br.svg" alt="" class="w-5 h-3.5 object-cover rounded-[2px] border border-[#0A192F]/20 absolute left-3 pointer-events-none">
+                            <input id="inputPais" type="text" autocomplete="off" value="Brasil" placeholder="Buscar qualquer país (ex: França, Rússia, Alemanha, Japão)..."
+                                   class="w-full min-h-[44px] pl-10 pr-9 py-2 bg-[#F5F2EB]/65 border border-[#0A192F]/15 rounded-xl text-xs sm:text-sm font-bold text-[#0A192F] placeholder-[#53647C] focus:outline-none focus:ring-2 focus:ring-[#0A192F]/30 transition">
+                            <button type="button" id="btnListPais" aria-label="Abrir lista de países"
+                                    class="absolute right-2 w-8 h-8 flex items-center justify-center rounded-lg text-[#53647C] hover:text-[#0A192F] hover:bg-white transition">
+                                <i class="ph-bold ph-caret-down"></i>
+                            </button>
+                        </div>
+                        <div id="dropListPais" class="hidden absolute z-40 left-0 right-0 mt-1.5 max-h-64 overflow-y-auto dropdown-scroll bg-white border border-[#0A192F]/15 rounded-xl shadow-xl p-1.5"></div>
+                    </div>
+
+                    <div id="quickPresets" class="flex flex-wrap items-center gap-1.5"></div>
+                </div>
+            </section>
+
+            <!-- Palco Principal: Mapa Mundial & Globo 3D -->
+            <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm overflow-hidden mb-5" aria-label="Mapa de vizinhos terrestres">
+                <div class="px-4 sm:px-5 py-3 border-b border-[#0A192F]/10 bg-[#F5F2EB]/45 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <img id="flagStage" src="/assets/flags/br.svg" alt="" class="w-7 h-5 object-cover rounded-[3px] border border-[#0A192F]/20 shrink-0 bg-white">
+                        <div class="min-w-0">
+                            <h2 class="font-heading font-bold text-sm sm:text-base text-[#0A192F] truncate" id="lblTituloMapa">
+                                Brasil
+                            </h2>
+                            <p class="text-[11px] font-mono text-[#53647C] truncate" id="lblSubMapa">
+                                10 vizinhos terrestres · #3 no ranking mundial
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="inline-flex bg-white p-0.5 rounded-xl border border-[#0A192F]/12">
+                            <button type="button" data-view="flat" class="view-btn min-h-[38px] px-3 py-1 rounded-lg bg-[#0A192F] text-white font-mono text-[11px] font-bold transition">Planisfério</button>
+                            <button type="button" data-view="globe" class="view-btn min-h-[38px] px-3 py-1 rounded-lg text-[#53647C] hover:text-[#0A192F] font-mono text-[11px] font-bold transition">Globo 3D</button>
+                        </div>
+                        <button type="button" id="btnFocarPais"
+                                class="min-h-[38px] px-3 py-1 rounded-xl bg-white hover:bg-[#C8102E] text-[#0A192F] hover:text-white border border-[#0A192F]/12 font-mono text-[11px] font-bold inline-flex items-center gap-1.5 transition">
+                            <i class="ph-bold ph-crosshair"></i>
+                            <span>Focar</span>
+                        </button>
+                        <button type="button" id="btnResetMapa"
+                                class="min-h-[38px] px-3 py-1 rounded-xl bg-white hover:bg-[#0A192F] text-[#0A192F] hover:text-white border border-[#0A192F]/12 font-mono text-[11px] font-bold inline-flex items-center gap-1.5 transition">
+                            <i class="ph-bold ph-arrows-out-simple"></i>
+                            <span>Global</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="relative w-full h-[380px] sm:h-[470px] bg-[#F5F2EB]">
+                    <div id="loadingMap" class="absolute inset-0 flex flex-col items-center justify-center z-10 text-[#53647C] bg-[#F5F2EB]/90">
+                        <i class="ph-bold ph-spinner animate-spin text-2xl text-[#C8102E] mb-2"></i>
+                        <span class="text-xs font-mono">Carregando malha cartográfica local...</span>
+                    </div>
+                    <svg id="svgMapa" class="w-full h-full block"></svg>
+
+                    <!-- Coordenadas no Canto Superior Esquerdo -->
+                    <div class="pointer-events-none absolute top-3 left-3 z-10 bg-white/90 backdrop-blur-xs border border-[#0A192F]/12 rounded-lg px-2.5 py-1.5 font-mono text-[10px] text-[#0A192F] shadow-xs">
+                        <span id="lblCoordsPais" class="font-bold">14.24° S, 51.93° O</span>
+                    </div>
+
+                    <!-- Tooltip do Mapa -->
+                    <div id="mapTooltip" class="hidden pointer-events-none absolute bottom-3 right-3 z-20 bg-[#0A192F] text-white rounded-xl px-3.5 py-2.5 shadow-lg max-w-[260px]">
+                        <div class="flex items-center gap-2">
+                            <img id="mttFlag" src="" alt="" class="w-5 h-3.5 object-cover rounded-[2px] border border-white/20 hidden">
+                            <span id="mttNome" class="font-heading font-bold text-xs truncate"></span>
+                        </div>
+                        <span id="mttStatus" class="font-mono text-[10px] block mt-1"></span>
+                    </div>
+                </div>
+
+                <!-- Legenda do Mapa -->
+                <div class="px-4 py-2.5 border-t border-[#0A192F]/10 bg-[#F5F2EB]/40 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-[#53647C]">
+                    <div class="flex flex-wrap items-center gap-3.5">
+                        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 rounded-xs bg-[#C8102E] inline-block"></span> País selecionado</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 rounded-xs bg-[#A8C3A6] border border-[#0A192F]/35 inline-block"></span> Faz fronteira terrestre</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 rounded-xs bg-white border border-[#0A192F]/35 inline-block"></span> Demais territórios</span>
+                    </div>
+                    <span>Toque em qualquer país no mapa para trocar</span>
+                </div>
+            </section>
+
+            <!-- 4 KPIs Monumentais -->
+            <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5" aria-label="Indicadores de fronteira">
+                <div class="bg-white rounded-xl p-4 border border-[#0A192F]/12 shadow-sm">
+                    <span class="font-mono text-[10px] uppercase tracking-wider text-[#53647C] block">Vizinhos Terrestres</span>
+                    <div class="mt-2 flex items-baseline gap-1.5">
+                        <span id="kpiCount" class="font-display font-black text-3xl text-[#0A192F]">—</span>
+                        <span class="font-mono text-xs text-[#53647C]">/ 14 máx</span>
+                    </div>
+                    <div class="mt-2 h-1.5 w-full rounded-full bg-[#EDE8DF] overflow-hidden">
+                        <div id="barCountPct" class="h-full bg-[#C8102E] transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <span id="kpiTier" class="font-mono text-[11px] text-[#53647C] mt-1.5 block">—</span>
+                </div>
+
+                <div class="bg-white rounded-xl p-4 border border-[#0A192F]/12 shadow-sm">
+                    <span class="font-mono text-[10px] uppercase tracking-wider text-[#53647C] block">Ranking Mundial</span>
+                    <div class="mt-2 flex items-baseline gap-1.5">
+                        <span id="kpiRank" class="font-display font-black text-3xl text-[#C8102E]">—</span>
+                        <span class="font-mono text-xs text-[#53647C]">de 198</span>
+                    </div>
+                    <span id="kpiContinentRank" class="font-mono text-[10.5px] text-[#53647C] mt-2 block leading-snug">—</span>
+                </div>
+
+                <div class="bg-white rounded-xl p-4 border border-[#0A192F]/12 shadow-sm">
+                    <span class="font-mono text-[10px] uppercase tracking-wider text-[#53647C] block">Região &amp; Capital</span>
+                    <div class="mt-2 font-heading font-extrabold text-sm text-[#0A192F] truncate" id="kpiCapital">—</div>
+                    <span id="kpiContinente" class="font-mono text-[10.5px] text-[#53647C] mt-1.5 block truncate">—</span>
+                    <span id="kpiArea" class="font-mono text-[10px] text-[#53647C] mt-0.5 block">—</span>
+                </div>
+
+                <div class="bg-white rounded-xl p-4 border border-[#0A192F]/12 shadow-sm">
+                    <span class="font-mono text-[10px] uppercase tracking-wider text-[#53647C] block">Status Marítimo</span>
+                    <div class="mt-2 font-heading font-extrabold text-sm text-[#0A192F]" id="kpiStatusMaritimo">—</div>
+                    <span id="kpiStatusNota" class="font-mono text-[10.5px] text-[#53647C] mt-1.5 block leading-snug">—</span>
+                </div>
+            </section>
+
+            <!-- Lista Clicável de Vizinhos do País + Fato + Compartilhamento -->
+            <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm p-4 sm:p-5 mb-5" aria-label="Vizinhos mapeados e compartilhamento">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-[#0A192F]/10">
+                    <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#53647C] flex items-center gap-1.5">
+                        <i class="ph-bold ph-intersect text-[#C8102E]"></i> Vizinhos em terra firme
+                    </span>
+                    <span class="text-[11px] font-mono text-[#53647C]" id="lblVizinhosSub">Toque em um vizinho para navegar</span>
+                </div>
+
+                <div id="gridVizinhosChips" class="flex flex-wrap gap-2 mb-4"></div>
+
+                <div class="pt-3.5 border-t border-[#0A192F]/10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="flex-1">
+                        <span class="px-2 py-0.5 rounded bg-[#0A192F] text-white font-mono text-[10px] font-bold uppercase tracking-wider inline-block mb-1.5">Registro Cartográfico</span>
+                        <p id="txtFatoPais" class="text-xs sm:text-sm text-[#1F334E] leading-relaxed"></p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <a id="btnShareWhatsApp" href="#" target="_blank" rel="noopener noreferrer"
+                           class="min-h-[44px] px-4 py-2 rounded-xl bg-[#0A192F] hover:bg-[#C8102E] text-white font-heading font-bold text-xs inline-flex items-center justify-center gap-1.5 transition shadow-sm">
+                            <i class="ph-bold ph-whatsapp-logo text-base"></i>
+                            <span>Compartilhar no WhatsApp</span>
+                        </a>
+                        <button type="button" id="btnCopiar"
+                                class="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F5F2EB] hover:bg-[#0A192F] text-[#0A192F] hover:text-white border border-[#0A192F]/15 font-mono font-bold text-xs inline-flex items-center justify-center gap-1.5 transition">
+                            <i class="ph-bold ph-copy"></i>
+                            <span id="txtCopiar">Copiar</span>
+                        </button>
+                        <button type="button" id="btnDownloadPNG"
+                                class="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F5F2EB] hover:bg-[#C8102E] text-[#0A192F] hover:text-white border border-[#0A192F]/15 font-mono font-bold text-xs inline-flex items-center justify-center gap-1.5 transition">
+                            <i class="ph-bold ph-image"></i>
+                            <span>Card PNG</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Comparador Direto: País A vs País B -->
+            <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm p-4 sm:p-5 mb-5" aria-label="Comparador de fronteiras entre dois países">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3.5 border-b border-[#0A192F]/10">
+                    <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#53647C] flex items-center gap-1.5">
+                        <i class="ph-bold ph-scales text-[#C8102E]"></i> Comparador direto de fronteiras
+                    </span>
+                    <button type="button" id="btnSwapCompare" class="min-h-[34px] px-2.5 py-1 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] text-[#0A192F] hover:text-white font-mono text-[11px] font-bold inline-flex items-center gap-1 transition">
+                        <i class="ph-bold ph-arrows-left-right"></i>
+                        <span>Inverter</span>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3.5">
+                    <div>
+                        <label for="selectCompA" class="block font-mono text-[10px] uppercase tracking-wider text-[#53647C] mb-1">País A</label>
+                        <select id="selectCompA" class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[#F5F2EB]/65 border border-[#0A192F]/15 text-xs sm:text-sm font-bold text-[#0A192F] focus:outline-none"></select>
+                    </div>
+                    <div>
+                        <label for="selectCompB" class="block font-mono text-[10px] uppercase tracking-wider text-[#53647C] mb-1">País B</label>
+                        <select id="selectCompB" class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[#F5F2EB]/65 border border-[#0A192F]/15 text-xs sm:text-sm font-bold text-[#0A192F] focus:outline-none"></select>
+                    </div>
+                </div>
+
+                <div id="boxCompareResult" class="rounded-xl bg-[#F5F2EB]/70 border border-[#0A192F]/10 p-3.5"></div>
+            </section>
+
+            <!-- Ranking Mundial Completo -->
+            <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm overflow-hidden mb-6" aria-label="Ranking mundial de fronteiras terrestres">
+                <div class="px-4 sm:px-5 py-3.5 border-b border-[#0A192F]/10 bg-[#F5F2EB]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <button type="button" data-tier="all" class="tier-btn min-h-[38px] px-3 py-1 rounded-lg bg-[#0A192F] text-white font-mono text-[11px] font-bold transition">Todos</button>
+                        <button type="button" data-tier="top" class="tier-btn min-h-[38px] px-3 py-1 rounded-lg bg-white hover:bg-[#EDE8DF] text-[#0A192F] border border-[#0A192F]/12 font-mono text-[11px] font-bold transition">Recordistas (8+)</button>
+                        <button type="button" data-tier="one" class="tier-btn min-h-[38px] px-3 py-1 rounded-lg bg-white hover:bg-[#EDE8DF] text-[#0A192F] border border-[#0A192F]/12 font-mono text-[11px] font-bold transition">1 Vizinho</button>
+                        <button type="button" data-tier="zero" class="tier-btn min-h-[38px] px-3 py-1 rounded-lg bg-white hover:bg-[#EDE8DF] text-[#0A192F] border border-[#0A192F]/12 font-mono text-[11px] font-bold transition">Ilhas (0)</button>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <select id="selectContinente" aria-label="Filtrar ranking por continente"
+                                class="min-h-[38px] px-2.5 py-1 rounded-lg bg-white border border-[#0A192F]/15 font-mono text-[11px] font-bold text-[#0A192F] focus:outline-none">
+                            <option value="all">Todos os continentes</option>
+                            <option value="América do Sul">América do Sul</option>
+                            <option value="América Central">América Central &amp; Caribe</option>
+                            <option value="América do Norte">América do Norte</option>
+                            <option value="Europa">Europa</option>
+                            <option value="Ásia">Ásia</option>
+                            <option value="África">África</option>
+                            <option value="Oceania">Oceania</option>
+                        </select>
+                        <input id="inputBuscaRanking" type="text" placeholder="Filtrar país..."
+                               class="min-h-[38px] w-36 sm:w-44 px-3 py-1 rounded-lg bg-white border border-[#0A192F]/15 text-xs font-medium text-[#0A192F] placeholder-[#53647C] focus:outline-none focus:ring-2 focus:ring-[#0A192F]/25">
+                    </div>
+                </div>
+
+                <div id="listRanking" class="divide-y divide-[#0A192F]/8 max-h-[460px] overflow-y-auto dropdown-scroll"></div>
+            </section>
+
+            <!-- Banner AdSense Inferior Responsivo -->
+            <div class="w-full my-6 text-center min-h-[120px] sm:min-h-[250px] bg-white/50 rounded-xl border border-[#0A192F]/10 flex items-center justify-center overflow-hidden">
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-client="ca-pub-6879770260785828"
+                     data-ad-slot="5140105675"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"></ins>
+                <script>
+                     try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+                </script>
+            </div>
+
+            <!-- Box Discreto de Retenção -->
+            <div class="p-5 rounded-2xl bg-[#0A192F] text-white flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                    <h4 class="font-heading font-bold text-sm text-white">Quer traçar o menor caminho terrestre entre dois países?</h4>
+                    <p class="text-xs text-slate-300 mt-1">Descubra quantas fronteiras você precisa cruzar a pé de Lisboa a Pequim ou do Brasil ao Alasca.</p>
+                </div>
+                <a href="/ferramentas/graus-fronteiras/" class="min-h-[44px] px-4 py-2 rounded-xl bg-[#C8102E] hover:bg-[#A00D24] text-white font-heading font-bold text-xs inline-flex items-center gap-2 transition shadow-sm shrink-0">
+                    <i class="ph-bold ph-signpost"></i>
+                    <span>Abrir Graus de Fronteiras</span>
+                </a>
+            </div>
+
+        </main>
+
+        <!-- Skyscraper AdSense Lateral Direito (Desktop xl:) -->
+        <aside class="hidden xl:flex flex-col w-[160px] 2xl:w-[200px] shrink-0 sticky top-24 h-[600px] items-center justify-center bg-white/50 rounded-xl border border-[#0A192F]/10 overflow-hidden text-center text-xs text-[#53647C]">
+            <ins class="adsbygoogle"
+                 style="display:inline-block;width:160px;height:600px"
+                 data-ad-client="ca-pub-6879770260785828"
+                 data-ad-slot="5140105675"></ins>
+            <script>
+                 try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+            </script>
+        </aside>
+
+    </div>
+
+    <!-- Rodapé VitaleGeo -->
+    <footer class="border-t border-[#0A192F]/10 bg-white py-8 px-6 text-center text-xs text-[#53647C]">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <span class="font-mono">© 2026 VitaleGeo — Observatório &amp; Cartografia Independente</span>
+            <div class="flex items-center gap-4">
+                <a href="/sobre" class="hover:text-[#0A192F] transition">Sobre</a>
+                <a href="/politica" class="hover:text-[#0A192F] transition">Privacidade</a>
+                <a href="/ferramentas" class="hover:text-[#0A192F] transition">Ferramentas</a>
+                <a href="/jogos" class="hover:text-[#0A192F] transition">Jogos</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            const CEREBRO = (window.CerebroGeo && window.CerebroGeo.paises) ? window.CerebroGeo.paises : [];
+            const PAISES = CEREBRO.map(c => ({
+                ...c,
+                iso2: c.iso2.toLowerCase(),
+                fronteiras: Array.isArray(c.fronteiras) ? c.fronteiras.map(f => f.toLowerCase()) : []
+            }));
+            const paisByIso = new Map(PAISES.map(p => [p.iso2, p]));
+            const norm = (s) => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+            // Territórios ultramarinos com fronteira terrestre vinculada a metrópoles soberanas
+            const TERRITORIOS_VINCULADOS = {
+                gf: {
+                    iso2: 'gf',
+                    nome: 'Guiana Francesa',
+                    soberaniaNome: 'França',
+                    soberaniaIso: 'fr',
+                    lat: 3.9339,
+                    lng: -53.1258,
+                    nota: 'Departamento ultramarino francês na América do Sul'
+                },
+                gi: {
+                    iso2: 'gi',
+                    nome: 'Gibraltar',
+                    soberaniaNome: 'Reino Unido',
+                    soberaniaIso: 'gb',
+                    lat: 36.1408,
+                    lng: -5.3536,
+                    nota: 'Território britânico ultramarino na Península Ibérica'
+                }
+            };
+
+            const DOUBLE_LANDLOCKED = new Set(['li', 'uz']);
+            const LANDLOCKED = new Set([
+                'af','ad','am','at','az','by','bt','bo','bw','bf','bi','cf','td','cz','sz','et','hu','kz','xk',
+                'kg','la','ls','li','lu','mw','ml','md','mn','np','ne','mk','py','rw','sm','rs','sk','ss','ch',
+                'tj','tm','ug','uz','va','zm','zw'
+            ]);
+
+            // Notas extras precisas para casos famosos de fronteiras
+            const EXTRA_BORDER_NOTES = {
+                fr: 'Embora tenha 8 vizinhos na Europa continental, a fronteira terrestre mais longa da França fica na América do Sul: 730 km com o Brasil através da Guiana Francesa.',
+                ru: 'Lidera o ranking mundial empatada com a China (14 vizinhos), estendendo-se do enclave de Kaliningrado no Báltico até a curta fronteira de 17 km com a Coreia do Norte.',
+                cn: 'Empatada no topo mundial com a Rússia (14 vizinhos), incluindo algumas das fronteiras mais altas do planeta ao longo do Himalaia e do Pamir.',
+                ca: 'Apesar de ser o segundo maior país do planeta em área, possui apenas 1 vizinho terrestre (Estados Unidos), formando a fronteira contínua mais longa do mundo (8.891 km).',
+                pt: 'Mantém com a Espanha uma única fronteira terrestre contínua de 1.214 km — uma das divisas mais antigas e estáveis da Europa.',
+                gb: 'Sua única fronteira terrestre principal na Europa é com a Irlanda (na ilha da Irlanda), além da divisa de Gibraltar com a Espanha.'
+            };
+
+            // Ordenação global por número de vizinhos (competition rank: 1, 1, 3, 3, 5...)
+            const RANKED = [...PAISES].sort((a, b) => {
+                const diff = b.fronteiras.length - a.fronteiras.length;
+                if (diff !== 0) return diff;
+                return a.nome.localeCompare(b.nome, 'pt-BR');
+            });
+
+            const rankByIso = new Map();
+            let lastCount = -1, currentRank = 0;
+            RANKED.forEach((p, idx) => {
+                if (p.fronteiras.length !== lastCount) {
+                    currentRank = idx + 1;
+                    lastCount = p.fronteiras.length;
+                }
+                rankByIso.set(p.iso2, currentRank);
+            });
+
+            const PRESETS = ['br', 'fr', 'ru', 'cn', 'de', 'ca', 'pt', 'jp'];
+
+            const estado = {
+                selectedIso: 'br',
+                compA: 'fr',
+                compB: 'br',
+                viewMode: 'flat',
+                tierFilter: 'all',
+                continente: 'all',
+                busca: '',
+                rotation: [51.9, 14.2, 0],
+                zoomTransform: d3.zoomIdentity
+            };
+
+            function resolveNeighbor(code) {
+                if (TERRITORIOS_VINCULADOS[code]) {
+                    const tv = TERRITORIOS_VINCULADOS[code];
+                    return {
+                        code,
+                        targetIso: tv.soberaniaIso,
+                        label: `${tv.nome} (${tv.soberaniaNome})`,
+                        flagIso: tv.iso2,
+                        lat: tv.lat,
+                        lng: tv.lng,
+                        isOverseas: true
+                    };
+                }
+                const p = paisByIso.get(code);
+                if (!p) return null;
+                return {
+                    code,
+                    targetIso: p.iso2,
+                    label: p.nome,
+                    flagIso: p.iso2,
+                    lat: p.lat,
+                    lng: p.lng,
+                    isOverseas: false
+                };
+            }
+
+            function getSelected() {
+                return paisByIso.get(estado.selectedIso) || paisByIso.get('br') || PAISES[0];
+            }
+
+            function getDirectNeighborIsoSet(country) {
+                const set = new Set();
+                country.fronteiras.forEach(code => {
+                    const res = resolveNeighbor(code);
+                    if (res) {
+                        set.add(code);
+                        if (res.targetIso) set.add(res.targetIso);
+                    }
+                });
+                return set;
+            }
+
+            function getContinentRank(country) {
+                const same = RANKED.filter(p => p.continente === country.continente);
+                let rank = 1;
+                for (let i = 0; i < same.length; i++) {
+                    if (i > 0 && same[i].fronteiras.length < same[i - 1].fronteiras.length) {
+                        rank = i + 1;
+                    }
+                    if (same[i].iso2 === country.iso2) {
+                        return { rank, total: same.length };
+                    }
+                }
+                return { rank: 1, total: same.length };
+            }
+
+            function renderPresets() {
+                const el = document.getElementById('quickPresets');
+                el.innerHTML = PRESETS.map(iso => {
+                    const p = paisByIso.get(iso);
+                    if (!p) return '';
+                    const active = p.iso2 === estado.selectedIso;
+                    return `
+                        <button type="button" data-preset="${p.iso2}"
+                                class="min-h-[38px] px-2.5 py-1 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition ${active ? 'bg-[#0A192F] text-white border-[#0A192F]' : 'bg-[#F5F2EB]/65 hover:bg-[#EDE8DF] text-[#0A192F] border-[#0A192F]/12'}">
+                            <img src="/assets/flags/${p.iso2}.svg" alt="" class="w-4 h-3 object-cover rounded-[2px] border border-[#0A192F]/15">
+                            <span>${p.nome}</span>
+                            <span class="font-mono text-[10px] ${active ? 'text-[#A8C3A6]' : 'text-[#53647C]'}">${p.fronteiras.length}</span>
+                        </button>
+                    `;
+                }).join('');
+                el.querySelectorAll('button[data-preset]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        selectCountry(btn.getAttribute('data-preset'), true);
+                    });
+                });
+            }
+
+            function renderKPIs(c) {
+                const n = c.fronteiras.length;
+                const rank = rankByIso.get(c.iso2) || 1;
+                const cont = getContinentRank(c);
+
+                document.getElementById('kpiCount').textContent = n;
+                document.getElementById('barCountPct').style.width = `${Math.round((n / 14) * 100)}%`;
+                document.getElementById('kpiTier').textContent =
+                    n === 0 ? 'Estado insular (sem divisa em terra)' :
+                    n === 1 ? 'Fronteira terrestre única' :
+                    n >= 8 ? 'Hub continental de múltiplas divisas' : 'Múltiplas fronteiras terrestres';
+
+                document.getElementById('kpiRank').textContent = `#${rank}`;
+                document.getElementById('kpiContinentRank').textContent = `#${cont.rank} de ${cont.total} em ${c.continente}`;
+
+                document.getElementById('kpiCapital').textContent = c.capital || '—';
+                document.getElementById('kpiContinente').textContent = `${c.continente} · ${c.subregiao || ''}`;
+                document.getElementById('kpiArea').textContent = `${Number(c.area_km2 || 0).toLocaleString('pt-BR')} km²`;
+
+                const statusEl = document.getElementById('kpiStatusMaritimo');
+                const notaEl = document.getElementById('kpiStatusNota');
+                if (DOUBLE_LANDLOCKED.has(c.iso2)) {
+                    statusEl.textContent = 'Duplamente encravado';
+                    statusEl.className = 'mt-2 font-heading font-extrabold text-sm text-[#C8102E]';
+                    notaEl.textContent = 'Precisa cruzar 2 fronteiras para alcançar o mar aberto.';
+                } else if (LANDLOCKED.has(c.iso2)) {
+                    statusEl.textContent = 'País sem litoral';
+                    statusEl.className = 'mt-2 font-heading font-extrabold text-sm text-[#0A192F]';
+                    notaEl.textContent = 'Todo o perímetro é cercado por fronteiras terrestres.';
+                } else if (n === 0) {
+                    statusEl.textContent = 'Nação insular';
+                    statusEl.className = 'mt-2 font-heading font-extrabold text-sm text-[#1E523A]';
+                    notaEl.textContent = 'Território cercado exclusivamente por águas marítimas.';
+                } else {
+                    statusEl.textContent = 'Acesso ao oceano';
+                    statusEl.className = 'mt-2 font-heading font-extrabold text-sm text-[#1E523A]';
+                    notaEl.textContent = 'Combina fronteiras terrestres e costa marítima.';
+                }
+            }
+
+            function renderHeaderAndNeighbors(c) {
+                const n = c.fronteiras.length;
+                const rank = rankByIso.get(c.iso2) || 1;
+                document.getElementById('flagStage').src = `/assets/flags/${c.iso2}.svg`;
+                document.getElementById('lblTituloMapa').textContent = c.nome_oficial ? `${c.nome} (${c.nome_oficial})` : c.nome;
+                document.getElementById('lblSubMapa').textContent = `${n} ${n === 1 ? 'vizinho terrestre' : 'vizinhos terrestres'} · #${rank} no ranking mundial`;
+
+                const latStr = `${Math.abs(c.lat).toFixed(2)}° ${c.lat >= 0 ? 'N' : 'S'}`;
+                const lngStr = `${Math.abs(c.lng).toFixed(2)}° ${c.lng >= 0 ? 'E' : 'O'}`;
+                document.getElementById('lblCoordsPais').textContent = `${latStr}, ${lngStr}`;
+
+                const chipsEl = document.getElementById('gridVizinhosChips');
+                if (n === 0) {
+                    document.getElementById('lblVizinhosSub').textContent = 'Sem fronteiras terrestres internacionais';
+                    chipsEl.innerHTML = `<div class="px-3.5 py-2.5 rounded-xl bg-[#F5F2EB] border border-[#0A192F]/10 text-xs font-mono text-[#53647C]">${c.nome} é um território insular sem fronteiras terrestres registradas.</div>`;
+                } else {
+                    document.getElementById('lblVizinhosSub').textContent = `${n} ${n === 1 ? 'divisa terrestre' : 'divisas terrestres'} · Toque para navegar`;
+                    const resolved = c.fronteiras
+                        .map(resolveNeighbor)
+                        .filter(Boolean)
+                        .sort((a, b) => a.label.localeCompare(b.label, 'pt-BR'));
+
+                    chipsEl.innerHTML = resolved.map(v => {
+                        const target = paisByIso.get(v.targetIso);
+                        const count = target ? target.fronteiras.length : '';
+                        return `
+                            <button type="button" data-goto="${v.targetIso}"
+                                    class="min-h-[40px] px-3 py-1.5 rounded-xl bg-[#F5F2EB]/75 hover:bg-[#A8C3A6]/40 border border-[#0A192F]/14 text-xs font-bold text-[#0A192F] inline-flex items-center gap-2 transition">
+                                <img src="/assets/flags/${v.flagIso}.svg" alt="" class="w-5 h-3.5 object-cover rounded-[2px] border border-[#0A192F]/20 shrink-0">
+                                <span>${v.label}</span>
+                                <span class="font-mono text-[10px] text-[#53647C] bg-white px-1.5 py-0.5 rounded">${count}</span>
+                            </button>
+                        `;
+                    }).join('');
+
+                    chipsEl.querySelectorAll('button[data-goto]').forEach(btn => {
+                        btn.addEventListener('click', () => selectCountry(btn.getAttribute('data-goto'), true));
+                    });
+                }
+
+                const factText = EXTRA_BORDER_NOTES[c.iso2] || c.fato || `${c.nome} mantém ${n} fronteiras terrestres internacionais.`;
+                document.getElementById('txtFatoPais').textContent = factText;
+
+                const shareText = `${c.nome} faz fronteira terrestre com ${n} ${n === 1 ? 'país' : 'países'} (#${rank} no ranking mundial). Veja o mapa completo de vizinhos no VitaleGeo: https://www.vitalegeo.com.br/ferramentas/quem-tem-mais-vizinhos/`;
+                document.getElementById('btnShareWhatsApp').href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+            }
+
+            function renderComparator() {
+                const a = paisByIso.get(estado.compA) || paisByIso.get('fr');
+                const b = paisByIso.get(estado.compB) || paisByIso.get('br');
+                if (!a || !b) return;
+
+                const setA = new Set(a.fronteiras.map(code => (TERRITORIOS_VINCULADOS[code]?.soberaniaIso) || code));
+                const setB = new Set(b.fronteiras.map(code => (TERRITORIOS_VINCULADOS[code]?.soberaniaIso) || code));
+                const common = [...setA].filter(iso => setB.has(iso)).map(iso => paisByIso.get(iso)).filter(Boolean);
+                const mutual = setA.has(b.iso2) || setB.has(a.iso2);
+
+                const diff = a.fronteiras.length - b.fronteiras.length;
+                const verdict = diff === 0
+                    ? `Empate exato: ambos possuem ${a.fronteiras.length} vizinhos terrestres.`
+                    : diff > 0
+                    ? `${a.nome} tem ${diff} ${diff === 1 ? 'vizinho a mais' : 'vizinhos a mais'} que ${b.nome}.`
+                    : `${b.nome} tem ${Math.abs(diff)} ${Math.abs(diff) === 1 ? 'vizinho a mais' : 'vizinhos a mais'} que ${a.nome}.`;
+
+                const box = document.getElementById('boxCompareResult');
+                box.innerHTML = `
+                    <div class="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] gap-3 items-center mb-3">
+                        <div class="flex items-center justify-between bg-white rounded-xl p-3 border border-[#0A192F]/12">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <img src="/assets/flags/${a.iso2}.svg" alt="" class="w-6 h-4 object-cover rounded-[2px] border border-[#0A192F]/20 shrink-0">
+                                <span class="text-xs sm:text-sm font-bold text-[#0A192F] truncate">${a.nome}</span>
+                            </div>
+                            <span class="font-display font-black text-xl ${diff >= 0 ? 'text-[#C8102E]' : 'text-[#0A192F]'}">${a.fronteiras.length}</span>
+                        </div>
+
+                        <div class="text-center font-mono text-[11px] font-bold text-[#53647C] px-2">VS</div>
+
+                        <div class="flex items-center justify-between bg-white rounded-xl p-3 border border-[#0A192F]/12">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <img src="/assets/flags/${b.iso2}.svg" alt="" class="w-6 h-4 object-cover rounded-[2px] border border-[#0A192F]/20 shrink-0">
+                                <span class="text-xs sm:text-sm font-bold text-[#0A192F] truncate">${b.nome}</span>
+                            </div>
+                            <span class="font-display font-black text-xl ${diff <= 0 ? 'text-[#C8102E]' : 'text-[#0A192F]'}">${b.fronteiras.length}</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[#1F334E]">
+                        <span class="font-semibold">${verdict}</span>
+                        <span class="font-mono text-[11px] text-[#53647C]">
+                            ${mutual ? 'Fazem fronteira direta entre si' : 'Sem divisa direta'} · ${common.length} ${common.length === 1 ? 'vizinho em comum' : 'vizinhos em comum'}${common.length > 0 ? `: ${common.slice(0, 4).map(x => x.nome).join(', ')}${common.length > 4 ? '...' : ''}` : ''}
+                        </span>
+                    </div>
+                `;
+            }
+
+            function renderRanking() {
+                const q = norm(estado.busca);
+                const filtered = RANKED.filter(p => {
+                    const n = p.fronteiras.length;
+                    if (estado.tierFilter === 'top' && n < 8) return false;
+                    if (estado.tierFilter === 'one' && n !== 1) return false;
+                    if (estado.tierFilter === 'zero' && n !== 0) return false;
+                    if (estado.continente !== 'all' && p.continente !== estado.continente) return false;
+                    if (q && !norm(p.nome).includes(q) && !p.iso2.includes(q)) return false;
+                    return true;
+                });
+
+                const listEl = document.getElementById('listRanking');
+                if (filtered.length === 0) {
+                    listEl.innerHTML = `<div class="py-10 text-center text-xs font-mono text-[#53647C]">Nenhum país encontrado para este filtro.</div>`;
+                    return;
+                }
+
+                listEl.innerHTML = filtered.map(p => {
+                    const n = p.fronteiras.length;
+                    const rank = rankByIso.get(p.iso2);
+                    const active = p.iso2 === estado.selectedIso;
+                    const widthPct = Math.round((n / 14) * 100);
+                    const previewFlags = p.fronteiras.slice(0, 6).map(code =>
+                        `<img src="/assets/flags/${code}.svg" alt="" title="${(TERRITORIOS_VINCULADOS[code]?.nome || paisByIso.get(code)?.nome || code)}" class="w-4 h-3 object-cover rounded-[1px] border border-[#0A192F]/20">`
+                    ).join('');
+                    const extra = n > 6 ? `<span class="font-mono text-[10px] text-[#53647C] ml-0.5">+${n - 6}</span>` : '';
+
+                    return `
+                        <button type="button" data-rank-iso="${p.iso2}"
+                                class="w-full px-4 sm:px-5 py-3 flex items-center gap-3 text-left transition ${active ? 'bg-[#F5F2EB]' : 'bg-white hover:bg-[#F5F2EB]/60'}">
+                            <span class="w-8 font-mono text-xs font-bold ${rank <= 4 ? 'text-[#C8102E]' : 'text-[#53647C]'} shrink-0">#${rank}</span>
+                            <img src="/assets/flags/${p.iso2}.svg" alt="" class="w-6 h-4 object-cover rounded-[2px] border border-[#0A192F]/20 shrink-0">
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs sm:text-sm font-bold text-[#0A192F] truncate">${p.nome}</span>
+                                    <span class="hidden sm:inline font-mono text-[10px] text-[#53647C]">${p.continente}</span>
+                                </div>
+                                <div class="mt-1 h-1.5 w-full max-w-[220px] rounded-full bg-[#EDE8DF] overflow-hidden">
+                                    <div class="h-full ${n >= 10 ? 'bg-[#C8102E]' : n > 0 ? 'bg-[#A8C3A6]' : 'bg-[#CBD5E1]'}" style="width: ${widthPct}%"></div>
+                                </div>
+                            </div>
+                            <div class="hidden md:flex items-center gap-1 shrink-0">${previewFlags}${extra}</div>
+                            <span class="min-w-[54px] text-right font-display font-extrabold text-sm ${active ? 'text-[#C8102E]' : 'text-[#0A192F]'} shrink-0">${n}</span>
+                        </button>
+                    `;
+                }).join('');
+
+                listEl.querySelectorAll('button[data-rank-iso]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        selectCountry(btn.getAttribute('data-rank-iso'), true);
+                        window.scrollTo({ top: 120, behavior: 'smooth' });
+                    });
+                });
+            }
+
+            // Motor Cartográfico D3 + TopoJSON
+            const svg = d3.select('#svgMapa');
+            let worldFeatures = null;
+            const isoByFeature = new Map();
+            const featureByKey = new Map();
+            let currentProjection = null;
+            let currentPath = null;
+
+            function mapearFeatures(features) {
+                isoByFeature.clear();
+                featureByKey.clear();
+                const usados = new Set();
+
+                const specials = [
+                    { match: f => f.properties && f.properties.name === 'N. Cyprus', key: 'nc' },
+                    { match: f => f.properties && f.properties.name === 'Somaliland', key: 'so' },
+                    { match: f => f.properties && f.properties.name === 'Kosovo', key: 'xk' },
+                    { match: f => String(f.id) === '158', key: 'tw' },
+                    { match: f => String(f.id) === '275', key: 'ps' },
+                    { match: f => String(f.id) === '376', key: 'il' },
+                    { match: f => String(f.id) === '732', key: 'eh' },
+                    { match: f => String(f.id) === '196', key: 'cy' }
+                ];
+
+                specials.forEach(s => {
+                    const ft = features.find(f => !usados.has(f) && s.match(f));
+                    if (ft) {
+                        isoByFeature.set(ft, s.key);
+                        if (!featureByKey.has(s.key)) featureByKey.set(s.key, ft);
+                        usados.add(ft);
+                    }
+                });
+
+                PAISES.forEach(p => {
+                    if (featureByKey.has(p.iso2)) return;
+                    let match = features.find(ft => !usados.has(ft) && d3.geoContains(ft, [p.lng, p.lat]));
+                    if (!match) {
+                        let best = null, bestD = Infinity;
+                        features.forEach(ft => {
+                            if (usados.has(ft)) return;
+                            const c = d3.geoCentroid(ft);
+                            const d = Math.hypot(c[0] - p.lng, c[1] - p.lat);
+                            if (d < bestD) { bestD = d; best = ft; }
+                        });
+                        if (bestD < 4.5) match = best;
+                    }
+                    if (match) {
+                        isoByFeature.set(match, p.iso2);
+                        featureByKey.set(p.iso2, match);
+                        usados.add(match);
+                    }
+                });
+            }
+
+            const zoomBehavior = d3.zoom()
+                .scaleExtent([1, 8])
+                .on('zoom', (event) => {
+                    if (estado.viewMode !== 'flat') return;
+                    estado.zoomTransform = event.transform;
+                    svg.select('g.map-viewport').attr('transform', event.transform);
+                });
+
+            function focusPointOnMap(lng, lat, scaleLevel = 2.8) {
+                if (estado.viewMode === 'globe') {
+                    estado.rotation = [-lng, -lat, 0];
+                    drawMap();
+                    return;
+                }
+                if (!currentProjection) return;
+                const width = svg.node().clientWidth || 720;
+                const height = svg.node().clientHeight || 470;
+                const pt = currentProjection([lng, lat]);
+                if (!pt) return;
+                const tx = width / 2 - scaleLevel * pt[0];
+                const ty = height / 2 - scaleLevel * pt[1];
+                estado.zoomTransform = d3.zoomIdentity.translate(tx, ty).scale(scaleLevel);
+                svg.transition().duration(420).call(zoomBehavior.transform, estado.zoomTransform);
+            }
+
+            function drawMap() {
+                if (!worldFeatures) return;
+                const c = getSelected();
+                const neighborSet = getDirectNeighborIsoSet(c);
+                const width = svg.node().clientWidth || 720;
+                const height = svg.node().clientHeight || 470;
+                svg.selectAll('*').remove();
+
+                if (estado.viewMode === 'globe') {
+                    const radius = Math.min(width, height) * 0.43;
+                    currentProjection = d3.geoOrthographic()
+                        .scale(radius)
+                        .translate([width / 2, height / 2])
+                        .rotate(estado.rotation)
+                        .clipAngle(90);
+                } else {
+                    currentProjection = d3.geoNaturalEarth1()
+                        .fitExtent([[16, 16], [width - 16, height - 16]], { type: 'Sphere' });
+                }
+
+                currentPath = d3.geoPath(currentProjection);
+                const vp = svg.append('g').attr('class', 'map-viewport');
+                vp.append('path').datum({ type: 'Sphere' }).attr('class', 'sphere-ocean').attr('d', currentPath);
+                vp.append('path').datum(d3.geoGraticule10()).attr('class', 'graticule-line').attr('d', currentPath);
+
+                const tooltip = document.getElementById('mapTooltip');
+
+                vp.selectAll('.country-poly')
+                    .data(worldFeatures)
+                    .enter()
+                    .append('path')
+                    .attr('d', currentPath)
+                    .attr('class', d => {
+                        const key = isoByFeature.get(d);
+                        return key === c.iso2 ? 'country-poly country-focus' : 'country-poly';
+                    })
+                    .attr('fill', d => {
+                        const key = isoByFeature.get(d);
+                        if (!key) return '#FFFFFF';
+                        if (key === c.iso2) return '#C8102E';
+                        if (neighborSet.has(key)) return '#A8C3A6';
+                        return '#FFFFFF';
+                    })
+                    .on('mouseenter', (event, d) => {
+                        const key = isoByFeature.get(d);
+                        const cp = key ? paisByIso.get(key) : null;
+                        const flag = document.getElementById('mttFlag');
+                        const statusEl = document.getElementById('mttStatus');
+                        if (cp) {
+                            flag.src = `/assets/flags/${cp.iso2}.svg`;
+                            flag.classList.remove('hidden');
+                            document.getElementById('mttNome').textContent = cp.nome;
+                            if (cp.iso2 === c.iso2) {
+                                statusEl.textContent = `Selecionado · ${c.fronteiras.length} vizinhos terrestres`;
+                                statusEl.className = 'font-mono text-[10px] text-[#C8102E] block mt-1';
+                            } else if (neighborSet.has(cp.iso2)) {
+                                statusEl.textContent = `Faz fronteira terrestre com ${c.nome}`;
+                                statusEl.className = 'font-mono text-[10px] text-[#A8C3A6] block mt-1';
+                            } else {
+                                statusEl.textContent = `${cp.fronteiras.length} ${cp.fronteiras.length === 1 ? 'vizinho terrestre' : 'vizinhos terrestres'}`;
+                                statusEl.className = 'font-mono text-[10px] text-slate-300 block mt-1';
+                            }
+                        } else {
+                            flag.classList.add('hidden');
+                            document.getElementById('mttNome').textContent = (d.properties && d.properties.name) || 'Território';
+                            statusEl.textContent = '';
+                        }
+                        tooltip.classList.remove('hidden');
+                    })
+                    .on('mouseleave', () => tooltip.classList.add('hidden'))
+                    .on('click', (event, d) => {
+                        const key = isoByFeature.get(d);
+                        if (key && paisByIso.has(key)) selectCountry(key, false);
+                    });
+
+                // Linhas geodésicas até cada vizinho terrestre
+                const resolvedNeighbors = c.fronteiras.map(resolveNeighbor).filter(Boolean);
+                resolvedNeighbors.forEach(nb => {
+                    const arc = { type: 'LineString', coordinates: [[c.lng, c.lat], [nb.lng, nb.lat]] };
+                    vp.append('path').datum(arc).attr('class', 'border-arc').attr('d', currentPath);
+
+                    const vis = estado.viewMode === 'flat'
+                        ? true
+                        : d3.geoDistance([nb.lng, nb.lat], [-estado.rotation[0], -estado.rotation[1]]) < Math.PI / 2;
+                    if (vis) {
+                        const pt = currentProjection([nb.lng, nb.lat]);
+                        if (pt && isFinite(pt[0]) && isFinite(pt[1])) {
+                            vp.append('circle')
+                                .attr('cx', pt[0]).attr('cy', pt[1]).attr('r', 3.4)
+                                .attr('fill', '#0A192F').attr('stroke', '#FFFFFF').attr('stroke-width', 1.2)
+                                .style('pointer-events', 'none');
+                        }
+                    }
+                });
+
+                // Marcador central no país selecionado
+                const visMain = estado.viewMode === 'flat'
+                    ? true
+                    : d3.geoDistance([c.lng, c.lat], [-estado.rotation[0], -estado.rotation[1]]) < Math.PI / 2;
+                if (visMain) {
+                    const ptMain = currentProjection([c.lng, c.lat]);
+                    if (ptMain && isFinite(ptMain[0]) && isFinite(ptMain[1])) {
+                        const g = vp.append('g').attr('transform', `translate(${ptMain[0]}, ${ptMain[1]})`).style('pointer-events', 'none');
+                        g.append('circle').attr('r', 10).attr('fill', 'none').attr('stroke', '#C8102E').attr('stroke-width', 1.5);
+                        g.append('circle').attr('r', 4.2).attr('fill', '#C8102E').attr('stroke', '#FFFFFF').attr('stroke-width', 1.5);
+                    }
+                }
+
+                if (estado.viewMode === 'flat') {
+                    svg.call(zoomBehavior);
+                    svg.call(zoomBehavior.transform, estado.zoomTransform);
+                } else {
+                    svg.on('.zoom', null);
+                    const dragGlobe = d3.drag().on('drag', (event) => {
+                        const k = 75 / currentProjection.scale();
+                        estado.rotation = [
+                            estado.rotation[0] + event.dx * k,
+                            Math.max(-80, Math.min(80, estado.rotation[1] - event.dy * k)),
+                            0
+                        ];
+                        drawMap();
+                    });
+                    svg.call(dragGlobe);
+                }
+            }
+
+            function selectCountry(iso2, refocus = false) {
+                const p = paisByIso.get(iso2);
+                if (!p) return;
+                estado.selectedIso = p.iso2;
+                document.getElementById('inputPais').value = p.nome;
+                document.getElementById('flagInput').src = `/assets/flags/${p.iso2}.svg`;
+                renderAll(refocus);
+            }
+
+            function renderAll(refocus = false) {
+                const c = getSelected();
+                renderPresets();
+                renderKPIs(c);
+                renderHeaderAndNeighbors(c);
+                renderRanking();
+                drawMap();
+                if (refocus) {
+                    focusPointOnMap(c.lng, c.lat, 2.5);
+                }
+            }
+
+            // Autocomplete do Seletor de País
+            (function setupCountryInput() {
+                const input = document.getElementById('inputPais');
+                const list = document.getElementById('dropListPais');
+                const btn = document.getElementById('btnListPais');
+
+                function renderList(filter) {
+                    const q = norm(filter);
+                    const filtered = PAISES.filter(p => !q || norm(p.nome).includes(q) || p.iso2.includes(q)).slice(0, 50);
+                    list.innerHTML = filtered.map(p => `
+                        <button type="button" data-iso="${p.iso2}" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-[#F5F2EB] text-left transition">
+                            <img src="/assets/flags/${p.iso2}.svg" alt="" class="w-5 h-3.5 object-cover rounded-[2px] border border-[#0A192F]/15 shrink-0">
+                            <span class="text-xs font-bold text-[#0A192F] flex-1 truncate">${p.nome}</span>
+                            <span class="text-[10px] font-mono font-bold text-[#53647C]">${p.fronteiras.length} viz.</span>
+                        </button>
+                    `).join('');
+                    list.querySelectorAll('button').forEach(item => {
+                        item.addEventListener('click', () => {
+                            list.classList.add('hidden');
+                            selectCountry(item.getAttribute('data-iso'), true);
+                        });
+                    });
+                }
+
+                input.addEventListener('focus', () => { renderList(''); list.classList.remove('hidden'); });
+                input.addEventListener('input', () => { renderList(input.value); list.classList.remove('hidden'); });
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const open = !list.classList.contains('hidden');
+                    if (open) list.classList.add('hidden'); else { renderList(''); list.classList.remove('hidden'); }
+                });
+                document.addEventListener('click', (e) => {
+                    if (!document.getElementById('wrapPaisInput').contains(e.target)) list.classList.add('hidden');
+                });
+            })();
+
+            // Popular selects do comparador
+            (function setupComparator() {
+                const sortedNames = [...PAISES].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+                const optionsHtml = sortedNames.map(p => `<option value="${p.iso2}">${p.nome} (${p.fronteiras.length})</option>`).join('');
+                const selA = document.getElementById('selectCompA');
+                const selB = document.getElementById('selectCompB');
+                selA.innerHTML = optionsHtml;
+                selB.innerHTML = optionsHtml;
+                selA.value = estado.compA;
+                selB.value = estado.compB;
+                selA.addEventListener('change', () => { estado.compA = selA.value; renderComparator(); });
+                selB.addEventListener('change', () => { estado.compB = selB.value; renderComparator(); });
+                document.getElementById('btnSwapCompare').addEventListener('click', () => {
+                    const tmp = estado.compA;
+                    estado.compA = estado.compB;
+                    estado.compB = tmp;
+                    selA.value = estado.compA;
+                    selB.value = estado.compB;
+                    renderComparator();
+                });
+                renderComparator();
+            })();
+
+            // Controles do mapa
+            document.querySelectorAll('.view-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    estado.viewMode = btn.getAttribute('data-view');
+                    document.querySelectorAll('.view-btn').forEach(b => {
+                        const act = b.getAttribute('data-view') === estado.viewMode;
+                        b.className = act
+                            ? 'view-btn min-h-[38px] px-3 py-1 rounded-lg bg-[#0A192F] text-white font-mono text-[11px] font-bold transition'
+                            : 'view-btn min-h-[38px] px-3 py-1 rounded-lg text-[#53647C] hover:text-[#0A192F] font-mono text-[11px] font-bold transition';
+                    });
+                    const c = getSelected();
+                    if (estado.viewMode === 'globe') estado.rotation = [-c.lng, -c.lat, 0];
+                    drawMap();
+                });
+            });
+
+            document.getElementById('btnFocarPais').addEventListener('click', () => {
+                const c = getSelected();
+                focusPointOnMap(c.lng, c.lat, 2.8);
+            });
+
+            document.getElementById('btnResetMapa').addEventListener('click', () => {
+                estado.zoomTransform = d3.zoomIdentity;
+                const c = getSelected();
+                estado.rotation = [-c.lng, -c.lat, 0];
+                if (estado.viewMode === 'flat') {
+                    svg.transition().duration(360).call(zoomBehavior.transform, d3.zoomIdentity);
+                } else {
+                    drawMap();
+                }
+            });
+
+            // Filtros do ranking
+            document.querySelectorAll('.tier-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    estado.tierFilter = btn.getAttribute('data-tier');
+                    document.querySelectorAll('.tier-btn').forEach(b => {
+                        const act = b.getAttribute('data-tier') === estado.tierFilter;
+                        b.className = act
+                            ? 'tier-btn min-h-[38px] px-3 py-1 rounded-lg bg-[#0A192F] text-white font-mono text-[11px] font-bold transition'
+                            : 'tier-btn min-h-[38px] px-3 py-1 rounded-lg bg-white hover:bg-[#EDE8DF] text-[#0A192F] border border-[#0A192F]/12 font-mono text-[11px] font-bold transition';
+                    });
+                    renderRanking();
+                });
+            });
+
+            document.getElementById('selectContinente').addEventListener('change', (e) => {
+                estado.continente = e.target.value;
+                renderRanking();
+            });
+
+            document.getElementById('inputBuscaRanking').addEventListener('input', (e) => {
+                estado.busca = e.target.value;
+                renderRanking();
+            });
+
+            document.getElementById('btnCopiar').addEventListener('click', () => {
+                const c = getSelected();
+                const n = c.fronteiras.length;
+                const rank = rankByIso.get(c.iso2);
+                const list = c.fronteiras.map(code => resolveNeighbor(code)?.label).filter(Boolean).join(', ');
+                const txt = `${c.nome}: ${n} ${n === 1 ? 'vizinho terrestre' : 'vizinhos terrestres'} (#${rank} no ranking mundial)${list ? ` — ${list}` : ''}. Fonte: VitaleGeo`;
+                navigator.clipboard.writeText(txt).then(() => {
+                    document.getElementById('txtCopiar').textContent = 'Copiado';
+                    setTimeout(() => { document.getElementById('txtCopiar').textContent = 'Copiar'; }, 1800);
+                }).catch(() => {});
+            });
+
+            document.getElementById('btnDownloadPNG').addEventListener('click', () => {
+                const c = getSelected();
+                const n = c.fronteiras.length;
+                const rank = rankByIso.get(c.iso2);
+                const listNames = c.fronteiras.map(code => resolveNeighbor(code)?.label).filter(Boolean);
+
+                const canvas = document.createElement('canvas');
+                canvas.width = 1200;
+                canvas.height = 675;
+                const ctx = canvas.getContext('2d');
+
+                ctx.fillStyle = '#F5F2EB';
+                ctx.fillRect(0, 0, 1200, 675);
+
+                ctx.fillStyle = '#53647C';
+                ctx.font = 'bold 18px "JetBrains Mono", monospace';
+                ctx.fillText('VITALEGEO · GEOPOLÍTICA & FRONTEIRAS', 70, 74);
+
+                ctx.fillStyle = '#0A192F';
+                ctx.font = '900 48px "Montserrat", sans-serif';
+                ctx.fillText(c.nome, 70, 140);
+
+                ctx.fillStyle = '#C8102E';
+                ctx.fillRect(70, 162, 130, 5);
+
+                ctx.fillStyle = '#FFFFFF';
+                ctx.strokeStyle = 'rgba(10,25,47,0.16)';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.roundRect(70, 198, 1060, 360, 20);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#0A192F';
+                ctx.font = '900 84px "Orbitron", sans-serif';
+                ctx.fillText(`${n}`, 115, 305);
+                ctx.fillStyle = '#53647C';
+                ctx.font = 'bold 30px "JetBrains Mono", monospace';
+                ctx.fillText(`${n === 1 ? 'VIZINHO TERRESTRE' : 'VIZINHOS TERRESTRES'} · #${rank} MUNDIAL`, 255, 298);
+
+                ctx.fillStyle = '#EDE8DF';
+                ctx.beginPath();
+                ctx.roundRect(115, 336, 970, 20, 10);
+                ctx.fill();
+                if (n > 0) {
+                    ctx.fillStyle = '#C8102E';
+                    ctx.beginPath();
+                    ctx.roundRect(115, 336, Math.max(24, (n / 14) * 970), 20, 10);
+                    ctx.fill();
+                }
+
+                ctx.fillStyle = '#0A192F';
+                ctx.font = 'bold 20px "Montserrat", sans-serif';
+                const lineText = n === 0
+                    ? `${c.nome} é um território insular sem fronteiras terrestres.`
+                    : `Fronteiras: ${listNames.join(', ')}`;
+                const words = lineText.split(' ');
+                let line = '', y = 415;
+                for (let i = 0; i < words.length; i++) {
+                    const test = line + words[i] + ' ';
+                    if (ctx.measureText(test).width > 960 && line) {
+                        ctx.fillText(line.trim(), 115, y);
+                        line = words[i] + ' ';
+                        y += 34;
+                        if (y > 520) break;
+                    } else {
+                        line = test;
+                    }
+                }
+                if (line && y <= 520) ctx.fillText(line.trim(), 115, y);
+
+                ctx.fillStyle = '#53647C';
+                ctx.font = 'bold 16px "JetBrains Mono", monospace';
+                ctx.fillText('vitalegeo.com.br/ferramentas/quem-tem-mais-vizinhos/', 70, 622);
+
+                const a = document.createElement('a');
+                a.download = `vizinhos-${c.iso2}-vitalegeo.png`;
+                a.href = canvas.toDataURL('image/png');
+                a.click();
+            });
+
+            // Popover touch fallback
+            const btnInfo = document.getElementById('btnInfoPopover');
+            const popoverBox = btnInfo ? btnInfo.closest('.hover-info-container') : null;
+            if (btnInfo && popoverBox) {
+                btnInfo.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    popoverBox.classList.toggle('is-active');
+                });
+                document.addEventListener('click', (e) => {
+                    if (!popoverBox.contains(e.target)) popoverBox.classList.remove('is-active');
+                });
+            }
+
+            window.addEventListener('resize', drawMap);
+
+            d3.json('/data/maps/countries-110m.json').then(world => {
+                const feats = topojson.feature(world, world.objects.countries).features
+                    .filter(f => !(f.properties && f.properties.name === 'Antarctica'));
+                worldFeatures = feats;
+                mapearFeatures(feats);
+                const loader = document.getElementById('loadingMap');
+                if (loader) loader.style.display = 'none';
+                renderAll();
+            }).catch(() => {
+                const loader = document.getElementById('loadingMap');
+                if (loader) loader.innerHTML = '<span class="text-xs font-mono text-[#C8102E]">Erro ao carregar malha cartográfica local.</span>';
+                renderAll();
+            });
+        })();
+    </script>
+</body>
+</html>

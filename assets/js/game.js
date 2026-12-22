@@ -1,6 +1,14 @@
 // BANCO DE DADOS DE JOGOS — VITALEGEO ARCADE
 const gamesDB = [
     {
+        titulo: "Duelo de Distâncias",
+        desc: "Recife fica mais perto de Cabo Verde ou de Porto Alegre? Tóquio fica mais perto de Moscou ou de São Francisco? Desmascare as ilusões de distância do globo no mapa interativo.",
+        icon: "ph-fill ph-path",
+        cover: "/assets/img/jogos/duelo-distancias.svg",
+        link: "/jogos/duelo-distancias/",
+        badge: "DESAFIO DIÁRIO"
+    },
+    {
         titulo: "Duelo de Longitudes",
         desc: "Santiago fica mais a leste que Nova York? Reno fica mais a oeste que Los Angeles? Desmascare as ilusões de meridianos do planeta no mapa interativo.",
         icon: "ph-fill ph-compass",

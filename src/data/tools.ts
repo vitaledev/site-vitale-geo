@@ -363,5 +363,16 @@ export const toolsDB: ToolItem[] = [
     categoria: "Geopolítica & Blocos",
     badge: "SOBERANIA",
     tags: ["territorios disputados", "reconhecimento diplomatico", "taiwan", "kosovo", "palestina", "saara ocidental", "somalilandia", "chipre do norte", "onu", "soberania"]
+  },
+  {
+    id: "quem-tem-mais-vizinhos",
+    titulo: "Quem Tem Mais Vizinhos?",
+    desc: "Ranking interativo de fronteiras terrestres entre 198 países, com mapa global, globo 3D, conexões ultramarinas como França-Brasil e comparador lado a lado.",
+    icon: "ph-bold ph-signpost",
+    cover: "/assets/img/atlas/ferramentas/quem-tem-mais-vizinhos.webp",
+    link: "/ferramentas/quem-tem-mais-vizinhos/",
+    categoria: "Geopolítica & Blocos",
+    badge: "FRONTEIRAS",
+    tags: ["quem tem mais vizinhos", "fronteiras terrestres", "ranking fronteiras", "russia china 14", "brasil 10 vizinhos", "franca brasil", "guiana francesa", "vizinhos"]
   }
 ];

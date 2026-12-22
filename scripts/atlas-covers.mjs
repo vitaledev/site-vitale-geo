@@ -86,11 +86,13 @@ function draw(id,i,game){
     case 'nomes-literais':art=game?world(147,-45)+label(320,191,'Terra Verde?',50,paper):country(304,241,188,300,310,'#476d52',paper)+label(427,184,'Terra',49,ink)+label(427,235,'Verde',49,ink);break;
     case 'piramides-etarias':art=seq(12).map(j=>{const w=30+Math.sin(j/6)*180;return box(314-w,42+j*24,w,19,navy)+box(326,42+j*24,w*.86,19,red)}).join('');break;
     case 'reconhecimento-territorios':art=world(180,15,240,185)+box(370,58,210,244,paper,12)+seq(4).map(j=>box(392,86+j*54,166,10,navy,4)+box(392,102+j*54,[145,98,42,14][j],10,j===3?red:sage,4)).join('')+pin(278,142);break;
+    case 'quem-tem-mais-vizinhos':art=regional([76,68,604,170,862,600,858,32,328],[red,sage,sage,sage,sage,sage,sage,sage,sage])+[[320,180,220,115],[320,180,430,108],[320,180,460,235],[320,180,240,260],[320,180,175,185]].map(([x1,y1,x2,y2])=>path('M'+x1+' '+y1+'L'+x2+' '+y2,'none',paper,3)+dot(x2,y2,7,navy,paper,2)).join('')+dot(320,180,12,red,paper,3);break;
     case 'territorios-ultramarinos':art=country(304,222,171,255,294,paper,navy)+route(254,211,465,201,ink)+group('translate(460 180) rotate(8)',box(-108,-80,216,160,paper)+box(-104,-76,208,152,red)+box(-43,-76,22,152,paper)+box(-104,-11,208,22,paper));break;
     case 'bandeiras':art=stripes(['#173d8b',paper,red],['#16754b',paper,red]);break;
     case 'silhueta-pais':case 'pais-secreto':art=country(id==='pais-secreto'?76:380,318,178,335,290,ink)+label(320,221,'?',134,red);break;
     case 'duelo-latitudes':art=world(152)+path('M92 140H540M92 226H540','none',paper,4)+pin(260,141)+pin(403,227);break;
     case 'duelo-longitudes':art=world(152,-30)+path('M254 44V316M396 44V316','none',paper,4)+pin(254,195)+pin(396,135);break;
+    case 'duelo-distancias':art=world(152,25)+route(165,210,320,125,paper)+route(165,210,485,235,sun)+pin(165,210);break;
     case 'moedas-do-mundo':art=['€','$','¥'].map((n,j)=>dot(174+j*146,147+(j%2)*60,85,sun,navy,6)+label(174+j*146,174+(j%2)*60,n,88,navy)).join('');break;
     case 'pratos-do-mundo':art=dot(320,180,138,paper,navy,5)+world(102,-105)+path('M118 76V286 M95 76V140H139V76 M523 76V286L508 180Z','none',ink,10);break;
     case 'idiomas-do-mundo':art=box(78,68,248,132,navy,26)+label(202,151,'Olá!',64,paper)+box(300,155,260,142,paper,32)+label(430,241,'Hello!',59,navy);break;

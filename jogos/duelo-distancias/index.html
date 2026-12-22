@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="bg-[#F5F2EB]">
+<head>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="canonical" href="https://www.vitalegeo.com.br/jogos/duelo-distancias/">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Duelo de Distâncias (Qual Fica Mais Perto?) | Arcade VitaleGeo</title>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="alternate" type="application/rss+xml" title="VitaleGeo | Feed RSS" href="https://www.vitalegeo.com.br/rss.xml">
+    <meta name="description" content="Recife fica mais perto de Cabo Verde ou de Porto Alegre? Tóquio fica mais perto de Moscou ou de São Francisco? Desmascare as ilusões de distância do globo no mapa interativo.">
+    <meta name="keywords" content="duelo de distancias, qual fica mais perto, distancia geodesica, ortodromia, ilusao de mercator, jogo de geografia, vitalegeo arcade">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Duelo de Distâncias (Qual Fica Mais Perto?) | VitaleGeo">
+    <meta property="og:description" content="Você sabia que Boa Vista fica mais perto de Miami do que de Porto Alegre? Teste sua intuição geográfica nas rotas geodésicas do planeta.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.vitalegeo.com.br/jogos/duelo-distancias/">
+    <meta property="og:image" content="https://www.vitalegeo.com.br/assets/img/jogos/duelo-distancias.svg">
+
+    <!-- Google AdSense Oficial VitaleGeo -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6879770260785828" crossorigin="anonymous"></script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/assets/css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://unpkg.com/topojson-client@3"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
+
+    <!-- Banco de Dados Geográfico Mestre (CerebroGeo - 198 Nações) -->
+    <script src="/assets/js/cerebro-geo.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'system-ui', 'sans-serif'],
+                        heading: ['Montserrat', 'system-ui', 'sans-serif'],
+                        display: ['Orbitron', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    },
+                    colors: {
+                        geoBg: '#F5F2EB',
+                        geoCard: '#FFFFFF',
+                        geoNavy: '#0A192F',
+                        geoNavyDark: '#112236',
+                        geoSage: '#A8C3A6',
+                        geoRed: '#C8102E',
+                        geoSlate: '#53647C'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .duel-card {
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+            min-height: 172px;
+        }
+        .duel-card:hover:not(:disabled) {
+            transform: translateY(-2px);
+            border-color: #0A192F;
+            box-shadow: 0 10px 22px -8px rgba(10, 25, 47, 0.16);
+        }
+        .duel-card:active:not(:disabled) {
+            transform: scale(0.985);
+        }
+        .shimmer-pill {
+            background: linear-gradient(90deg, rgba(10,25,47,0.03) 0%, rgba(10,25,47,0.08) 50%, rgba(10,25,47,0.03) 100%);
+            background-size: 200% 100%;
+            animation: shimmerMove 2.2s infinite;
+        }
+        @keyframes shimmerMove {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        @keyframes screen-shake {
+            0%, 100% { transform: translate(0, 0); }
+            20% { transform: translate(-6px, 3px); }
+            40% { transform: translate(6px, -3px); }
+            60% { transform: translate(-4px, -2px); }
+            80% { transform: translate(4px, 2px); }
+        }
+        .shake-damage {
+            animation: screen-shake 0.38s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+        }
+        @keyframes panel-reveal {
+            0% { opacity: 0; transform: translateY(6px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .panel-enter {
+            animation: panel-reveal 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        .country-poly {
+            fill: #FFFFFF;
+            stroke: #0A192F;
+            stroke-width: 0.5;
+            stroke-opacity: 0.26;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, ::before, ::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "VideoGame",
+      "@id": "https://www.vitalegeo.com.br/jogos/duelo-distancias/#game",
+      "name": "Duelo de Distâncias (Qual Fica Mais Perto?) | Arcade VitaleGeo",
+      "description": "Recife fica mais perto de Cabo Verde ou de Porto Alegre? Tóquio fica mais perto de Moscou ou de São Francisco? Desmascare as ilusões de distância do globo no mapa interativo.",
+      "url": "https://www.vitalegeo.com.br/jogos/duelo-distancias/",
+      "image": "https://www.vitalegeo.com.br/assets/img/jogos/duelo-distancias.svg",
+      "genre": [
+        "Educational",
+        "Geography",
+        "Quiz"
+      ],
+      "gamePlatform": "Web Browser",
+      "inLanguage": "pt-BR",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://www.vitalegeo.com.br/#organization",
+        "name": "VitaleGeo",
+        "url": "https://www.vitalegeo.com.br/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.vitalegeo.com.br/jogos/duelo-distancias/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Início",
+          "item": "https://www.vitalegeo.com.br/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Jogos",
+          "item": "https://www.vitalegeo.com.br/jogos/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Duelo de Distâncias (Qual Fica Mais Perto?) | Arcade VitaleGeo",
+          "item": "https://www.vitalegeo.com.br/jogos/duelo-distancias/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body class="bg-[#F5F2EB] text-[#1F334E] select-none min-h-screen flex flex-col justify-between overflow-x-hidden font-sans antialiased selection:bg-[#C8102E] selection:text-white">
+
+    <!-- Navegação Flutuante em Pílula -->
+    <nav class="floating-pill-nav">
+        <div class="px-6 h-16 flex justify-between items-center w-full">
+            <a href="/" class="flex items-center gap-2.5 group" aria-label="VitaleGeo Início">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center text-[#0A192F] group-hover:text-[#C8102E] group-hover:scale-105 transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" class="w-full h-full" fill="none">
+                        <path stroke="currentColor" stroke-width="15" stroke-linecap="butt" stroke-linejoin="miter" d="M 193 63 A 92 92 0 1 0 220 128 L 154 128" />
+                        <rect x="123" y="14" width="10" height="20" rx="2" fill="currentColor"/>
+                        <rect x="123" y="222" width="10" height="20" rx="2" fill="currentColor"/>
+                        <rect x="14" y="123" width="20" height="10" rx="2" fill="currentColor"/>
+                        <ellipse cx="128" cy="128" rx="48" ry="92" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5" opacity="0.4"/>
+                        <line x1="128" y1="36" x2="128" y2="220" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 5" opacity="0.35"/>
+                        <line x1="36" y1="128" x2="136" y2="128" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5" opacity="0.4"/>
+                        <path fill="currentColor" d="M 74 76 L 94 76 L 118 156 L 142 76 L 162 76 L 128 180 C 124 190 112 190 108 180 Z"/>
+                    </svg>
+                </div>
+                <span class="text-base sm:text-lg font-['Orbitron',sans-serif] font-black tracking-wider leading-none text-[#0A192F] group-hover:text-[#C8102E] transition">
+                    VITALEGEO
+                </span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-1 text-xs font-medium text-[#53647C] bg-white/70 p-1 rounded-full border border-[#0A192F]/10 shadow-sm">
+                <a href="/" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Início</a>
+                <a href="/blog" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Posts</a>
+                <a href="/ferramentas" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Ferramentas</a>
+                <a href="/jogos" class="px-3 py-1 rounded-full text-[#0A192F] bg-white font-semibold shadow-xs">Jogos</a>
+                <a href="/videos" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Vídeos</a>
+            </div>
+
+            <!-- Controles do Jogo no Header -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <button type="button" onclick="alternarModoCriterio()" id="btn-crit" class="px-3 py-1.5 rounded-full bg-white hover:bg-[#FAF8F5] text-[#0A192F] border border-[#0A192F]/10 text-xs font-mono font-semibold flex items-center gap-1.5 transition shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E]" title="Alternar Critério">
+                    <i class="ph-bold ph-arrows-left-right text-[#C8102E]"></i>
+                    <span id="crit-mode-label" class="hidden sm:inline">Misto (P/L)</span>
+                </button>
+                <button type="button" onclick="alternarSom()" id="btn-sound" class="p-1.5 sm:p-2 rounded-full bg-white hover:bg-[#FAF8F5] text-[#0A192F] border border-[#0A192F]/10 text-sm transition shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E]" title="Alternar Som" aria-label="Alternar Som">
+                    <i class="ph-bold ph-speaker-high" id="sound-icon"></i>
+                </button>
+                <button type="button" onclick="alternarTelaCheia()" class="p-1.5 sm:p-2 rounded-full bg-white hover:bg-[#FAF8F5] text-[#0A192F] border border-[#0A192F]/10 text-sm transition hidden sm:inline-flex shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E]" title="Tela Cheia" aria-label="Tela Cheia">
+                    <i class="ph-bold ph-arrows-out-simple"></i>
+                </button>
+                <a href="/jogos" class="inline-flex items-center gap-1 text-xs font-semibold text-[#53647C] hover:text-[#0A192F] transition px-2.5 py-1.5 rounded-full bg-white border border-[#0A192F]/10 shadow-xs">
+                    <i class="ph-bold ph-arrow-left"></i>
+                    <span class="hidden sm:inline">Jogos</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- WRAPPER 3 COLUNAS DESKTOP -->
+    <div class="w-full max-w-[1700px] mx-auto px-2 sm:px-4 pt-24 sm:pt-28 pb-12 flex items-start justify-center gap-4 flex-1">
+
+        <!-- ANÚNCIO LATERAL ESQUERDO -->
+        <aside class="hidden xl:flex flex-col items-center justify-start w-[160px] 2xl:w-[200px] shrink-0 sticky top-24 min-h-[600px] bg-white border border-[#0A192F]/10 rounded-2xl p-2 text-center text-xs font-mono text-[#53647C] shadow-xs">
+            <span class="text-[9px] uppercase tracking-widest text-[#53647C] block mb-2 font-medium">PUBLICIDADE</span>
+            <div class="w-full flex-1 flex items-center justify-center">
+                <ins class="adsbygoogle"
+                     style="display:inline-block;width:160px;height:600px"
+                     data-ad-client="ca-pub-6879770260785828"
+                     data-ad-slot="5140105675"></ins>
+                <script>
+                    try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+                </script>
+            </div>
+        </aside>
+
+        <!-- PALCO CENTRAL -->
+        <main class="w-full max-w-3xl px-1 sm:px-2 flex-1 flex flex-col justify-center" id="game-stage-container">
+
+            <!-- CARD DO PALCO ATIVO -->
+            <div id="stage-active" class="editorial-card p-4 sm:p-6 w-full flex flex-col justify-between relative shadow-sm overflow-hidden">
+
+                <!-- Barra de Status Superior -->
+                <div class="w-full flex flex-wrap items-center justify-between gap-2 text-xs font-mono pb-3 border-b border-[#0A192F]/10">
+                    <!-- Modos de Jogo -->
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <button type="button" onclick="mudarModoJogo('diario')" id="mode-btn-diario" class="px-3 py-1.5 rounded-full text-xs font-mono font-bold transition bg-[#C8102E] text-white shadow-xs inline-flex items-center gap-1.5">
+                            <i class="ph-bold ph-calendar-check"></i>
+                            <span>Diário</span>
+                        </button>
+                        <button type="button" onclick="mudarModoJogo('sobrevivencia')" id="mode-btn-sob" class="px-3 py-1.5 rounded-full text-xs font-mono font-medium transition bg-[#FAF8F5] text-[#53647C] hover:bg-white border border-[#0A192F]/10 inline-flex items-center gap-1.5">
+                            <i class="ph-bold ph-heart"></i>
+                            <span>Sobrevivência</span>
+                        </button>
+                        <button type="button" onclick="mudarModoJogo('blitz')" id="mode-btn-blitz" class="px-3 py-1.5 rounded-full text-xs font-mono font-medium transition bg-[#FAF8F5] text-[#53647C] hover:bg-white border border-[#0A192F]/10 inline-flex items-center gap-1.5">
+                            <i class="ph-bold ph-timer"></i>
+                            <span>Blitz 60s</span>
+                        </button>
+                    </div>
+
+                    <!-- Vidas / Timer, Streak, Recorde e Regras -->
+                    <div class="flex items-center gap-3">
+                        <div id="status-lives" class="flex items-center gap-1" title="Vidas restantes">
+                            <span id="vidas-container" class="flex gap-1 text-sm text-[#C8102E]">
+                                <i class="ph-fill ph-heart"></i>
+                                <i class="ph-fill ph-heart"></i>
+                                <i class="ph-fill ph-heart"></i>
+                            </span>
+                        </div>
+                        <div id="status-timer" class="hidden items-center gap-1 font-bold text-[#C8102E]">
+                            <i class="ph-bold ph-timer text-sm"></i>
+                            <span id="timer-val">60s</span>
+                        </div>
+
+                        <div class="flex items-center gap-2 pl-2 border-l border-[#0A192F]/10">
+                            <span class="text-[#53647C]">Streak:</span>
+                            <span id="score-val" class="font-bold text-[#0A192F] text-sm">0</span>
+                            <span class="text-slate-300 hidden sm:inline">|</span>
+                            <span class="text-emerald-700 font-bold hidden sm:inline" id="record-display">Rec: 0</span>
+                        </div>
+
+                        <!-- Hover Popover de Regras -->
+                        <div class="hover-info-container">
+                            <button type="button" class="hover-info-trigger" aria-label="Regras do Duelo de Distâncias">
+                                <i class="ph-bold ph-info text-[#C8102E]"></i>
+                                <span>Regras</span>
+                            </button>
+                            <div class="hover-info-popover">
+                                <h4 class="font-heading font-bold text-[#0A192F] text-xs uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                                    <i class="ph-fill ph-path text-[#C8102E]"></i> Duelo de Distâncias
+                                </h4>
+                                <ul class="space-y-1.5 text-[11px] text-[#53647C] border-t border-[#0A192F]/10 pt-2 text-left">
+                                    <li>• <strong>Geodésica Real vs Mercator:</strong> Em um planeta esférico, a menor distância entre dois pontos forma um arco (ortodromia). Por isso Recife fica mais perto de Cabo Verde do que de Porto Alegre.</li>
+                                    <li>• <strong>Como Jogar:</strong> Observe o Ponto de Partida e escolha qual das duas localidades (A ou B) está mais perto ou mais longe em linha reta sobre a esfera terrestre.</li>
+                                    <li>• <strong>Modos:</strong> Diário (10 duelos iguais para todos), Sobrevivência (3 vidas com 198 países) e Blitz (60s com +2s por acerto e -2s por erro).</li>
+                                    <li>• <strong>Atalhos:</strong> Teclas <strong>A</strong> ou <strong>1</strong> para esquerda, <strong>B</strong> ou <strong>2</strong> para direita e <strong>Enter</strong> para avançar.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sub-barra de progresso e sequência diária -->
+                <div class="pt-3 pb-1 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0A192F]/5 border border-[#0A192F]/10 text-[#0A192F] text-[11px] font-mono font-bold uppercase tracking-wider">
+                            <i class="ph-bold ph-globe-hemisphere-west text-[#C8102E]"></i>
+                            <span>ROTAS GEODÉSICAS</span>
+                        </span>
+                        <span id="round-progress-badge" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#A8C3A6]/25 border border-[#0A192F]/10 text-[#0A192F] text-[11px] font-mono font-bold">
+                            RODADA 1/10
+                        </span>
+                    </div>
+                    <span id="daily-streak-pill" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-[#0A192F]/10 text-[#53647C] text-[11px] font-mono font-bold" title="Sequência de dias no desafio">
+                        <i class="ph-fill ph-flame text-[#C8102E]"></i>
+                        <span id="daily-streak-val">0d</span>
+                    </span>
+                </div>
+
+                <!-- Pergunta / Ponto de Partida -->
+                <div class="py-2.5 text-center">
+                    <h1 class="sr-only">Duelo de Distâncias: Qual Localidade Fica Mais Perto ou Mais Longe?</h1>
+                    <div id="target-pill" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-50 border border-red-200 text-[#C8102E] text-xs sm:text-sm font-mono font-bold uppercase tracking-wider mb-2.5">
+                        <i id="target-icon" class="ph-bold ph-arrows-in text-base"></i>
+                        <span id="target-text">QUAL FICA MAIS PERTO?</span>
+                    </div>
+
+                    <!-- Card Âncora (Ponto de Partida) -->
+                    <div class="mx-auto max-w-md bg-[#FAF8F5] border border-[#0A192F]/15 rounded-2xl px-4 py-3 flex items-center justify-between gap-3 text-left shadow-xs">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span id="anchor-flag" class="w-11 h-7 rounded overflow-hidden border border-[#0A192F]/15 bg-white shrink-0 shadow-xs flex items-center justify-center"></span>
+                            <div class="min-w-0">
+                                <span class="text-[10px] font-mono uppercase tracking-widest text-[#C8102E] font-bold block leading-none mb-1">Ponto de Partida</span>
+                                <p id="anchor-title" class="font-heading font-black text-base sm:text-lg text-[#0A192F] truncate leading-tight">Carregando...</p>
+                                <p id="anchor-subtitle" class="text-[11px] text-[#53647C] font-medium truncate">País · Região</p>
+                            </div>
+                        </div>
+                        <span id="anchor-coords" class="text-[11px] font-mono text-[#53647C] bg-white px-2.5 py-1 rounded-lg border border-[#0A192F]/10 shrink-0">--°</span>
+                    </div>
+                </div>
+
+                <!-- ÁREA DE DUELO (DOIS CARDS LADO A LADO) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 my-2 relative">
+
+                    <!-- CARD A -->
+                    <button type="button" onclick="escolherOpcao('A')" id="card-a" class="duel-card bg-white hover:bg-[#FAF8F5] border-2 border-[#0A192F]/15 rounded-2xl p-4 sm:p-5 flex flex-col justify-between text-left relative overflow-hidden group shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E]">
+                        <div class="flex items-start justify-between w-full gap-2">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <span id="card-a-flag" class="w-11 h-7 rounded overflow-hidden border border-[#0A192F]/15 bg-[#FAF8F5] shrink-0 shadow-xs flex items-center justify-center"></span>
+                                <div class="min-w-0">
+                                    <h2 id="card-a-title" class="font-heading font-black text-lg sm:text-xl text-[#0A192F] group-hover:text-[#C8102E] transition leading-snug truncate">
+                                        Carregando...
+                                    </h2>
+                                    <p id="card-a-subtitle" class="text-xs text-[#53647C] font-medium truncate">
+                                        País · Região
+                                    </p>
+                                </div>
+                            </div>
+                            <span class="w-7 h-7 rounded-full bg-[#FAF8F5] border border-[#0A192F]/10 flex items-center justify-center text-xs font-mono text-[#0A192F] font-bold shrink-0">A</span>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-[#0A192F]/10 flex items-center justify-between">
+                            <span class="text-[11px] font-mono uppercase tracking-wider text-[#53647C] font-medium">Arco Geodésico</span>
+                            <div id="card-a-dist" class="px-3 py-1 rounded-lg text-xs font-mono font-bold shimmer-pill text-[#53647C]">
+                                ?.??? km
+                            </div>
+                        </div>
+                    </button>
+
+                    <!-- DIVISOR VS -->
+                    <div class="hidden sm:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-white border-2 border-[#0A192F]/20 items-center justify-center text-[10px] font-heading font-black text-[#C8102E] shadow-sm pointer-events-none">
+                        VS
+                    </div>
+
+                    <!-- CARD B -->
+                    <button type="button" onclick="escolherOpcao('B')" id="card-b" class="duel-card bg-white hover:bg-[#FAF8F5] border-2 border-[#0A192F]/15 rounded-2xl p-4 sm:p-5 flex flex-col justify-between text-left relative overflow-hidden group shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E]">
+                        <div class="flex items-start justify-between w-full gap-2">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <span id="card-b-flag" class="w-11 h-7 rounded overflow-hidden border border-[#0A192F]/15 bg-[#FAF8F5] shrink-0 shadow-xs flex items-center justify-center"></span>
+                                <div class="min-w-0">
+                                    <h2 id="card-b-title" class="font-heading font-black text-lg sm:text-xl text-[#0A192F] group-hover:text-[#C8102E] transition leading-snug truncate">
+                                        Carregando...
+                                    </h2>
+                                    <p id="card-b-subtitle" class="text-xs text-[#53647C] font-medium truncate">
+                                        País · Região
+                                    </p>
+                                </div>
+                            </div>
+                            <span class="w-7 h-7 rounded-full bg-[#FAF8F5] border border-[#0A192F]/10 flex items-center justify-center text-xs font-mono text-[#0A192F] font-bold shrink-0">B</span>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-[#0A192F]/10 flex items-center justify-between">
+                            <span class="text-[11px] font-mono uppercase tracking-wider text-[#53647C] font-medium">Arco Geodésico</span>
+                            <div id="card-b-dist" class="px-3 py-1 rounded-lg text-xs font-mono font-bold shimmer-pill text-[#53647C]">
+                                ?.??? km
+                            </div>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- PAINEL DE EXPLICAÇÃO, COMPARAÇÃO PROPORCIONAL E MAPA D3 GEODÉSICO -->
+                <div id="reveal-panel" class="hidden mt-3 p-3.5 sm:p-4 rounded-xl bg-[#FAF8F5] border border-[#0A192F]/12 flex-col gap-3 panel-enter">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <i id="reveal-icon" class="ph-fill ph-check-circle text-emerald-700 text-xl"></i>
+                            <span id="reveal-title" class="font-heading font-bold text-sm text-[#0A192F]"></span>
+                        </div>
+                        <span id="reveal-diff" class="px-2.5 py-0.5 rounded-full bg-[#0A192F] text-[#F5F2EB] text-[10px] font-mono font-bold uppercase tracking-wider"></span>
+                    </div>
+
+                    <!-- Barras Comparativas de Distância Ortodrômica -->
+                    <div class="w-full bg-white rounded-xl p-3 border border-[#0A192F]/10 space-y-2">
+                        <div class="flex items-center justify-between text-[11px] font-mono">
+                            <span id="bar-label-a" class="font-bold text-[#0A192F]">A</span>
+                            <span id="bar-val-a" class="font-bold text-[#0A192F]">0 km</span>
+                        </div>
+                        <div class="w-full h-2.5 rounded-full bg-[#FAF8F5] overflow-hidden border border-[#0A192F]/10">
+                            <div id="bar-fill-a" class="h-full bg-[#0A192F] rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                        <div class="flex items-center justify-between text-[11px] font-mono pt-1">
+                            <span id="bar-label-b" class="font-bold text-[#C8102E]">B</span>
+                            <span id="bar-val-b" class="font-bold text-[#C8102E]">0 km</span>
+                        </div>
+                        <div class="w-full h-2.5 rounded-full bg-[#FAF8F5] overflow-hidden border border-[#0A192F]/10">
+                            <div id="bar-fill-b" class="h-full bg-[#C8102E] rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Mapa Cartográfico D3 com Arcos Geodésicos -->
+                    <div id="distance-map-box" class="bg-[#DCE8F0] border border-[#0A192F]/12 rounded-xl relative overflow-hidden h-[168px] w-full">
+                        <svg id="svg-distance-map" class="w-full h-full block" role="img" aria-label="Mapa comparando os dois arcos geodésicos"></svg>
+                    </div>
+
+                    <p id="reveal-fact" class="text-xs text-[#1F334E] leading-relaxed font-sans"></p>
+
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-mono text-[#53647C] hidden sm:inline">Atalho: Enter para avançar</span>
+                        <button type="button" onclick="proximaRodada()" id="btn-next-round" class="ml-auto px-5 py-2.5 rounded-xl bg-[#0A192F] hover:bg-[#112236] text-white font-heading font-bold text-xs flex items-center gap-1.5 transition shadow-xs">
+                            <span id="btn-next-label">Avançar</span>
+                            <i class="ph-bold ph-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- TELA DE FIM DE JOGO / SCORECARD -->
+            <div id="stage-gameover" class="hidden editorial-card p-6 sm:p-8 w-full flex-col items-center text-center relative shadow-lg">
+                <div class="w-16 h-16 rounded-2xl bg-[#A8C3A6]/30 border border-[#0A192F]/15 flex items-center justify-center text-[#0A192F] text-3xl mb-4">
+                    <i class="ph-fill ph-trophy"></i>
+                </div>
+
+                <h2 id="gameover-title" class="text-2xl sm:text-3xl font-heading font-black text-[#0A192F] mb-1">
+                    Expedição Geodésica Concluída
+                </h2>
+                <p id="gameover-subtitle" class="text-sm text-[#53647C] mb-5 max-w-md">
+                    Seus reflexos sobre as distâncias reais do globo foram registrados.
+                </p>
+
+                <!-- Quadro de Estatísticas -->
+                <div class="grid grid-cols-3 gap-2.5 sm:gap-3 w-full max-w-md mb-5">
+                    <div class="bg-[#FAF8F5] border border-[#0A192F]/10 rounded-xl p-3">
+                        <span class="text-[10px] font-mono uppercase tracking-wider text-[#53647C] block mb-1 font-medium">Acertos</span>
+                        <span id="final-score" class="font-display font-black text-xl sm:text-2xl text-[#0A192F]">0</span>
+                    </div>
+                    <div class="bg-[#FAF8F5] border border-[#0A192F]/10 rounded-xl p-3">
+                        <span class="text-[10px] font-mono uppercase tracking-wider text-[#53647C] block mb-1 font-medium">Precisão</span>
+                        <span id="final-accuracy" class="font-display font-black text-xl sm:text-2xl text-[#C8102E]">0%</span>
+                    </div>
+                    <div class="bg-[#FAF8F5] border border-[#0A192F]/10 rounded-xl p-3">
+                        <span class="text-[10px] font-mono uppercase tracking-wider text-[#53647C] block mb-1 font-medium">Recorde</span>
+                        <span id="final-record" class="font-display font-black text-xl sm:text-2xl text-emerald-700">0</span>
+                    </div>
+                </div>
+
+                <!-- Resumo Visual Diário -->
+                <div id="daily-summary-grid" class="hidden items-center justify-center gap-1.5 mb-4"></div>
+
+                <!-- Título Honorífico -->
+                <div class="mb-6 px-4 py-2 rounded-xl bg-[#0A192F]/5 border border-[#0A192F]/15 text-[#0A192F] font-mono text-xs font-bold inline-flex items-center gap-2">
+                    <i class="ph-bold ph-compass text-[#C8102E]"></i>
+                    <span id="honorific-title">Navegador Ortodrômico</span>
+                </div>
+
+                <!-- Ações -->
+                <div class="flex flex-wrap items-center justify-center gap-3 w-full max-w-md">
+                    <button type="button" onclick="compartilharResultado()" class="flex-1 min-w-[180px] bg-[#25D366] hover:bg-[#20ba59] text-white font-heading font-bold text-sm py-3.5 px-5 rounded-xl flex items-center justify-center gap-2 transition shadow-xs">
+                        <i class="ph-bold ph-whatsapp-logo"></i>
+                        <span>Desafiar no WhatsApp</span>
+                    </button>
+                    <button type="button" onclick="jogarNovamentePosFim()" class="flex-1 min-w-[180px] bg-[#C8102E] hover:bg-[#a60d26] text-white font-heading font-bold text-sm py-3.5 px-5 rounded-xl transition flex items-center justify-center gap-2 shadow-sm">
+                        <i class="ph-bold ph-arrow-counter-clockwise"></i>
+                        <span id="btn-play-again-label">Jogar Novamente</span>
+                    </button>
+                </div>
+
+                <!-- Ponte de Ecossistema VitaleGeo -->
+                <div class="mt-6 pt-4 border-t border-[#0A192F]/10 w-full flex flex-wrap items-center justify-center gap-4 text-xs font-mono text-[#53647C]">
+                    <a href="/ferramentas/calculadora-distancia/" class="hover:text-[#0A192F] transition inline-flex items-center gap-1">
+                        <i class="ph-bold ph-ruler text-[#C8102E]"></i> Medidor de Distância
+                    </a>
+                    <a href="/ferramentas/rotas-extremas/" class="hover:text-[#0A192F] transition inline-flex items-center gap-1">
+                        <i class="ph-bold ph-path text-[#C8102E]"></i> Rotas em Linha Reta
+                    </a>
+                    <a href="/jogos/duelo-longitudes/" class="hover:text-[#0A192F] transition inline-flex items-center gap-1">
+                        <i class="ph-bold ph-compass text-[#C8102E]"></i> Duelo de Longitudes
+                    </a>
+                    <a href="/jogos/" class="hover:text-[#0A192F] transition inline-flex items-center gap-1">
+                        <i class="ph-bold ph-game-controller text-[#C8102E]"></i> Outros Jogos
+                    </a>
+                    <a href="/blog/" class="hover:text-[#0A192F] transition inline-flex items-center gap-1">
+                        <i class="ph-bold ph-newspaper text-[#C8102E]"></i> Posts
+                    </a>
+                    <a href="https://www.youtube.com/@vitalegeo" target="_blank" rel="noopener noreferrer" class="hover:text-[#0A192F] transition inline-flex items-center gap-1">
+                        <i class="ph-bold ph-youtube-logo text-[#C8102E]"></i> YouTube
+                    </a>
+                </div>
+            </div>
+
+            <!-- PUBLICIDADE INFERIOR (ESPAÇO RESERVADO ANTI-CLS) -->
+            <section class="editorial-card p-3 text-center min-h-[100px] sm:min-h-[120px] flex flex-col justify-center items-center mt-3">
+                <span class="text-[9px] uppercase tracking-widest text-[#53647C] block mb-1 font-mono font-medium">PUBLICIDADE</span>
+                <div class="w-full min-h-[90px] flex items-center justify-center">
+                    <ins class="adsbygoogle"
+                         style="display:block"
+                         data-ad-client="ca-pub-6879770260785828"
+                         data-ad-slot="5140105675"
+                         data-ad-format="auto"
+                         data-full-width-responsive="true"></ins>
+                    <script>
+                        try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+                    </script>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- ANÚNCIO LATERAL DIREITO -->
+        <aside class="hidden xl:flex flex-col items-center justify-start w-[160px] 2xl:w-[200px] shrink-0 sticky top-24 min-h-[600px] bg-white border border-[#0A192F]/10 rounded-2xl p-2 text-center text-xs font-mono text-[#53647C] shadow-xs">
+            <span class="text-[9px] uppercase tracking-widest text-[#53647C] block mb-2 font-medium">PUBLICIDADE</span>
+            <div class="w-full flex-1 flex items-center justify-center">
+                <ins class="adsbygoogle"
+                     style="display:inline-block;width:160px;height:600px"
+                     data-ad-client="ca-pub-6879770260785828"
+                     data-ad-slot="5140105675"></ins>
+                <script>
+                    try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+                </script>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- Rodapé Oficial VitaleGeo em Azul Marinho -->
+    <footer class="site-footer">
+        <div class="max-w-5xl mx-auto">
+            <div class="site-footer__social">
+                <a href="https://github.com/vitaledev" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="ph-fill ph-github-logo"></i></a>
+                <a href="https://www.youtube.com/@vitalegeo" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="ph-fill ph-youtube-logo"></i></a>
+            </div>
+            <p class="site-footer__brand">VitaleGeo</p>
+            <p class="text-[#CBD5E1] text-xs">Observatório independente de geopolítica, cartografia e dados territoriais.</p>
+            <div class="site-footer__links">
+                <a href="/sobre/">Sobre</a>
+                <span>·</span>
+                <a href="/politica/">Privacidade</a>
+                <span>·</span>
+                <a href="/ferramentas/">Ferramentas</a>
+                <span>·</span>
+                <a href="/jogos/">Jogos</a>
+                <span>·</span>
+                <a href="/blog/">Posts</a>
+            </div>
+            <p class="text-[11px] text-[#53647C] mt-6">&copy; 2026 VitaleGeo. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- MOTOR DO JOGO DUELO DE DISTÂNCIAS -->
+    <script>
+        const PAISES = (window.CerebroGeo && window.CerebroGeo.paises) ? window.CerebroGeo.paises : [];
+
+        // --- 1. BANCO CURADO DE ILUSÕES GEODÉSICAS ---
+        const PARES_CURADOS = [
+            {
+                origem: { nome: "Recife", pais: "Brasil", regiao: "Pernambuco", lat: -8.0476, lng: -34.8770, iso2: "br" },
+                a: { nome: "Praia", pais: "Cabo Verde", regiao: "África Ocidental", lat: 14.9330, lng: -23.5133, iso2: "cv" },
+                b: { nome: "Porto Alegre", pais: "Brasil", regiao: "Rio Grande do Sul", lat: -30.0346, lng: -51.2177, iso2: "br" },
+                fato: "De Recife até a capital de Cabo Verde (2.846 km) é mais curto em linha reta do que ir de Recife a Porto Alegre (2.979 km), no mesmo país."
+            },
+            {
+                origem: { nome: "Boa Vista", pais: "Brasil", regiao: "Roraima", lat: 2.8235, lng: -60.6758, iso2: "br" },
+                a: { nome: "Miami", pais: "Estados Unidos", regiao: "Flórida", lat: 25.7617, lng: -80.1918, iso2: "us" },
+                b: { nome: "Porto Alegre", pais: "Brasil", regiao: "Rio Grande do Sul", lat: -30.0346, lng: -51.2177, iso2: "br" },
+                fato: "Boa Vista fica a 3.295 km de Miami e a 3.789 km de Porto Alegre: a capital mais setentrional do Brasil está quase 500 km mais perto dos EUA do que do Rio Grande do Sul."
+            },
+            {
+                origem: { nome: "São Paulo", pais: "Brasil", regiao: "Sudeste", lat: -23.5505, lng: -46.6333, iso2: "br" },
+                a: { nome: "Cidade do Cabo", pais: "África do Sul", regiao: "África Austral", lat: -33.9249, lng: 18.4241, iso2: "za" },
+                b: { nome: "Cidade do México", pais: "México", regiao: "América do Norte", lat: 19.4326, lng: -99.1332, iso2: "mx" },
+                fato: "Atravessar o Atlântico Sul de São Paulo à Cidade do Cabo (6.345 km) é mais de 1.000 km mais curto do que voar até a Cidade do México (7.432 km)."
+            },
+            {
+                origem: { nome: "Brasília", pais: "Brasil", regiao: "Planalto Central", lat: -15.7975, lng: -47.8825, iso2: "br" },
+                a: { nome: "Lisboa", pais: "Portugal", regiao: "Europa Meridional", lat: 38.7223, lng: -9.1393, iso2: "pt" },
+                b: { nome: "Los Angeles", pais: "Estados Unidos", regiao: "Califórnia", lat: 34.0522, lng: -118.2437, iso2: "us" },
+                fato: "Brasília está a 7.279 km de Lisboa, enquanto Los Angeles fica a 9.270 km — quase 2.000 km mais distante devido à largura continental das Américas."
+            },
+            {
+                origem: { nome: "Tóquio", pais: "Japão", regiao: "Ásia Oriental", lat: 35.6762, lng: 139.6917, iso2: "jp" },
+                a: { nome: "Moscou", pais: "Rússia", regiao: "Eurásia", lat: 55.7558, lng: 37.6173, iso2: "ru" },
+                b: { nome: "São Francisco", pais: "Estados Unidos", regiao: "Costa do Pacífico", lat: 37.7749, lng: -122.4194, iso2: "us" },
+                fato: "Na projeção plana parecem distantes, mas pela rota geodésica subártica Tóquio fica a 7.479 km de Moscou contra 8.272 km até São Francisco."
+            },
+            {
+                origem: { nome: "Londres", pais: "Reino Unido", regiao: "Europa Ocidental", lat: 51.5074, lng: -0.1276, iso2: "gb" },
+                a: { nome: "Bagdá", pais: "Iraque", regiao: "Oriente Médio", lat: 33.3152, lng: 44.3661, iso2: "iq" },
+                b: { nome: "Nova York", pais: "Estados Unidos", regiao: "Costa Leste", lat: 40.7128, lng: -74.0060, iso2: "us" },
+                fato: "Londres está quase 1.500 km mais perto de Bagdá (4.090 km) do que de Nova York (5.570 km) atravessando o Atlântico Norte."
+            },
+            {
+                origem: { nome: "Anchorage", pais: "Estados Unidos", regiao: "Alasca", lat: 61.2181, lng: -149.9003, iso2: "us" },
+                a: { nome: "Tóquio", pais: "Japão", regiao: "Ásia Oriental", lat: 35.6762, lng: 139.6917, iso2: "jp" },
+                b: { nome: "Miami", pais: "Estados Unidos", regiao: "Flórida", lat: 25.7617, lng: -80.1918, iso2: "us" },
+                fato: "O Alasca encurta as rotas do Pacífico Norte: Anchorage fica a 5.564 km de Tóquio, mas a 6.439 km de Miami, nos próprios Estados Unidos."
+            },
+            {
+                origem: { nome: "Honolulu", pais: "Estados Unidos", regiao: "Havaí", lat: 21.3069, lng: -157.8583, iso2: "us" },
+                a: { nome: "Tóquio", pais: "Japão", regiao: "Ásia Oriental", lat: 35.6762, lng: 139.6917, iso2: "jp" },
+                b: { nome: "Nova York", pais: "Estados Unidos", regiao: "Costa Leste", lat: 40.7128, lng: -74.0060, iso2: "us" },
+                fato: "No meio do Pacífico, Honolulu está a 6.206 km de Tóquio — quase 1.780 km mais perto da capital japonesa do que de Nova York (7.982 km)."
+            },
+            {
+                origem: { nome: "Perth", pais: "Austrália", regiao: "Austrália Ocidental", lat: -31.9505, lng: 115.8605, iso2: "au" },
+                a: { nome: "Jacarta", pais: "Indonésia", regiao: "Sudeste Asiático", lat: -6.2088, lng: 106.8456, iso2: "id" },
+                b: { nome: "Sydney", pais: "Austrália", regiao: "Nova Gales do Sul", lat: -33.8688, lng: 151.2093, iso2: "au" },
+                fato: "Isolada na costa oeste australiana, Perth fica mais perto de Jacarta (3.012 km) na Indonésia do que de Sydney (3.291 km) no mesmo país."
+            },
+            {
+                origem: { nome: "Longyearbyen", pais: "Noruega", regiao: "Arquipélago de Svalbard", lat: 78.2232, lng: 15.6267, iso2: "no" },
+                a: { nome: "Polo Norte", pais: "Ártico", regiao: "90° N", lat: 90.0000, lng: 0.0000, iso2: null },
+                b: { nome: "Oslo", pais: "Noruega", regiao: "Escandinávia", lat: 59.9139, lng: 10.7522, iso2: "no" },
+                fato: "A cidade mais setentrional com população permanente em Svalbard fica a apenas 1.310 km do Polo Norte, mas a 2.043 km da sua própria capital, Oslo."
+            },
+            {
+                origem: { nome: "Ushuaia", pais: "Argentina", regiao: "Terra do Fogo", lat: -54.8019, lng: -68.3030, iso2: "ar" },
+                a: { nome: "Base Esperanza", pais: "Antártida", regiao: "Península Antártica", lat: -63.3981, lng: -56.9975, iso2: "aq" },
+                b: { nome: "Buenos Aires", pais: "Argentina", regiao: "Rio da Prata", lat: -34.6037, lng: -58.3816, iso2: "ar" },
+                fato: "Ushuaia está a apenas 1.150 km da Península Antártica — menos da metade dos 2.373 km que a separam de Buenos Aires."
+            },
+            {
+                origem: { nome: "Cairo", pais: "Egito", regiao: "Norte da África", lat: 30.0444, lng: 31.2357, iso2: "eg" },
+                a: { nome: "Moscou", pais: "Rússia", regiao: "Europa Oriental", lat: 55.7558, lng: 37.6173, iso2: "ru" },
+                b: { nome: "Nairóbi", pais: "Quênia", regiao: "África Oriental", lat: -1.2921, lng: 36.8219, iso2: "ke" },
+                fato: "As dimensões da África surpreendem: o Cairo fica a 2.903 km de Moscou, mas a 3.534 km de Nairóbi, dentro do próprio continente africano."
+            },
+            {
+                origem: { nome: "Madri", pais: "Espanha", regiao: "Península Ibérica", lat: 40.4168, lng: -3.7038, iso2: "es" },
+                a: { nome: "Argel", pais: "Argélia", regiao: "Magrebe", lat: 36.7538, lng: 3.0588, iso2: "dz" },
+                b: { nome: "Paris", pais: "França", regiao: "Europa Ocidental", lat: 48.8566, lng: 2.3522, iso2: "fr" },
+                fato: "Madri fica a apenas 715 km de Argel, no Norte da África, contra 1.053 km até Paris."
+            },
+            {
+                origem: { nome: "Miami", pais: "Estados Unidos", regiao: "Flórida", lat: 25.7617, lng: -80.1918, iso2: "us" },
+                a: { nome: "Bogotá", pais: "Colômbia", regiao: "América do Sul", lat: 4.7110, lng: -74.0721, iso2: "co" },
+                b: { nome: "Los Angeles", pais: "Estados Unidos", regiao: "Califórnia", lat: 34.0522, lng: -118.2437, iso2: "us" },
+                fato: "Miami está a 2.430 km de Bogotá, na América do Sul, mas a 3.759 km de Los Angeles na costa oeste dos Estados Unidos."
+            },
+            {
+                origem: { nome: "Lisboa", pais: "Portugal", regiao: "Península Ibérica", lat: 38.7223, lng: -9.1393, iso2: "pt" },
+                a: { nome: "Dacar", pais: "Senegal", regiao: "África Ocidental", lat: 14.7167, lng: -17.4677, iso2: "sn" },
+                b: { nome: "Atenas", pais: "Grécia", regiao: "Europa Meridional", lat: 37.9838, lng: 23.7275, iso2: "gr" },
+                fato: "Na extremidade ocidental da Europa, Lisboa fica ligeiramente mais perto de Dacar no Senegal (2.791 km) do que de Atenas na Grécia (2.852 km)."
+            },
+            {
+                origem: { nome: "Cidade do México", pais: "México", regiao: "América do Norte", lat: 19.4326, lng: -99.1332, iso2: "mx" },
+                a: { nome: "Bogotá", pais: "Colômbia", regiao: "América do Sul", lat: 4.7110, lng: -74.0721, iso2: "co" },
+                b: { nome: "Nova York", pais: "Estados Unidos", regiao: "Costa Leste", lat: 40.7128, lng: -74.0060, iso2: "us" },
+                fato: "A Cidade do México fica a 3.171 km de Bogotá contra 3.359 km até Nova York — quase 190 km mais próxima da capital sul-americana."
+            },
+            {
+                origem: { nome: "Manaus", pais: "Brasil", regiao: "Amazonas", lat: -3.1190, lng: -60.0217, iso2: "br" },
+                a: { nome: "Bogotá", pais: "Colômbia", regiao: "Cordilheira dos Andes", lat: 4.7110, lng: -74.0721, iso2: "co" },
+                b: { nome: "São Paulo", pais: "Brasil", regiao: "Sudeste", lat: -23.5505, lng: -46.6333, iso2: "br" },
+                fato: "No coração da Amazônia, Manaus fica a 1.787 km de Bogotá — cerca de 900 km mais perto do que de São Paulo (2.689 km)."
+            },
+            {
+                origem: { nome: "Fortaleza", pais: "Brasil", regiao: "Ceará", lat: -3.7319, lng: -38.5267, iso2: "br" },
+                a: { nome: "Dacar", pais: "Senegal", regiao: "África Ocidental", lat: 14.7167, lng: -17.4677, iso2: "sn" },
+                b: { nome: "Porto Alegre", pais: "Brasil", regiao: "Rio Grande do Sul", lat: -30.0346, lng: -51.2177, iso2: "br" },
+                fato: "Fortaleza está a 3.097 km de Dacar (Senegal) e a 3.215 km de Porto Alegre: atravessar o Atlântico até a África é mais curto que ir ao Sul do Brasil."
+            },
+            {
+                origem: { nome: "Los Angeles", pais: "Estados Unidos", regiao: "Califórnia", lat: 34.0522, lng: -118.2437, iso2: "us" },
+                a: { nome: "Tóquio", pais: "Japão", regiao: "Ásia Oriental", lat: 35.6762, lng: 139.6917, iso2: "jp" },
+                b: { nome: "Paris", pais: "França", regiao: "Europa Ocidental", lat: 48.8566, lng: 2.3522, iso2: "fr" },
+                fato: "Pelo arco do Pacífico Norte, Los Angeles fica a 8.816 km de Tóquio contra 9.086 km até Paris — o Japão está 270 km mais perto da Califórnia."
+            },
+            {
+                origem: { nome: "Nova York", pais: "Estados Unidos", regiao: "Costa Leste", lat: 40.7128, lng: -74.0060, iso2: "us" },
+                a: { nome: "Paris", pais: "França", regiao: "Europa Ocidental", lat: 48.8566, lng: 2.3522, iso2: "fr" },
+                b: { nome: "Honolulu", pais: "Estados Unidos", regiao: "Havaí", lat: 21.3069, lng: -157.8583, iso2: "us" },
+                fato: "Nova York fica a 5.837 km de Paris, atravessando o Atlântico, enquanto Honolulu (no próprio território dos EUA) está a 7.982 km."
+            },
+            {
+                origem: { nome: "Casablanca", pais: "Marrocos", regiao: "Norte da África", lat: 33.5731, lng: -7.5898, iso2: "ma" },
+                a: { nome: "Boston", pais: "Estados Unidos", regiao: "Nova Inglaterra", lat: 42.3601, lng: -71.0589, iso2: "us" },
+                b: { nome: "Miami", pais: "Estados Unidos", regiao: "Flórida", lat: 25.7617, lng: -80.1918, iso2: "us" },
+                fato: "Como a costa leste norte-americana inclina-se para nordeste, Boston fica 1.400 km mais perto da África (5.520 km até Casablanca) do que Miami (6.928 km)."
+            },
+            {
+                origem: { nome: "Atenas", pais: "Grécia", regiao: "Mediterrâneo Oriental", lat: 37.9838, lng: 23.7275, iso2: "gr" },
+                a: { nome: "Cairo", pais: "Egito", regiao: "Delta do Nilo", lat: 30.0444, lng: 31.2357, iso2: "eg" },
+                b: { nome: "Londres", pais: "Reino Unido", regiao: "Europa Ocidental", lat: 51.5074, lng: -0.1276, iso2: "gb" },
+                fato: "Atenas fica a apenas 1.121 km do Cairo — menos da metade dos 2.392 km que a separam de Londres dentro da Europa."
+            },
+            {
+                origem: { nome: "Seul", pais: "Coreia do Sul", regiao: "Ásia Oriental", lat: 37.5665, lng: 126.9780, iso2: "kr" },
+                a: { nome: "Xangai", pais: "China", regiao: "Mar da China Oriental", lat: 31.2304, lng: 121.4737, iso2: "cn" },
+                b: { nome: "Tóquio", pais: "Japão", regiao: "Arquipélago Japonês", lat: 35.6762, lng: 139.6917, iso2: "jp" },
+                fato: "Seul está a apenas 866 km de Xangai pelo Mar Amarelo, quase 300 km mais perto do que de Tóquio (1.153 km)."
+            },
+            {
+                origem: { nome: "Cingapura", pais: "Cingapura", regiao: "Estreito de Malaca", lat: 1.3521, lng: 103.8198, iso2: "sg" },
+                a: { nome: "Pequim", pais: "China", regiao: "Ásia Oriental", lat: 39.9042, lng: 116.4074, iso2: "cn" },
+                b: { nome: "Sydney", pais: "Austrália", regiao: "Oceania", lat: -33.8688, lng: 151.2093, iso2: "au" },
+                fato: "Cingapura está a 4.472 km de Pequim, mas a 6.306 km de Sydney — embora na projeção de Mercator a Austrália pareça vizinha imediata."
+            }
+        ];
+
+        // --- 2. FÓRMULA DE HAVERSINE (WGS-84 RAIO MÉDIO 6.371 KM) ---
+        function distanciaHaversineKm(p1, p2) {
+            const R = 6371;
+            const rad = d => (d * Math.PI) / 180;
+            const dLat = rad(p2.lat - p1.lat);
+            const dLng = rad(p2.lng - p1.lng);
+            const s = Math.sin(dLat / 2) ** 2 +
+                Math.cos(rad(p1.lat)) * Math.cos(rad(p2.lat)) * Math.sin(dLng / 2) ** 2;
+            return Math.round(2 * R * Math.atan2(Math.sqrt(s), Math.sqrt(1 - s)));
+        }
+
+        function formatarKm(km) {
+            return `${km.toLocaleString('pt-BR')} km`;
+        }
+
+        function formatarCoordenada(lat, lng) {
+            const latStr = `${Math.abs(lat).toFixed(1)}°${lat >= 0 ? 'N' : 'S'}`;
+            const lngStr = `${Math.abs(lng).toFixed(1)}°${lng >= 0 ? 'L' : 'O'}`;
+            return `${latStr} · ${lngStr}`;
+        }
+
+        // --- 3. UTILITÁRIOS DETERMINÍSTICOS E ÁUDIO (WEB AUDIO API) ---
+        let audioCtx = null;
+        let somAtivo = true;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (AC) audioCtx = new AC();
+            }
+        }
+
+        function playSound(type) {
+            if (!somAtivo) return;
+            initAudio();
+            if (!audioCtx) return;
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+
+            const t = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            if (type === 'acerto') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(587.33, t);
+                osc.frequency.exponentialRampToValueAtTime(880, t + 0.12);
+                gain.gain.setValueAtTime(0.18, t);
+                gain.gain.exponentialRampToValueAtTime(0.01, t + 0.28);
+                osc.start(t);
+                osc.stop(t + 0.28);
+            } else if (type === 'erro') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(320, t);
+                osc.frequency.exponentialRampToValueAtTime(140, t + 0.22);
+                gain.gain.setValueAtTime(0.22, t);
+                gain.gain.exponentialRampToValueAtTime(0.01, t + 0.25);
+                osc.start(t);
+                osc.stop(t + 0.25);
+            } else if (type === 'combo') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, t);
+                osc.frequency.setValueAtTime(659.25, t + 0.08);
+                osc.frequency.setValueAtTime(783.99, t + 0.16);
+                osc.frequency.setValueAtTime(1046.50, t + 0.24);
+                gain.gain.setValueAtTime(0.22, t);
+                gain.gain.exponentialRampToValueAtTime(0.01, t + 0.45);
+                osc.start(t);
+                osc.stop(t + 0.45);
+            }
+        }
+
+        function alternarSom() {
+            somAtivo = !somAtivo;
+            const icon = document.getElementById('sound-icon');
+            if (somAtivo) {
+                icon.className = 'ph-bold ph-speaker-high';
+                playSound('acerto');
+            } else {
+                icon.className = 'ph-bold ph-speaker-slash text-slate-400';
+            }
+            try { localStorage.setItem('vg_som_distancias', somAtivo ? '1' : '0'); } catch (e) {}
+        }
+
+        function alternarTelaCheia() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {});
+            } else if (document.exitFullscreen) {
+                document.exitFullscreen();
+            }
+        }
+
+        function getHojeISO() {
+            const d = new Date();
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        function hashString(str) {
+            let h = 2166136261;
+            for (let i = 0; i < str.length; i++) {
+                h ^= str.charCodeAt(i);
+                h = Math.imul(h, 16777619);
+            }
+            return h >>> 0;
+        }
+
+        function mulberry32(seed) {
+            return function() {
+                let t = (seed += 0x6D2B79F5);
+                t = Math.imul(t ^ (t >>> 15), t | 1);
+                t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+                return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+            };
+        }
+
+        function shuffleWithRng(arr, rng) {
+            const copy = arr.slice();
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(rng() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        // --- 4. MAPA D3 GEODÉSICO (ARCOS ORTODRÔMICOS PÓS-RESPOSTA) ---
+        let featuresMundo = [];
+        let mapaCarregado = false;
+
+        function carregarMapaMundo() {
+            fetch('/data/maps/countries-110m.json')
+                .then(r => { if (!r.ok) throw new Error(); return r.json(); })
+                .catch(() => fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(r => r.json()))
+                .then(world => {
+                    if (typeof topojson !== 'undefined') {
+                        featuresMundo = topojson.feature(world, world.objects.countries).features
+                            .filter(f => !(f.properties && f.properties.name === 'Antarctica'));
+                        mapaCarregado = true;
+                    }
+                })
+                .catch(() => {});
+        }
+
+        function longitudeMediaCircular(pts) {
+            let sumSin = 0;
+            let sumCos = 0;
+            pts.forEach(p => {
+                const rad = (p.lng * Math.PI) / 180;
+                sumSin += Math.sin(rad);
+                sumCos += Math.cos(rad);
+            });
+            return (Math.atan2(sumSin, sumCos) * 180) / Math.PI;
+        }
+
+        function renderizarMapaDistancias(origem, a, b, distA, distB) {
+            const svgEl = document.getElementById('svg-distance-map');
+            if (!svgEl || typeof d3 === 'undefined' || !mapaCarregado) return;
+
+            const w = svgEl.clientWidth || 600;
+            const h = svgEl.clientHeight || 168;
+            const svg = d3.select('#svg-distance-map').attr('viewBox', `0 0 ${w} ${h}`);
+            svg.selectAll('*').remove();
+
+            const midLng = longitudeMediaCircular([origem, a, b]);
+            const proj = d3.geoNaturalEarth1()
+                .rotate([-midLng, 0])
+                .fitExtent([[8, 6], [w - 8, h - 6]], { type: 'Sphere' });
+            const path = d3.geoPath().projection(proj);
+
+            const g = svg.append('g');
+            g.append('path')
+                .datum({ type: 'Sphere' })
+                .attr('d', path)
+                .attr('fill', '#DCE8F0')
+                .attr('stroke', '#0A192F')
+                .attr('stroke-width', 0.7)
+                .attr('stroke-opacity', 0.25);
+
+            g.append('path')
+                .datum(d3.geoGraticule().step([30, 30]))
+                .attr('d', path)
+                .attr('fill', 'none')
+                .attr('stroke', '#0A192F')
+                .attr('stroke-width', 0.35)
+                .attr('stroke-opacity', 0.14);
+
+            g.append('g')
+                .selectAll('path')
+                .data(featuresMundo)
+                .enter()
+                .append('path')
+                .attr('d', path)
+                .attr('class', 'country-poly');
+
+            const desenharArco = (destino, cor, texto) => {
+                g.append('path')
+                    .datum({ type: 'LineString', coordinates: [[origem.lng, origem.lat], [destino.lng, destino.lat]] })
+                    .attr('d', path)
+                    .attr('fill', 'none')
+                    .attr('stroke', cor)
+                    .attr('stroke-width', 2.2)
+                    .attr('stroke-dasharray', '5 3');
+
+                const pt = proj([destino.lng, destino.lat]);
+                if (pt) {
+                    g.append('circle')
+                        .attr('cx', pt[0])
+                        .attr('cy', pt[1])
+                        .attr('r', 4.8)
+                        .attr('fill', cor)
+                        .attr('stroke', '#FFFFFF')
+                        .attr('stroke-width', 1.6);
+
+                    const labelX = Math.max(38, Math.min(w - 38, pt[0]));
+                    const labelY = Math.max(14, pt[1] - 8);
+                    g.append('text')
+                        .attr('x', labelX)
+                        .attr('y', labelY)
+                        .attr('text-anchor', 'middle')
+                        .attr('font-family', 'JetBrains Mono, monospace')
+                        .attr('font-size', '9.5')
+                        .attr('font-weight', '700')
+                        .attr('fill', cor)
+                        .text(texto);
+                }
+            };
+
+            desenharArco(a, '#0A192F', `A · ${formatarKm(distA)}`);
+            desenharArco(b, '#C8102E', `B · ${formatarKm(distB)}`);
+
+            const ptOrigem = proj([origem.lng, origem.lat]);
+            if (ptOrigem) {
+                g.append('circle')
+                    .attr('cx', ptOrigem[0])
+                    .attr('cy', ptOrigem[1])
+                    .attr('r', 6)
+                    .attr('fill', '#A8C3A6')
+                    .attr('stroke', '#0A192F')
+                    .attr('stroke-width', 2);
+
+                const ox = Math.max(36, Math.min(w - 36, ptOrigem[0]));
+                const oy = Math.min(h - 6, ptOrigem[1] + 15);
+                g.append('text')
+                    .attr('x', ox)
+                    .attr('y', oy)
+                    .attr('text-anchor', 'middle')
+                    .attr('font-family', 'JetBrains Mono, monospace')
+                    .attr('font-size', '9.5')
+                    .attr('font-weight', '700')
+                    .attr('fill', '#0A192F')
+                    .text(origem.nome);
+            }
+        }
+
+        // --- 5. ESTADO DO JOGO ---
+        let modoJogo = 'diario'; // 'diario' | 'sobrevivencia' | 'blitz'
+        let modoCriterio = 'misto'; // 'misto' | 'perto' | 'longe'
+        let filaDiaria = [];
+        let indiceDiario = 0;
+        let paresUsadosIndices = [];
+        let historicoDiario = [];
+
+        let pontuacaoAtual = 0;
+        let acertosTotais = 0;
+        let tentativasTotais = 0;
+        let melhorRecorde = 0;
+        let streakDiaria = 0;
+        let vidas = 3;
+        let tempoRestante = 60;
+        let timerInterval = null;
+        let gameOverTimer = null;
+        let rodadaAtiva = false;
+        let dueloAtual = null;
+        let criterioAtual = 'PERTO'; // 'PERTO' | 'LONGE'
+
+        try {
+            const salvo = localStorage.getItem('vg_recorde_duelo_distancias');
+            if (salvo) melhorRecorde = parseInt(salvo, 10) || 0;
+            const somSalvo = localStorage.getItem('vg_som_distancias');
+            if (somSalvo === '0') somAtivo = false;
+            const st = localStorage.getItem('vg_streak_duelo_distancias');
+            if (st) streakDiaria = parseInt(st, 10) || 0;
+        } catch (e) {}
+
+        function atualizarDisplayRecorde() {
+            document.getElementById('record-display').innerText = `Rec: ${melhorRecorde}`;
+            document.getElementById('final-record').innerText = melhorRecorde;
+            document.getElementById('daily-streak-val').innerText = `${streakDiaria}d`;
+        }
+
+        function obterBandeiraHTML(iso2, nome) {
+            if (!iso2) return '<i class="ph-bold ph-compass text-lg text-[#0A192F]"></i>';
+            return `<img src="/assets/flags/${iso2.toLowerCase()}.svg" class="w-full h-full object-cover block" alt="Bandeira de ${nome}" loading="eager" onerror="this.parentElement.innerHTML='<i class=\\'ph-bold ph-globe text-lg text-[#0A192F]\\'></i>'">`;
+        }
+
+        function alternarModoCriterio() {
+            const label = document.getElementById('crit-mode-label');
+            if (modoCriterio === 'misto') {
+                modoCriterio = 'perto';
+                label.innerText = 'Só Perto';
+            } else if (modoCriterio === 'perto') {
+                modoCriterio = 'longe';
+                label.innerText = 'Só Longe';
+            } else {
+                modoCriterio = 'misto';
+                label.innerText = 'Misto (P/L)';
+            }
+            if (rodadaAtiva) sortearDuelo();
+        }
+
+        function mudarModoJogo(novoModo) {
+            modoJogo = novoModo;
+            const btns = {
+                diario: document.getElementById('mode-btn-diario'),
+                sobrevivencia: document.getElementById('mode-btn-sob'),
+                blitz: document.getElementById('mode-btn-blitz')
+            };
+            Object.keys(btns).forEach(k => {
+                btns[k].className = k === modoJogo
+                    ? 'px-3 py-1.5 rounded-full text-xs font-mono font-bold transition bg-[#C8102E] text-white shadow-xs inline-flex items-center gap-1.5'
+                    : 'px-3 py-1.5 rounded-full text-xs font-mono font-medium transition bg-[#FAF8F5] text-[#53647C] hover:bg-white border border-[#0A192F]/10 inline-flex items-center gap-1.5';
+            });
+
+            const statusLives = document.getElementById('status-lives');
+            const statusTimer = document.getElementById('status-timer');
+            if (modoJogo === 'blitz') {
+                statusLives.classList.add('hidden');
+                statusTimer.classList.remove('hidden');
+                statusTimer.classList.add('flex');
+            } else {
+                statusLives.classList.remove('hidden');
+                statusTimer.classList.add('hidden');
+                statusTimer.classList.remove('flex');
+                if (timerInterval) clearInterval(timerInterval);
+            }
+            reiniciarJogo();
+        }
+
+        function renderizarVidas() {
+            const container = document.getElementById('vidas-container');
+            let html = '';
+            for (let i = 0; i < 3; i++) {
+                html += i < vidas
+                    ? '<i class="ph-fill ph-heart text-[#C8102E]"></i>'
+                    : '<i class="ph-bold ph-heart text-slate-300"></i>';
+            }
+            container.innerHTML = html;
+        }
+
+        // --- 6. MOTOR DE GERAÇÃO DE DUELOS ---
+        function gerarFilaDiaria() {
+            const rng = mulberry32(hashString('vitalegeo-duelo-distancias-' + getHojeISO()));
+            const selecionados = shuffleWithRng(PARES_CURADOS, rng).slice(0, 10);
+            return selecionados.map((par, i) => {
+                const inv = rng() > 0.5;
+                const crit = rng() > 0.35 ? 'PERTO' : 'LONGE';
+                return {
+                    origem: par.origem,
+                    a: inv ? par.b : par.a,
+                    b: inv ? par.a : par.b,
+                    fato: par.fato,
+                    crit,
+                    idx: i
+                };
+            });
+        }
+
+        function gerarTrioDinamicoCerebro() {
+            if (PAISES.length < 3) return null;
+            for (let tent = 0; tent < 80; tent++) {
+                const iO = Math.floor(Math.random() * PAISES.length);
+                const iA = Math.floor(Math.random() * PAISES.length);
+                const iB = Math.floor(Math.random() * PAISES.length);
+                if (iO === iA || iO === iB || iA === iB) continue;
+
+                const pO = PAISES[iO];
+                const pA = PAISES[iA];
+                const pB = PAISES[iB];
+                const dA = distanciaHaversineKm(pO, pA);
+                const dB = distanciaHaversineKm(pO, pB);
+                const diff = Math.abs(dA - dB);
+
+                if (diff >= 280 && diff <= 2600 && dA > 400 && dB > 400) {
+                    const maisPerto = dA < dB ? pA : pB;
+                    const maisLonge = dA < dB ? pB : pA;
+                    const distMin = Math.min(dA, dB);
+                    const distMax = Math.max(dA, dB);
+                    return {
+                        origem: { nome: pO.nome, pais: pO.capital, regiao: pO.continente, lat: pO.lat, lng: pO.lng, iso2: pO.iso2 },
+                        a: { nome: pA.nome, pais: pA.capital, regiao: pA.continente, lat: pA.lat, lng: pA.lng, iso2: pA.iso2 },
+                        b: { nome: pB.nome, pais: pB.capital, regiao: pB.continente, lat: pB.lat, lng: pB.lng, iso2: pB.iso2 },
+                        fato: `Partindo do centro de ${pO.nome}, ${maisPerto.nome} está a ${formatarKm(distMin)} em linha reta, enquanto ${maisLonge.nome} fica a ${formatarKm(distMax)} (${formatarKm(diff)} de diferença).`
+                    };
+                }
+            }
+            return null;
+        }
+
+        function obterDueloLivre() {
+            if (paresUsadosIndices.length < PARES_CURADOS.length) {
+                const disp = [];
+                for (let i = 0; i < PARES_CURADOS.length; i++) {
+                    if (!paresUsadosIndices.includes(i)) disp.push(i);
+                }
+                const idx = disp[Math.floor(Math.random() * disp.length)];
+                paresUsadosIndices.push(idx);
+                const base = PARES_CURADOS[idx];
+                const inv = Math.random() > 0.5;
+                return {
+                    origem: base.origem,
+                    a: inv ? base.b : base.a,
+                    b: inv ? base.a : base.b,
+                    fato: base.fato
+                };
+            }
+            const din = gerarTrioDinamicoCerebro();
+            if (din) return din;
+            paresUsadosIndices = [];
+            const base = PARES_CURADOS[0];
+            return { origem: base.origem, a: base.a, b: base.b, fato: base.fato };
+        }
+
+        function sortearDuelo() {
+            rodadaAtiva = true;
+
+            if (modoJogo === 'diario') {
+                if (indiceDiario >= filaDiaria.length) {
+                    finalizarJogo();
+                    return;
+                }
+                dueloAtual = filaDiaria[indiceDiario];
+                document.getElementById('round-progress-badge').innerText = `RODADA ${indiceDiario + 1}/${filaDiaria.length}`;
+                criterioAtual = modoCriterio === 'misto' ? dueloAtual.crit : (modoCriterio === 'perto' ? 'PERTO' : 'LONGE');
+            } else {
+                dueloAtual = obterDueloLivre();
+                document.getElementById('round-progress-badge').innerText = modoJogo === 'blitz'
+                    ? `ACERTOS: ${acertosTotais}`
+                    : `SEQUÊNCIA #${tentativasTotais + 1}`;
+                criterioAtual = modoCriterio === 'misto'
+                    ? (Math.random() > 0.35 ? 'PERTO' : 'LONGE')
+                    : (modoCriterio === 'perto' ? 'PERTO' : 'LONGE');
+            }
+
+            const panel = document.getElementById('reveal-panel');
+            panel.classList.add('hidden');
+            panel.classList.remove('flex');
+
+            const cardA = document.getElementById('card-a');
+            const cardB = document.getElementById('card-b');
+            cardA.disabled = false;
+            cardB.disabled = false;
+            cardA.className = 'duel-card bg-white hover:bg-[#FAF8F5] border-2 border-[#0A192F]/15 rounded-2xl p-4 sm:p-5 flex flex-col justify-between text-left relative overflow-hidden group shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E]';
+            cardB.className = 'duel-card bg-white hover:bg-[#FAF8F5] border-2 border-[#0A192F]/15 rounded-2xl p-4 sm:p-5 flex flex-col justify-between text-left relative overflow-hidden group shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8102E]';
+
+            document.getElementById('card-a-dist').innerText = '?.??? km';
+            document.getElementById('card-b-dist').innerText = '?.??? km';
+
+            const targetPill = document.getElementById('target-pill');
+            const targetIcon = document.getElementById('target-icon');
+            const targetText = document.getElementById('target-text');
+
+            if (criterioAtual === 'PERTO') {
+                targetPill.className = 'inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-50 border border-red-200 text-[#C8102E] text-xs sm:text-sm font-mono font-bold uppercase tracking-wider mb-2.5';
+                targetIcon.className = 'ph-bold ph-arrows-in text-base';
+                targetText.innerText = 'QUAL FICA MAIS PERTO?';
+            } else {
+                targetPill.className = 'inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0A192F]/5 border border-[#0A192F]/20 text-[#0A192F] text-xs sm:text-sm font-mono font-bold uppercase tracking-wider mb-2.5';
+                targetIcon.className = 'ph-bold ph-arrows-out text-base';
+                targetText.innerText = 'QUAL FICA MAIS LONGE?';
+            }
+
+            const orig = dueloAtual.origem;
+            document.getElementById('anchor-title').innerText = orig.nome;
+            document.getElementById('anchor-subtitle').innerText = `${orig.pais} · ${orig.regiao}`;
+            document.getElementById('anchor-flag').innerHTML = obterBandeiraHTML(orig.iso2, orig.nome);
+            document.getElementById('anchor-coords').innerText = formatarCoordenada(orig.lat, orig.lng);
+
+            document.getElementById('card-a-title').innerText = dueloAtual.a.nome;
+            document.getElementById('card-a-subtitle').innerText = `${dueloAtual.a.pais} · ${dueloAtual.a.regiao}`;
+            document.getElementById('card-a-flag').innerHTML = obterBandeiraHTML(dueloAtual.a.iso2, dueloAtual.a.nome);
+
+            document.getElementById('card-b-title').innerText = dueloAtual.b.nome;
+            document.getElementById('card-b-subtitle').innerText = `${dueloAtual.b.pais} · ${dueloAtual.b.regiao}`;
+            document.getElementById('card-b-flag').innerHTML = obterBandeiraHTML(dueloAtual.b.iso2, dueloAtual.b.nome);
+        }
+
+        function escolherOpcao(escolha) {
+            if (!rodadaAtiva || !dueloAtual) return;
+            rodadaAtiva = false;
+            tentativasTotais += 1;
+
+            const cardA = document.getElementById('card-a');
+            const cardB = document.getElementById('card-b');
+            cardA.disabled = true;
+            cardB.disabled = true;
+
+            const distA = distanciaHaversineKm(dueloAtual.origem, dueloAtual.a);
+            const distB = distanciaHaversineKm(dueloAtual.origem, dueloAtual.b);
+
+            const correto = criterioAtual === 'PERTO'
+                ? (distA <= distB ? 'A' : 'B')
+                : (distA >= distB ? 'A' : 'B');
+
+            const acertou = escolha === correto;
+
+            if (modoJogo === 'diario') {
+                historicoDiario.push(acertou);
+            }
+
+            document.getElementById('card-a-dist').innerText = formatarKm(distA);
+            document.getElementById('card-b-dist').innerText = formatarKm(distB);
+
+            if (correto === 'A') {
+                cardA.className = 'duel-card bg-emerald-50 border-2 border-emerald-600 rounded-2xl p-4 sm:p-5 flex flex-col justify-between text-left relative overflow-hidden shadow-sm';
+                cardB.className = !acertou
+                    ? 'duel-card bg-red-50 border-2 border-[#C8102E] rounded-2xl p-4 sm:p-5 flex flex-col justify-between text-left relative overflow-hidden'
+                    : 'duel-card bg-[#FAF8F5] border-2 border-[#0A192F]/10 opacity-70 rounded-2xl p-4 sm:p-5 flex flex-col justify-between text-left relative overflow-hidden';
+            } else {
+                cardB.className = 'duel-card bg-emerald-50 border-2 border-emerald-600 rounded-2xl p-4 sm:p-5 flex flex-col justify-between text-left relative overflow-hidden shadow-sm';
+                cardA.className = !acertou
+                    ? 'duel-card bg-red-50 border-2 border-[#C8102E] rounded-2xl p-4 sm:p-5 flex flex-col justify-between text-left relative overflow-hidden'
+                    : 'duel-card bg-[#FAF8F5] border-2 border-[#0A192F]/10 opacity-70 rounded-2xl p-4 sm:p-5 flex flex-col justify-between text-left relative overflow-hidden';
+            }
+
+            exibirPainelRevelacao(acertou, distA, distB);
+
+            if (acertou) {
+                acertosTotais += 1;
+                pontuacaoAtual += 1;
+                document.getElementById('score-val').innerText = pontuacaoAtual;
+
+                if (pontuacaoAtual > melhorRecorde) {
+                    melhorRecorde = pontuacaoAtual;
+                    try { localStorage.setItem('vg_recorde_duelo_distancias', melhorRecorde.toString()); } catch (e) {}
+                    atualizarDisplayRecorde();
+                }
+
+                if (modoJogo === 'blitz') {
+                    tempoRestante = Math.min(99, tempoRestante + 2);
+                    document.getElementById('timer-val').innerText = `${tempoRestante}s`;
+                }
+
+                if (pontuacaoAtual % 5 === 0) {
+                    playSound('combo');
+                    if (typeof confetti === 'function') {
+                        confetti({ particleCount: 55, spread: 62, origin: { y: 0.62 } });
+                    }
+                } else {
+                    playSound('acerto');
+                }
+            } else {
+                playSound('erro');
+                const stage = document.getElementById('stage-active');
+                stage.classList.add('shake-damage');
+                setTimeout(() => stage.classList.remove('shake-damage'), 400);
+
+                if (modoJogo === 'sobrevivencia') {
+                    pontuacaoAtual = 0;
+                    document.getElementById('score-val').innerText = '0';
+                    vidas -= 1;
+                    renderizarVidas();
+                    if (vidas <= 0) {
+                        gameOverTimer = setTimeout(finalizarJogo, 2100);
+                    }
+                } else if (modoJogo === 'blitz') {
+                    tempoRestante = Math.max(0, tempoRestante - 2);
+                    document.getElementById('timer-val').innerText = `${tempoRestante}s`;
+                    if (tempoRestante <= 0) {
+                        gameOverTimer = setTimeout(finalizarJogo, 600);
+                    }
+                }
+            }
+        }
+
+        function exibirPainelRevelacao(acertou, distA, distB) {
+            const panel = document.getElementById('reveal-panel');
+            const title = document.getElementById('reveal-title');
+            const icon = document.getElementById('reveal-icon');
+            const diffEl = document.getElementById('reveal-diff');
+            const fact = document.getElementById('reveal-fact');
+            const nextLabel = document.getElementById('btn-next-label');
+
+            if (acertou) {
+                icon.className = 'ph-fill ph-check-circle text-emerald-700 text-xl';
+                title.innerText = 'Correto! Noção geodésica precisa.';
+                title.className = 'font-heading font-bold text-sm text-emerald-800';
+            } else {
+                icon.className = 'ph-fill ph-x-circle text-[#C8102E] text-xl';
+                title.innerText = 'Não foi dessa vez! A projeção plana engana.';
+                title.className = 'font-heading font-bold text-sm text-[#C8102E]';
+            }
+
+            const diffKm = Math.abs(distA - distB);
+            diffEl.innerText = `Δ ${formatarKm(diffKm)}`;
+            fact.innerText = dueloAtual.fato;
+
+            const maxDist = Math.max(distA, distB, 1);
+            document.getElementById('bar-label-a').innerText = `A · ${dueloAtual.a.nome}`;
+            document.getElementById('bar-val-a').innerText = formatarKm(distA);
+            document.getElementById('bar-fill-a').style.width = `${Math.round((distA / maxDist) * 100)}%`;
+
+            document.getElementById('bar-label-b').innerText = `B · ${dueloAtual.b.nome}`;
+            document.getElementById('bar-val-b').innerText = formatarKm(distB);
+            document.getElementById('bar-fill-b').style.width = `${Math.round((distB / maxDist) * 100)}%`;
+
+            if (modoJogo === 'diario') {
+                nextLabel.innerText = indiceDiario + 1 >= filaDiaria.length ? 'Ver Resultado Final' : 'Próximo Duelo';
+            } else if (modoJogo === 'sobrevivencia' && vidas <= 0) {
+                nextLabel.innerText = 'Ver Resultado Final';
+            } else {
+                nextLabel.innerText = 'Avançar';
+            }
+
+            panel.classList.remove('hidden');
+            panel.classList.add('flex');
+
+            requestAnimationFrame(() => renderizarMapaDistancias(dueloAtual.origem, dueloAtual.a, dueloAtual.b, distA, distB));
+        }
+
+        function proximaRodada() {
+            if (gameOverTimer) {
+                clearTimeout(gameOverTimer);
+                gameOverTimer = null;
+            }
+            if (modoJogo === 'sobrevivencia' && vidas <= 0) {
+                finalizarJogo();
+                return;
+            }
+            if (modoJogo === 'diario') {
+                indiceDiario++;
+            }
+            sortearDuelo();
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (document.getElementById('stage-active').classList.contains('hidden')) return;
+            const k = e.key.toLowerCase();
+            if (rodadaAtiva) {
+                if (k === 'a' || k === '1') {
+                    e.preventDefault();
+                    escolherOpcao('A');
+                } else if (k === 'b' || k === '2') {
+                    e.preventDefault();
+                    escolherOpcao('B');
+                }
+            } else if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                proximaRodada();
+            }
+        });
+
+        function iniciarTimerBlitz() {
+            tempoRestante = 60;
+            document.getElementById('timer-val').innerText = `${tempoRestante}s`;
+            if (timerInterval) clearInterval(timerInterval);
+
+            timerInterval = setInterval(() => {
+                tempoRestante -= 1;
+                document.getElementById('timer-val').innerText = `${tempoRestante}s`;
+                if (tempoRestante <= 0) {
+                    clearInterval(timerInterval);
+                    finalizarJogo();
+                }
+            }, 1000);
+        }
+
+        function registrarConclusaoDiaria() {
+            const hoje = getHojeISO();
+            try {
+                const ultimoDia = localStorage.getItem('vg_diario_duelo_distancias_data');
+                if (ultimoDia !== hoje) {
+                    const ontem = new Date();
+                    ontem.setDate(ontem.getDate() - 1);
+                    const ontemISO = `${ontem.getFullYear()}-${String(ontem.getMonth() + 1).padStart(2, '0')}-${String(ontem.getDate()).padStart(2, '0')}`;
+                    streakDiaria = (ultimoDia === ontemISO) ? streakDiaria + 1 : 1;
+                    localStorage.setItem('vg_diario_duelo_distancias_data', hoje);
+                    localStorage.setItem('vg_streak_duelo_distancias', streakDiaria.toString());
+                    localStorage.setItem('vg_diario_duelo_distancias', JSON.stringify({
+                        data: hoje,
+                        acertos: acertosTotais,
+                        historico: historicoDiario
+                    }));
+                    atualizarDisplayRecorde();
+                }
+            } catch (e) {}
+        }
+
+        function finalizarJogo() {
+            rodadaAtiva = false;
+            if (timerInterval) clearInterval(timerInterval);
+            if (gameOverTimer) { clearTimeout(gameOverTimer); gameOverTimer = null; }
+
+            if (modoJogo === 'diario' && historicoDiario.length === filaDiaria.length) {
+                registrarConclusaoDiaria();
+            }
+
+            document.getElementById('stage-active').classList.add('hidden');
+            const overStage = document.getElementById('stage-gameover');
+            overStage.classList.remove('hidden');
+            overStage.classList.add('flex');
+
+            const precisao = tentativasTotais > 0 ? Math.round((acertosTotais / tentativasTotais) * 100) : 0;
+            document.getElementById('final-score').innerText = acertosTotais;
+            document.getElementById('final-accuracy').innerText = `${precisao}%`;
+            document.getElementById('final-record').innerText = melhorRecorde;
+
+            const gridEl = document.getElementById('daily-summary-grid');
+            if (modoJogo === 'diario' && historicoDiario.length > 0) {
+                gridEl.innerHTML = historicoDiario.map(ok =>
+                    `<span class="w-4 h-4 rounded-sm ${ok ? 'bg-emerald-600' : 'bg-[#C8102E]'} inline-block" title="${ok ? 'Acerto' : 'Erro'}"></span>`
+                ).join('');
+                gridEl.classList.remove('hidden');
+                gridEl.classList.add('flex');
+            } else {
+                gridEl.classList.add('hidden');
+                gridEl.classList.remove('flex');
+            }
+
+            const titleEl = document.getElementById('gameover-title');
+            const subEl = document.getElementById('gameover-subtitle');
+            const btnAgainLabel = document.getElementById('btn-play-again-label');
+
+            if (modoJogo === 'diario') {
+                titleEl.innerText = `Desafio Diário · ${acertosTotais}/${filaDiaria.length}`;
+                subEl.innerText = 'Os mesmos 10 duelos de distância são sorteados hoje para todos os jogadores.';
+                btnAgainLabel.innerText = 'Jogar Sobrevivência';
+            } else {
+                titleEl.innerText = 'Expedição Geodésica Concluída';
+                subEl.innerText = 'Seus reflexos sobre as distâncias reais do globo foram registrados.';
+                btnAgainLabel.innerText = 'Jogar Novamente';
+            }
+
+            const honorific = document.getElementById('honorific-title');
+            if ((modoJogo === 'diario' && acertosTotais >= 9) || acertosTotais >= 20) {
+                honorific.innerText = 'Mestre Universal da Geodésia (Rank S)';
+                if (typeof confetti === 'function') confetti({ particleCount: 95, spread: 78, origin: { y: 0.5 } });
+            } else if ((modoJogo === 'diario' && acertosTotais >= 7) || acertosTotais >= 12) {
+                honorific.innerText = 'Cartógrafo Ortodrômico (Rank A)';
+            } else if (acertosTotais >= 5) {
+                honorific.innerText = 'Navegador de Grandes Círculos (Rank B)';
+            } else {
+                honorific.innerText = 'Aprendiz de Rotas (Rank C)';
+            }
+        }
+
+        function jogarNovamentePosFim() {
+            if (modoJogo === 'diario') {
+                mudarModoJogo('sobrevivencia');
+                return;
+            }
+            reiniciarJogo();
+        }
+
+        function reiniciarJogo() {
+            if (gameOverTimer) { clearTimeout(gameOverTimer); gameOverTimer = null; }
+            if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+
+            pontuacaoAtual = 0;
+            acertosTotais = 0;
+            tentativasTotais = 0;
+            vidas = 3;
+            indiceDiario = 0;
+            historicoDiario = [];
+
+            document.getElementById('score-val').innerText = '0';
+            renderizarVidas();
+            atualizarDisplayRecorde();
+
+            document.getElementById('stage-gameover').classList.add('hidden');
+            document.getElementById('stage-gameover').classList.remove('flex');
+            document.getElementById('stage-active').classList.remove('hidden');
+
+            if (modoJogo === 'diario') {
+                filaDiaria = gerarFilaDiaria();
+            } else if (modoJogo === 'blitz') {
+                iniciarTimerBlitz();
+            }
+
+            sortearDuelo();
+        }
+
+        function compartilharResultado() {
+            const precisao = tentativasTotais > 0 ? Math.round((acertosTotais / tentativasTotais) * 100) : 0;
+            let texto = '';
+            if (modoJogo === 'diario') {
+                const grade = historicoDiario.map(ok => ok ? '🟩' : '🟥').join('');
+                texto = `Duelo de Distâncias — VitaleGeo (${getHojeISO()})\n${grade} (${acertosTotais}/${filaDiaria.length})\nVocê sabia que Recife fica mais perto de Cabo Verde do que de Porto Alegre?\nJogue grátis: https://www.vitalegeo.com.br/jogos/duelo-distancias/`;
+            } else {
+                const labelModo = modoJogo === 'blitz' ? 'Blitz 60s' : 'Sobrevivência';
+                texto = `Duelo de Distâncias — VitaleGeo\nFiz ${acertosTotais} acertos (${precisao}% de precisão) no modo ${labelModo}!\nJogue grátis: https://www.vitalegeo.com.br/jogos/duelo-distancias/`;
+            }
+            window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(texto)}`, '_blank', 'noopener,noreferrer');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            if (!somAtivo) {
+                document.getElementById('sound-icon').className = 'ph-bold ph-speaker-slash text-slate-400';
+            }
+            atualizarDisplayRecorde();
+            renderizarVidas();
+            filaDiaria = gerarFilaDiaria();
+            carregarMapaMundo();
+            sortearDuelo();
+        });
+    </script>
+</body>
+</html>
