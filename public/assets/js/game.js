@@ -1,6 +1,14 @@
 // BANCO DE DADOS DE JOGOS — VITALEGEO ARCADE
 const gamesDB = [
     {
+        titulo: "Quantos Cabem?",
+        desc: "Quantos Portugais cabem no Brasil? Quantas Groenlândias cabem no Brasil? Estime a proporção territorial real dos países sem a distorção de Mercator.",
+        icon: "ph-fill ph-squares-four",
+        cover: "/assets/img/jogos/quantos-cabem.svg",
+        link: "/jogos/quantos-cabem/",
+        badge: "DESAFIO DIÁRIO"
+    },
+    {
         titulo: "Duelo de Distâncias",
         desc: "Recife fica mais perto de Cabo Verde ou de Porto Alegre? Tóquio fica mais perto de Moscou ou de São Francisco? Desmascare as ilusões de distância do globo no mapa interativo.",
         icon: "ph-fill ph-path",

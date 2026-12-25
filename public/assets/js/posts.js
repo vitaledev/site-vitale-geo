@@ -3,6 +3,86 @@
 
 const blogPosts = [
     {
+        titulo: "Como o Uruguai Nasceu Como Estado-Tampão e Fixou Suas Fronteiras Com Brasil e Argentina?",
+        categoria: "História",
+        data: "25 Dez 2026 - 07:30",
+        img: "/assets/img/blog/historia-do-uruguai-cisplatina-tratado-1851-lagoa-mirim-fronteiras.png",
+        link: "historia-do-uruguai-cisplatina-tratado-1851-lagoa-mirim-fronteiras/",
+        resumo: "Da Colônia do Sacramento e da Cisplatina (1828) ao Tratado de 1851 e à Lagoa Mirim (1909): veja como nasceu o mapa de 176.215 km² do Uruguai."
+    },
+    {
+        titulo: "Por Que Uma Ilha Sem Exército Próprio Virou Peça Central da Defesa da OTAN no Atlântico Norte?",
+        categoria: "Geopolítica",
+        data: "25 Dez 2026 - 09:15",
+        img: "/assets/img/blog/geopolitica-da-islandia-giuk-gap-keflavik-rotas-artico.jpg",
+        link: "geopolitica-da-islandia-giuk-gap-keflavik-rotas-artico/",
+        resumo: "Sem forças armadas permanentes, mas cravada no centro da fenda Groenlândia–Islândia–Reino Unido, a Islândia vigia submarinos e rotas do Ártico."
+    },
+    {
+        titulo: "Como as Reservas de Titânio, Lítio e Terras Negras Redefinem a Geoeconomia da Ucrânia?",
+        categoria: "Geoeconomia",
+        data: "25 Dez 2026 - 11:00",
+        img: "/assets/img/blog/geoeconomia-da-ucrania-titanio-litio-grafite-corredor-mar-negro.jpg",
+        link: "geoeconomia-da-ucrania-titanio-litio-grafite-corredor-mar-negro/",
+        resumo: "Com 8,4 milhões de toneladas de titânio, ~18 milhões de grafite e o corredor marítimo de Odesa, entenda o peso mineral e agrícola da Ucrânia."
+    },
+    {
+        titulo: "Por Que o Canal de 180 Quilômetros do Camboja Preocupa o Vietnã no Delta do Mekong?",
+        categoria: "Geopolítica",
+        data: "25 Dez 2026 - 12:45",
+        img: "/assets/img/blog/canal-funan-techo-camboja-rio-mekong-vietna-golfo-tailandia.jpg",
+        link: "canal-funan-techo-camboja-rio-mekong-vietna-golfo-tailandia/",
+        resumo: "Ligando o sistema Mekong-Bassac perto de Phnom Penh ao Golfo da Tailândia, o Canal Funan Techo de 180 km busca cortar a dependência dos portos vietnamitas."
+    },
+    {
+        titulo: "Como a Ferrovia Entre China, Quirguistão e Uzbequistão Quer Ligar a Ásia à Europa Sem Passar Pela Rússia?",
+        categoria: "Geopolítica",
+        data: "25 Dez 2026 - 14:30",
+        img: "/assets/img/blog/ferrovia-china-quirguistao-uzbequistao-cku-corredor-asia-central.jpg",
+        link: "ferrovia-china-quirguistao-uzbequistao-cku-corredor-asia-central/",
+        resumo: "Com cerca de 523 km de Kashgar a Andijan e troca de bitola nas montanhas do Quirguistão, a ferrovia CKU abre nova rota terrestre para a Europa."
+    },
+    {
+        titulo: "Por Que Um Hotel na França e na Suíça Permite Dormir Com a Cabeça em Um País e os Pés no Outro?",
+        categoria: "Fronteiras",
+        data: "25 Dez 2026 - 16:15",
+        img: "/assets/img/blog/hotel-arbez-la-cure-fronteira-franca-suica-tratado-dappes.jpg",
+        link: "hotel-arbez-la-cure-fronteira-franca-suica-tratado-dappes/",
+        resumo: "Erguido às pressas antes da ratificação do Tratado de Dappes (1862), o Hôtel Arbez tem quartos, cozinha e escada cortados pela fronteira franco-suíça."
+    },
+    {
+        titulo: "Como Cinco Ilhotas Francesas Dão a Paris o Controle Marítimo do Canal de Moçambique?",
+        categoria: "Fronteiras",
+        data: "25 Dez 2026 - 18:00",
+        img: "/assets/img/blog/ilhas-esparsas-canal-de-mocambique-franca-madagascar-zee.png",
+        link: "ilhas-esparsas-canal-de-mocambique-franca-madagascar-zee/",
+        resumo: "Com apenas 44 km² de terra firme somados, Europa, Bassas da India, Juan de Nova, Gloriosas e Tromelin rendem à França mais de 640 mil km² de ZEE."
+    },
+    {
+        titulo: "Por Que Belize Abandonou Sua Maior Cidade Após Um Furacão Para Construir Uma Capital no Interior?",
+        categoria: "Urbanismo",
+        data: "25 Dez 2026 - 19:30",
+        img: "/assets/img/blog/belmopan-belize-capital-planejada-furacao-hattie-1961.png",
+        link: "belmopan-belize-capital-planejada-furacao-hattie-1961/",
+        resumo: "Após o Furacão Hattie destruir 75% de Belize City em 1961, o governo ergueu Belmopan a 82 km no interior em 1970 para proteger a sede do Estado."
+    },
+    {
+        titulo: "Por Que Suíça e Vaticano São os Únicos Países Com Bandeiras Oficiais Quadradas no Mundo?",
+        categoria: "Curiosidades",
+        data: "25 Dez 2026 - 21:00",
+        img: "/assets/img/blog/bandeiras-quadradas-suica-vaticano-proporcao-vexilologia.png",
+        link: "bandeiras-quadradas-suica-vaticano-proporcao-vexilologia/",
+        resumo: "Herdadas dos estandartes de batalha suíços e das fortalezas papais de 1929, apenas Suíça e Vaticano adotam por lei a proporção quadrada 1:1."
+    },
+    {
+        titulo: "Quais São os Dez Países Com as Maiores Redes de Hidrovias Navegáveis do Mundo?",
+        categoria: "Rankings",
+        data: "25 Dez 2026 - 22:30",
+        img: "/assets/img/blog/ranking-paises-maiores-hidrovias-navegaveis-do-mundo-factbook.jpg",
+        link: "ranking-paises-maiores-hidrovias-navegaveis-do-mundo-factbook/",
+        resumo: "Dos 102.000 km da Rússia e 50.000 km do Brasil aos deltas do Vietnã e à revisão da China no CIA World Factbook: conheça o Top 10 das hidrovias."
+    },
+    {
         titulo: "Como a Noruega Perdeu Metade do Atlântico Norte Até Fixar Suas Fronteiras Atuais?",
         categoria: "História",
         data: "21 Dez 2026 - 07:30",

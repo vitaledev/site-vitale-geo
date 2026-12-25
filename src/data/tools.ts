@@ -374,5 +374,16 @@ export const toolsDB: ToolItem[] = [
     categoria: "Geopolítica & Blocos",
     badge: "FRONTEIRAS",
     tags: ["quem tem mais vizinhos", "fronteiras terrestres", "ranking fronteiras", "russia china 14", "brasil 10 vizinhos", "franca brasil", "guiana francesa", "vizinhos"]
+  },
+  {
+    id: "decodificador-bandeiras",
+    titulo: "Decodificador de Símbolos & Cores de Bandeiras",
+    desc: "Descubra o significado oculto de cada símbolo, brasão, estrela e cor HEX nas bandeiras de 198 países, com anatomia interativa, proporções oficiais e mapa de linhagens.",
+    icon: "ph-bold ph-swatches",
+    cover: "/assets/img/atlas/ferramentas/decodificador-bandeiras.webp",
+    link: "/ferramentas/decodificador-bandeiras/",
+    categoria: "Vexilologia & Bandeiras",
+    badge: "VEXILOLOGIA",
+    tags: ["simbolos das bandeiras", "significado das cores", "vexilologia", "decodificador de bandeiras", "brasil estrelas", "mocambique ak47", "nepal bandeira", "hex cores", "heraldica", "proporcoes"]
   }
 ];

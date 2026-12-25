@@ -12,6 +12,17 @@ export interface GameItem {
 
 export const gamesDB: GameItem[] = [
   {
+    id: "quantos-cabem",
+    titulo: "Quantos Cabem?",
+    desc: "Quantos Portugais cabem no Brasil? Quantas Groenlândias cabem no Brasil? Estime a proporção territorial real dos países sem a distorção de Mercator.",
+    icon: "ph-fill ph-squares-four",
+    cover: "/assets/img/atlas/jogos/quantos-cabem.webp",
+    link: "/jogos/quantos-cabem/",
+    categoria: "Estatísticas & Dados",
+    badge: "DESAFIO DIÁRIO",
+    tags: ["quantos cabem", "proporcao territorial", "tamanho real", "dimensoes reais", "mercator", "area dos paises", "diario", "sobrevivencia", "blitz"]
+  },
+  {
     id: "duelo-distancias",
     titulo: "Duelo de Distâncias",
     desc: "Recife fica mais perto de Cabo Verde ou de Porto Alegre? Tóquio fica mais perto de Moscou ou de São Francisco? Desmascare as ilusões de distância do globo no mapa interativo.",

@@ -72,6 +72,7 @@ function draw(id,i,game){
     case 'forca-passaportes':art=(id==='forca-passaportes'?card(navy,26):'')+passport+group('rotate(16 432 217)',dot(432,217,65,paper,red,6)+dot(432,217,55,'none',red,2)+path('M405 217L424 235L461 193','none',red,10));break;
     case 'simbolos-bandeiras':art=flag(320,180,[paper],0)+dot(320,180,47,red)+label(502,214,'?',111,ink);break;
     case 'criador-bandeiras':art=flag(306,175,[navy,navy,navy],-6)+dot(306,175,43,sun)+[red,paper,sage,sun,navy].map((c,j)=>dot(211+j*52,287,19,c,ink,2)).join('');break;
+    case 'decodificador-bandeiras':art=flag(290,175,[navy,sage,red],-4)+dot(290,175,42,paper,navy,4)+path('M290 85V265M170 175H410','none',sun,3)+[red,paper,sage,navy].map((c,j)=>box(445,95+j*46,115,32,c,6)).join('');break;
     case 'fuso-solar-real':case 'luz-solar':art=dot(326,155,105,sun)+world(330,-20,320,510)+ (id==='fuso-solar-real'?clock(435,203,78,12,15):path('M0 180H640','none',ink,4));break;
     case 'simulador-blocos':art=regional([620,724,250,276,826,56,528,380,756,40,616,203,348,191,705,703],[navy,sage,red,navy,sage,blue,blue,blue,sage,red,sage,blue,navy,red,navy,blue]);break;
     case 'fusao-paises':art=country(724,246,160,277,198,ink)+country(620,448,212,114,200,red)+label(344,205,'+',56,sun);break;

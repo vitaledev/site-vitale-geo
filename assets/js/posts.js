@@ -3,6 +3,166 @@
 
 const blogPosts = [
     {
+        titulo: "Como o Uruguai Nasceu Como Estado-Tampão e Fixou Suas Fronteiras Com Brasil e Argentina?",
+        categoria: "História",
+        data: "25 Dez 2026 - 07:30",
+        img: "/assets/img/blog/historia-do-uruguai-cisplatina-tratado-1851-lagoa-mirim-fronteiras.png",
+        link: "historia-do-uruguai-cisplatina-tratado-1851-lagoa-mirim-fronteiras/",
+        resumo: "Da Colônia do Sacramento e da Cisplatina (1828) ao Tratado de 1851 e à Lagoa Mirim (1909): veja como nasceu o mapa de 176.215 km² do Uruguai."
+    },
+    {
+        titulo: "Por Que Uma Ilha Sem Exército Próprio Virou Peça Central da Defesa da OTAN no Atlântico Norte?",
+        categoria: "Geopolítica",
+        data: "25 Dez 2026 - 09:15",
+        img: "/assets/img/blog/geopolitica-da-islandia-giuk-gap-keflavik-rotas-artico.jpg",
+        link: "geopolitica-da-islandia-giuk-gap-keflavik-rotas-artico/",
+        resumo: "Sem forças armadas permanentes, mas cravada no centro da fenda Groenlândia–Islândia–Reino Unido, a Islândia vigia submarinos e rotas do Ártico."
+    },
+    {
+        titulo: "Como as Reservas de Titânio, Lítio e Terras Negras Redefinem a Geoeconomia da Ucrânia?",
+        categoria: "Geoeconomia",
+        data: "25 Dez 2026 - 11:00",
+        img: "/assets/img/blog/geoeconomia-da-ucrania-titanio-litio-grafite-corredor-mar-negro.jpg",
+        link: "geoeconomia-da-ucrania-titanio-litio-grafite-corredor-mar-negro/",
+        resumo: "Com 8,4 milhões de toneladas de titânio, ~18 milhões de grafite e o corredor marítimo de Odesa, entenda o peso mineral e agrícola da Ucrânia."
+    },
+    {
+        titulo: "Por Que o Canal de 180 Quilômetros do Camboja Preocupa o Vietnã no Delta do Mekong?",
+        categoria: "Geopolítica",
+        data: "25 Dez 2026 - 12:45",
+        img: "/assets/img/blog/canal-funan-techo-camboja-rio-mekong-vietna-golfo-tailandia.jpg",
+        link: "canal-funan-techo-camboja-rio-mekong-vietna-golfo-tailandia/",
+        resumo: "Ligando o sistema Mekong-Bassac perto de Phnom Penh ao Golfo da Tailândia, o Canal Funan Techo de 180 km busca cortar a dependência dos portos vietnamitas."
+    },
+    {
+        titulo: "Como a Ferrovia Entre China, Quirguistão e Uzbequistão Quer Ligar a Ásia à Europa Sem Passar Pela Rússia?",
+        categoria: "Geopolítica",
+        data: "25 Dez 2026 - 14:30",
+        img: "/assets/img/blog/ferrovia-china-quirguistao-uzbequistao-cku-corredor-asia-central.jpg",
+        link: "ferrovia-china-quirguistao-uzbequistao-cku-corredor-asia-central/",
+        resumo: "Com cerca de 523 km de Kashgar a Andijan e troca de bitola nas montanhas do Quirguistão, a ferrovia CKU abre nova rota terrestre para a Europa."
+    },
+    {
+        titulo: "Por Que Um Hotel na França e na Suíça Permite Dormir Com a Cabeça em Um País e os Pés no Outro?",
+        categoria: "Fronteiras",
+        data: "25 Dez 2026 - 16:15",
+        img: "/assets/img/blog/hotel-arbez-la-cure-fronteira-franca-suica-tratado-dappes.jpg",
+        link: "hotel-arbez-la-cure-fronteira-franca-suica-tratado-dappes/",
+        resumo: "Erguido às pressas antes da ratificação do Tratado de Dappes (1862), o Hôtel Arbez tem quartos, cozinha e escada cortados pela fronteira franco-suíça."
+    },
+    {
+        titulo: "Como Cinco Ilhotas Francesas Dão a Paris o Controle Marítimo do Canal de Moçambique?",
+        categoria: "Fronteiras",
+        data: "25 Dez 2026 - 18:00",
+        img: "/assets/img/blog/ilhas-esparsas-canal-de-mocambique-franca-madagascar-zee.png",
+        link: "ilhas-esparsas-canal-de-mocambique-franca-madagascar-zee/",
+        resumo: "Com apenas 44 km² de terra firme somados, Europa, Bassas da India, Juan de Nova, Gloriosas e Tromelin rendem à França mais de 640 mil km² de ZEE."
+    },
+    {
+        titulo: "Por Que Belize Abandonou Sua Maior Cidade Após Um Furacão Para Construir Uma Capital no Interior?",
+        categoria: "Urbanismo",
+        data: "25 Dez 2026 - 19:30",
+        img: "/assets/img/blog/belmopan-belize-capital-planejada-furacao-hattie-1961.png",
+        link: "belmopan-belize-capital-planejada-furacao-hattie-1961/",
+        resumo: "Após o Furacão Hattie destruir 75% de Belize City em 1961, o governo ergueu Belmopan a 82 km no interior em 1970 para proteger a sede do Estado."
+    },
+    {
+        titulo: "Por Que Suíça e Vaticano São os Únicos Países Com Bandeiras Oficiais Quadradas no Mundo?",
+        categoria: "Curiosidades",
+        data: "25 Dez 2026 - 21:00",
+        img: "/assets/img/blog/bandeiras-quadradas-suica-vaticano-proporcao-vexilologia.png",
+        link: "bandeiras-quadradas-suica-vaticano-proporcao-vexilologia/",
+        resumo: "Herdadas dos estandartes de batalha suíços e das fortalezas papais de 1929, apenas Suíça e Vaticano adotam por lei a proporção quadrada 1:1."
+    },
+    {
+        titulo: "Quais São os Dez Países Com as Maiores Redes de Hidrovias Navegáveis do Mundo?",
+        categoria: "Rankings",
+        data: "25 Dez 2026 - 22:30",
+        img: "/assets/img/blog/ranking-paises-maiores-hidrovias-navegaveis-do-mundo-factbook.jpg",
+        link: "ranking-paises-maiores-hidrovias-navegaveis-do-mundo-factbook/",
+        resumo: "Dos 102.000 km da Rússia e 50.000 km do Brasil aos deltas do Vietnã e à revisão da China no CIA World Factbook: conheça o Top 10 das hidrovias."
+    },
+    {
+        titulo: "Como o Paraguai Perdeu Territórios em 1870 e Reconquistou o Chaco Até Fixar Suas Fronteiras Atuais?",
+        categoria: "História",
+        data: "22 Dez 2026 - 07:30",
+        img: "/assets/img/blog/historia-do-paraguai-tratados-triplice-alianca-chaco-fronteiras.jpg",
+        link: "historia-do-paraguai-tratados-triplice-alianca-chaco-fronteiras/",
+        resumo: "Dos tratados coloniais de 1750 e 1777 às perdas de 1872 e 1876, ao Laudo Hayes e à Guerra do Chaco (1938): veja como nasceu o mapa de 406.752 km² do Paraguai."
+    },
+    {
+        titulo: "Por Que Uma Ilha ao Sul da Índia Virou Disputa Direta Entre Pequim e Nova Délhi no Oceano Índico?",
+        categoria: "Geopolítica",
+        data: "22 Dez 2026 - 09:15",
+        img: "/assets/img/blog/geopolitica-do-sri-lanka-hambantota-trincomalee-oceano-indico.jpg",
+        link: "geopolitica-do-sri-lanka-hambantota-trincomalee-oceano-indico/",
+        resumo: "A apenas 30 km da Índia e na rota do petróleo entre Ormuz e Malaca, o Sri Lanka divide Hambantota com a China e Trincomalee com Nova Délhi no xadrez naval."
+    },
+    {
+        titulo: "Como o Maior Salar de Lítio do Planeta e Três Saídas Fluviais Redefinem a Geoeconomia da Bolívia?",
+        categoria: "Geoeconomia",
+        data: "22 Dez 2026 - 11:00",
+        img: "/assets/img/blog/geoeconomia-da-bolivia-salar-uyuni-litio-mutun-hidrovias.jpg",
+        link: "geoeconomia-da-bolivia-salar-uyuni-litio-mutun-hidrovias/",
+        resumo: "Com 23 milhões de toneladas de recursos de lítio em Uyuni, 40 bilhões de toneladas de ferro em Mutún e saída pela Hidrovia Paraguai-Paraná, entenda a Bolívia."
+    },
+    {
+        titulo: "Como a Rota Bioceânica de Capricórnio Quer Ligar o Brasil ao Pacífico Sem Passar Pelo Canal do Panamá?",
+        categoria: "Geopolítica",
+        data: "22 Dez 2026 - 12:45",
+        img: "/assets/img/blog/corredor-bioceanico-capricornio-brasil-paraguai-argentina-chile.jpg",
+        link: "corredor-bioceanico-capricornio-brasil-paraguai-argentina-chile/",
+        resumo: "Com 2.396 km entre Campo Grande e os portos de Antofagasta e Iquique no Chile, a Rota Bioceânica corta até duas semanas de navegação rumo aos mercados da Ásia."
+    },
+    {
+        titulo: "Por Que Um Estreito de Apenas Dois Quilômetros Entre Albânia e Grécia Entrou Para a História Militar da Europa?",
+        categoria: "Geopolítica",
+        data: "22 Dez 2026 - 14:30",
+        img: "/assets/img/blog/estreito-de-corfu-albania-grecia-mar-jonico-adriatico.png",
+        link: "estreito-de-corfu-albania-grecia-mar-jonico-adriatico/",
+        resumo: "Separando a ilha grega de Corfu da costa da Albânia por 2 km, o Canal de Corfu foi palco do incidente de 1946 e originou o primeiro julgamento da Corte de Haia."
+    },
+    {
+        titulo: "Por Que Uma Linha Reta Colonial Corta Casas e Divide a Ilha de Sebatik Entre Indonésia e Malásia?",
+        categoria: "Fronteiras",
+        data: "22 Dez 2026 - 16:15",
+        img: "/assets/img/blog/ilha-sebatik-fronteira-reta-indonesia-malasia-casa-dividida.jpg",
+        link: "ilha-sebatik-fronteira-reta-indonesia-malasia-casa-dividida/",
+        resumo: "Traçada pela Convenção Anglo-Holandesa de 20 de junho de 1891 no paralelo 4°10'N, a fronteira de Sebatik divide uma ilha de 452 km² ao meio entre dois países."
+    },
+    {
+        titulo: "Por Que Três Ilhotas Desabitadas de Portugal Perturbam a Fronteira Marítima da Espanha no Atlântico?",
+        categoria: "Fronteiras",
+        data: "22 Dez 2026 - 18:00",
+        img: "/assets/img/blog/ilhas-selvagens-portugal-espanha-zee-atlantico.jpg",
+        link: "ilhas-selvagens-portugal-espanha-zee-atlantico/",
+        resumo: "Com apenas 2,73 km² e mais perto das Canárias (165 km) que da Madeira (280 km), as Ilhas Selvagens disputam 200 milhas de ZEE sob o Artigo 121 da ONU."
+    },
+    {
+        titulo: "Por Que a Coreia do Sul Construiu Uma Capital Administrativa Planejada a 120 Quilômetros de Seul?",
+        categoria: "Urbanismo",
+        data: "22 Dez 2026 - 19:30",
+        img: "/assets/img/blog/sejong-coreia-do-sul-capital-administrativa-planejada-seul.jpg",
+        link: "sejong-coreia-do-sul-capital-administrativa-planejada-seul/",
+        resumo: "Ergida a 120 km ao sul de Seul após decisão constitucional de 2004, Sejong ocupa 465 km² e abriga a maior parte dos ministérios para descongestionar a capital."
+    },
+    {
+        titulo: "Por Que Quase Nenhuma Bandeira Nacional do Mundo Usa a Cor Roxa?",
+        categoria: "Curiosidades",
+        data: "22 Dez 2026 - 21:00",
+        img: "/assets/img/blog/cor-roxa-bandeiras-nacionais-dominica-nicaragua-vexilologia.png",
+        link: "cor-roxa-bandeiras-nacionais-dominica-nicaragua-vexilologia/",
+        resumo: "Produzir 1 grama de púrpura tíria exigia cerca de 10.000 caracóis Bolinus brandaris: veja por que apenas Dominica e Nicarágua têm roxo visível."
+    },
+    {
+        titulo: "Quais São os Dez Países Com as Maiores Redes de Trens de Alta Velocidade do Mundo?",
+        categoria: "Rankings",
+        data: "22 Dez 2026 - 22:30",
+        img: "/assets/img/blog/ranking-paises-maior-rede-trens-alta-velocidade-uic.jpg",
+        link: "ranking-paises-maior-rede-trens-alta-velocidade-uic/",
+        resumo: "Dos mais de 45.000 km da China à liderança europeia da Espanha (3.993 km) e ao pioneirismo do Japão (3.147 km): veja o ranking completo pelos critérios da UIC."
+    },
+    {
         titulo: "Como a Noruega Perdeu Metade do Atlântico Norte Até Fixar Suas Fronteiras Atuais?",
         categoria: "História",
         data: "21 Dez 2026 - 07:30",

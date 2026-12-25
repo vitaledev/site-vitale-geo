@@ -230,5 +230,12 @@ const toolsDB = [
         icon: "ph-bold ph-signpost",
         cover: "/assets/img/ferramentas/quem-tem-mais-vizinhos.svg",
         link: "/ferramentas/quem-tem-mais-vizinhos/"
+    },
+    {
+        titulo: "Decodificador de Símbolos & Cores de Bandeiras",
+        desc: "Descubra o significado oculto de cada símbolo, brasão, estrela e cor HEX nas bandeiras de 198 países, com anatomia interativa, proporções e linhagens.",
+        icon: "ph-bold ph-swatches",
+        cover: "/assets/img/ferramentas/decodificador-bandeiras.svg",
+        link: "/ferramentas/decodificador-bandeiras/"
     }
 ];

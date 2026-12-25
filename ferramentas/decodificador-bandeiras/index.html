@@ -1,0 +1,2634 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth bg-[#F5F2EB]">
+<head>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="canonical" href="https://www.vitalegeo.com.br/ferramentas/decodificador-bandeiras/">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decodificador de Símbolos &amp; Cores de Bandeiras | VitaleGeo</title>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="alternate" type="application/rss+xml" title="VitaleGeo | Feed RSS" href="https://www.vitalegeo.com.br/rss.xml">
+    <meta name="description" content="Descubra o significado de cada símbolo, estrela, brasão e cor HEX nas bandeiras de 198 países, com anatomia interativa, proporções legais e mapa de linhagens.">
+    <meta name="keywords" content="simbolos das bandeiras, significado das cores, decodificador de bandeiras, vexilologia, bandeira do brasil estrelas, mocambique ak47, nepal bandeira, cores hex bandeiras, vitalegeo">
+
+    <!-- Open Graph / Redes Sociais -->
+    <meta property="og:title" content="Decodificador de Símbolos &amp; Cores de Bandeiras | VitaleGeo">
+    <meta property="og:description" content="Inspecione a anatomia simbólica, extraia paletas HEX em tempo real e compare linhagens heráldicas das 198 bandeiras do mundo.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.vitalegeo.com.br/ferramentas/decodificador-bandeiras/">
+    <meta property="og:image" content="https://www.vitalegeo.com.br/assets/img/ferramentas/decodificador-bandeiras.svg">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Decodificador de Símbolos &amp; Cores de Bandeiras | VitaleGeo">
+    <meta name="twitter:description" content="Anatomia interativa de símbolos, extração de cores HEX e mapa de linhagens vexilológicas de 198 países.">
+    <meta name="twitter:image" content="https://www.vitalegeo.com.br/assets/img/ferramentas/decodificador-bandeiras.svg">
+
+    <!-- Google AdSense Oficial VitaleGeo -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6879770260785828" crossorigin="anonymous"></script>
+
+    <!-- Tailwind CSS & Estilos VitaleGeo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/assets/css/style.css">
+
+    <!-- Tipografia Oficial VitaleGeo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- D3.js v7 & TopoJSON -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://unpkg.com/topojson-client@3"></script>
+
+    <!-- Cérebro Geográfico Local & Telemetria -->
+    <script src="/assets/js/cerebro-geo.js"></script>
+    <script defer src="/assets/js/measure.js"></script>
+
+    <!-- Schema.org Estruturado -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Decodificador de Símbolos & Cores de Bandeiras",
+      "url": "https://www.vitalegeo.com.br/ferramentas/decodificador-bandeiras/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "pt-BR",
+      "description": "Instrumento vexilológico interativo que decodifica símbolos, brasões, proporções legais, paletas HEX e linhagens heráldicas das bandeiras de 198 países.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "VitaleGeo"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      }
+    }
+    </script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'system-ui', 'sans-serif'],
+                        heading: ['Montserrat', 'system-ui', 'sans-serif'],
+                        display: ['Orbitron', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    },
+                    colors: {
+                        geoBg: '#F5F2EB',
+                        geoCard: '#FFFFFF',
+                        geoNavy: '#0A192F',
+                        geoSage: '#A8C3A6',
+                        geoRed: '#C8102E',
+                        geoSlate: '#53647C'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .dropdown-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .dropdown-scroll::-webkit-scrollbar-thumb {
+            background: rgba(10, 25, 47, 0.25);
+            border-radius: 9999px;
+        }
+        .sphere-ocean {
+            fill: #EAF0F6;
+            stroke: #0A192F;
+            stroke-width: 1.1;
+            stroke-opacity: 0.28;
+        }
+        .graticule-line {
+            fill: none;
+            stroke: #0A192F;
+            stroke-width: 0.45;
+            stroke-opacity: 0.1;
+            pointer-events: none;
+        }
+        .country-poly {
+            stroke: #0A192F;
+            stroke-width: 0.5;
+            stroke-opacity: 0.36;
+            cursor: pointer;
+            transition: opacity 0.16s ease, stroke-width 0.16s ease;
+        }
+        .country-poly:hover {
+            opacity: 0.86;
+            stroke-width: 1.25;
+            stroke-opacity: 0.9;
+        }
+        .country-focus {
+            stroke: #0A192F !important;
+            stroke-width: 1.4 !important;
+            stroke-opacity: 1 !important;
+        }
+        .hotspot-pin {
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .hotspot-pin:hover {
+            transform: translate(-50%, -50%) scale(1.14);
+        }
+        .hotspot-pin.is-active {
+            transform: translate(-50%, -50%) scale(1.18);
+            background-color: #C8102E;
+            color: #FFFFFF;
+            border-color: #FFFFFF;
+            box-shadow: 0 0 0 4px rgba(200, 16, 46, 0.28);
+            z-index: 30;
+        }
+    </style>
+</head>
+<body data-atlas="ferramentas" class="bg-[#F5F2EB] text-[#0A192F] font-sans antialiased selection:bg-[#C8102E] selection:text-white min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+    <!-- Navegação Flutuante em Pílula -->
+    <nav class="floating-pill-nav">
+        <div class="px-4 sm:px-6 h-16 flex justify-between items-center w-full">
+            <a href="/" class="flex items-center gap-2.5 group" aria-label="VitaleGeo Início">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center text-[#0A192F] group-hover:text-[#C8102E] group-hover:scale-105 transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" class="w-full h-full" fill="none">
+                        <path stroke="currentColor" stroke-width="15" stroke-linecap="butt" stroke-linejoin="miter" d="M 193 63 A 92 92 0 1 0 220 128 L 154 128" />
+                        <rect x="123" y="14" width="10" height="20" rx="2" fill="currentColor"/>
+                        <rect x="123" y="222" width="10" height="20" rx="2" fill="currentColor"/>
+                        <rect x="14" y="123" width="20" height="10" rx="2" fill="currentColor"/>
+                        <ellipse cx="128" cy="128" rx="48" ry="92" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5" opacity="0.4"/>
+                        <line x1="128" y1="36" x2="128" y2="220" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 5" opacity="0.35"/>
+                        <line x1="36" y1="128" x2="136" y2="128" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5" opacity="0.4"/>
+                        <path fill="currentColor" d="M 74 76 L 94 76 L 118 156 L 142 76 L 162 76 L 128 180 C 124 190 112 190 108 180 Z"/>
+                    </svg>
+                </div>
+                <span class="text-base sm:text-lg font-['Orbitron',sans-serif] font-black tracking-wider leading-none text-[#0A192F] group-hover:text-[#C8102E] transition">
+                    VITALEGEO
+                </span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-1 text-xs font-medium text-[#53647C] bg-white/75 p-1 rounded-full border border-[#0A192F]/10 shadow-sm">
+                <a href="/" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Início</a>
+                <a href="/blog" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Posts</a>
+                <a href="/ferramentas" class="px-3 py-1 rounded-full text-[#0A192F] bg-white font-semibold shadow-xs">Ferramentas</a>
+                <a href="/jogos" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Jogos</a>
+                <a href="/videos" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Vídeos</a>
+            </div>
+
+            <a href="/ferramentas" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0A192F] hover:text-[#C8102E] transition px-3 min-h-[44px] sm:min-h-[36px] rounded-full bg-white border border-[#0A192F]/10 shadow-sm">
+                <i class="ph-bold ph-arrow-left"></i>
+                <span class="hidden sm:inline">Ferramentas</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Grade Desktop 3 Colunas com AdSense Lateral Não Intrusivo -->
+    <div class="w-full max-w-[1700px] mx-auto flex justify-center gap-6 px-4 pt-28 sm:pt-32 pb-12">
+
+        <!-- Skyscraper AdSense Lateral Esquerdo (Desktop xl:) -->
+        <aside class="hidden xl:flex flex-col w-[160px] 2xl:w-[200px] shrink-0 sticky top-24 h-[600px] items-center justify-center bg-white/50 rounded-xl border border-[#0A192F]/10 overflow-hidden text-center text-xs text-[#53647C]">
+            <ins class="adsbygoogle"
+                 style="display:inline-block;width:160px;height:600px"
+                 data-ad-client="ca-pub-6879770260785828"
+                 data-ad-slot="5140105675"></ins>
+            <script>
+                 try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+            </script>
+        </aside>
+
+        <!-- Área Principal da Ferramenta -->
+        <main class="max-w-5xl flex-1 w-full min-w-0">
+
+            <!-- Cabeçalho Enxuto com Popover Explicativo -->
+            <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 pb-4 border-b border-[#0A192F]/12">
+                <div>
+                    <span class="text-[11px] font-mono font-semibold uppercase tracking-[0.15em] text-[#C8102E] block mb-1">
+                        Vexilologia &amp; Heráldica
+                    </span>
+                    <h1 class="text-2xl sm:text-3xl font-heading font-extrabold text-[#0A192F] tracking-tight">
+                        Decodificador de Símbolos &amp; Cores de Bandeiras
+                    </h1>
+                    <p class="text-xs sm:text-sm text-[#53647C] mt-1 max-w-2xl">
+                        Explore a anatomia simbólica, extraia paletas HEX em tempo real e compare linhagens heráldicas das 198 bandeiras nacionais.
+                    </p>
+                </div>
+
+                <div class="hover-info-container self-start sm:self-end shrink-0">
+                    <button type="button" id="btnInfoPopover" class="hover-info-trigger min-h-[44px] sm:min-h-[38px]" aria-label="Metodologia vexilológica">
+                        <i class="ph-bold ph-info text-[#C8102E]"></i>
+                        <span>Como funciona?</span>
+                    </button>
+                    <div class="hover-info-popover">
+                        <h4 class="font-heading font-bold text-[#0A192F] text-xs uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <i class="ph-fill ph-swatches text-[#C8102E]"></i> Leitura Vexilológica
+                        </h4>
+                        <p class="mb-2 text-[#1F334E]">
+                            Cada bandeira é analisada em três camadas: <strong>simbologia histórica</strong>, <strong>cromatografia HEX</strong> calculada diretamente sobre o vetor oficial e <strong>linhagem heráldica</strong>.
+                        </p>
+                        <ul class="space-y-1.5 text-[11px] text-[#53647C] border-t border-[#0A192F]/10 pt-2">
+                            <li><strong>Pontos de inspeção:</strong> Toque nos marcadores numerados sobre a bandeira para isolar estrelas, brasões, faixas e emblemas.</li>
+                            <li><strong>Paleta em tempo real:</strong> O percentual de área de cada cor é medido pixel a pixel no navegador, ignorando recortes transparentes (como no Nepal).</li>
+                            <li><strong>Critério NAVA:</strong> Avalia simplicidade, limite cromático, ausência de selos textuais e distintividade à distância.</li>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Seletor de País + Atalhos Vexilológicos -->
+            <section class="bg-white p-4 sm:p-5 rounded-2xl border border-[#0A192F]/12 shadow-sm mb-5" aria-label="Seleção de bandeira nacional">
+                <div class="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-3 items-center">
+                    <div class="relative" id="wrapPaisInput">
+                        <label for="inputPais" class="sr-only">Selecionar país para decodificar a bandeira</label>
+                        <div class="relative flex items-center">
+                            <img id="flagInput" src="/assets/flags/br.svg" alt="" class="w-5 h-3.5 object-cover rounded-[2px] border border-[#0A192F]/20 absolute left-3 pointer-events-none">
+                            <input id="inputPais" type="text" autocomplete="off" value="Brasil" placeholder="Buscar país (ex: Moçambique, Nepal, Índia, Líbano, Coreia do Sul)..."
+                                   class="w-full min-h-[44px] pl-10 pr-9 py-2 bg-[#F5F2EB]/65 border border-[#0A192F]/15 rounded-xl text-xs sm:text-sm font-bold text-[#0A192F] placeholder-[#53647C] focus:outline-none focus:ring-2 focus:ring-[#0A192F]/30 transition">
+                            <button type="button" id="btnListPais" aria-label="Abrir lista de países"
+                                    class="absolute right-2 w-8 h-8 flex items-center justify-center rounded-lg text-[#53647C] hover:text-[#0A192F] hover:bg-white transition">
+                                <i class="ph-bold ph-caret-down"></i>
+                            </button>
+                        </div>
+                        <div id="dropListPais" class="hidden absolute z-40 left-0 right-0 mt-1.5 max-h-64 overflow-y-auto dropdown-scroll bg-white border border-[#0A192F]/15 rounded-xl shadow-xl p-1.5"></div>
+                    </div>
+
+                    <div id="quickPresets" class="flex flex-wrap items-center gap-1.5"></div>
+                </div>
+            </section>
+
+            <!-- Palco Principal: Inspeção da Bandeira + Anatomia Simbólica -->
+            <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm overflow-hidden mb-5" aria-label="Palco de inspeção da bandeira">
+                <div class="px-4 sm:px-5 py-3 border-b border-[#0A192F]/10 bg-[#F5F2EB]/45 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <img id="flagStageThumb" src="/assets/flags/br.svg" alt="" class="w-7 h-5 object-cover rounded-[3px] border border-[#0A192F]/20 shrink-0 bg-white">
+                        <div class="min-w-0">
+                            <h2 class="font-heading font-bold text-sm sm:text-base text-[#0A192F] truncate" id="lblTituloBandeira">
+                                Brasil
+                            </h2>
+                            <p class="text-[11px] font-mono text-[#53647C] truncate" id="lblSubBandeira">
+                                Proporção 7:10 · Adoção 1889 (rev. 1992)
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" id="btnToggleGrade" aria-pressed="false"
+                                class="min-h-[38px] px-3 py-1 rounded-xl bg-white hover:bg-[#0A192F] text-[#0A192F] hover:text-white border border-[#0A192F]/12 font-mono text-[11px] font-bold inline-flex items-center gap-1.5 transition">
+                            <i class="ph-bold ph-grid-four"></i>
+                            <span>Grade geométrica</span>
+                        </button>
+                        <button type="button" id="btnAleatoria"
+                                class="min-h-[38px] px-3 py-1 rounded-xl bg-white hover:bg-[#C8102E] text-[#0A192F] hover:text-white border border-[#0A192F]/12 font-mono text-[11px] font-bold inline-flex items-center gap-1.5 transition">
+                            <i class="ph-bold ph-shuffle"></i>
+                            <span>Aleatória</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <!-- Mesa de Desenho da Bandeira -->
+                    <div class="lg:col-span-7 relative p-5 sm:p-8 bg-[#F5F2EB] border-b lg:border-b-0 lg:border-r border-[#0A192F]/10 flex flex-col items-center justify-center overflow-hidden">
+                        <!-- Ornamento Geodésico Sutil de Canto -->
+                        <svg class="absolute -right-12 -top-12 w-44 h-44 text-[#0A192F] opacity-[0.06] pointer-events-none" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+                            <g transform="rotate(23.5 100 100)">
+                                <circle cx="100" cy="100" r="82" stroke="currentColor" stroke-width="1.2"/>
+                                <ellipse cx="100" cy="100" rx="42" ry="82" stroke="currentColor" stroke-width="1"/>
+                                <line x1="18" y1="100" x2="182" y2="100" stroke="currentColor" stroke-width="1"/>
+                                <line x1="100" y1="18" x2="100" y2="182" stroke="currentColor" stroke-width="1"/>
+                            </g>
+                        </svg>
+
+                        <div id="flagFrame" class="relative w-full max-w-[480px] aspect-[4/3] flex items-center justify-center select-none">
+                            <img id="imgFlagMain" src="/assets/flags/br.svg" alt="Bandeira do Brasil"
+                                 class="w-full h-full object-contain drop-shadow-[0_12px_28px_rgba(10,25,47,0.16)] rounded-[4px]">
+
+                            <!-- Grade Geométrica Opcional -->
+                            <svg id="overlayGrade" viewBox="0 0 400 300" class="hidden absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
+                                <rect x="1" y="1" width="398" height="298" fill="none" stroke="#C8102E" stroke-width="1.2" stroke-dasharray="5 4" opacity="0.75"/>
+                                <line x1="133.3" y1="0" x2="133.3" y2="300" stroke="#0A192F" stroke-width="0.9" stroke-dasharray="4 4" opacity="0.45"/>
+                                <line x1="266.6" y1="0" x2="266.6" y2="300" stroke="#0A192F" stroke-width="0.9" stroke-dasharray="4 4" opacity="0.45"/>
+                                <line x1="0" y1="100" x2="400" y2="100" stroke="#0A192F" stroke-width="0.9" stroke-dasharray="4 4" opacity="0.45"/>
+                                <line x1="0" y1="200" x2="400" y2="200" stroke="#0A192F" stroke-width="0.9" stroke-dasharray="4 4" opacity="0.45"/>
+                                <line x1="200" y1="0" x2="200" y2="300" stroke="#C8102E" stroke-width="1" stroke-dasharray="3 3" opacity="0.65"/>
+                                <line x1="0" y1="150" x2="400" y2="150" stroke="#C8102E" stroke-width="1" stroke-dasharray="3 3" opacity="0.65"/>
+                                <circle cx="200" cy="150" r="14" fill="none" stroke="#C8102E" stroke-width="1.1" opacity="0.7"/>
+                            </svg>
+
+                            <!-- Marcadores Interativos dos Elementos -->
+                            <div id="hotspotsLayer" class="absolute inset-0 pointer-events-none"></div>
+                        </div>
+
+                        <div class="mt-4 w-full max-w-[480px] flex flex-wrap items-center justify-between gap-2 text-[10.5px] font-mono text-[#53647C]">
+                            <span id="lblEstruturaGeom" class="truncate">Campo retangular · Losango e esfera celeste</span>
+                            <span id="lblHotspotHint" class="text-[#0A192F] font-semibold">Toque nos pontos para inspecionar</span>
+                        </div>
+                    </div>
+
+                    <!-- Painel de Decodificação Simbólica Elemento a Elemento -->
+                    <div class="lg:col-span-5 p-4 sm:p-5 flex flex-col justify-between bg-white">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-[#0A192F]/10">
+                                <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#53647C] flex items-center gap-1.5">
+                                    <i class="ph-bold ph-seal-check text-[#C8102E]"></i> Anatomia dos Símbolos
+                                </span>
+                                <span id="lblQtdElementos" class="font-mono text-[10.5px] font-bold text-[#0A192F]">—</span>
+                            </div>
+
+                            <!-- Lista Clicável de Elementos -->
+                            <div id="listaElementos" class="space-y-2 max-h-[340px] overflow-y-auto dropdown-scroll pr-1"></div>
+                        </div>
+
+                        <!-- Destaque do Elemento Ativo -->
+                        <div id="boxElementoAtivo" class="mt-3.5 p-3.5 rounded-xl bg-[#F5F2EB]/75 border border-[#0A192F]/12">
+                            <span id="ativoBadge" class="px-2 py-0.5 rounded bg-[#0A192F] text-white font-mono text-[10px] font-bold uppercase tracking-wider inline-block mb-1.5">—</span>
+                            <h3 id="ativoTitulo" class="font-heading font-extrabold text-sm text-[#0A192F]">—</h3>
+                            <p id="ativoDetalhe" class="text-xs text-[#1F334E] leading-relaxed mt-1">—</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4 KPIs Vexilológicos -->
+            <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5" aria-label="Ficha técnica vexilológica">
+                <div class="bg-white rounded-xl p-4 border border-[#0A192F]/12 shadow-sm">
+                    <span class="font-mono text-[10px] uppercase tracking-wider text-[#53647C] block">Proporção Legal</span>
+                    <div class="mt-2 font-display font-black text-2xl sm:text-3xl text-[#0A192F]" id="kpiRatio">—</div>
+                    <span id="kpiFormato" class="font-mono text-[10.5px] text-[#53647C] mt-1.5 block leading-snug">—</span>
+                </div>
+
+                <div class="bg-white rounded-xl p-4 border border-[#0A192F]/12 shadow-sm">
+                    <span class="font-mono text-[10px] uppercase tracking-wider text-[#53647C] block">Ano de Adoção</span>
+                    <div class="mt-2 font-display font-black text-2xl sm:text-3xl text-[#C8102E]" id="kpiAdocao">—</div>
+                    <span id="kpiAdocaoNota" class="font-mono text-[10.5px] text-[#53647C] mt-1.5 block leading-snug">—</span>
+                </div>
+
+                <div class="bg-white rounded-xl p-4 border border-[#0A192F]/12 shadow-sm">
+                    <span class="font-mono text-[10px] uppercase tracking-wider text-[#53647C] block">Linhagem Heráldica</span>
+                    <div class="mt-2 font-heading font-extrabold text-sm text-[#0A192F] leading-snug" id="kpiLinhagem">—</div>
+                    <span id="kpiLinhagemCount" class="font-mono text-[10.5px] text-[#53647C] mt-1.5 block leading-snug">—</span>
+                </div>
+
+                <div class="bg-white rounded-xl p-4 border border-[#0A192F]/12 shadow-sm">
+                    <span class="font-mono text-[10px] uppercase tracking-wider text-[#53647C] block">Índice NAVA</span>
+                    <div class="mt-2 flex items-baseline gap-1">
+                        <span id="kpiNava" class="font-display font-black text-2xl sm:text-3xl text-[#0A192F]">—</span>
+                        <span class="font-mono text-xs text-[#53647C]">/ 5.0</span>
+                    </div>
+                    <span id="kpiNavaNota" class="font-mono text-[10.5px] text-[#53647C] mt-1.5 block leading-snug">—</span>
+                </div>
+            </section>
+
+            <!-- Cromatografia em Tempo Real (Cores HEX + Área % + Significados) -->
+            <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm p-4 sm:p-5 mb-5" aria-label="Paleta cromática e significados">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3.5 border-b border-[#0A192F]/10">
+                    <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#53647C] flex items-center gap-1.5">
+                        <i class="ph-bold ph-palette text-[#C8102E]"></i> Cromatografia Oficial &amp; Significado das Cores
+                    </span>
+                    <span id="lblCoresQtd" class="font-mono text-[11px] text-[#53647C]">Medição direta do vetor SVG</span>
+                </div>
+
+                <!-- Barra Proporcional Contínua das Cores -->
+                <div id="colorRatioBar" class="w-full h-4 rounded-full overflow-hidden flex border border-[#0A192F]/15 mb-4 bg-[#F5F2EB]"></div>
+
+                <!-- Cards de Cada Cor Extraída -->
+                <div id="gridCores" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-4"></div>
+
+                <!-- Síntese Histórica + Botões de Compartilhamento -->
+                <div class="pt-3.5 border-t border-[#0A192F]/10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="flex-1">
+                        <span class="px-2 py-0.5 rounded bg-[#0A192F] text-white font-mono text-[10px] font-bold uppercase tracking-wider inline-block mb-1.5">Registro Vexilológico</span>
+                        <p id="txtResumoBandeira" class="text-xs sm:text-sm text-[#1F334E] leading-relaxed"></p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <a id="btnShareWhatsApp" href="#" target="_blank" rel="noopener noreferrer"
+                           class="min-h-[44px] px-4 py-2 rounded-xl bg-[#0A192F] hover:bg-[#C8102E] text-white font-heading font-bold text-xs inline-flex items-center justify-center gap-1.5 transition shadow-sm">
+                            <i class="ph-bold ph-whatsapp-logo text-base"></i>
+                            <span>Compartilhar no WhatsApp</span>
+                        </a>
+                        <button type="button" id="btnCopiar"
+                                class="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F5F2EB] hover:bg-[#0A192F] text-[#0A192F] hover:text-white border border-[#0A192F]/15 font-mono font-bold text-xs inline-flex items-center justify-center gap-1.5 transition">
+                            <i class="ph-bold ph-copy"></i>
+                            <span id="txtCopiar">Copiar</span>
+                        </button>
+                        <button type="button" id="btnDownloadPNG"
+                                class="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F5F2EB] hover:bg-[#C8102E] text-[#0A192F] hover:text-white border border-[#0A192F]/15 font-mono font-bold text-xs inline-flex items-center justify-center gap-1.5 transition">
+                            <i class="ph-bold ph-image"></i>
+                            <span>Card PNG</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mapa Mundial de Linhagens Heráldicas -->
+            <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm overflow-hidden mb-5" aria-label="Mapa mundial de linhagens vexilológicas">
+                <div class="px-4 sm:px-5 py-3 border-b border-[#0A192F]/10 bg-[#F5F2EB]/45 flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 class="font-heading font-bold text-sm sm:text-base text-[#0A192F]" id="lblTituloMapa">
+                            Mapa de Linhagem Heráldica
+                        </h2>
+                        <p class="text-[11px] font-mono text-[#53647C]" id="lblSubMapa">
+                            Países em destaque compartilham a mesma família ou tradição visual
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="inline-flex bg-white p-0.5 rounded-xl border border-[#0A192F]/12">
+                            <button type="button" data-view="flat" class="view-btn min-h-[38px] px-3 py-1 rounded-lg bg-[#0A192F] text-white font-mono text-[11px] font-bold transition">Planisfério</button>
+                            <button type="button" data-view="globe" class="view-btn min-h-[38px] px-3 py-1 rounded-lg text-[#53647C] hover:text-[#0A192F] font-mono text-[11px] font-bold transition">Globo 3D</button>
+                        </div>
+                        <button type="button" id="btnFocarPais"
+                                class="min-h-[38px] px-3 py-1 rounded-xl bg-white hover:bg-[#C8102E] text-[#0A192F] hover:text-white border border-[#0A192F]/12 font-mono text-[11px] font-bold inline-flex items-center gap-1.5 transition">
+                            <i class="ph-bold ph-crosshair"></i>
+                            <span>Focar</span>
+                        </button>
+                        <button type="button" id="btnResetMapa"
+                                class="min-h-[38px] px-3 py-1 rounded-xl bg-white hover:bg-[#0A192F] text-[#0A192F] hover:text-white border border-[#0A192F]/12 font-mono text-[11px] font-bold inline-flex items-center gap-1.5 transition">
+                            <i class="ph-bold ph-arrows-out-simple"></i>
+                            <span>Global</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="relative w-full h-[360px] sm:h-[430px] bg-[#F5F2EB]">
+                    <div id="loadingMap" class="absolute inset-0 flex flex-col items-center justify-center z-10 text-[#53647C] bg-[#F5F2EB]/90">
+                        <i class="ph-bold ph-spinner animate-spin text-2xl text-[#C8102E] mb-2"></i>
+                        <span class="text-xs font-mono">Carregando malha cartográfica local...</span>
+                    </div>
+                    <svg id="svgMapa" class="w-full h-full block"></svg>
+
+                    <div class="pointer-events-none absolute top-3 left-3 z-10 bg-white/90 backdrop-blur-xs border border-[#0A192F]/12 rounded-lg px-2.5 py-1.5 font-mono text-[10px] text-[#0A192F] shadow-xs">
+                        <span id="lblCoordsPais" class="font-bold">14.24° S, 51.93° O</span>
+                    </div>
+
+                    <div id="mapTooltip" class="hidden pointer-events-none absolute bottom-3 right-3 z-20 bg-[#0A192F] text-white rounded-xl px-3.5 py-2.5 shadow-lg max-w-[260px]">
+                        <div class="flex items-center gap-2">
+                            <img id="mttFlag" src="" alt="" class="w-5 h-3.5 object-cover rounded-[2px] border border-white/20 hidden">
+                            <span id="mttNome" class="font-heading font-bold text-xs truncate"></span>
+                        </div>
+                        <span id="mttStatus" class="font-mono text-[10px] block mt-1"></span>
+                    </div>
+                </div>
+
+                <div class="px-4 py-2.5 border-t border-[#0A192F]/10 bg-[#F5F2EB]/40 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-[#53647C]">
+                    <div class="flex flex-wrap items-center gap-3.5">
+                        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 rounded-xs bg-[#C8102E] inline-block"></span> País selecionado</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 rounded-xs bg-[#A8C3A6] border border-[#0A192F]/35 inline-block"></span> Mesma linhagem heráldica</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 rounded-xs bg-white border border-[#0A192F]/35 inline-block"></span> Outras tradições</span>
+                    </div>
+                    <span>Toque em qualquer país no mapa para decodificar</span>
+                </div>
+            </section>
+
+            <!-- Explorador de 198 Bandeiras por Símbolos & Cores -->
+            <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm overflow-hidden mb-6" aria-label="Explorador de bandeiras por símbolos">
+                <div class="px-4 sm:px-5 py-3.5 border-b border-[#0A192F]/10 bg-[#F5F2EB]/40 flex flex-col gap-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#53647C] flex items-center gap-1.5">
+                            <i class="ph-bold ph-funnel text-[#C8102E]"></i> Explorar Catálogo por Símbolo ou Raridade
+                        </span>
+                        <input id="inputBuscaExplorer" type="text" placeholder="Filtrar país ou símbolo..."
+                               class="min-h-[38px] w-full sm:w-52 px-3 py-1 rounded-lg bg-white border border-[#0A192F]/15 text-xs font-medium text-[#0A192F] placeholder-[#53647C] focus:outline-none focus:ring-2 focus:ring-[#0A192F]/25">
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <button type="button" data-filter="all" class="exp-btn min-h-[36px] px-3 py-1 rounded-lg bg-[#0A192F] text-white font-mono text-[11px] font-bold transition">Todas (198)</button>
+                        <button type="button" data-filter="armas" class="exp-btn min-h-[36px] px-3 py-1 rounded-lg bg-white hover:bg-[#EDE8DF] text-[#0A192F] border border-[#0A192F]/12 font-mono text-[11px] font-bold transition">Armas &amp; Ferramentas</button>
+                        <button type="button" data-filter="astro" class="exp-btn min-h-[36px] px-3 py-1 rounded-lg bg-white hover:bg-[#EDE8DF] text-[#0A192F] border border-[#0A192F]/12 font-mono text-[11px] font-bold transition">Sol, Lua &amp; Estrelas</button>
+                        <button type="button" data-filter="fauna-flora" class="exp-btn min-h-[36px] px-3 py-1 rounded-lg bg-white hover:bg-[#EDE8DF] text-[#0A192F] border border-[#0A192F]/12 font-mono text-[11px] font-bold transition">Fauna &amp; Flora</button>
+                        <button type="button" data-filter="cruz" class="exp-btn min-h-[36px] px-3 py-1 rounded-lg bg-white hover:bg-[#EDE8DF] text-[#0A192F] border border-[#0A192F]/12 font-mono text-[11px] font-bold transition">Cruzes</button>
+                        <button type="button" data-filter="cor-rara" class="exp-btn min-h-[36px] px-3 py-1 rounded-lg bg-white hover:bg-[#EDE8DF] text-[#0A192F] border border-[#0A192F]/12 font-mono text-[11px] font-bold transition">Cor Rara (Roxo/Laranja)</button>
+                        <button type="button" data-filter="proporcao-rara" class="exp-btn min-h-[36px] px-3 py-1 rounded-lg bg-white hover:bg-[#EDE8DF] text-[#0A192F] border border-[#0A192F]/12 font-mono text-[11px] font-bold transition">Proporção Rara</button>
+                    </div>
+                </div>
+
+                <div id="gridExplorer" class="p-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 max-h-[460px] overflow-y-auto dropdown-scroll"></div>
+            </section>
+
+            <!-- Banner AdSense Inferior Responsivo -->
+            <div class="w-full my-6 text-center min-h-[120px] sm:min-h-[250px] bg-white/50 rounded-xl border border-[#0A192F]/10 flex items-center justify-center overflow-hidden">
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-client="ca-pub-6879770260785828"
+                     data-ad-slot="5140105675"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"></ins>
+                <script>
+                     try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+                </script>
+            </div>
+
+            <!-- Box Discreto de Retenção -->
+            <div class="p-5 rounded-2xl bg-[#0A192F] text-white flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                    <h4 class="font-heading font-bold text-sm text-white">Quer comparar bandeiras quase idênticas lado a lado?</h4>
+                    <p class="text-xs text-slate-300 mt-1">Coloque Chade vs Romênia ou Indonésia vs Mônaco sob a lupa deslizante de cores HEX e proporções.</p>
+                </div>
+                <a href="/ferramentas/bandeiras-gemeas/" class="min-h-[44px] px-4 py-2 rounded-xl bg-[#C8102E] hover:bg-[#A00D24] text-white font-heading font-bold text-xs inline-flex items-center gap-2 transition shadow-sm shrink-0">
+                    <i class="ph-bold ph-flag"></i>
+                    <span>Abrir Bandeiras Gêmeas</span>
+                </a>
+            </div>
+
+        </main>
+
+        <!-- Skyscraper AdSense Lateral Direito (Desktop xl:) -->
+        <aside class="hidden xl:flex flex-col w-[160px] 2xl:w-[200px] shrink-0 sticky top-24 h-[600px] items-center justify-center bg-white/50 rounded-xl border border-[#0A192F]/10 overflow-hidden text-center text-xs text-[#53647C]">
+            <ins class="adsbygoogle"
+                 style="display:inline-block;width:160px;height:600px"
+                 data-ad-client="ca-pub-6879770260785828"
+                 data-ad-slot="5140105675"></ins>
+            <script>
+                 try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+            </script>
+        </aside>
+
+    </div>
+
+    <!-- Rodapé VitaleGeo -->
+    <footer class="border-t border-[#0A192F]/10 bg-white py-8 px-6 text-center text-xs text-[#53647C]">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <span class="font-mono">© 2026 VitaleGeo — Observatório &amp; Cartografia Independente</span>
+            <div class="flex items-center gap-4">
+                <a href="/sobre" class="hover:text-[#0A192F] transition">Sobre</a>
+                <a href="/politica" class="hover:text-[#0A192F] transition">Privacidade</a>
+                <a href="/ferramentas" class="hover:text-[#0A192F] transition">Ferramentas</a>
+                <a href="/jogos" class="hover:text-[#0A192F] transition">Jogos</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            const CEREBRO = (window.CerebroGeo && window.CerebroGeo.paises) ? window.CerebroGeo.paises : [];
+            const PAISES = CEREBRO.map(c => ({ ...c, iso2: c.iso2.toLowerCase() }));
+            const paisByIso = new Map(PAISES.map(p => [p.iso2, p]));
+            const norm = (s) => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+            const LINHAGENS = {
+                'sul-americana': { nome: 'Heráldica Sul-Americana', desc: 'Símbolos astronômicos, campos geométricos e tradições republicanas da América do Sul.' },
+                'bolivariana': { nome: 'Linhagem Grã-Colômbia', desc: 'Tricolor amarelo, azul e vermelho concebida por Francisco de Miranda em 1806.' },
+                'pan-africana': { nome: 'Família Pan-Africana', desc: 'Inspirada na Etiópia (verde, amarelo e vermelho) ou na UNIA (vermelho, preto e verde).' },
+                'pan-arabe': { nome: 'Família Pan-Árabe', desc: 'Cores da Revolta Árabe de 1916: preto, branco, verde e vermelho representando dinastias históricas.' },
+                'pan-eslava': { nome: 'Família Pan-Eslava', desc: 'Branco, azul e vermelho definidos no Congresso Pan-Eslavo de Praga (1848).' },
+                'cruz-nordica': { nome: 'Cruz Nórdica Escandinava', desc: 'Cruz deslocada para a tralha derivada do Dannebrog dinamarquês medieval.' },
+                'tricolor-francesa': { nome: 'Linhagem Tricolor Francesa', desc: 'Faixas triplas herdadas dos princípios iluministas da Revolução Francesa.' },
+                'britanica': { nome: 'Herança da União Britânica', desc: 'Bandeiras com a Union Jack no cantão ou estrutura insular da Commonwealth.' },
+                'centro-americana': { nome: 'Províncias Unidas da América Central', desc: 'Faixas azul-branco-azul inspiradas na federação centro-americana de 1823.' },
+                'islamica': { nome: 'Simbologia Islâmica Clássica', desc: 'Uso proeminente do crescente lunar, estrela de cinco pontas, caligrafia ou verde tradicional.' },
+                'autonoma': { nome: 'Desenho Autônomo / Único', desc: 'Composição geométrica ou simbólica própria sem filiação direta às grandes famílias.' }
+            };
+
+            const CORES_VEXILOLOGIA = {
+                verde: { nome: 'Verde', significado: 'Riqueza florestal, agricultura, esperança e renovação nacional (também associado ao Islã em países muçulmanos).' },
+                amarelo: { nome: 'Amarelo / Ouro', significado: 'Riquezas minerais, energia solar, soberania, luz e generosidade.' },
+                azul: { nome: 'Azul', significado: 'Oceanos, rios, céu aberto, justiça, vigilância e liberdade.' },
+                vermelho: { nome: 'Vermelho / Carmesim', significado: 'Coragem, resistência histórica, sangue derramado pela independência e vitalidade.' },
+                branco: { nome: 'Branco / Prata', significado: 'Paz, harmonia, pureza de propósitos e verdade.' },
+                preto: { nome: 'Preto / Sabre', significado: 'Determinação, herança ancestral, solo fértil ou superação de adversidades.' },
+                laranja: { nome: 'Laranja / Açafrão', significado: 'Renúncia, coragem espiritual, tradição protestante/conciliatória ou vigor.' },
+                roxo: { nome: 'Roxo / Púrpura', significado: 'Pigmento raríssimo na vexilologia histórica, símbolo de nobreza e singularidade nacional.' }
+            };
+
+            // Banco Curado Rico (Símbolos, Hotspots e Cores Oficiais)
+            const FLAG_CURADA = {
+                br: {
+                    ratio: '7:10',
+                    adocao: '1889 (1992)',
+                    linhagem: 'sul-americana',
+                    nava: 3.8,
+                    navaNota: '4 cores e lema em texto; excelente distintividade geométrica.',
+                    estrutura: 'Campo verde com losango ouro, esfera azul celeste e 27 estrelas.',
+                    tags: ['astro'],
+                    resumo: 'Projetada por Raimundo Teixeira Mendes e Décio Vilares em 1889, traduz o céu do Rio de Janeiro às 8h30 de 15 de novembro de 1889 visto de fora da esfera celeste.',
+                    cores: {
+                        verde: 'Originalmente aludia à Casa de Bragança (Dom Pedro I); na leitura republicana moderna, representa a exuberância das florestas brasileiras.',
+                        amarelo: 'Associado à Casa de Habsburgo (Dona Leopoldina) na origem imperial e às riquezas minerais e auríferas do território.',
+                        azul: 'Representa a abóbada celeste sobre o Rio de Janeiro no momento da Proclamação da República.',
+                        branco: 'Simboliza o desejo de paz na faixa equatorial e a luz das 27 estrelas da federação.'
+                    },
+                    elementos: [
+                        { id: 'campo', titulo: 'Campo Verde Retangular', tipo: 'Campo', x: 14, y: 20, resumo: 'Base em proporção 7:10', detalhe: 'Estabelecido pela Lei nº 5.700/1971 em proporção exata de 14 módulos de altura por 20 de largura.' },
+                        { id: 'losango', titulo: 'Losango Amarelo-Ouro', tipo: 'Geometria', x: 28, y: 50, resumo: 'Vértices recuados da borda', detalhe: 'Diferente da versão imperial (que tocava as margens), os vértices na República ficam a 1,7 módulo das bordas.' },
+                        { id: 'estrelas', titulo: '27 Estrelas da Federação', tipo: 'Astronomia', x: 50, y: 63, resumo: 'Cruzeiro do Sul e 9 constelações', detalhe: 'Inclui uma estrela isolada acima da faixa (Spica, representando o Pará) e 26 abaixo, correspondendo aos 26 estados e ao Distrito Federal.' },
+                        { id: 'faixa', titulo: 'Faixa "Ordem e Progresso"', tipo: 'Lema', x: 53, y: 48, resumo: 'Inspiração positivista de Comte', detalhe: 'Derivada do lema de Auguste Comte ("O Amor por princípio e a Ordem por base; o Progresso por fim"), alinhada à elíptica.' }
+                    ]
+                },
+                mz: {
+                    ratio: '2:3',
+                    adocao: '1983',
+                    linhagem: 'pan-africana',
+                    nava: 3.4,
+                    navaNota: '5 cores e emblema detalhado; reconhecimento imediato único.',
+                    estrutura: 'Três faixas horizontais fimbriadas com triângulo na tralha e emblema.',
+                    tags: ['armas', 'astro'],
+                    resumo: 'Única bandeira nacional soberana que exibe um fuzil de assalto moderno (AK-47) cruzado com uma enxada sobre um livro aberto.',
+                    cores: {
+                        verde: 'As riquezas da terra e da agricultura moçambicana.',
+                        preto: 'O continente africano e sua herança cultural.',
+                        amarelo: 'Os recursos minerais do subsolo nacional.',
+                        branco: 'A justiça e a paz conquistadas após a independência.',
+                        vermelho: 'A resistência secular contra o colonialismo e a luta pela soberania.'
+                    },
+                    elementos: [
+                        { id: 'ak47', titulo: 'Fuzil AK-47 com Baioneta', tipo: 'Arma', x: 24, y: 50, resumo: 'Símbolo de defesa e vigilância', detalhe: 'Representa a defesa armada da independência conquistada em 1975 e a vigilância da soberania.' },
+                        { id: 'enxada', titulo: 'Enxada Cruzada', tipo: 'Ferramenta', x: 18, y: 44, resumo: 'Trabalho agrícola e campesinato', detalhe: 'Em par com o fuzil, simboliza a aliança entre a classe camponesa e os defensores do país.' },
+                        { id: 'livro', titulo: 'Livro Aberto', tipo: 'Emblema', x: 20, y: 57, resumo: 'Educação e ciência', detalhe: 'Base branca aberta sob o cruzamento das ferramentas, representando o papel central da educação na reconstrução nacional.' },
+                        { id: 'estrela', titulo: 'Estrela Amarela de 5 Pontas', tipo: 'Astro', x: 21, y: 37, resumo: 'Solidariedade internacional', detalhe: 'Coroa o emblema sobre o triângulo vermelho na tralha, evocando o espírito de cooperação dos povos.' }
+                    ]
+                },
+                np: {
+                    ratio: '1.219:1',
+                    adocao: '1962',
+                    linhagem: 'autonoma',
+                    nava: 4.5,
+                    navaNota: 'Formato único não-retangular descrito geometricamente na Constituição.',
+                    estrutura: 'Duas flâmulas triangulares sobrepostas com borda azul e astros brancos.',
+                    tags: ['astro', 'proporcao-rara'],
+                    resumo: 'A única bandeira nacional do planeta que não é retangular nem quadrada; sua construção passo a passo é fórmula matemática constitucional.',
+                    cores: {
+                        vermelho: 'O rododendro (flor nacional do Nepal) e a bravura do povo nepalês.',
+                        azul: 'A paz e a harmonia (borda protetora ao redor das duas flâmulas).',
+                        branco: 'A pureza espiritual representada pela Lua crescente e pelo Sol radiante.'
+                    },
+                    elementos: [
+                        { id: 'flamulas', titulo: 'Duas Flâmulas Triangulares', tipo: 'Geometria', x: 48, y: 52, resumo: 'Picos do Himalaia', detalhe: 'Evocam as montanhas do Himalaia e a coexistência histórica do hinduísmo e do budismo no país.' },
+                        { id: 'lua', titulo: 'Lua Crescente com 8 Raios', tipo: 'Astronomia', x: 28, y: 36, resumo: 'Clima ameno e dinastia real', detalhe: 'Situada na flâmula superior, simboliza serenidade e permanência tão longa quanto a própria Lua.' },
+                        { id: 'sol', titulo: 'Sol de 12 Pontas', tipo: 'Astronomia', x: 28, y: 72, resumo: 'Determinação e calor solar', detalhe: 'Na flâmula inferior, representa a coragem firme e a luz perpétua sobre a nação.' }
+                    ]
+                },
+                jp: {
+                    ratio: '2:3',
+                    adocao: '1870 (1999)',
+                    linhagem: 'autonoma',
+                    nava: 5.0,
+                    navaNota: 'Referência absoluta de minimalismo vexilológico (2 cores, zero texto).',
+                    estrutura: 'Campo branco retangular com disco solar carmesim centrado (Nisshōki).',
+                    tags: ['astro'],
+                    resumo: 'Chamada oficialmente de Nisshōki (bandeira do Sol) e popularmente de Hinomaru (círculo do Sol), homenageia a "Terra do Sol Nascente".',
+                    cores: {
+                        branco: 'Honestidade, pureza e integridade moral na tradição xintoísta.',
+                        vermelho: 'O disco solar de Amaterasu, brilho vital, sinceridade e calor humano.'
+                    },
+                    elementos: [
+                        { id: 'disco', titulo: 'Disco Solar Carmesim (Hinomaru)', tipo: 'Astronomia', x: 50, y: 50, resumo: 'Diâmetro exato de 3/5 da altura', detalhe: 'Centrado perfeitamente no campo branco; foi padronizado na Lei da Bandeira Nacional de 1999.' },
+                        { id: 'campo', titulo: 'Campo Branco (Shiro)', tipo: 'Campo', x: 18, y: 24, resumo: 'Espaço negativo purificador', detalhe: 'Maximiza o contraste óptico em mar aberto, tornando a bandeira visível a quilômetros de distância.' }
+                    ]
+                },
+                in: {
+                    ratio: '2:3',
+                    adocao: '1947',
+                    linhagem: 'autonoma',
+                    nava: 4.6,
+                    navaNota: '3 faixas e roda central simples; icônica e inconfundível.',
+                    estrutura: 'Tricolor horizontal açafrão, branco e verde com Ashoka Chakra de 24 raios.',
+                    tags: ['cor-rara'],
+                    resumo: 'Conhecida como Tiranga ("três cores"), une o simbolismo filosófico indiano ao movimento dinâmico do Ashoka Chakra no centro.',
+                    cores: {
+                        laranja: 'Açafrão (Kesari): coragem, sacrifício e desprendimento dos líderes e cidadãos.',
+                        branco: 'A verdade, a paz e o caminho luminoso que orienta a conduta nacional.',
+                        verde: 'A fertilidade da terra, a fé e o crescimento sustentável.',
+                        azul: 'Azul-marinho do Ashoka Chakra: o céu infinito, o oceano e a lei moral universal (Dharma).'
+                    },
+                    elementos: [
+                        { id: 'chakra', titulo: 'Roda Ashoka Chakra (24 Raios)', tipo: 'Emblema', x: 50, y: 50, resumo: 'Roda do Dharma e das 24 horas', detalhe: 'Extraída do Capitel dos Leões de Sarnath (século III a.C.), simboliza progresso contínuo: estagnação significa morte, movimento significa vida.' },
+                        { id: 'acafrao', titulo: 'Faixa Açafrão Superior', tipo: 'Faixa', x: 20, y: 17, resumo: 'Renúncia e força moral', detalhe: 'Tom específico de açafrão da Índia (não confundir com laranja comum), ligado às tradições espirituais do subcontinente.' }
+                    ]
+                },
+                lb: {
+                    ratio: '2:3',
+                    adocao: '1943',
+                    linhagem: 'autonoma',
+                    nava: 4.7,
+                    navaNota: '3 cores e silhueta botânica limpa no centro.',
+                    estrutura: 'Três faixas horizontais (1:2:1) com cedro verde centrado na faixa branca.',
+                    tags: ['fauna-flora'],
+                    resumo: 'Desenhada durante a independência em 1943, ostenta o milenar Cedro-do-Líbano, árvore citada dezenas de vezes em textos antigos do Oriente Próximo.',
+                    cores: {
+                        vermelho: 'O sangue derramado pela preservação e liberdade do país.',
+                        branco: 'A pureza e a neve perpétua que cobre o Monte Líbano.',
+                        verde: 'O cedro imortal, símbolo de firmeza, eternidade e resiliência.'
+                    },
+                    elementos: [
+                        { id: 'cedro', titulo: 'Cedro-do-Líbano (Cedrus libani)', tipo: 'Flora', x: 50, y: 50, resumo: 'Árvore sagrada de 3.000+ anos', detalhe: 'Ocupa exatamente um terço da largura e toca as bordas das faixas vermelhas superior e inferior; sua madeira foi usada por fenícios para construir navios.' },
+                        { id: 'faixa_branca', titulo: 'Faixa Branca Dupla (2x)', tipo: 'Geometria', x: 22, y: 50, resumo: 'Proporção 1 : 2 : 1', detalhe: 'A faixa central tem o dobro da altura de cada faixa vermelha para abrigar o cedro sem comprimi-lo.' }
+                    ]
+                },
+                za: {
+                    ratio: '2:3',
+                    adocao: '1994',
+                    linhagem: 'pan-africana',
+                    nava: 4.0,
+                    navaNota: '6 cores sem brasão; uma das bandeiras mais harmônicas com muitas cores.',
+                    estrutura: 'Pálio horizontal em Y verde fimbriado de branco e ouro, separando vermelho, azul e preto.',
+                    tags: [],
+                    resumo: 'Criada por Fred Brownell em 1994 para marcar o fim do apartheid, simboliza a convergência de diferentes caminhos em direção a um futuro comum.',
+                    cores: {
+                        verde: 'O Y central simboliza a convergência das diversas culturas rumo à unidade.',
+                        preto: 'A população majoritária africana e o triângulo de origem na tralha.',
+                        amarelo: 'O ouro e as riquezas minerais que sustentam o país.',
+                        vermelho: 'As lutas históricas e o sacrifício pela democracia.',
+                        azul: 'Os dois oceanos (Atlântico e Índico) que banham a África do Sul.',
+                        branco: 'A reconciliação e a paz entre todas as comunidades.'
+                    },
+                    elementos: [
+                        { id: 'palio_y', titulo: 'Convergência em Y (Pálio)', tipo: 'Geometria', x: 46, y: 50, resumo: 'União de caminhos rumo ao futuro', detalhe: 'Os dois braços vindos da tralha se fundem no centro e seguem unidos até o batente, simbolizando a reconciliação nacional.' },
+                        { id: 'triangulo', titulo: 'Triângulo Preto na Tralha', tipo: 'Campo', x: 14, y: 50, resumo: 'Contornado em ouro', detalhe: 'Une as cores do Congresso Nacional Africano (preto, verde, amarelo) às antigas tradições republicanas (vermelho, branco, azul).' }
+                    ]
+                },
+                pt: {
+                    ratio: '2:3',
+                    adocao: '1911',
+                    linhagem: 'tricolor-francesa',
+                    nava: 3.7,
+                    navaNota: '2 campos bicolores com brasão heráldico complexo centrado na divisória.',
+                    estrutura: 'Bicolor vertical (2:5 verde, 3:5 vermelho) com Esfera Armilar e Escudo de Quinas.',
+                    tags: [],
+                    resumo: 'Adotada após a implantação da República Portuguesa em 1910, combina o brasão medieval das cinco quinas e sete castelos com a Esfera Armilar das navegações.',
+                    cores: {
+                        verde: 'A esperança no futuro da República portuguesa (ocupando 2/5 da largura junto à tralha).',
+                        vermelho: 'A coragem e o sangue dos portugueses em defesa da pátria (ocupando 3/5 da largura).'
+                    },
+                    elementos: [
+                        { id: 'esfera', titulo: 'Esfera Armilar Dourada', tipo: 'Instrumento', x: 40, y: 50, resumo: 'Navegação oceânica do século XV', detalhe: 'Instrumento astronômico usado pelos navegadores portugueses para calcular latitudes em alto-mar, emblema pessoal de D. Manuel I.' },
+                        { id: 'quinas', titulo: 'Cinco Quinas Azuis (25 Besantes)', tipo: 'Heráldica', x: 40, y: 50, resumo: 'Origens do Reino de Portugal', detalhe: 'Os cinco escudetes azuis em cruz com cinco pontos brancos cada representam a fundação de Portugal na Batalha de Ourique (1139).' },
+                        { id: 'castelos', titulo: 'Sete Castelos Dourados', tipo: 'Heráldica', x: 40, y: 42, resumo: 'Expansão territorial ibérica', detalhe: 'Na borda vermelha do escudo, simbolizam as fortalezas reconquistadas no Algarve e na consolidação do território continental.' }
+                    ]
+                },
+                kr: {
+                    ratio: '2:3',
+                    adocao: '1883 (1949)',
+                    linhagem: 'autonoma',
+                    nava: 4.5,
+                    navaNota: 'Equilíbrio filosófico de 4 cores sem letras nem brasões.',
+                    estrutura: 'Campo branco com círculo Taegeuk vermelho-azul e 4 trigramas pretos nos cantos.',
+                    tags: [],
+                    resumo: 'A Taegeukgi expressa o equilíbrio dinâmico do universo na filosofia oriental: harmonia de opostos complementares (Yin e Yang) e os 4 elementos clássicos.',
+                    cores: {
+                        branco: 'Paz, pureza e a vestimenta tradicional coreana (o povo de vestes brancas).',
+                        vermelho: 'Força cósmica positiva e luminosa (Yang) na metade superior do Taegeuk.',
+                        azul: 'Força cósmica negativa e serena (Yin) na metade inferior do Taegeuk.',
+                        preto: 'Os quatro trigramas filosóficos do I Ching que orbitam o centro.'
+                    },
+                    elementos: [
+                        { id: 'taegeuk', titulo: 'Círculo Taegeuk (Yin-Yang)', tipo: 'Filosofia', x: 50, y: 50, resumo: 'Dualidade cósmica em movimento', detalhe: 'Metade superior vermelha (calor/luz) e inferior azul (calma/profundidade) entrelaçadas em fluxo contínuo.' },
+                        { id: 'trigramas', titulo: '4 Trigramas (Geon, Gon, Gam, Ri)', tipo: 'Geometria', x: 24, y: 24, resumo: 'Céu, Terra, Água e Fogo', detalhe: 'Geon (3 barras inteiras, céu), Gon (6 metades, terra), Gam (água) e Ri (fogo) equilibram os quatro quadrantes.' }
+                    ]
+                },
+                ar: {
+                    ratio: '5:8',
+                    adocao: '1812 (1818)',
+                    linhagem: 'sul-americana',
+                    nava: 4.3,
+                    navaNota: '3 faixas e Sol dourado reconhecível mundialmente.',
+                    estrutura: 'Tribanda horizontal celeste-branco-celeste com Sol de Maio dourado de 32 raios.',
+                    tags: ['astro'],
+                    resumo: 'Criada por Manuel Belgrano em 1812 às margens do rio Paraná, incorpora o Sol de Maio incaico com 16 raios retos e 16 raios ondulados alternados.',
+                    cores: {
+                        azul: 'Azul-celeste: o céu límpido e as águas do Rio da Prata (também associado ao manto mariano).',
+                        branco: 'A pureza das nuvens e a neve dos Andes.',
+                        amarelo: 'O ouro do Sol de Maio (Inti), símbolo da Revolução de Maio de 1810.'
+                    },
+                    elementos: [
+                        { id: 'sol', titulo: 'Sol de Maio (Inti) — 32 Raios', tipo: 'Astronomia', x: 50, y: 50, resumo: '16 raios retos + 16 flamejantes', detalhe: 'Inspirado na divindade solar incaica Inti e cunhado na primeira moeda argentina de 1813.' },
+                        { id: 'faixas', titulo: 'Tribanda Celeste e Branca', tipo: 'Faixas', x: 18, y: 20, resumo: 'Referência à cocar nacional', detalhe: 'Inspirou diretamente as bandeiras das Províncias Unidas da América Central (Guatemala, Honduras, El Salvador, Nicarágua).' }
+                    ]
+                },
+                uy: {
+                    ratio: '2:3',
+                    adocao: '1830',
+                    linhagem: 'sul-americana',
+                    nava: 4.2,
+                    navaNota: '9 listras alternadas e cantão solar claro.',
+                    estrutura: '9 listras horizontais (5 brancas, 4 azuis) com cantão branco trazendo o Sol de Maio.',
+                    tags: ['astro'],
+                    resumo: 'O Pavilhão Nacional do Uruguai exibe exatamente 9 listras em homenagem aos nove departamentos originais da república em 1830.',
+                    cores: {
+                        branco: 'As cinco listras brancas e o cantão representam a paz e os departamentos fundadores.',
+                        azul: 'As quatro listras azul-celeste evocam o oceano e a herança rio-platense.',
+                        amarelo: 'O Sol de Maio dourado de 16 raios no cantão superior esquerdo.'
+                    },
+                    elementos: [
+                        { id: 'listras', titulo: '9 Listras Alternadas', tipo: 'Faixas', x: 64, y: 55, resumo: '9 departamentos originais (1830)', detalhe: 'Reduzidas de 19 listras (versão de 1828) para 9 em 1830, garantindo maior nitidez ao tremular.' },
+                        { id: 'sol_uy', titulo: 'Sol de Maio de 16 Raios', tipo: 'Astronomia', x: 22, y: 28, resumo: '8 raios retos e 8 ondulados', detalhe: 'Diferente do Sol argentino (32 raios), o Sol uruguaio possui 16 raios alternados com expressão serena.' }
+                    ]
+                },
+                us: {
+                    ratio: '10:19',
+                    adocao: '1777 (1960)',
+                    linhagem: 'autonoma',
+                    nava: 3.9,
+                    navaNota: 'Padrão icônico, embora com 63 elementos (50 estrelas + 13 listras).',
+                    estrutura: '13 listras horizontais vermelhas e brancas com cantão azul contendo 50 estrelas.',
+                    tags: ['astro'],
+                    resumo: 'Passou por 27 versões oficiais desde 1777: cada novo estado admitido à União acrescentou uma estrela ao cantão azul até atingir 50 (Havaí, 1960).',
+                    cores: {
+                        vermelho: 'Valor, resistência e coragem.',
+                        branco: 'Pureza e inocência.',
+                        azul: 'Vigilância, perseverança e justiça no cantão da União.'
+                    },
+                    elementos: [
+                        { id: 'estrelas50', titulo: '50 Estrelas de 5 Pontas', tipo: 'Astronomia', x: 20, y: 26, resumo: 'Os 50 estados federados', detalhe: 'Dispostas em 9 fileiras alternadas de 6 e 5 estrelas; o desenho atual de 50 estrelas foi projetado pelo estudante Robert G. Heft em 1958.' },
+                        { id: 'listras13', titulo: '13 Listras Horizontais', tipo: 'Faixas', x: 64, y: 54, resumo: 'As 13 colônias originais', detalhe: '7 listras vermelhas e 6 brancas relembram os 13 territórios que declararam independência em 1776.' }
+                    ]
+                },
+                ca: {
+                    ratio: '1:2',
+                    adocao: '1965',
+                    linhagem: 'autonoma',
+                    nava: 5.0,
+                    navaNota: 'Obra-prima vexilológica: 2 cores e folha de 11 pontas testada em túnel de vento.',
+                    estrutura: 'Pálio canadense (1:2:1) vermelho-branco-vermelho com folha de bordo central.',
+                    tags: ['fauna-flora'],
+                    resumo: 'Adotada em 1965 após intenso debate nacional, teve a folha de bordo simplificada de 13 para 11 pontas após testes em túnel de vento para não borrar à distância.',
+                    cores: {
+                        vermelho: 'Os dois oceanos (Atlântico e Pacífico) que emolduram o país, e o sacrifício histórico.',
+                        branco: 'As neves do norte e a vastidão territorial canadense.'
+                    },
+                    elementos: [
+                        { id: 'folha', titulo: 'Folha de Bordo de 11 Pontas', tipo: 'Flora', x: 50, y: 50, resumo: 'Testada em túnel de vento', detalhe: 'O número 11 não tem significado político: foi escolhido geometricamente por engenheiros para manter silhueta nítida ao vento.' },
+                        { id: 'palio_ca', titulo: 'Quadrado Central (Canadian Pale)', tipo: 'Geometria', x: 50, y: 18, resumo: 'Proporção 1 : 2 : 1 (quadrado no meio)', detalhe: 'O termo "Canadian Pale" entrou para os manuais de vexilologia para descrever a faixa central com metade da largura total.' }
+                    ]
+                },
+                dm: {
+                    ratio: '1:2',
+                    adocao: '1978 (1990)',
+                    linhagem: 'autonoma',
+                    nava: 3.1,
+                    navaNota: 'Exibe a raríssima cor roxa nas penas do papagaio Sisserou.',
+                    estrutura: 'Cruz tripla amarela, preta e branca sobre campo verde com disco vermelho e papagaio.',
+                    tags: ['cruz', 'fauna-flora', 'cor-rara', 'astro'],
+                    resumo: 'Uma das duas únicas bandeiras nacionais soberanas do mundo que contêm a cor roxa (junto com a Nicarágua), estampada no peito do papagaio Sisserou.',
+                    cores: {
+                        verde: 'A vegetação exuberante da "Ilha da Natureza" no Caribe.',
+                        vermelho: 'O compromisso com a justiça social no disco central.',
+                        amarelo: 'A luz solar, os povos indígenas Kalinago e a produção agrícola.',
+                        preto: 'A herança africana da maioria da população e o solo fértil.',
+                        branco: 'A pureza das águas e dos rios da ilha.',
+                        roxo: 'As penas do papagaio endêmico Amazona imperialis (Sisserou).'
+                    },
+                    elementos: [
+                        { id: 'sisserou', titulo: 'Papagaio Sisserou (Roxo)', tipo: 'Fauna', x: 50, y: 50, resumo: 'Ave endêmica com peito púrpura', detalhe: 'Espécie nativa exclusiva das montanhas da Dominica; confere à bandeira a raríssima presença da cor roxa.' },
+                        { id: 'estrelas10', titulo: '10 Estrelas Verdes Fimbriadas', tipo: 'Astronomia', x: 50, y: 31, resumo: 'As 10 paróquias do país', detalhe: 'Formam um círculo ao redor do papagaio simbolizando igualdade entre todas as regiões.' }
+                    ]
+                },
+                ni: {
+                    ratio: '3:5',
+                    adocao: '1908 (1971)',
+                    linhagem: 'centro-americana',
+                    nava: 3.0,
+                    navaNota: 'Inclui uma faixa roxa minúscula no arco-íris do brasão central.',
+                    estrutura: 'Tribanda azul-branco-azul com brasão triangular contendo 5 vulcões e arco-íris.',
+                    tags: ['cor-rara', 'fauna-flora'],
+                    resumo: 'Ao lado da Dominica, é a única bandeira nacional com pigmento roxo, visível na faixa inferior do arco-íris dentro do brasão das Províncias Unidas.',
+                    cores: {
+                        azul: 'Os dois oceanos (Atlântico e Pacífico) que banham a América Central.',
+                        branco: 'A paz e a integridade do território centro-americano.',
+                        roxo: 'Presente na sétima faixa do arco-íris da liberdade dentro do triângulo central.'
+                    },
+                    elementos: [
+                        { id: 'arcoiris', titulo: 'Arco-Íris com Faixa Roxa', tipo: 'Emblema', x: 50, y: 47, resumo: 'Rara presença de púrpura', detalhe: 'O arco-íris simboliza paz e esperança sobre os cinco vulcões que representam os estados centro-americanos originais.' },
+                        { id: 'barrete', titulo: 'Barrete Frígio da Liberdade', tipo: 'Emblema', x: 50, y: 52, resumo: 'Herança republicana iluminista', detalhe: 'Alojado no interior do triângulo equilátero de igualdade, irradiando raios de luz.' }
+                    ]
+                },
+                ch: {
+                    ratio: '1:1',
+                    adocao: '1889',
+                    linhagem: 'autonoma',
+                    nava: 5.0,
+                    navaNota: 'Proporção 1:1 icônica e cruz grega de legibilidade absoluta.',
+                    estrutura: 'Quadrado vermelho com cruz grega branca central de braços iguais.',
+                    tags: ['cruz', 'proporcao-rara'],
+                    resumo: 'Ao lado apenas do Vaticano, é uma das duas únicas bandeiras nacionais quadradas (1:1); suas cores invertidas deram origem ao símbolo da Cruz Vermelha.',
+                    cores: {
+                        vermelho: 'Soberania cantonal e valor histórico da Confederação Suíça.',
+                        branco: 'Paz, neutralidade e a cruz confederada cristã medieval.'
+                    },
+                    elementos: [
+                        { id: 'cruz_ch', titulo: 'Cruz Grega (Braços 1/6 Mais Longos)', tipo: 'Cruz', x: 50, y: 50, resumo: 'Proporção legal definida em 1889', detalhe: 'Cada braço externo tem comprimento exatamente 1/6 maior que sua largura, formando uma cruz simétrica que não toca as bordas.' }
+                    ]
+                },
+                va: {
+                    ratio: '1:1',
+                    adocao: '1929',
+                    linhagem: 'autonoma',
+                    nava: 3.6,
+                    navaNota: 'Quadrada 1:1 e combina ouro e prata sobre o mesmo campo.',
+                    estrutura: 'Bicolor vertical amarelo e branco com chaves cruzadas e tiara papal.',
+                    tags: ['proporcao-rara'],
+                    resumo: 'Instituída pelo Tratado de Latrão em 1929, desafia a regra heráldica tradicional ao colocar dois "metais" (ouro e prata) lado a lado.',
+                    cores: {
+                        amarelo: 'Ouro espiritual da autoridade pontifícia.',
+                        branco: 'Prata, paz e pureza doutrinária.'
+                    },
+                    elementos: [
+                        { id: 'chaves', titulo: 'Chaves Cruzadas de São Pedro', tipo: 'Emblema', x: 74, y: 54, resumo: 'Chave de ouro e chave de prata', detalhe: 'Ligadas por cordão vermelho, simbolizam o poder espiritual e temporal confiado a São Pedro.' },
+                        { id: 'tiara', titulo: 'Tiara Papal Tripla', tipo: 'Heráldica', x: 74, y: 34, resumo: 'Três coroas sobrepostas', detalhe: 'Representam os três ministérios tradicionais do papado: ensino, governo e santificação.' }
+                    ]
+                },
+                gb: {
+                    ratio: '1:2',
+                    adocao: '1801',
+                    linhagem: 'britanica',
+                    nava: 4.5,
+                    navaNota: 'Geometria composta de três cruzes com contra-mudança assimétrica.',
+                    estrutura: 'Sobreposição das cruzes de São Jorge, Santo André e São Patrício.',
+                    tags: ['cruz'],
+                    resumo: 'A Union Jack reúne em uma única peça geométrica três reinos históricos: Inglaterra (São Jorge), Escócia (Santo André) e Irlanda (São Patrício).',
+                    cores: {
+                        azul: 'Azul-marinho profundo da bandeira escocesa de Santo André.',
+                        vermelho: 'Cruzes de São Jorge (Inglaterra) e São Patrício (Irlanda).',
+                        branco: 'Fimbriação heráldica que impede o contato direto entre vermelho e azul.'
+                    },
+                    elementos: [
+                        { id: 'saojorge', titulo: 'Cruz de São Jorge (Inglaterra)', tipo: 'Cruz', x: 50, y: 50, resumo: 'Cruz vermelha central com borda branca', detalhe: 'Posiciona-se em primeiro plano sobre as diagonais de Santo André e São Patrício.' },
+                        { id: 'contra', titulo: 'Diagonais Assimétricas (Counterchanged)', tipo: 'Geometria', x: 24, y: 24, resumo: 'Define qual lado fica para cima', detalhe: 'As diagonais vermelhas de São Patrício são deslocadas dentro do X branco para não anular a cruz de Santo André — por isso a bandeira tem lado certo para ser hasteada.' }
+                    ]
+                },
+                fr: {
+                    ratio: '2:3',
+                    adocao: '1794',
+                    linhagem: 'tricolor-francesa',
+                    nava: 5.0,
+                    navaNota: 'Matriz global do desenho tricolor moderno.',
+                    estrutura: 'Três faixas verticais iguais em azul, branco e vermelho.',
+                    tags: [],
+                    resumo: 'Nascida na Revolução Francesa, combinou as cores tradicionais de Paris (azul e vermelho) com o branco real, tornando-se o molde de dezenas de bandeiras pelo mundo.',
+                    cores: {
+                        azul: 'Cor histórica da cidade de Paris e liberdade.',
+                        branco: 'Tradicionalmente ligada à coroa e posteriormente à igualdade cívica.',
+                        vermelho: 'Cor de Paris, fraternidade e sangue cívico.'
+                    },
+                    elementos: [
+                        { id: 'tricolor', titulo: 'Três Faixas Verticais 1:1:1', tipo: 'Faixas', x: 50, y: 50, resumo: 'Proporção igualitária desde 1853', detalhe: 'Em versões navais antigas as faixas tinham larguras desiguais (30:33:37) por ilusão óptica ao vento; em terra seguem iguais 1:1:1.' }
+                    ]
+                },
+                de: {
+                    ratio: '3:5',
+                    adocao: '1919 (1949)',
+                    linhagem: 'autonoma',
+                    nava: 4.9,
+                    navaNota: 'Contraste máximo entre três faixas horizontais.',
+                    estrutura: 'Tribanda horizontal preta, vermelha e dourada (Schwarz-Rot-Gold).',
+                    tags: [],
+                    resumo: 'As cores Schwarz-Rot-Gold remontam aos uniformes dos voluntários de Lützow contra Napoleão (1813) e ao movimento democrático alemão de 1848.',
+                    cores: {
+                        preto: 'Determinação e sobriedade na luta pela unidade.',
+                        vermelho: 'Valor e liberdade constitucional.',
+                        amarelo: 'Ouro da verdade, justiça e democracia parlamentar.'
+                    },
+                    elementos: [
+                        { id: 'faixas_de', titulo: 'Tribanda Schwarz-Rot-Gold', tipo: 'Faixas', x: 50, y: 50, resumo: 'Tradição republicana de 1848 e Weimar', detalhe: 'Adotada pela República de Weimar em 1919, retomada pela Alemanha Ocidental em 1949 e mantida na reunificação em 1990.' }
+                    ]
+                },
+                it: {
+                    ratio: '2:3',
+                    adocao: '1797 (1946)',
+                    linhagem: 'tricolor-francesa',
+                    nava: 5.0,
+                    navaNota: 'Il Tricolore: simplicidade exemplar em proporção 2:3.',
+                    estrutura: 'Três faixas verticais em verde samambaia, branco leite e vermelho tomate.',
+                    tags: [],
+                    resumo: 'Inspirada na bandeira francesa em 1797 pela República Cispadana, substituiu o azul pelo verde das colinas italianas e da guarda cívica de Milão.',
+                    cores: {
+                        verde: 'Planícies e colinas verdes da península itálica (e esperança).',
+                        branco: 'As neves eternas dos Alpes italianos.',
+                        vermelho: 'O sangue vertido nas guerras de unificação (Risorgimento).'
+                    },
+                    elementos: [
+                        { id: 'tricolore', titulo: 'Il Tricolore Italiano', tipo: 'Faixas', x: 50, y: 50, resumo: 'Tons oficiais calibrados em 2006', detalhe: 'O governo italiano especificou os códigos exatos Pantone para evitar variações desbotadas em prédios públicos.' }
+                    ]
+                },
+                es: {
+                    ratio: '2:3',
+                    adocao: '1785 (1981)',
+                    linhagem: 'autonoma',
+                    nava: 3.7,
+                    navaNota: 'Faixa dupla amarela (Rojigualda) de altíssima visibilidade marítima.',
+                    estrutura: 'Tribanda horizontal vermelho-amarelo-vermelho (1:2:1) com escudo deslocado.',
+                    tags: [],
+                    resumo: 'A "Rojigualda" nasceu em 1785 por decreto de Carlos III para que os navios espanhóis não fossem confundidos com os da França ou Inglaterra em alto-mar.',
+                    cores: {
+                        vermelho: 'Coragem e tradição heráldica de Aragão, Castela e Navarra.',
+                        amarelo: 'Riqueza e luz solar, ocupando metade da altura total da bandeira.'
+                    },
+                    elementos: [
+                        { id: 'colunas', titulo: 'Colunas de Hércules ("Plus Ultra")', tipo: 'Heráldica', x: 32, y: 50, resumo: 'Estreito de Gibraltar e além-mar', detalhe: 'Os pilares flanqueiam o escudo com o lema "Plus Ultra" (Mais Além), celebrando as navegações transatlânticas.' },
+                        { id: 'escudo_es', titulo: 'Escudo dos Reinos Históricos', tipo: 'Heráldica', x: 33, y: 50, resumo: 'Castela, Leão, Aragão, Navarra e Granada', detalhe: 'Reúne os brasões dos cinco reinos medievais que formaram a Espanha, com a flor-de-lis da Casa de Bourbon ao centro.' }
+                    ]
+                },
+                se: {
+                    ratio: '5:8',
+                    adocao: '1906',
+                    linhagem: 'cruz-nordica',
+                    nava: 5.0,
+                    navaNota: 'Cruz nórdica clássica de leitura imediata a grande distância.',
+                    estrutura: 'Campo azul-celeste com cruz nórdica amarelo-ouro deslocada para o mastro.',
+                    tags: ['cruz'],
+                    resumo: 'Adotada por inspiração no Dannebrog dinamarquês no século XVI e formalizada em 1906, combina o azul e o ouro do brasão real das Três Coroas.',
+                    cores: {
+                        azul: 'Verdade, lealdade, justiça e os céus nórdicos.',
+                        amarelo: 'Generosidade e o ouro das três coroas suecas.'
+                    },
+                    elementos: [
+                        { id: 'cruz_se', titulo: 'Cruz Nórdica Descentralizada', tipo: 'Cruz', x: 35, y: 50, resumo: 'Eixo vertical a 5/16 da tralha', detalhe: 'O deslocamento para o mastro impede que a ponta da bandeira perca equilíbrio quando agitada pelo vento.' }
+                    ]
+                },
+                no: {
+                    ratio: '8:11',
+                    adocao: '1821',
+                    linhagem: 'cruz-nordica',
+                    nava: 4.8,
+                    navaNota: 'Combina as cores da liberdade (vermelho, branco, azul) na cruz nórdica.',
+                    estrutura: 'Campo vermelho com cruz nórdica azul-marinho fimbriada de branco.',
+                    tags: ['cruz'],
+                    resumo: 'Projetada em 1821 por Fredrik Meltzer, une o vermelho e branco da antiga união com a Dinamarca ao azul da tradição democrática francesa e americana.',
+                    cores: {
+                        vermelho: 'Homenagem à tradição dinamarquesa e vigor nacional.',
+                        azul: 'Liberdade e identidade independente norueguesa.',
+                        branco: 'A neve das montanhas e fiordes e separação heráldica das cores.'
+                    },
+                    elementos: [
+                        { id: 'cruz_no', titulo: 'Cruz Nórdica Fimbriada', tipo: 'Cruz', x: 38, y: 50, resumo: 'Proporção única 8:11', detalhe: 'A fimbriação branca separa o azul-marinho do vermelho intenso, mantendo contraste máximo.' }
+                    ]
+                },
+                dk: {
+                    ratio: '28:37',
+                    adocao: '1219',
+                    linhagem: 'cruz-nordica',
+                    nava: 5.0,
+                    navaNota: 'A bandeira nacional contínua mais antiga ainda em uso oficial.',
+                    estrutura: 'Campo vermelho com cruz nórdica branca.',
+                    tags: ['cruz', 'proporcao-rara'],
+                    resumo: 'O Dannebrog ("pano dos dinamarqueses") é usado continuamente desde o século XIII/XIV, sendo a matriz original de todas as bandeiras de Cruz Nórdica.',
+                    cores: {
+                        vermelho: 'Força e soberania da coroa dinamarquesa.',
+                        branco: 'A cruz cristã que, segundo a lenda de 1219, desceu do céu na Batalha de Lyndanisse.'
+                    },
+                    elementos: [
+                        { id: 'dannebrog', titulo: 'Cruz Matriz do Dannebrog', tipo: 'Cruz', x: 38, y: 50, resumo: 'Modelo original da Escandinávia', detalhe: 'Inspirou Suécia, Noruega, Finlândia e Islândia a adotarem a mesma geometria deslocada.' }
+                    ]
+                },
+                fi: {
+                    ratio: '11:18',
+                    adocao: '1918',
+                    linhagem: 'cruz-nordica',
+                    nava: 5.0,
+                    navaNota: 'Duas cores de alto contraste com proporção 11:18.',
+                    estrutura: 'Campo branco com cruz nórdica azul-marinho.',
+                    tags: ['cruz', 'proporcao-rara'],
+                    resumo: 'Adotada em 1918 após a independência finlandesa, retrata de forma direta a paisagem do país: os lagos azuis sobre a neve branca de inverno.',
+                    cores: {
+                        branco: 'A neve que cobre os bosques e campos finlandeses no inverno.',
+                        azul: 'Os mais de 187 mil lagos e o céu da Finlândia.'
+                    },
+                    elementos: [
+                        { id: 'cruz_fi', titulo: 'Siniristilippu (Cruz Azul)', tipo: 'Cruz', x: 38, y: 50, resumo: 'Braços de largura 3/11 da altura', detalhe: 'Desenhada por Eero Snellman e Bruno Tuukkanen para celebrar a independência.' }
+                    ]
+                },
+                is: {
+                    ratio: '18:25',
+                    adocao: '1915 (1944)',
+                    linhagem: 'cruz-nordica',
+                    nava: 4.8,
+                    navaNota: 'Três cores geológicas na cruz nórdica.',
+                    estrutura: 'Campo azul-cobalto com cruz nórdica vermelha fimbriada de branco.',
+                    tags: ['cruz', 'proporcao-rara'],
+                    resumo: 'Representa as forças naturais da ilha vulcânica e glacial: o céu e oceano azuis, o gelo branco das geleiras e o fogo vulcânico vermelho.',
+                    cores: {
+                        azul: 'As montanhas vistas à distância e o Atlântico Norte.',
+                        branco: 'As geleiras (Vatnajökull) e o vapor geotérmico.',
+                        vermelho: 'Os vulcões ativos e a energia geotérmica da ilha.'
+                    },
+                    elementos: [
+                        { id: 'cruz_is', titulo: 'Cruz de Fogo e Gelo', tipo: 'Cruz', x: 38, y: 50, resumo: 'Inverso cromático da Noruega', detalhe: 'Inverte a paleta norueguesa para destacar as origens atlânticas e vulcânicas da Islândia.' }
+                    ]
+                },
+                gr: {
+                    ratio: '2:3',
+                    adocao: '1822 (1978)',
+                    linhagem: 'autonoma',
+                    nava: 4.6,
+                    navaNota: '2 cores com forte ritmo geométrico de 9 listras e cantão.',
+                    estrutura: '9 listras horizontais azuis e brancas com cruz branca em cantão azul.',
+                    tags: ['cruz'],
+                    resumo: 'As nove listras correspondem às nove sílabas do lema da independência grega: "Eleftheria i Thanatos" (Liberdade ou Morte).',
+                    cores: {
+                        azul: 'Os mares Egeu e Jônico que banham as milhares de ilhas gregas.',
+                        branco: 'A pureza da luta pela independência (1821) e a espuma das ondas.'
+                    },
+                    elementos: [
+                        { id: 'listras_gr', titulo: '9 Listras = 9 Sílabas', tipo: 'Faixas', x: 64, y: 55, resumo: 'E-lef-the-ri-a i Tha-na-tos', detalhe: 'Cinco listras azuis e quatro brancas contam exatamente as sílabas da frase histórica da Guerra da Independência.' },
+                        { id: 'cantao_gr', titulo: 'Cruz Grega no Cantão', tipo: 'Cruz', x: 22, y: 28, resumo: 'Fé ortodoxa e sabedoria', detalhe: 'Fica no canto superior junto ao mastro sobre fundo azul.' }
+                    ]
+                },
+                tr: {
+                    ratio: '2:3',
+                    adocao: '1844 (1936)',
+                    linhagem: 'islamica',
+                    nava: 4.9,
+                    navaNota: 'Contraste imediato, proporções fixadas por lei em 1936.',
+                    estrutura: 'Campo vermelho carmesim com crescente lunar e estrela branca de cinco pontas.',
+                    tags: ['astro'],
+                    resumo: 'Derivada do estandarte otomano de 1844 (Ay-Yıldız), mantém proporções geométricas rigorosas calculadas a partir da altura H.',
+                    cores: {
+                        vermelho: 'O sangue dos defensores e a herança histórica da Anatólia.',
+                        branco: 'Paz, iluminação e o brilho noturno do crescente lunar e da estrela.'
+                    },
+                    elementos: [
+                        { id: 'crescente_tr', titulo: 'Crescente Lunar (Hilal)', tipo: 'Astronomia', x: 42, y: 50, resumo: 'Símbolo anatólio anterior ao Islã', detalhe: 'Já aparecia em moedas antigas de Bizâncio antes de se tornar emblema imperial otomano.' },
+                        { id: 'estrela_tr', titulo: 'Estrela de 5 Pontas (Yıldız)', tipo: 'Astronomia', x: 58, y: 50, resumo: 'Inclinada rumo à abertura do crescente', detalhe: 'Alinhada com precisão matemática fora do centro da lua.' }
+                    ]
+                },
+                pk: {
+                    ratio: '2:3',
+                    adocao: '1947',
+                    linhagem: 'islamica',
+                    nava: 4.8,
+                    navaNota: '2 cores com excelente contraste entre campo verde e faixa branca.',
+                    estrutura: 'Faixa vertical branca na tralha (1/4) e campo verde escuro (3/4) com crescente e estrela.',
+                    tags: ['astro'],
+                    resumo: 'Desenhada por Amiruddin Kidwai em 1947 sobre o estandarte da Liga Muçulmana, adicionando a faixa branca para representar as minorias religiosas do país.',
+                    cores: {
+                        verde: 'A maioria islâmica do país e a prosperidade agrária.',
+                        branco: 'As minorias não-muçulmanas e o compromisso de tolerância e paz.'
+                    },
+                    elementos: [
+                        { id: 'crescente_pk', titulo: 'Crescente Inclinado (Progresso)', tipo: 'Astronomia', x: 63, y: 50, resumo: 'Orientado diagonalmente', detalhe: 'Simboliza avanço contínuo; a estrela de 5 pontas representa luz e conhecimento.' },
+                        { id: 'faixa_pk', titulo: 'Faixa Branca na Tralha (25%)', tipo: 'Faixa', x: 13, y: 50, resumo: 'Inclusão das minorias religiosas', detalhe: 'Diferencia o estandarte do Estado paquistanês da bandeira partidária original de 1906.' }
+                    ]
+                },
+                sa: {
+                    ratio: '2:3',
+                    adocao: '1973',
+                    linhagem: 'islamica',
+                    nava: 3.3,
+                    navaNota: 'Possui texto caligráfico central; confeccionada com dupla face correta.',
+                    estrutura: 'Campo verde com a declaração da Shahada em caligrafia Thuluth branca acima de um sabre.',
+                    tags: ['armas'],
+                    resumo: 'Uma das poucas bandeiras do mundo onde frente e verso não são espelhados: a caligrafia da Shahada é costurada para ler-se da direita para a esquerda dos dois lados.',
+                    cores: {
+                        verde: 'A cor tradicional do Islã e os oásis férteis da Península Arábica.',
+                        branco: 'A pureza da fé na caligrafia e o aço da justiça no sabre.'
+                    },
+                    elementos: [
+                        { id: 'shahada', titulo: 'Caligrafia da Shahada (Thuluth)', tipo: 'Inscrição', x: 50, y: 38, resumo: 'Nunca deve ser hasteada a meio mastro', detalhe: 'Por conter o nome de Deus na profissão de fé islâmica, a lei saudita proíbe baixar a bandeira a meio mastro mesmo em luto oficial.' },
+                        { id: 'espada', titulo: 'Sabre Árabe (Saif)', tipo: 'Arma', x: 50, y: 66, resumo: 'Justiça e firmeza estatal', detalhe: 'Aponta para o mastro tanto na face frontal quanto no reverso, simbolizando rigor e defesa.' }
+                    ]
+                },
+                il: {
+                    ratio: '8:11',
+                    adocao: '1948',
+                    linhagem: 'autonoma',
+                    nava: 4.9,
+                    navaNota: '2 cores inspiradas no xale de oração judaico (Tallit).',
+                    estrutura: 'Campo branco com duas faixas horizontais azuis e Estrela de Davi central.',
+                    tags: ['astro', 'proporcao-rara'],
+                    resumo: 'Inspirada nas listras do Tallit (xale ritual judaico), foi adotada em outubro de 1948 cinco meses após a fundação do Estado de Israel.',
+                    cores: {
+                        branco: 'Pureza e paz sobre a base do tecido ritual.',
+                        azul: 'Azul-techelet tradicional do xale de oração e o céu.'
+                    },
+                    elementos: [
+                        { id: 'magen', titulo: 'Estrela de Davi (Magen David)', tipo: 'Geometria', x: 50, y: 50, resumo: 'Hexagrama de dois triângulos entrelaçados', detalhe: 'Símbolo identitário judaico adotado pelo movimento sionista desde o Congresso de Basileia em 1897.' }
+                    ]
+                },
+                cn: {
+                    ratio: '2:3',
+                    adocao: '1949',
+                    linhagem: 'autonoma',
+                    nava: 4.7,
+                    navaNota: '2 cores, silhueta limpa e hierarquia clara de estrelas.',
+                    estrutura: 'Campo vermelho com uma grande estrela amarela e quatro menores em arco no cantão.',
+                    tags: ['astro'],
+                    resumo: 'Desenhada por Zeng Liansong em 1949, as quatro estrelas menores têm uma ponta sempre apontada diretamente para o centro da estrela maior.',
+                    cores: {
+                        vermelho: 'A revolução comunista chinesa e a cor tradicional de celebração na cultura Han.',
+                        amarelo: 'O povo chinês e a luz do futuro sobre o território.'
+                    },
+                    elementos: [
+                        { id: 'estrela_cn', titulo: 'Estrela Maior & 4 Estrelas em Arco', tipo: 'Astronomia', x: 24, y: 27, resumo: 'Liderança e 4 classes sociais', detalhe: 'As quatro estrelas menores representam trabalhadores, camponeses, pequena burguesia urbana e burguesia nacional unidas ao centro.' }
+                    ]
+                },
+                ru: {
+                    ratio: '2:3',
+                    adocao: '1696 (1991)',
+                    linhagem: 'pan-eslava',
+                    nava: 5.0,
+                    navaNota: 'Matriz que originou todas as bandeiras da família pan-eslava.',
+                    estrutura: 'Tribanda horizontal branca, azul e vermelha.',
+                    tags: [],
+                    resumo: 'Adotada por Pedro, o Grande para a marinha mercante no final do século XVII (inspirada nos Países Baixos), deu origem às cores pan-eslavas em 1848.',
+                    cores: {
+                        branco: 'Nobreza, franqueza e independência.',
+                        azul: 'Fidelidade, honestidade e os céus.',
+                        vermelho: 'Coragem, generosidade e amor à pátria.'
+                    },
+                    elementos: [
+                        { id: 'pan_eslava', titulo: 'Tribanda Matriz Pan-Eslava', tipo: 'Faixas', x: 50, y: 50, resumo: 'Inspirou Sérvia, Eslováquia, Eslovênia e Croácia', detalhe: 'Retomada oficialmente pela Federação Russa em 1991 após a dissolução da URSS.' }
+                    ]
+                },
+                ua: {
+                    ratio: '2:3',
+                    adocao: '1918 (1992)',
+                    linhagem: 'autonoma',
+                    nava: 5.0,
+                    navaNota: 'Bicolor horizontal de leitura paisagística instantânea.',
+                    estrutura: 'Bicolor horizontal azul (topo) e amarelo-trigo (base).',
+                    tags: [],
+                    resumo: 'Derivada do brasão medieval da Galícia-Volínia (leão dourado em fundo azul), consolidou-se no imaginário popular como o céu azul sobre os campos dourados de trigo.',
+                    cores: {
+                        azul: 'O céu aberto e os rios (como o Dnieper) que cortam o país.',
+                        amarelo: 'As extensas planícies férteis de trigo (celeiro da Europa).'
+                    },
+                    elementos: [
+                        { id: 'horizonte_ua', titulo: 'Horizonte Céu & Trigo', tipo: 'Campo', x: 50, y: 50, resumo: 'Simplicidade absoluta em 2:3', detalhe: 'Oficializada em 1918 e restaurada após a independência em 1992.' }
+                    ]
+                },
+                au: {
+                    ratio: '1:2',
+                    adocao: '1901 (1908)',
+                    linhagem: 'britanica',
+                    nava: 3.9,
+                    navaNota: 'Combina Union Jack, Estrela da Federação e Cruzeiro do Sul.',
+                    estrutura: 'Pavilhão azul britânico com Estrela da Federação de 7 pontas e Cruzeiro do Sul.',
+                    tags: ['astro', 'cruz'],
+                    resumo: 'Escolhida em concurso público em 1901, diferencia-se da Nova Zelândia pela cor branca das estrelas e pela grande Estrela da Federação sob o cantão.',
+                    cores: {
+                        azul: 'Os oceanos que cercam a ilha-continente e a tradição da Commonwealth.',
+                        branco: 'As constelações austrais e os estados federados.',
+                        vermelho: 'A herança britânica na Union Jack do cantão.'
+                    },
+                    elementos: [
+                        { id: 'estrela_fed', titulo: 'Estrela da Federação (7 Pontas)', tipo: 'Astronomia', x: 25, y: 74, resumo: '6 estados + territórios federais', detalhe: 'Passou de 6 para 7 pontas em 1908 para incluir Papua e os demais territórios.' },
+                        { id: 'cruzeiro_au', titulo: 'Cruzeiro do Sul (5 Estrelas Brancas)', tipo: 'Astronomia', x: 76, y: 50, resumo: '4 estrelas de 7 pontas + 1 de 5 pontas', detalhe: 'Diferente da Nova Zelândia (que usa 4 estrelas vermelhas), a Austrália inclui a pequena estrela Epsilon Crucis.' }
+                    ]
+                },
+                nz: {
+                    ratio: '1:2',
+                    adocao: '1869 (1902)',
+                    linhagem: 'britanica',
+                    nava: 4.0,
+                    navaNota: 'Muito próxima à da Austrália; distingue-se pelas 4 estrelas vermelhas.',
+                    estrutura: 'Pavilhão azul britânico com 4 estrelas vermelhas fimbriadas de branco do Cruzeiro do Sul.',
+                    tags: ['astro', 'cruz'],
+                    resumo: 'Adotada oficialmente em 1902 (embora usada desde 1869), retrata o Cruzeiro do Sul com quatro estrelas vermelhas contornadas de branco no batente.',
+                    cores: {
+                        azul: 'O Oceano Pacífico Sul e os céus austrais.',
+                        vermelho: 'As 4 estrelas principais do Cruzeiro do Sul.',
+                        branco: 'Contorno estelar que garante contraste sobre o azul-marinho.'
+                    },
+                    elementos: [
+                        { id: 'cruzeiro_nz', titulo: '4 Estrelas Vermelhas do Cruzeiro', tipo: 'Astronomia', x: 75, y: 50, resumo: 'Sem Epsilon Crucis nem Estrela da Federação', detalhe: 'Permite distinguir rapidamente a Nova Zelândia da Austrália (5 estrelas brancas).' }
+                    ]
+                },
+                mx: {
+                    ratio: '4:7',
+                    adocao: '1821 (1968)',
+                    linhagem: 'tricolor-francesa',
+                    nava: 3.5,
+                    navaNota: 'Tricolor clássica com brasão detalhado da lenda de Tenochtitlán.',
+                    estrutura: 'Tricolor vertical verde, branco e vermelho com brasão nacional ao centro.',
+                    tags: ['fauna-flora', 'proporcao-rara'],
+                    resumo: 'O brasão central narra a profecia asteca de 1325: fundar a capital Tenochtitlán onde uma águia pousasse sobre um cacto devorando uma serpente.',
+                    cores: {
+                        verde: 'A esperança e a independência nacional.',
+                        branco: 'A unidade e a pureza dos ideais.',
+                        vermelho: 'O sangue dos heróis da independência.'
+                    },
+                    elementos: [
+                        { id: 'aguia_mx', titulo: 'Águia-Real, Cacto & Serpente', tipo: 'Fauna & Flora', x: 50, y: 50, resumo: 'Mito fundador de Tenochtitlán (1325)', detalhe: 'Pousada sobre um nopal que nasce de uma pedra no meio do lago de Texcoco, cercada por ramos de carvalho e louro.' }
+                    ]
+                },
+                co: {
+                    ratio: '2:3',
+                    adocao: '1861',
+                    linhagem: 'bolivariana',
+                    nava: 4.9,
+                    navaNota: 'Proporção 2:1:1 entre amarelo, azul e vermelho sem brasão.',
+                    estrutura: 'Três faixas horizontais em proporção 2:1:1 (amarelo ocupa metade superior).',
+                    tags: [],
+                    resumo: 'Mantém intacta a proporção assimétrica criada por Francisco de Miranda em 1806: metade superior amarela para a riqueza americana e dois quartos inferiores para mar e sacrifício.',
+                    cores: {
+                        amarelo: 'O ouro e a abundância da terra (50% da área total).',
+                        azul: 'Os dois oceanos (Caribe/Atlântico e Pacífico) que banham a Colômbia.',
+                        vermelho: 'O sangue derramado nas lutas pela liberdade.'
+                    },
+                    elementos: [
+                        { id: 'prop_211', titulo: 'Proporção Assimétrica 2 : 1 : 1', tipo: 'Geometria', x: 50, y: 38, resumo: 'Herança direta da Grã-Colômbia', detalhe: 'Diferente de bandeiras com terços iguais, a faixa amarela tem o dobro da altura de cada faixa inferior.' }
+                    ]
+                },
+                ve: {
+                    ratio: '2:3',
+                    adocao: '1811 (2006)',
+                    linhagem: 'bolivariana',
+                    nava: 4.3,
+                    navaNota: 'Três faixas iguais com arco de 8 estrelas brancas.',
+                    estrutura: 'Tribanda horizontal amarelo, azul e vermelho com arco de 8 estrelas no azul.',
+                    tags: ['astro'],
+                    resumo: 'Em 2006, uma oitava estrela foi adicionada ao arco (em homenagem à província histórica de Guayana, proposta por Simón Bolívar em 1817).',
+                    cores: {
+                        amarelo: 'As riquezas da terra e a soberania.',
+                        azul: 'O Mar do Caribe que separa o país dos antigos impérios.',
+                        vermelho: 'O sangue da emancipação.'
+                    },
+                    elementos: [
+                        { id: 'arco8', titulo: 'Arco de 8 Estrelas Brancas', tipo: 'Astronomia', x: 50, y: 50, resumo: '7 províncias de 1811 + Guayana', detalhe: 'Representam as províncias signatárias da Ata de Independência de 1811 somadas à província de Guayana.' }
+                    ]
+                },
+                ec: {
+                    ratio: '2:3',
+                    adocao: '1860',
+                    linhagem: 'bolivariana',
+                    nava: 3.4,
+                    navaNota: 'Usa proporção 2:1:1 como a Colômbia, diferenciando-se pelo escudo com condor.',
+                    estrutura: 'Faixas amarelo-azul-vermelho (2:1:1) com brasão do condor e vulcão Chimborazo.',
+                    tags: ['fauna-flora'],
+                    resumo: 'O escudo central reúne o condor-dos-andes, o vulcão nevado Chimborazo, o rio Guayas e o primeiro navio a vapor construído na costa sul-americana do Pacífico.',
+                    cores: {
+                        amarelo: 'O ouro e a fertilidade agrícola.',
+                        azul: 'O oceano Pacífico e o céu equatorial.',
+                        vermelho: 'O sangue dos patriotas.'
+                    },
+                    elementos: [
+                        { id: 'condor_ec', titulo: 'Condor-dos-Andes & Chimborazo', tipo: 'Fauna & Relevo', x: 50, y: 48, resumo: 'Brasão com signos do zodíaco', detalhe: 'Inclui os signos de Áries, Touro, Gêmeos e Câncer representando os meses da Revolução Liberal de março a junho de 1845.' }
+                    ]
+                },
+                pe: {
+                    ratio: '2:3',
+                    adocao: '1825',
+                    linhagem: 'sul-americana',
+                    nava: 5.0,
+                    navaNota: 'Design cívico limpo sem brasão (o brasão fica na bandeira de Estado).',
+                    estrutura: 'Tricolor vertical vermelho, branco e vermelho.',
+                    tags: [],
+                    resumo: 'Segundo a tradição atribuída ao general José de San Martín, as cores inspiraram-se nos flamingos vermelhos e brancos (parihuanas) avistados na baía de Paracas em 1820.',
+                    cores: {
+                        vermelho: 'O sangue dos incas e dos heróis da independência.',
+                        branco: 'A paz, a justiça e a pureza dos Andes.'
+                    },
+                    elementos: [
+                        { id: 'parihuanas', titulo: 'Tricolor das Parihuanas', tipo: 'Faixas', x: 50, y: 50, resumo: 'Inspiração ornitológica de 1820', detalhe: 'As asas vermelhas e o peito branco das aves andinas na baía de Paracas deram origem à combinação definitiva em 1825.' }
+                    ]
+                },
+                cl: {
+                    ratio: '2:3',
+                    adocao: '1817',
+                    linhagem: 'sul-americana',
+                    nava: 4.9,
+                    navaNota: 'A Estrela Solitária (La Estrella Solitaria) em desenho limpo.',
+                    estrutura: 'Duas faixas horizontais (branca e vermelha) com quadrado azul e estrela de 5 pontas.',
+                    tags: ['astro'],
+                    resumo: 'Desenhada em 1817, simboliza a unidade nacional através de uma única estrela de cinco pontas — mais antiga que a bandeira do Texas (1839), com a qual é frequentemente confundida.',
+                    cores: {
+                        azul: 'O céu e o Oceano Pacífico no quadrado superior.',
+                        branco: 'A neve perpétua da Cordilheira dos Andes.',
+                        vermelho: 'O sangue derramado pela independência chilena.'
+                    },
+                    elementos: [
+                        { id: 'estrela_cl', titulo: 'La Estrella Solitaria', tipo: 'Astronomia', x: 17, y: 25, resumo: 'Unidade do Estado chileno', detalhe: 'Estrela branca de cinco pontas inspirada na estrela da manhã (Guñelve) da iconografia Mapuche e na unidade republicana.' }
+                    ]
+                },
+                bo: {
+                    ratio: '15:22',
+                    adocao: '1851',
+                    linhagem: 'sul-americana',
+                    nava: 4.8,
+                    navaNota: 'Tricolor forte frequentemente acompanhada pela Wiphala como símbolo nacional.',
+                    estrutura: 'Tribanda horizontal vermelha, amarela e verde.',
+                    tags: ['proporcao-rara'],
+                    resumo: 'Adotada em 1851, divide visualmente os três reinos naturais e minerais da Bolívia; desde 2009 convive constitucionalmente com a Wiphala andina.',
+                    cores: {
+                        vermelho: 'O sangue dos heróis nacionais e o reino animal.',
+                        amarelo: 'As riquezas minerais (prata, estanho, lítio) do Altiplano.',
+                        verde: 'A biodiversidade amazônica e a esperança.'
+                    },
+                    elementos: [
+                        { id: 'faixas_bo', titulo: 'Tricolor Andino-Amazônica', tipo: 'Faixas', x: 50, y: 50, resumo: 'Proporção oficial 15:22', detalhe: 'Na versão estatal incorpora o escudo com o Cerro Rico de Potosí e uma lhama.' }
+                    ]
+                },
+                py: {
+                    ratio: '11:20',
+                    adocao: '1842 (2013)',
+                    linhagem: 'sul-americana',
+                    nava: 3.6,
+                    navaNota: 'Famosa por ter dois brasões diferentes na frente e no verso.',
+                    estrutura: 'Tribanda horizontal vermelha, branca e azul com selo frontal distinto do verso.',
+                    tags: ['fauna-flora', 'proporcao-rara'],
+                    resumo: 'É a única bandeira nacional soberana da América com faces distintas: na frente traz o brasão nacional (estrela de maio) e no verso o selo do Tesouro (leão e barrete frígio).',
+                    cores: {
+                        vermelho: 'Justiça e patriotismo.',
+                        branco: 'Paz e pureza de propósitos.',
+                        azul: 'Liberdade e verdade.'
+                    },
+                    elementos: [
+                        { id: 'duplaface', titulo: 'Dupla Face Heráldica (Frente ≠ Verso)', tipo: 'Heráldica', x: 50, y: 50, resumo: 'Frente: Estrela | Verso: Leão "Paz y Justicia"', detalhe: 'Característica raríssima entre países soberanos atuais, herdada da tradição do século XIX.' }
+                    ]
+                },
+                bt: {
+                    ratio: '2:3',
+                    adocao: '1969',
+                    linhagem: 'autonoma',
+                    nava: 3.7,
+                    navaNota: 'Diagonal vibrante entre açafrão e laranja com o Dragão do Trovão.',
+                    estrutura: 'Divisão diagonal amarela e laranja com dragão branco (Druk) segurando joias.',
+                    tags: ['fauna-flora', 'cor-rara'],
+                    resumo: 'O país chama a si mesmo de Druk Yul ("Terra do Dragão do Trovão"), e o dragão branco central segura joias nas garras como símbolo de riqueza e proteção.',
+                    cores: {
+                        amarelo: 'A autoridade secular da monarquia do Butão.',
+                        laranja: 'As tradições espirituais budistas Drukpa Kagyu.',
+                        branco: 'Pureza e lealdade dos cidadãos retratadas nas escamas do dragão.'
+                    },
+                    elementos: [
+                        { id: 'druk', titulo: 'Dragão Druk com 4 Joias', tipo: 'Mitologia', x: 50, y: 50, resumo: 'O Dragão do Trovão (Druk Yul)', detalhe: 'Segura joias esféricas nas quatro garras, simbolizando a prosperidade e a segurança do reino himalaio.' }
+                    ]
+                },
+                kh: {
+                    ratio: '2:3',
+                    adocao: '1948 (1993)',
+                    linhagem: 'autonoma',
+                    nava: 4.1,
+                    navaNota: 'Uma das poucas bandeiras do mundo que exibe um monumento arquitetônico.',
+                    estrutura: 'Três faixas azuis e vermelha (1:2:1) com silhueta branca do templo de Angkor Wat.',
+                    tags: ['fauna-flora'],
+                    resumo: 'Junto com o Afeganistão (em versões históricas) e poucos outros, estampa um edifício real no centro: as três torres de Angkor Wat (século XII).',
+                    cores: {
+                        azul: 'A realeza, a liberdade e a cooperação.',
+                        vermelho: 'A nação e a bravura do povo cambojano.',
+                        branco: 'O templo sagrado de Angkor Wat e a tradição religiosa.'
+                    },
+                    elementos: [
+                        { id: 'angkor', titulo: 'Templo de Angkor Wat', tipo: 'Arquitetura', x: 50, y: 50, resumo: 'Monumento do século XII no centro', detalhe: 'As três torres em degraus representam o patrimônio arquitetônico do Império Khmer.' }
+                    ]
+                },
+                lk: {
+                    ratio: '1:2',
+                    adocao: '1950 (1972)',
+                    linhagem: 'autonoma',
+                    nava: 3.4,
+                    navaNota: 'Combina leão heráldico com espada, folhas de figueira sagrada e faixas étnicas.',
+                    estrutura: 'Leão dourado com espada em campo bordô, 4 folhas de Bo e faixas verde e laranja.',
+                    tags: ['armas', 'fauna-flora', 'cor-rara'],
+                    resumo: 'Integra todas as comunidades da ilha: o leão representa a maioria cingalesa, as faixas laranja e verde representam tâmeis e muçulmanos, e as folhas de Bo honram o budismo.',
+                    cores: {
+                        vermelho: 'Bordo/Carmesim da herança do Reino de Kandy.',
+                        amarelo: 'O leão dourado com espada (Kastane) e a borda unificadora.',
+                        laranja: 'A comunidade tâmil do Sri Lanka.',
+                        verde: 'A comunidade muçulmana (Mouros do Sri Lanka).'
+                    },
+                    elementos: [
+                        { id: 'leao_lk', titulo: 'Leão Dourado com Espada Kastane', tipo: 'Fauna & Arma', x: 64, y: 50, resumo: 'Segura espada tradicional na pata direita', detalhe: 'Cercado por quatro folhas da árvore Bo (sob a qual Buda atingiu a iluminação) nos quatro cantos do campo bordô.' },
+                        { id: 'faixas_lk', titulo: 'Faixas Verde e Açafrão', tipo: 'Faixas', x: 18, y: 50, resumo: 'Representação das minorias', detalhe: 'Adicionadas em 1951 para incluir oficialmente tâmeis (laranja) e muçulmanos (verde) na bandeira nacional.' }
+                    ]
+                },
+                gt: {
+                    ratio: '5:8',
+                    adocao: '1871',
+                    linhagem: 'centro-americana',
+                    nava: 3.3,
+                    navaNota: 'Tricolor celeste-branca com o pássaro Quetzal e rifles cruzados.',
+                    estrutura: 'Três faixas verticais azul-branco-azul com brasão contendo Quetzal, pergaminho e rifles.',
+                    tags: ['armas', 'fauna-flora'],
+                    resumo: 'O brasão central apresenta o Quetzal-resplandecente — ave que segundo a tradição não sobrevive em cativeiro — pousado sobre o pergaminho da independência (15/09/1821).',
+                    cores: {
+                        azul: 'Os dois oceanos que banham o país e a justiça.',
+                        branco: 'Paz, pureza e integridade.'
+                    },
+                    elementos: [
+                        { id: 'quetzal', titulo: 'Quetzal-Resplandecente & Rifles Remington', tipo: 'Fauna & Armas', x: 50, y: 48, resumo: 'Ave símbolo de liberdade + armas de defesa', detalhe: 'Espadas e rifles Remington cruzados representam a disposição em defender a soberania proclamada em 1821.' }
+                    ]
+                },
+                ao: {
+                    ratio: '2:3',
+                    adocao: '1975',
+                    linhagem: 'pan-africana',
+                    nava: 4.5,
+                    navaNota: 'Alto contraste vermelho-preto com emblema geométrico simples.',
+                    estrutura: 'Bicolor horizontal vermelho e preto com meia engrenagem, catana e estrela amarela.',
+                    tags: ['armas', 'astro'],
+                    resumo: 'Em vez de armas de fogo, estampa a catana (facão agrícola) cruzada com uma engrenagem industrial e uma estrela de cinco pontas.',
+                    cores: {
+                        vermelho: 'O sangue derramado pelos angolanos pela libertação nacional.',
+                        preto: 'O continente africano.',
+                        amarelo: 'As riquezas do país retratadas na engrenagem, na catana e na estrela.'
+                    },
+                    elementos: [
+                        { id: 'catana', titulo: 'Engrenagem, Catana & Estrela', tipo: 'Ferramentas', x: 50, y: 50, resumo: 'Trabalhadores industriais e camponeses', detalhe: 'A meia roda dentada simboliza o operariado e a produção; a catana representa o trabalho rural e a resistência.' }
+                    ]
+                },
+                ke: {
+                    ratio: '2:3',
+                    adocao: '1963',
+                    linhagem: 'pan-africana',
+                    nava: 4.4,
+                    navaNota: 'Escudo Maasai tradicional de reconhecimento instantâneo.',
+                    estrutura: 'Três faixas (preto, vermelho, verde) fimbriadas de branco com escudo Maasai e duas lanças.',
+                    tags: ['armas'],
+                    resumo: 'Traz ao centro um autêntico escudo tradicional Maasai sobre duas lanças cruzadas, simbolizando a defesa da liberdade conquistada.',
+                    cores: {
+                        preto: 'A população africana do Quênia.',
+                        vermelho: 'O sangue derramado na luta anticolonial.',
+                        verde: 'A terra, a agricultura e a riqueza natural.',
+                        branco: 'A paz, a unidade e a honestidade.'
+                    },
+                    elementos: [
+                        { id: 'escudo_ke', titulo: 'Escudo Maasai & Duas Lanças', tipo: 'Arma & Escudo', x: 50, y: 50, resumo: 'Proteção da soberania', detalhe: 'O escudo em preto, vermelho e branco sobreposto às lanças representa a prontidão em defender a independência.' }
+                    ]
+                },
+                pg: {
+                    ratio: '3:4',
+                    adocao: '1971',
+                    linhagem: 'autonoma',
+                    nava: 4.5,
+                    navaNota: 'Criada por uma estudante de 15 anos (Susan Karike) em 1971.',
+                    estrutura: 'Divisão diagonal preta e vermelha com Cruzeiro do Sul e Ave-do-Paraíso.',
+                    tags: ['astro', 'fauna-flora', 'proporcao-rara'],
+                    resumo: 'Projetada pela estudante de 15 anos Susan Karike Huhume em 1971, reúne o Cruzeiro do Sul e a Ave-do-Paraíso dourada (Raggiana).',
+                    cores: {
+                        vermelho: 'Cores tradicionais das artes e cerimônias da Nova Guiné.',
+                        preto: 'Tradição ancestral melanésia e o céu noturno do Pacífico.',
+                        amarelo: 'A plumagem dourada da Ave-do-Paraíso Raggiana.',
+                        branco: 'As cinco estrelas do Cruzeiro do Sul.'
+                    },
+                    elementos: [
+                        { id: 'ave_pg', titulo: 'Ave-do-Paraíso Raggiana em Voo', tipo: 'Fauna', x: 68, y: 34, resumo: 'Símbolo nacional da Papua-Nova Guiné', detalhe: 'Ave endêmica da Nova Guiné cuja silhueta dourada sobrevoa a metade vermelha.' },
+                        { id: 'cruzeiro_pg', titulo: 'Cruzeiro do Sul', tipo: 'Astronomia', x: 26, y: 66, resumo: 'Localização no Hemisfério Sul', detalhe: 'Posiciona geograficamente a nação no Pacífico Sul.' }
+                    ]
+                },
+                kz: {
+                    ratio: '1:2',
+                    adocao: '1992',
+                    linhagem: 'autonoma',
+                    nava: 4.3,
+                    navaNota: 'Azul-turquesa inconfundível das estepes com águia dourada.',
+                    estrutura: 'Campo azul-celeste com Sol de 32 raios, águia-real e faixa ornamental Koshkar-Muiz.',
+                    tags: ['astro', 'fauna-flora'],
+                    resumo: 'Exibe o tradicional padrão ornamental nômade Koshkar-Muiz (chifre de carneiro) na vertical junto ao mastro e a águia-das-estepes sob um sol dourado.',
+                    cores: {
+                        azul: 'Azul-turquesa: o céu ilimitado sobre as estepes e a unidade dos povos túrquicos.',
+                        amarelo: 'Ouro da prosperidade, da luz solar e da liberdade.'
+                    },
+                    elementos: [
+                        { id: 'aguia_kz', titulo: 'Águia-das-Estepes & Sol de 32 Raios', tipo: 'Fauna & Sol', x: 52, y: 52, resumo: 'Liberdade e horizonte aberto', detalhe: 'A águia-real simboliza a tradição da falcoaria nômade nas estepes da Ásia Central.' },
+                        { id: 'ornamento_kz', titulo: 'Ornamento Koshkar-Muiz', tipo: 'Padrão', x: 11, y: 50, resumo: 'Arte tradicional nômade', detalhe: 'Faixa vertical dourada à esquerda com motivos geométricos tradicionais do Cazaquistão.' }
+                    ]
+                },
+                ie: {
+                    ratio: '1:2',
+                    adocao: '1919',
+                    linhagem: 'tricolor-francesa',
+                    nava: 5.0,
+                    navaNota: 'Simbolismo direto de reconciliação entre duas tradições históricas.',
+                    estrutura: 'Tricolor vertical verde, branco e laranja em proporção 1:2.',
+                    tags: ['cor-rara'],
+                    resumo: 'Apresentada em 1848 por Thomas Francis Meagher, usa o branco central para representar a trégua e a paz duradoura entre católicos (verde) e protestantes (laranja).',
+                    cores: {
+                        verde: 'A tradição gaélica e republicana católica da Irlanda.',
+                        laranja: 'Os seguidores de Guilherme de Orange (tradição protestante do norte).',
+                        branco: 'A esperança de paz duradoura e fraternidade entre ambos.'
+                    },
+                    elementos: [
+                        { id: 'tricolor_ie', titulo: 'Ponte Branca entre Verde e Laranja', tipo: 'Faixas', x: 50, y: 50, resumo: 'Não confundir com Costa do Marfim', detalhe: 'Na Irlanda o verde fica junto ao mastro (1:2); na Costa do Marfim a ordem é invertida (laranja no mastro, proporção 2:3).' }
+                    ]
+                },
+                al: {
+                    ratio: '5:7',
+                    adocao: '1912 (1992)',
+                    linhagem: 'autonoma',
+                    nava: 4.8,
+                    navaNota: 'Contraste dramático preto sobre vermelho (Shqipëria = Terra das Águias).',
+                    estrutura: 'Campo vermelho carmesim com águia bicéfala preta estilizada de 25 penas.',
+                    tags: ['fauna-flora', 'proporcao-rara'],
+                    resumo: 'Inspirada no selo medieval de Skanderbeg (século XV), retrata a águia de duas cabeças que dá nome ao país na língua local: Shqipëria ("Terra das Águias").',
+                    cores: {
+                        vermelho: 'Coragem, força e sangue na defesa da independência de 1912.',
+                        preto: 'A águia bicéfala soberana das montanhas albanesas.'
+                    },
+                    elementos: [
+                        { id: 'aguia_al', titulo: 'Águia Bicéfala de Skanderbeg', tipo: 'Fauna', x: 50, y: 50, resumo: 'Duas cabeças olhando Leste e Oeste', detalhe: 'Adotada por Gjergj Kastrioti Skanderbeg na resistência otomana e hasteada na independência em Vlorë (1912).' }
+                    ]
+                },
+                eg: {
+                    ratio: '2:3',
+                    adocao: '1984',
+                    linhagem: 'pan-arabe',
+                    nava: 4.4,
+                    navaNota: 'Cores da Libertação Árabe com Águia de Saladino dourada.',
+                    estrutura: 'Tribanda horizontal vermelha, branca e preta com a Águia de Saladino.',
+                    tags: ['fauna-flora'],
+                    resumo: 'Adotada em 1984, substituiu o falcão de Quraish pela Águia dourada de Saladino (século XII) segurando o pergaminho com o nome oficial do Egito em árabe.',
+                    cores: {
+                        vermelho: 'O período revolucionário e o sacrifício pela soberania.',
+                        branco: 'A revolução pacífica de 1952 e o futuro luminoso.',
+                        preto: 'O fim da era de opressão colonial e monárquica.'
+                    },
+                    elementos: [
+                        { id: 'saladino', titulo: 'Águia Dourada de Saladino', tipo: 'Fauna', x: 50, y: 50, resumo: 'Escudo tricolor no peito da ave', detalhe: 'Emblema medieval associado ao sultão Saladino, retratado com as asas erguidas no centro da faixa branca.' }
+                    ]
+                },
+                et: {
+                    ratio: '1:2',
+                    adocao: '1996',
+                    linhagem: 'pan-africana',
+                    nava: 4.6,
+                    navaNota: 'Matriz cromática de quase toda a África pós-colonial.',
+                    estrutura: 'Tribanda verde, amarela e vermelha com disco azul e pentagrama dourado radiante.',
+                    tags: ['astro'],
+                    resumo: 'Como um dos únicos territórios africanos jamais colonizados de forma duradoura, a Etiópia inspirou dezenas de nações africanas a adotarem o verde, amarelo e vermelho.',
+                    cores: {
+                        verde: 'A fertilidade da terra, o trabalho e a esperança.',
+                        amarelo: 'A paz, a justiça e a harmonia entre os povos etíopes.',
+                        vermelho: 'O sacrifício e o heroísmo na defesa da soberania.',
+                        azul: 'A paz no disco central que abriga o pentagrama radiante.'
+                    },
+                    elementos: [
+                        { id: 'pentagrama_et', titulo: 'Pentagrama Dourado com 5 Raios', tipo: 'Geometria', x: 50, y: 50, resumo: 'Igualdade de povos e religiões', detalhe: 'As linhas entrelaçadas e os cinco raios representam a união voluntária das diversas nacionalidades etíopes.' }
+                    ]
+                }
+            };
+
+            // Dicionário compacto de metadados para todas as 198 nações
+            const LINHAGEM_BY_ISO = {
+                br:'sul-americana', ar:'sul-americana', uy:'sul-americana', cl:'sul-americana', pe:'sul-americana', py:'sul-americana', bo:'sul-americana', gy:'sul-americana', sr:'sul-americana',
+                co:'bolivariana', ve:'bolivariana', ec:'bolivariana',
+                gt:'centro-americana', hn:'centro-americana', sv:'centro-americana', ni:'centro-americana', cr:'centro-americana',
+                se:'cruz-nordica', no:'cruz-nordica', dk:'cruz-nordica', fi:'cruz-nordica', is:'cruz-nordica',
+                fr:'tricolor-francesa', it:'tricolor-francesa', ie:'tricolor-francesa', ro:'tricolor-francesa', md:'tricolor-francesa', be:'tricolor-francesa', ad:'tricolor-francesa', mx:'tricolor-francesa', pt:'tricolor-francesa', td:'tricolor-francesa', ci:'tricolor-francesa', ml:'tricolor-francesa', gn:'tricolor-francesa', sn:'tricolor-francesa', cm:'tricolor-francesa',
+                ru:'pan-eslava', rs:'pan-eslava', sk:'pan-eslava', si:'pan-eslava', hr:'pan-eslava', cz:'pan-eslava', bg:'pan-eslava',
+                eg:'pan-arabe', iq:'pan-arabe', sy:'pan-arabe', jo:'pan-arabe', kw:'pan-arabe', ae:'pan-arabe', ps:'pan-arabe', ye:'pan-arabe', sd:'pan-arabe', ly:'pan-arabe', om:'pan-arabe',
+                et:'pan-africana', gh:'pan-africana', ke:'pan-africana', mz:'pan-africana', ao:'pan-africana', za:'pan-africana', bj:'pan-africana', bf:'pan-africana', cg:'pan-africana', gw:'pan-africana', st:'pan-africana', tg:'pan-africana', zw:'pan-africana', zm:'pan-africana', mw:'pan-africana', ug:'pan-africana', tz:'pan-africana', rw:'pan-africana', ne:'pan-africana', cf:'pan-africana', cd:'pan-africana', ga:'pan-africana', gq:'pan-africana',
+                gb:'britanica', au:'britanica', nz:'britanica', fj:'britanica', tv:'britanica',
+                tr:'islamica', pk:'islamica', sa:'islamica', dz:'islamica', tn:'islamica', ma:'islamica', mr:'islamica', az:'islamica', tm:'islamica', uz:'islamica', mv:'islamica', km:'islamica', my:'islamica', bn:'islamica', ir:'islamica'
+            };
+
+            const RATIO_BY_ISO = {
+                br:'7:10', ch:'1:1', va:'1:1', np:'1.219:1', gb:'1:2', au:'1:2', nz:'1:2', ca:'1:2', ie:'1:2', jm:'1:2', hr:'1:2', lv:'1:2', lk:'1:2', dm:'1:2', et:'1:2', er:'1:2', bs:'1:2', cu:'1:2', kp:'1:2', kz:'1:2', my:'1:2', mn:'1:2', ph:'1:2', ws:'1:2', st:'1:2', sc:'1:2', sb:'1:2', sd:'1:2', ss:'1:2', tj:'1:2', to:'1:2', tv:'1:2', uz:'1:2', zw:'1:2',
+                us:'10:19', lr:'10:19', mh:'10:19', fm:'10:19',
+                de:'3:5', bd:'3:5', bg:'3:5', bi:'3:5', cr:'3:5', gd:'3:5', gt:'5:8', ar:'5:8', se:'5:8', pw:'5:8',
+                qa:'11:28', be:'13:15', mc:'4:5', dk:'28:37', fi:'11:18', is:'18:25', il:'8:11', no:'8:11', ee:'7:11', mx:'4:7', ir:'4:7', al:'5:7', bo:'15:22', py:'11:20', pg:'3:4', ga:'3:4', cd:'3:4', sm:'3:4', ch:'1:1', tg:'1:1.618', lv:'1:2', li:'3:5', tt:'3:5', kn:'2:3', lc:'1:2', vc:'2:3', ag:'2:3', bb:'2:3', bz:'3:5', hn:'1:2', sv:'189:335'
+            };
+
+            const TAGS_BY_ISO = {
+                armas: new Set(['mz','ao','gt','ht','om','sa','lk','ke','sz','bo','ec','pe']),
+                astro: new Set(['br','ar','uy','ve','cl','us','ca','cu','pr','ht','pa','hn','ni','sv','jp','kr','kp','cn','tw','vn','ph','my','sg','tl','pk','np','tr','az','uz','tm','kg','kz','mn','au','nz','pg','ws','tv','fm','mh','pw','ki','nr','sb','vu','il','jo','sy','iq','ps','dz','tn','ma','mr','ly','so','dj','km','et','gh','cm','sn','gw','cv','st','cf','ss','tg','lr','na','zm','bi','rw','ao','mz','dm','gd','kn','lc']),
+                'fauna-flora': new Set(['lb','ca','dm','gt','lk','pg','mx','ec','pe','bo','al','rs','me','zm','zw','ug','bt','kh','cy','eg','kz','fj','mt','md','ad','sm','es','pt','hr','sk','py','bz','ht','er','sz','ls','mw','va']),
+                cruz: new Set(['ch','se','no','fi','dk','is','gb','gr','ge','sk','mt','jm','dm','to','au','nz','fj','tv','bi','do']),
+                'cor-rara': new Set(['dm','ni','es','ie','ci','in','ne','bt','lk','am','cy','mh','bt','za','sz']),
+                'proporcao-rara': new Set(['ch','va','np','be','mc','dk','fi','is','no','il','ee','mx','ir','al','bo','py','pg','ga','cd','sm','qa','tg','lv','de','bg','sv','gt','ar','se'])
+            };
+
+            const PRESETS = ['br', 'mz', 'np', 'in', 'lb', 'jp', 'pt', 'za', 'kr', 'dm'];
+
+            const estado = {
+                selectedIso: 'br',
+                activeElementId: null,
+                showGrid: false,
+                viewMode: 'flat',
+                explorerFilter: 'all',
+                explorerSearch: '',
+                rotation: [51.9, 14.2, 0],
+                zoomTransform: d3.zoomIdentity,
+                extractedColors: [],
+                flagLoadedImage: null
+            };
+
+            function getSelected() {
+                return paisByIso.get(estado.selectedIso) || paisByIso.get('br') || PAISES[0];
+            }
+
+            function getTagsForCountry(iso2) {
+                const cur = FLAG_CURADA[iso2];
+                const set = new Set(cur && cur.tags ? cur.tags : []);
+                Object.entries(TAGS_BY_ISO).forEach(([k, s]) => {
+                    if (s.has(iso2)) set.add(k);
+                });
+                return set;
+            }
+
+            function getCountryProfile(c, extracted) {
+                const cur = FLAG_CURADA[c.iso2];
+                const linhagemKey = (cur && cur.linhagem) || LINHAGEM_BY_ISO[c.iso2] || 'autonoma';
+                const ratio = (cur && cur.ratio) || RATIO_BY_ISO[c.iso2] || '2:3';
+                const linhagemObj = LINHAGENS[linhagemKey] || LINHAGENS.autonoma;
+
+                let formato = 'Retangular clássica';
+                if (ratio === '1:1') formato = 'Quadrada perfeita (1:1)';
+                else if (c.iso2 === 'np') formato = 'Duas flâmulas não-retangulares';
+                else if (ratio === '1:2') formato = 'Alongada dupla (1:2)';
+                else if (ratio === '11:28') formato = 'Ultra-alongada (Catar)';
+                else if (ratio === '7:10') formato = 'Módulos 14×20 (Brasil)';
+
+                const navaScore = cur ? cur.nava : (() => {
+                    const count = extracted ? extracted.length : 3;
+                    if (count <= 2) return 4.9;
+                    if (count === 3) return 4.7;
+                    if (count === 4) return 4.1;
+                    return 3.5;
+                })();
+
+                const navaNota = cur ? cur.navaNota : `${extracted ? extracted.length : 3} cores principais identificadas na malha.`;
+
+                const elementos = cur ? cur.elementos : buildAutoElements(c, linhagemObj, ratio, extracted);
+
+                return {
+                    ratio,
+                    formato,
+                    adocao: (cur && cur.adocao) || 'Era contemporânea',
+                    adocaoNota: cur ? 'Data oficial de instituição' : `Padrão soberano de ${c.nome}`,
+                    linhagemKey,
+                    linhagemNome: linhagemObj.nome,
+                    linhagemDesc: linhagemObj.desc,
+                    nava: navaScore.toFixed(1),
+                    navaNota,
+                    estrutura: (cur && cur.estrutura) || `Composição ${linhagemObj.nome.toLowerCase()} em proporção ${ratio}`,
+                    resumo: (cur && cur.resumo) || `${c.fato || `${c.nome} adota esta bandeira nacional em proporção ${ratio}.`} ${linhagemObj.desc}`,
+                    coresMap: (cur && cur.cores) || null,
+                    elementos,
+                    hasHotspots: Boolean(cur)
+                };
+            }
+
+            function buildAutoElements(c, linhagemObj, ratio, extracted) {
+                const tags = getTagsForCountry(c.iso2);
+                const list = [
+                    {
+                        id: 'linhagem',
+                        titulo: linhagemObj.nome,
+                        tipo: 'Linhagem',
+                        x: 50, y: 50,
+                        resumo: `Proporção ${ratio} · ${c.continente}`,
+                        detalhe: linhagemObj.desc
+                    }
+                ];
+                if (tags.has('astro')) {
+                    list.push({
+                        id: 'astro',
+                        titulo: 'Simbologia Astral (Estrelas, Sol ou Lua)',
+                        tipo: 'Astronomia',
+                        x: 34, y: 40,
+                        resumo: 'Corpos celestes no campo nacional',
+                        detalhe: 'Estrelas, crescentes lunares ou discos solares comumente indicam soberania, orientação espiritual, unidades federativas ou data histórica.'
+                    });
+                }
+                if (tags.has('cruz')) {
+                    list.push({
+                        id: 'cruz',
+                        titulo: 'Estrutura em Cruz Heráldica',
+                        tipo: 'Cruz',
+                        x: 38, y: 50,
+                        resumo: 'Alta visibilidade em mastro e mar',
+                        detalhe: 'Cruzes gregas, de Santo André ou nórdicas figuram entre os desenhos mais antigos da vexilologia europeia e insular.'
+                    });
+                }
+                if (tags.has('fauna-flora')) {
+                    list.push({
+                        id: 'bioma',
+                        titulo: 'Emblema de Fauna, Flora ou Brasão',
+                        tipo: 'Emblema',
+                        x: 50, y: 50,
+                        resumo: 'Identidade natural ou heráldica',
+                        detalhe: 'Aves nacionais, árvores endêmicas ou brasões regionais ancoram o território à sua biodiversidade e história.'
+                    });
+                }
+                if (tags.has('armas')) {
+                    list.push({
+                        id: 'armas',
+                        titulo: 'Armas ou Ferramentas Históricas',
+                        tipo: 'Defesa',
+                        x: 50, y: 50,
+                        resumo: 'Emancipação e defesa da soberania',
+                        detalhe: 'Espadas, lanças, escudos tradicionais ou ferramentas celebram a resistência histórica e o trabalho nacional.'
+                    });
+                }
+                if (extracted && extracted.length > 0) {
+                    const dom = extracted[0];
+                    list.push({
+                        id: 'cromatica',
+                        titulo: `Cor Dominante: ${dom.nomeCor} (${dom.pct.toFixed(1)}%)`,
+                        tipo: 'Cromatografia',
+                        x: 75, y: 50,
+                        resumo: `Código ${dom.hex}`,
+                        detalhe: (CORES_VEXILOLOGIA[dom.familia] || CORES_VEXILOLOGIA.azul).significado
+                    });
+                }
+                return list;
+            }
+
+            // Classificação de família cromática a partir de RGB
+            function classifyColor(r, g, b) {
+                const max = Math.max(r, g, b), min = Math.min(r, g, b);
+                const d = max - min;
+                const l = (max + min) / 510;
+                let h = 0;
+                if (d > 0) {
+                    if (max === r) h = ((g - b) / d) % 6;
+                    else if (max === g) h = (b - r) / d + 2;
+                    else h = (r - g) / d + 4;
+                    h = Math.round(h * 60);
+                    if (h < 0) h += 360;
+                }
+                const s = d === 0 ? 0 : d / (255 - Math.abs(max + min - 255));
+
+                if (l > 0.87 && s < 0.25) return { familia: 'branco', nomeCor: 'Branco' };
+                if (l < 0.14 && s < 0.32) return { familia: 'preto', nomeCor: 'Preto' };
+                if (s < 0.15) return l > 0.5 ? { familia: 'branco', nomeCor: 'Prata / Branco' } : { familia: 'preto', nomeCor: 'Cinza / Preto' };
+
+                if (h >= 340 || h < 16) return { familia: 'vermelho', nomeCor: 'Vermelho' };
+                if (h >= 16 && h < 42) return { familia: 'laranja', nomeCor: 'Laranja / Açafrão' };
+                if (h >= 42 && h < 70) return { familia: 'amarelo', nomeCor: 'Amarelo / Ouro' };
+                if (h >= 70 && h < 168) return { familia: 'verde', nomeCor: 'Verde' };
+                if (h >= 168 && h < 260) return { familia: 'azul', nomeCor: 'Azul' };
+                if (h >= 260 && h < 318) return { familia: 'roxo', nomeCor: 'Roxo / Púrpura' };
+                return { familia: 'vermelho', nomeCor: 'Carmesim' };
+            }
+
+            function rgbToHex(r, g, b) {
+                return '#' + [r, g, b].map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('').toUpperCase();
+            }
+
+            // Extrator de cores em Canvas diretamente do SVG local
+            function extractColorsFromFlag(iso2, callback) {
+                const img = new Image();
+                img.onload = () => {
+                    estado.flagLoadedImage = img;
+                    const W = 180, H = 135;
+                    const canvas = document.createElement('canvas');
+                    canvas.width = W;
+                    canvas.height = H;
+                    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+                    ctx.clearRect(0, 0, W, H);
+                    ctx.drawImage(img, 0, 0, W, H);
+
+                    const data = ctx.getImageData(0, 0, W, H).data;
+                    const clusters = [];
+                    let totalOpaque = 0;
+
+                    for (let i = 0; i < data.length; i += 4) {
+                        const a = data[i + 3];
+                        if (a < 180) continue; // ignora área transparente (ex: Nepal)
+                        const r = data[i], g = data[i + 1], b = data[i + 2];
+                        totalOpaque++;
+
+                        let found = null;
+                        for (let k = 0; k < clusters.length; k++) {
+                            const cl = clusters[k];
+                            const dist = Math.abs(cl.r - r) + Math.abs(cl.g - g) + Math.abs(cl.b - b);
+                            if (dist < 62) {
+                                found = cl;
+                                break;
+                            }
+                        }
+                        if (found) {
+                            found.count++;
+                            found.sr += r;
+                            found.sg += g;
+                            found.sb += b;
+                            found.r = found.sr / found.count;
+                            found.g = found.sg / found.count;
+                            found.b = found.sb / found.count;
+                        } else {
+                            clusters.push({ r, g, b, sr: r, sg: g, sb: b, count: 1 });
+                        }
+                    }
+
+                    if (!totalOpaque) {
+                        callback([]);
+                        return;
+                    }
+
+                    // Mescla clusters próximos após convergência e ordena por área
+                    const merged = [];
+                    clusters.sort((a, b) => b.count - a.count).forEach(cl => {
+                        const fam = classifyColor(cl.r, cl.g, cl.b);
+                        const existing = merged.find(m => m.familia === fam.familia && Math.hypot(m.r - cl.r, m.g - cl.g, m.b - cl.b) < 70);
+                        if (existing) {
+                            const tot = existing.count + cl.count;
+                            existing.r = (existing.r * existing.count + cl.r * cl.count) / tot;
+                            existing.g = (existing.g * existing.count + cl.g * cl.count) / tot;
+                            existing.b = (existing.b * existing.count + cl.b * cl.count) / tot;
+                            existing.count = tot;
+                        } else {
+                            merged.push({ ...cl, ...fam });
+                        }
+                    });
+
+                    const filtered = merged
+                        .map(m => ({
+                            r: Math.round(m.r),
+                            g: Math.round(m.g),
+                            b: Math.round(m.b),
+                            hex: rgbToHex(m.r, m.g, m.b),
+                            pct: (m.count / totalOpaque) * 100,
+                            familia: m.familia,
+                            nomeCor: m.nomeCor
+                        }))
+                        .filter(m => m.pct >= 0.35)
+                        .slice(0, 6);
+
+                    // Normaliza soma para 100% na barra visual
+                    const sumPct = filtered.reduce((acc, item) => acc + item.pct, 0) || 100;
+                    filtered.forEach(item => { item.barPct = (item.pct / sumPct) * 100; });
+
+                    callback(filtered);
+                };
+                img.onerror = () => callback([]);
+                img.src = `/assets/flags/${iso2}.svg`;
+            }
+
+            function renderPresets() {
+                const el = document.getElementById('quickPresets');
+                el.innerHTML = PRESETS.map(iso => {
+                    const p = paisByIso.get(iso);
+                    if (!p) return '';
+                    const active = p.iso2 === estado.selectedIso;
+                    return `
+                        <button type="button" data-preset="${p.iso2}"
+                                class="min-h-[38px] px-2.5 py-1 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition ${active ? 'bg-[#0A192F] text-white border-[#0A192F]' : 'bg-[#F5F2EB]/65 hover:bg-[#EDE8DF] text-[#0A192F] border-[#0A192F]/12'}">
+                            <img src="/assets/flags/${p.iso2}.svg" alt="" class="w-4 h-3 object-cover rounded-[2px] border border-[#0A192F]/15">
+                            <span>${p.nome}</span>
+                        </button>
+                    `;
+                }).join('');
+
+                el.querySelectorAll('button[data-preset]').forEach(btn => {
+                    btn.addEventListener('click', () => selectCountry(btn.getAttribute('data-preset'), true));
+                });
+            }
+
+            function renderAnatomy(c, profile) {
+                const elementos = profile.elementos;
+                if (!estado.activeElementId || !elementos.some(e => e.id === estado.activeElementId)) {
+                    estado.activeElementId = elementos[0] ? elementos[0].id : null;
+                }
+
+                document.getElementById('lblQtdElementos').textContent = `${elementos.length} ${elementos.length === 1 ? 'camada' : 'camadas'}`;
+                document.getElementById('lblEstruturaGeom').textContent = profile.estrutura;
+                document.getElementById('lblHotspotHint').textContent = profile.hasHotspots
+                    ? 'Toque nos pontos numerados para inspecionar'
+                    : 'Camadas vexilológicas estruturais';
+
+                // Renderiza pontos na bandeira apenas para bandeiras curadas com coordenadas exatas
+                const hotspotsLayer = document.getElementById('hotspotsLayer');
+                if (profile.hasHotspots) {
+                    hotspotsLayer.innerHTML = elementos.map((el, idx) => {
+                        const active = el.id === estado.activeElementId;
+                        return `
+                            <button type="button" data-hotspot="${el.id}" aria-label="${el.titulo}"
+                                    style="left:${el.x}%; top:${el.y}%"
+                                    class="pointer-events-auto hotspot-pin ${active ? 'is-active' : 'bg-white text-[#0A192F] border-[#0A192F]'} absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 rounded-full border-2 font-mono text-[11px] font-bold flex items-center justify-center shadow-md">
+                                ${idx + 1}
+                            </button>
+                        `;
+                    }).join('');
+                    hotspotsLayer.querySelectorAll('button[data-hotspot]').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            estado.activeElementId = btn.getAttribute('data-hotspot');
+                            renderAnatomy(c, profile);
+                        });
+                    });
+                } else {
+                    hotspotsLayer.innerHTML = '';
+                }
+
+                const listEl = document.getElementById('listaElementos');
+                listEl.innerHTML = elementos.map((el, idx) => {
+                    const active = el.id === estado.activeElementId;
+                    return `
+                        <button type="button" data-el-id="${el.id}"
+                                class="w-full text-left p-3 rounded-xl border transition flex items-start gap-2.5 ${active ? 'bg-[#0A192F] text-white border-[#0A192F]' : 'bg-[#F5F2EB]/60 hover:bg-[#EDE8DF] text-[#0A192F] border-[#0A192F]/10'}">
+                            <span class="w-6 h-6 rounded-full font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5 ${active ? 'bg-[#C8102E] text-white' : 'bg-white text-[#0A192F] border border-[#0A192F]/15'}">
+                                ${idx + 1}
+                            </span>
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="font-heading font-bold text-xs sm:text-[13px] truncate">${el.titulo}</span>
+                                    <span class="font-mono text-[9.5px] uppercase tracking-wider shrink-0 ${active ? 'text-[#A8C3A6]' : 'text-[#53647C]'}">${el.tipo}</span>
+                                </div>
+                                <span class="text-[11px] block mt-0.5 truncate ${active ? 'text-slate-300' : 'text-[#53647C]'}">${el.resumo}</span>
+                            </div>
+                        </button>
+                    `;
+                }).join('');
+
+                listEl.querySelectorAll('button[data-el-id]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        estado.activeElementId = btn.getAttribute('data-el-id');
+                        renderAnatomy(c, profile);
+                    });
+                });
+
+                const activeEl = elementos.find(e => e.id === estado.activeElementId) || elementos[0];
+                if (activeEl) {
+                    document.getElementById('ativoBadge').textContent = activeEl.tipo;
+                    document.getElementById('ativoTitulo').textContent = activeEl.titulo;
+                    document.getElementById('ativoDetalhe').textContent = activeEl.detalhe;
+                }
+            }
+
+            function renderColors(c, profile, colors) {
+                estado.extractedColors = colors;
+                const barEl = document.getElementById('colorRatioBar');
+                const gridEl = document.getElementById('gridCores');
+
+                if (!colors || colors.length === 0) {
+                    barEl.innerHTML = '';
+                    gridEl.innerHTML = '<div class="text-xs font-mono text-[#53647C]">Analisando pigmentos da bandeira...</div>';
+                    return;
+                }
+
+                document.getElementById('lblCoresQtd').textContent = `${colors.length} ${colors.length === 1 ? 'cor dominante' : 'cores dominantes'} extraídas do SVG`;
+
+                barEl.innerHTML = colors.map(col => `
+                    <div title="${col.nomeCor} (${col.hex}) · ${col.pct.toFixed(1)}%"
+                         style="width:${col.barPct.toFixed(2)}%; background-color:${col.hex}"
+                         class="h-full border-r last:border-r-0 border-[#0A192F]/15 transition-all duration-300"></div>
+                `).join('');
+
+                gridEl.innerHTML = colors.map(col => {
+                    const meaning = (profile.coresMap && profile.coresMap[col.familia])
+                        || (CORES_VEXILOLOGIA[col.familia] ? CORES_VEXILOLOGIA[col.familia].significado : 'Cor estrutural tradicional.');
+                    return `
+                        <div class="p-3.5 rounded-xl bg-[#F5F2EB]/65 border border-[#0A192F]/12 flex flex-col gap-2">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-9 h-9 rounded-lg border border-[#0A192F]/25 shrink-0 shadow-xs" style="background-color:${col.hex}"></span>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="font-heading font-extrabold text-xs text-[#0A192F] truncate">${col.nomeCor}</span>
+                                        <span class="font-mono text-[11px] font-bold text-[#C8102E]">${col.pct.toFixed(1)}%</span>
+                                    </div>
+                                    <span class="font-mono text-[10.5px] text-[#53647C] block">${col.hex} · rgb(${col.r}, ${col.g}, ${col.b})</span>
+                                </div>
+                            </div>
+                            <p class="text-[11.5px] text-[#1F334E] leading-relaxed">${meaning}</p>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            function renderHeaderAndKPIs(c, profile) {
+                document.getElementById('flagStageThumb').src = `/assets/flags/${c.iso2}.svg`;
+                const imgMain = document.getElementById('imgFlagMain');
+                imgMain.src = `/assets/flags/${c.iso2}.svg`;
+                imgMain.alt = `Bandeira oficial de ${c.nome}`;
+
+                document.getElementById('lblTituloBandeira').textContent = c.nome_oficial ? `${c.nome} (${c.nome_oficial})` : c.nome;
+                document.getElementById('lblSubBandeira').textContent = `Proporção ${profile.ratio} · Adoção ${profile.adocao} · ${c.continente}`;
+
+                document.getElementById('kpiRatio').textContent = profile.ratio;
+                document.getElementById('kpiFormato').textContent = profile.formato;
+
+                document.getElementById('kpiAdocao').textContent = profile.adocao;
+                document.getElementById('kpiAdocaoNota').textContent = profile.adocaoNota;
+
+                const sameLineageCount = PAISES.filter(p => {
+                    const lk = (FLAG_CURADA[p.iso2]?.linhagem) || LINHAGEM_BY_ISO[p.iso2] || 'autonoma';
+                    return lk === profile.linhagemKey;
+                }).length;
+
+                document.getElementById('kpiLinhagem').textContent = profile.linhagemNome;
+                document.getElementById('kpiLinhagemCount').textContent = `${sameLineageCount} ${sameLineageCount === 1 ? 'país nesta família' : 'países nesta família'}`;
+
+                document.getElementById('kpiNava').textContent = profile.nava;
+                document.getElementById('kpiNavaNota').textContent = profile.navaNota;
+
+                document.getElementById('txtResumoBandeira').textContent = profile.resumo;
+
+                const latStr = `${Math.abs(c.lat).toFixed(2)}° ${c.lat >= 0 ? 'N' : 'S'}`;
+                const lngStr = `${Math.abs(c.lng).toFixed(2)}° ${c.lng >= 0 ? 'E' : 'O'}`;
+                document.getElementById('lblCoordsPais').textContent = `${latStr}, ${lngStr}`;
+
+                document.getElementById('lblTituloMapa').textContent = `Linhagem no Mapa: ${profile.linhagemNome}`;
+                document.getElementById('lblSubMapa').textContent = `${sameLineageCount} ${sameLineageCount === 1 ? 'país com a mesma tradição visual' : 'países com a mesma tradição visual'} destacados em verde`;
+
+                const topSym = profile.elementos[0] ? profile.elementos[0].titulo : profile.linhagemNome;
+                const shareUrl = `https://www.vitalegeo.com.br/ferramentas/decodificador-bandeiras/?pais=${c.iso2}`;
+                const shareText = `Decodifiquei a bandeira de ${c.nome} (${profile.ratio}, adoção ${profile.adocao}) no VitaleGeo: ${topSym}. Explore símbolos, cores HEX e linhagem: ${shareUrl}`;
+                document.getElementById('btnShareWhatsApp').href = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
+            }
+
+            function renderExplorer() {
+                const q = norm(estado.explorerSearch);
+                const gridEl = document.getElementById('gridExplorer');
+                const items = PAISES.filter(p => {
+                    if (estado.explorerFilter !== 'all') {
+                        const tags = getTagsForCountry(p.iso2);
+                        if (!tags.has(estado.explorerFilter)) return false;
+                    }
+                    if (q) {
+                        const cur = FLAG_CURADA[p.iso2];
+                        const hay = `${p.nome} ${p.iso2} ${cur ? cur.resumo + ' ' + cur.elementos.map(e => e.titulo).join(' ') : ''}`;
+                        if (!norm(hay).includes(q)) return false;
+                    }
+                    return true;
+                }).sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+
+                if (items.length === 0) {
+                    gridEl.innerHTML = `<div class="col-span-full py-10 text-center text-xs font-mono text-[#53647C]">Nenhuma bandeira encontrada para este filtro.</div>`;
+                    return;
+                }
+
+                gridEl.innerHTML = items.map(p => {
+                    const active = p.iso2 === estado.selectedIso;
+                    const ratio = (FLAG_CURADA[p.iso2]?.ratio) || RATIO_BY_ISO[p.iso2] || '2:3';
+                    const lk = (FLAG_CURADA[p.iso2]?.linhagem) || LINHAGEM_BY_ISO[p.iso2] || 'autonoma';
+                    const lkLabel = (LINHAGENS[lk] || LINHAGENS.autonoma).nome.replace('Família ', '').replace('Heráldica ', '').replace('Linhagem ', '');
+                    return `
+                        <button type="button" data-exp-iso="${p.iso2}"
+                                class="p-2.5 rounded-xl border text-left transition flex items-center gap-2.5 ${active ? 'bg-[#0A192F] text-white border-[#0A192F]' : 'bg-[#F5F2EB]/60 hover:bg-[#EDE8DF] text-[#0A192F] border-[#0A192F]/12'}">
+                            <img src="/assets/flags/${p.iso2}.svg" alt="" loading="lazy" class="w-9 h-6 object-contain rounded-[3px] border border-[#0A192F]/20 bg-white shrink-0">
+                            <div class="min-w-0 flex-1">
+                                <span class="text-xs font-bold block truncate">${p.nome}</span>
+                                <span class="font-mono text-[9.5px] block truncate ${active ? 'text-[#A8C3A6]' : 'text-[#53647C]'}">${ratio} · ${lkLabel}</span>
+                            </div>
+                        </button>
+                    `;
+                }).join('');
+
+                gridEl.querySelectorAll('button[data-exp-iso]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        selectCountry(btn.getAttribute('data-exp-iso'), true);
+                        window.scrollTo({ top: 120, behavior: 'smooth' });
+                    });
+                });
+            }
+
+            // Motor Cartográfico D3 + TopoJSON
+            const svg = d3.select('#svgMapa');
+            let worldFeatures = null;
+            const isoByFeature = new Map();
+            const featureByKey = new Map();
+            let currentProjection = null;
+            let currentPath = null;
+
+            function mapearFeatures(features) {
+                isoByFeature.clear();
+                featureByKey.clear();
+                const usados = new Set();
+
+                const specials = [
+                    { match: f => f.properties && f.properties.name === 'N. Cyprus', key: 'nc' },
+                    { match: f => f.properties && f.properties.name === 'Somaliland', key: 'so' },
+                    { match: f => f.properties && f.properties.name === 'Kosovo', key: 'xk' },
+                    { match: f => String(f.id) === '158', key: 'tw' },
+                    { match: f => String(f.id) === '275', key: 'ps' },
+                    { match: f => String(f.id) === '376', key: 'il' },
+                    { match: f => String(f.id) === '732', key: 'eh' },
+                    { match: f => String(f.id) === '196', key: 'cy' }
+                ];
+
+                specials.forEach(s => {
+                    const ft = features.find(f => !usados.has(f) && s.match(f));
+                    if (ft) {
+                        isoByFeature.set(ft, s.key);
+                        if (!featureByKey.has(s.key)) featureByKey.set(s.key, ft);
+                        usados.add(ft);
+                    }
+                });
+
+                PAISES.forEach(p => {
+                    if (featureByKey.has(p.iso2)) return;
+                    let match = features.find(ft => !usados.has(ft) && d3.geoContains(ft, [p.lng, p.lat]));
+                    if (!match) {
+                        let best = null, bestD = Infinity;
+                        features.forEach(ft => {
+                            if (usados.has(ft)) return;
+                            const c = d3.geoCentroid(ft);
+                            const d = Math.hypot(c[0] - p.lng, c[1] - p.lat);
+                            if (d < bestD) { bestD = d; best = ft; }
+                        });
+                        if (bestD < 4.5) match = best;
+                    }
+                    if (match) {
+                        isoByFeature.set(match, p.iso2);
+                        featureByKey.set(p.iso2, match);
+                        usados.add(match);
+                    }
+                });
+            }
+
+            const zoomBehavior = d3.zoom()
+                .scaleExtent([1, 8])
+                .on('zoom', (event) => {
+                    if (estado.viewMode !== 'flat') return;
+                    estado.zoomTransform = event.transform;
+                    svg.select('g.map-viewport').attr('transform', event.transform);
+                });
+
+            function focusPointOnMap(lng, lat, scaleLevel = 2.6) {
+                if (estado.viewMode === 'globe') {
+                    estado.rotation = [-lng, -lat, 0];
+                    drawMap();
+                    return;
+                }
+                if (!currentProjection) return;
+                const width = svg.node().clientWidth || 720;
+                const height = svg.node().clientHeight || 430;
+                const pt = currentProjection([lng, lat]);
+                if (!pt) return;
+                const tx = width / 2 - scaleLevel * pt[0];
+                const ty = height / 2 - scaleLevel * pt[1];
+                estado.zoomTransform = d3.zoomIdentity.translate(tx, ty).scale(scaleLevel);
+                svg.transition().duration(420).call(zoomBehavior.transform, estado.zoomTransform);
+            }
+
+            function drawMap() {
+                if (!worldFeatures) return;
+                const c = getSelected();
+                const activeLineage = (FLAG_CURADA[c.iso2]?.linhagem) || LINHAGEM_BY_ISO[c.iso2] || 'autonoma';
+                const lineageSet = new Set(
+                    PAISES.filter(p => ((FLAG_CURADA[p.iso2]?.linhagem) || LINHAGEM_BY_ISO[p.iso2] || 'autonoma') === activeLineage)
+                          .map(p => p.iso2)
+                );
+
+                const width = svg.node().clientWidth || 720;
+                const height = svg.node().clientHeight || 430;
+                svg.selectAll('*').remove();
+
+                if (estado.viewMode === 'globe') {
+                    const radius = Math.min(width, height) * 0.43;
+                    currentProjection = d3.geoOrthographic()
+                        .scale(radius)
+                        .translate([width / 2, height / 2])
+                        .rotate(estado.rotation)
+                        .clipAngle(90);
+                } else {
+                    currentProjection = d3.geoNaturalEarth1()
+                        .fitExtent([[16, 16], [width - 16, height - 16]], { type: 'Sphere' });
+                }
+
+                currentPath = d3.geoPath(currentProjection);
+                const vp = svg.append('g').attr('class', 'map-viewport');
+                vp.append('path').datum({ type: 'Sphere' }).attr('class', 'sphere-ocean').attr('d', currentPath);
+                vp.append('path').datum(d3.geoGraticule10()).attr('class', 'graticule-line').attr('d', currentPath);
+
+                const tooltip = document.getElementById('mapTooltip');
+
+                vp.selectAll('.country-poly')
+                    .data(worldFeatures)
+                    .enter()
+                    .append('path')
+                    .attr('d', currentPath)
+                    .attr('class', d => isoByFeature.get(d) === c.iso2 ? 'country-poly country-focus' : 'country-poly')
+                    .attr('fill', d => {
+                        const key = isoByFeature.get(d);
+                        if (!key) return '#FFFFFF';
+                        if (key === c.iso2) return '#C8102E';
+                        if (lineageSet.has(key)) return '#A8C3A6';
+                        return '#FFFFFF';
+                    })
+                    .on('mouseenter', (event, d) => {
+                        const key = isoByFeature.get(d);
+                        const cp = key ? paisByIso.get(key) : null;
+                        const flag = document.getElementById('mttFlag');
+                        const statusEl = document.getElementById('mttStatus');
+                        if (cp) {
+                            flag.src = `/assets/flags/${cp.iso2}.svg`;
+                            flag.classList.remove('hidden');
+                            document.getElementById('mttNome').textContent = cp.nome;
+                            const lk = (FLAG_CURADA[cp.iso2]?.linhagem) || LINHAGEM_BY_ISO[cp.iso2] || 'autonoma';
+                            const lkName = (LINHAGENS[lk] || LINHAGENS.autonoma).nome;
+                            if (cp.iso2 === c.iso2) {
+                                statusEl.textContent = `Selecionado · ${lkName}`;
+                                statusEl.className = 'font-mono text-[10px] text-[#C8102E] block mt-1';
+                            } else if (lk === activeLineage) {
+                                statusEl.textContent = `Mesma linhagem · ${lkName}`;
+                                statusEl.className = 'font-mono text-[10px] text-[#A8C3A6] block mt-1';
+                            } else {
+                                statusEl.textContent = lkName;
+                                statusEl.className = 'font-mono text-[10px] text-slate-300 block mt-1';
+                            }
+                        } else {
+                            flag.classList.add('hidden');
+                            document.getElementById('mttNome').textContent = (d.properties && d.properties.name) || 'Território';
+                            statusEl.textContent = '';
+                        }
+                        tooltip.classList.remove('hidden');
+                    })
+                    .on('mouseleave', () => tooltip.classList.add('hidden'))
+                    .on('click', (event, d) => {
+                        const key = isoByFeature.get(d);
+                        if (key && paisByIso.has(key)) selectCountry(key, false);
+                    });
+
+                const visMain = estado.viewMode === 'flat'
+                    ? true
+                    : d3.geoDistance([c.lng, c.lat], [-estado.rotation[0], -estado.rotation[1]]) < Math.PI / 2;
+                if (visMain) {
+                    const ptMain = currentProjection([c.lng, c.lat]);
+                    if (ptMain && isFinite(ptMain[0]) && isFinite(ptMain[1])) {
+                        const g = vp.append('g').attr('transform', `translate(${ptMain[0]}, ${ptMain[1]})`).style('pointer-events', 'none');
+                        g.append('circle').attr('r', 10).attr('fill', 'none').attr('stroke', '#C8102E').attr('stroke-width', 1.5);
+                        g.append('circle').attr('r', 4.2).attr('fill', '#C8102E').attr('stroke', '#FFFFFF').attr('stroke-width', 1.5);
+                    }
+                }
+
+                if (estado.viewMode === 'flat') {
+                    svg.call(zoomBehavior);
+                    svg.call(zoomBehavior.transform, estado.zoomTransform);
+                } else {
+                    svg.on('.zoom', null);
+                    const dragGlobe = d3.drag().on('drag', (event) => {
+                        const k = 75 / currentProjection.scale();
+                        estado.rotation = [
+                            estado.rotation[0] + event.dx * k,
+                            Math.max(-80, Math.min(80, estado.rotation[1] - event.dy * k)),
+                            0
+                        ];
+                        drawMap();
+                    });
+                    svg.call(dragGlobe);
+                }
+            }
+
+            function selectCountry(iso2, refocus = false) {
+                const p = paisByIso.get(iso2);
+                if (!p) return;
+                estado.selectedIso = p.iso2;
+                estado.activeElementId = null;
+                document.getElementById('inputPais').value = p.nome;
+                document.getElementById('flagInput').src = `/assets/flags/${p.iso2}.svg`;
+                try {
+                    const u = new URL(location.href);
+                    u.searchParams.set('pais', p.iso2);
+                    history.replaceState(null, '', u);
+                } catch {}
+                renderAll(refocus);
+            }
+
+            function renderAll(refocus = false) {
+                const c = getSelected();
+                renderPresets();
+                renderExplorer();
+
+                extractColorsFromFlag(c.iso2, (colors) => {
+                    const profile = getCountryProfile(c, colors);
+                    renderHeaderAndKPIs(c, profile);
+                    renderAnatomy(c, profile);
+                    renderColors(c, profile, colors);
+                    drawMap();
+                    if (refocus) focusPointOnMap(c.lng, c.lat, 2.5);
+                });
+            }
+
+            // Autocomplete do Seletor de País
+            (function setupCountryInput() {
+                const input = document.getElementById('inputPais');
+                const list = document.getElementById('dropListPais');
+                const btn = document.getElementById('btnListPais');
+
+                function renderList(filter) {
+                    const q = norm(filter);
+                    const filtered = PAISES.filter(p => !q || norm(p.nome).includes(q) || p.iso2.includes(q)).slice(0, 60);
+                    list.innerHTML = filtered.map(p => `
+                        <button type="button" data-iso="${p.iso2}" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-[#F5F2EB] text-left transition">
+                            <img src="/assets/flags/${p.iso2}.svg" alt="" class="w-5 h-3.5 object-cover rounded-[2px] border border-[#0A192F]/15 shrink-0">
+                            <span class="text-xs font-bold text-[#0A192F] flex-1 truncate">${p.nome}</span>
+                            <span class="text-[10px] font-mono font-bold text-[#53647C]">${(FLAG_CURADA[p.iso2]?.ratio) || RATIO_BY_ISO[p.iso2] || '2:3'}</span>
+                        </button>
+                    `).join('');
+                    list.querySelectorAll('button').forEach(item => {
+                        item.addEventListener('click', () => {
+                            list.classList.add('hidden');
+                            selectCountry(item.getAttribute('data-iso'), true);
+                        });
+                    });
+                }
+
+                input.addEventListener('focus', () => { renderList(''); list.classList.remove('hidden'); });
+                input.addEventListener('input', () => { renderList(input.value); list.classList.remove('hidden'); });
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const open = !list.classList.contains('hidden');
+                    if (open) list.classList.add('hidden'); else { renderList(''); list.classList.remove('hidden'); }
+                });
+                document.addEventListener('click', (e) => {
+                    if (!document.getElementById('wrapPaisInput').contains(e.target)) list.classList.add('hidden');
+                });
+            })();
+
+            // Botões de controle do palco
+            document.getElementById('btnToggleGrade').addEventListener('click', (e) => {
+                estado.showGrid = !estado.showGrid;
+                document.getElementById('overlayGrade').classList.toggle('hidden', !estado.showGrid);
+                const btn = e.currentTarget;
+                btn.setAttribute('aria-pressed', String(estado.showGrid));
+                btn.className = estado.showGrid
+                    ? 'min-h-[38px] px-3 py-1 rounded-xl bg-[#0A192F] text-white border border-[#0A192F] font-mono text-[11px] font-bold inline-flex items-center gap-1.5 transition'
+                    : 'min-h-[38px] px-3 py-1 rounded-xl bg-white hover:bg-[#0A192F] text-[#0A192F] hover:text-white border border-[#0A192F]/12 font-mono text-[11px] font-bold inline-flex items-center gap-1.5 transition';
+            });
+
+            document.getElementById('btnAleatoria').addEventListener('click', () => {
+                const pool = PAISES.filter(p => p.iso2 !== estado.selectedIso);
+                const pick = pool[Math.floor(Math.random() * pool.length)];
+                if (pick) selectCountry(pick.iso2, true);
+            });
+
+            // Controles do mapa
+            document.querySelectorAll('.view-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    estado.viewMode = btn.getAttribute('data-view');
+                    document.querySelectorAll('.view-btn').forEach(b => {
+                        const act = b.getAttribute('data-view') === estado.viewMode;
+                        b.className = act
+                            ? 'view-btn min-h-[38px] px-3 py-1 rounded-lg bg-[#0A192F] text-white font-mono text-[11px] font-bold transition'
+                            : 'view-btn min-h-[38px] px-3 py-1 rounded-lg text-[#53647C] hover:text-[#0A192F] font-mono text-[11px] font-bold transition';
+                    });
+                    const c = getSelected();
+                    if (estado.viewMode === 'globe') estado.rotation = [-c.lng, -c.lat, 0];
+                    drawMap();
+                });
+            });
+
+            document.getElementById('btnFocarPais').addEventListener('click', () => {
+                const c = getSelected();
+                focusPointOnMap(c.lng, c.lat, 2.6);
+            });
+
+            document.getElementById('btnResetMapa').addEventListener('click', () => {
+                estado.zoomTransform = d3.zoomIdentity;
+                const c = getSelected();
+                estado.rotation = [-c.lng, -c.lat, 0];
+                if (estado.viewMode === 'flat') {
+                    svg.transition().duration(360).call(zoomBehavior.transform, d3.zoomIdentity);
+                } else {
+                    drawMap();
+                }
+            });
+
+            // Filtros do explorador
+            document.querySelectorAll('.exp-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    estado.explorerFilter = btn.getAttribute('data-filter');
+                    document.querySelectorAll('.exp-btn').forEach(b => {
+                        const act = b.getAttribute('data-filter') === estado.explorerFilter;
+                        b.className = act
+                            ? 'exp-btn min-h-[36px] px-3 py-1 rounded-lg bg-[#0A192F] text-white font-mono text-[11px] font-bold transition'
+                            : 'exp-btn min-h-[36px] px-3 py-1 rounded-lg bg-white hover:bg-[#EDE8DF] text-[#0A192F] border border-[#0A192F]/12 font-mono text-[11px] font-bold transition';
+                    });
+                    renderExplorer();
+                });
+            });
+
+            document.getElementById('inputBuscaExplorer').addEventListener('input', (e) => {
+                estado.explorerSearch = e.target.value;
+                renderExplorer();
+            });
+
+            // Copiar texto
+            document.getElementById('btnCopiar').addEventListener('click', () => {
+                const c = getSelected();
+                const profile = getCountryProfile(c, estado.extractedColors);
+                const cols = estado.extractedColors.map(col => `${col.nomeCor} (${col.hex}: ${col.pct.toFixed(1)}%)`).join(', ');
+                const txt = `${c.nome} — Bandeira (${profile.ratio}, adoção ${profile.adocao}) | ${profile.linhagemNome}. Cores: ${cols}. ${profile.resumo} — VitaleGeo`;
+                navigator.clipboard.writeText(txt).then(() => {
+                    document.getElementById('txtCopiar').textContent = 'Copiado';
+                    setTimeout(() => { document.getElementById('txtCopiar').textContent = 'Copiar'; }, 1800);
+                }).catch(() => {});
+            });
+
+            // Exportar Card PNG
+            document.getElementById('btnDownloadPNG').addEventListener('click', () => {
+                const c = getSelected();
+                const profile = getCountryProfile(c, estado.extractedColors);
+                const canvas = document.createElement('canvas');
+                canvas.width = 1200;
+                canvas.height = 675;
+                const ctx = canvas.getContext('2d');
+
+                ctx.fillStyle = '#F5F2EB';
+                ctx.fillRect(0, 0, 1200, 675);
+
+                ctx.fillStyle = '#53647C';
+                ctx.font = 'bold 18px "JetBrains Mono", monospace';
+                ctx.fillText('VITALEGEO · VEXILOLOGIA & HERÁLDICA', 70, 72);
+
+                ctx.fillStyle = '#0A192F';
+                ctx.font = '900 46px "Montserrat", sans-serif';
+                ctx.fillText(c.nome, 70, 136);
+
+                ctx.fillStyle = '#C8102E';
+                ctx.fillRect(70, 156, 130, 5);
+
+                ctx.fillStyle = '#FFFFFF';
+                ctx.strokeStyle = 'rgba(10,25,47,0.16)';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.roundRect(70, 190, 1060, 385, 20);
+                ctx.fill();
+                ctx.stroke();
+
+                // Desenha a bandeira à esquerda dentro do card
+                if (estado.flagLoadedImage) {
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.roundRect(108, 228, 360, 270, 10);
+                    ctx.clip();
+                    ctx.drawImage(estado.flagLoadedImage, 108, 228, 360, 270);
+                    ctx.restore();
+                    ctx.strokeStyle = 'rgba(10,25,47,0.2)';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.roundRect(108, 228, 360, 270, 10);
+                    ctx.stroke();
+                }
+
+                // Ficha técnica à direita da bandeira
+                ctx.fillStyle = '#53647C';
+                ctx.font = 'bold 15px "JetBrains Mono", monospace';
+                ctx.fillText(`PROPORÇÃO ${profile.ratio} · ADOÇÃO ${profile.adocao}`, 506, 250);
+
+                ctx.fillStyle = '#0A192F';
+                ctx.font = '800 24px "Montserrat", sans-serif';
+                ctx.fillText(profile.linhagemNome, 506, 286);
+
+                // Swatches de cores extraídas
+                const cols = estado.extractedColors.slice(0, 5);
+                cols.forEach((col, i) => {
+                    const bx = 506 + (i % 3) * 195;
+                    const by = 314 + Math.floor(i / 3) * 58;
+                    ctx.fillStyle = col.hex;
+                    ctx.strokeStyle = 'rgba(10,25,47,0.2)';
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.roundRect(bx, by, 34, 34, 6);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#0A192F';
+                    ctx.font = 'bold 14px "JetBrains Mono", monospace';
+                    ctx.fillText(col.hex, bx + 44, by + 15);
+                    ctx.fillStyle = '#53647C';
+                    ctx.font = '600 13px "JetBrains Mono", monospace';
+                    ctx.fillText(`${col.pct.toFixed(1)}%`, bx + 44, by + 32);
+                });
+
+                // Resumo simbólico
+                ctx.fillStyle = '#1F334E';
+                ctx.font = '600 18px "Montserrat", sans-serif';
+                const words = profile.resumo.split(' ');
+                let line = '', y = 456;
+                for (let i = 0; i < words.length; i++) {
+                    const test = line + words[i] + ' ';
+                    if (ctx.measureText(test).width > 580 && line) {
+                        ctx.fillText(line.trim(), 506, y);
+                        line = words[i] + ' ';
+                        y += 26;
+                        if (y > 540) break;
+                    } else {
+                        line = test;
+                    }
+                }
+                if (line && y <= 540) ctx.fillText(line.trim(), 506, y);
+
+                ctx.fillStyle = '#53647C';
+                ctx.font = 'bold 16px "JetBrains Mono", monospace';
+                ctx.fillText('vitalegeo.com.br/ferramentas/decodificador-bandeiras/', 70, 626);
+
+                const a = document.createElement('a');
+                a.download = `bandeira-${c.iso2}-vitalegeo.png`;
+                a.href = canvas.toDataURL('image/png');
+                a.click();
+            });
+
+            // Popover touch fallback
+            const btnInfo = document.getElementById('btnInfoPopover');
+            const popoverBox = btnInfo ? btnInfo.closest('.hover-info-container') : null;
+            if (btnInfo && popoverBox) {
+                btnInfo.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    popoverBox.classList.toggle('is-active');
+                });
+                document.addEventListener('click', (e) => {
+                    if (!popoverBox.contains(e.target)) popoverBox.classList.remove('is-active');
+                });
+            }
+
+            // Inicialização com suporte a ?pais=xx
+            try {
+                const paramIso = (new URL(location.href).searchParams.get('pais') || '').toLowerCase();
+                if (paramIso && paisByIso.has(paramIso)) {
+                    estado.selectedIso = paramIso;
+                    const pInit = paisByIso.get(paramIso);
+                    document.getElementById('inputPais').value = pInit.nome;
+                    document.getElementById('flagInput').src = `/assets/flags/${pInit.iso2}.svg`;
+                }
+            } catch {}
+
+            window.addEventListener('resize', drawMap);
+
+            d3.json('/data/maps/countries-110m.json').then(world => {
+                const feats = topojson.feature(world, world.objects.countries).features
+                    .filter(f => !(f.properties && f.properties.name === 'Antarctica'));
+                worldFeatures = feats;
+                mapearFeatures(feats);
+                const loader = document.getElementById('loadingMap');
+                if (loader) loader.style.display = 'none';
+                renderAll();
+            }).catch(() => {
+                const loader = document.getElementById('loadingMap');
+                if (loader) loader.innerHTML = '<span class="text-xs font-mono text-[#C8102E]">Erro ao carregar malha cartográfica local.</span>';
+                renderAll();
+            });
+        })();
+    </script>
+</body>
+</html>
