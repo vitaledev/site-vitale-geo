@@ -1,5 +1,5 @@
 // BANCO DE DADOS DE VÍDEOS - VITALEGEO
-// Total: 17 Longos + 205 Shorts
+// Total: 17 Longos + 206 Shorts
 
 // 1. VÍDEOS LONGOS (Análises, Documentários - Formato 16:9)
 const videosLongos = [
@@ -24,6 +24,7 @@ const videosLongos = [
 
 // 2. SHORTS (Vídeos Curtos Verticais - Formato 9:16)
 const videosShorts = [
+    { titulo: "Qual o país mais seco do mundo?", id: "VyiF1JelT-s", link: "https://www.youtube.com/watch?v=VyiF1JelT-s" },
     { titulo: "Por que o Marrocos muda de tamanho de um mapa para outro?", id: "Np2dyc6BKPA", link: "https://www.youtube.com/watch?v=Np2dyc6BKPA" },
     { titulo: "Qual é o maior país do mundo formado só por ilhas?", id: "Im_KSpk-oQk", link: "https://www.youtube.com/watch?v=Im_KSpk-oQk" },
     { titulo: "Qual o país com a maior rede de metro do mundo?", id: "TfYahta_JZA", link: "https://www.youtube.com/watch?v=TfYahta_JZA" },
