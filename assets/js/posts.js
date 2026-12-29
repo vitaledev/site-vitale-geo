@@ -3,6 +3,86 @@
 
 const blogPosts = [
     {
+        titulo: "Como o Equador Perdeu Metade do Território Amazônico Até Fixar Suas Fronteiras Atuais?",
+        categoria: "História",
+        data: "29 Dez 2026 - 07:30",
+        img: "/assets/img/blog/historia-do-equador-gran-colombia-protocolo-do-rio-1942-fronteiras.png",
+        link: "historia-do-equador-gran-colombia-protocolo-do-rio-1942-fronteiras/",
+        resumo: "Da dissolução da Grã-Colômbia em 1830 ao Protocolo do Rio (1942) e ao Acordo de Brasília (1998): entenda como nasceu o mapa de 276.841 km² do Equador."
+    },
+    {
+        titulo: "Por Que Um País Cercado Pela Índia Virou Disputa Portuária Entre China e Japão no Golfo de Bengala?",
+        categoria: "Geopolítica",
+        data: "29 Dez 2026 - 09:15",
+        img: "/assets/img/blog/geopolitica-de-bangladesh-delta-bengala-india-china-mar-bengala.jpg",
+        link: "geopolitica-de-bangladesh-delta-bengala-india-china-mar-bengala/",
+        resumo: "Com 4.096 km de fronteira com a Índia em três lados, Bangladesh atrai o porto japonês de Matarbari (18,5 m) e obras chinesas em Payra no Golfo de Bengala."
+    },
+    {
+        titulo: "Como a Quarta Maior Reserva de Gás do Planeta Transformou a Geoeconomia do Turcomenistão?",
+        categoria: "Geoeconomia",
+        data: "29 Dez 2026 - 11:00",
+        img: "/assets/img/blog/geoeconomia-do-turcomenistao-gas-natural-galkynysh-mar-caspio.png",
+        link: "geoeconomia-do-turcomenistao-gas-natural-galkynysh-mar-caspio/",
+        resumo: "Apoiado no megacampo de Galkynysh (27,4 trilhões de m³) e em dutos para a China, o Turcomenistão busca novas saídas pelo Mar Cáspio e pelo projeto TAPI."
+    },
+    {
+        titulo: "Como o Corredor de 7.200 Quilômetros Quer Ligar a Rússia à Índia Sem Passar Pelo Canal de Suez?",
+        categoria: "Geopolítica",
+        data: "29 Dez 2026 - 12:45",
+        img: "/assets/img/blog/corredor-norte-sul-instc-russia-ira-india-mar-caspio-suez.jpg",
+        link: "corredor-norte-sul-instc-russia-ira-india-mar-caspio-suez/",
+        resumo: "De Mumbai a São Petersburgo via Irã, Cáspio e Azerbaijão: entenda como o corredor INSTC corta até 40% do tempo marítimo tradicional pelo Canal de Suez."
+    },
+    {
+        titulo: "Por Que o Estreito de Øresund Entre Dinamarca e Suécia É Um dos Gargalos Mais Vigiados da Europa?",
+        categoria: "Geopolítica",
+        data: "29 Dez 2026 - 14:30",
+        img: "/assets/img/blog/estreito-de-oresund-dinamarca-suecia-ponte-tunel-mar-baltico.jpg",
+        link: "estreito-de-oresund-dinamarca-suecia-ponte-tunel-mar-baltico/",
+        resumo: "Com apenas 4 km no trecho mais estreito e uma ponte-túnel de 16 km, o Øresund decide quem entra e sai do Mar Báltico sob a Convenção de 1857."
+    },
+    {
+        titulo: "Por Que Uma Vila Foi Cortada ao Meio Por Uma Fronteira Entre a Eslováquia e a Ucrânia?",
+        categoria: "Fronteiras",
+        data: "29 Dez 2026 - 16:15",
+        img: "/assets/img/blog/vila-dividida-fronteira-eslovaquia-ucrania-slemence-1946.jpg",
+        link: "vila-dividida-fronteira-eslovaquia-ucrania-slemence-1946/",
+        resumo: "Em 1946, o traçado soviético partiu Nagyszelmenc entre Tchecoslováquia e URSS: famílias separadas por metros só voltaram a cruzar a rua em 2005."
+    },
+    {
+        titulo: "Por Que Um Planalto de 89 Quilômetros Quadrados Coloca Índia, China e Butão Frente a Frente?",
+        categoria: "Fronteiras",
+        data: "29 Dez 2026 - 18:00",
+        img: "/assets/img/blog/planalto-de-doklam-triplice-fronteira-india-china-butao-chumbi.png",
+        link: "planalto-de-doklam-triplice-fronteira-india-china-butao-chumbi/",
+        resumo: "Cravado abaixo do Vale de Chumbi e acima do Corredor de Siliguri (22 km), o Planalto de Doklam desencadeou um impasse militar de 73 dias no Himalaia."
+    },
+    {
+        titulo: "Por Que o Paquistão Abandonou Karachi no Litoral Para Construir Islamabad aos Pés do Himalaia?",
+        categoria: "Urbanismo",
+        data: "29 Dez 2026 - 19:30",
+        img: "/assets/img/blog/islamabad-paquistao-capital-planejada-karachi-himalaia-1960.jpg",
+        link: "islamabad-paquistao-capital-planejada-karachi-himalaia-1960/",
+        resumo: "Em 1960, o Paquistão trocou o porto de Karachi por uma capital planejada por Constantinos Doxiadis em 906 km² ao pé das Colinas de Margalla."
+    },
+    {
+        titulo: "Por Que Cinco Países Europeus Usam a Mesma Cruz Deslocada Para a Esquerda em Suas Bandeiras?",
+        categoria: "Curiosidades",
+        data: "29 Dez 2026 - 21:00",
+        img: "/assets/img/blog/cruz-nordica-bandeiras-dinamarca-suecia-noruega-vexilologia.jpg",
+        link: "cruz-nordica-bandeiras-dinamarca-suecia-noruega-vexilologia/",
+        resumo: "Nascida com o Dannebrog de 1219 e difundida pela União de Kalmar, a Cruz Nórdica une hoje Dinamarca, Suécia, Noruega, Finlândia e Islândia no mapa."
+    },
+    {
+        titulo: "Quais São os Dez Países Que Mais Exportam Gás Natural Liquefeito no Mundo?",
+        categoria: "Rankings",
+        data: "29 Dez 2026 - 22:30",
+        img: "/assets/img/blog/ranking-maiores-exportadores-gnl-do-mundo-igu.jpg",
+        link: "ranking-maiores-exportadores-gnl-do-mundo-igu/",
+        resumo: "De 109,1 milhões de toneladas dos EUA à disputa entre Catar (80,5 Mt) e Austrália (78,8 Mt): conheça o Top 10 dos maiores exportadores de GNL do planeta."
+    },
+    {
         titulo: "Como o Uruguai Nasceu Como Estado-Tampão e Fixou Suas Fronteiras Com Brasil e Argentina?",
         categoria: "História",
         data: "25 Dez 2026 - 07:30",

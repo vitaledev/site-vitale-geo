@@ -1,6 +1,14 @@
 // BANCO DE DADOS DE JOGOS — VITALEGEO ARCADE
 const gamesDB = [
     {
+        titulo: "Rumo da Bússola",
+        desc: "Para voar de São Francisco a Dubai ou de Londres a Los Angeles em linha reta pelo globo, qual ponto cardeal você segue? Desmascare as ilusões de direção de Mercator.",
+        icon: "ph-fill ph-compass",
+        cover: "/assets/img/jogos/rumo-da-bussola.svg",
+        link: "/jogos/rumo-da-bussola/",
+        badge: "DESAFIO DIÁRIO"
+    },
+    {
         titulo: "Quantos Cabem?",
         desc: "Quantos Portugais cabem no Brasil? Quantas Groenlândias cabem no Brasil? Estime a proporção territorial real dos países sem a distorção de Mercator.",
         icon: "ph-fill ph-squares-four",

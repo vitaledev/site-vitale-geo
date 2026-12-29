@@ -385,5 +385,16 @@ export const toolsDB: ToolItem[] = [
     categoria: "Vexilologia & Bandeiras",
     badge: "VEXILOLOGIA",
     tags: ["simbolos das bandeiras", "significado das cores", "vexilologia", "decodificador de bandeiras", "brasil estrelas", "mocambique ak47", "nepal bandeira", "hex cores", "heraldica", "proporcoes"]
+  },
+  {
+    id: "filtro-cores-proporcoes",
+    titulo: "Filtro por Paleta de Cores e Proporções Raras",
+    desc: "Filtre 198 bandeiras por combinações exatas de cores, tons raros como roxo e laranja, número de pigmentos e proporções geométricas incomuns como 1:1, 11:28 e Nepal.",
+    icon: "ph-bold ph-funnel",
+    cover: "/assets/img/atlas/ferramentas/filtro-cores-proporcoes.webp",
+    link: "/ferramentas/filtro-cores-proporcoes/",
+    categoria: "Vexilologia & Bandeiras",
+    badge: "CORES & PROPORÇÕES",
+    tags: ["filtro de bandeiras", "cores das bandeiras", "proporcoes raras", "bandeira roxa", "bandeira quadrada", "suica vaticano 1:1", "nepal bandeira", "catar 11:28", "vexilologia", "paleta hex"]
   }
 ];

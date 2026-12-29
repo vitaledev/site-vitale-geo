@@ -94,6 +94,21 @@ export const videosLongos: VideoItem[] = [
 
 export const videosShorts: VideoItem[] = [
   {
+    "titulo": "Qual o país mais seco do mundo?",
+    "id": "VyiF1JelT-s",
+    "link": "https://www.youtube.com/watch?v=VyiF1JelT-s"
+  },
+  {
+    "titulo": "Por que o Marrocos muda de tamanho de um mapa para outro?",
+    "id": "Np2dyc6BKPA",
+    "link": "https://www.youtube.com/watch?v=Np2dyc6BKPA"
+  },
+  {
+    "titulo": "Qual é o maior país do mundo formado só por ilhas?",
+    "id": "Im_KSpk-oQk",
+    "link": "https://www.youtube.com/watch?v=Im_KSpk-oQk"
+  },
+  {
     "titulo": "Qual o país com a maior rede de metro do mundo?",
     "id": "TfYahta_JZA",
     "link": "https://www.youtube.com/watch?v=TfYahta_JZA"

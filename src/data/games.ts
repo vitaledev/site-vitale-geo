@@ -12,6 +12,17 @@ export interface GameItem {
 
 export const gamesDB: GameItem[] = [
   {
+    id: "rumo-da-bussola",
+    titulo: "Rumo da Bússola",
+    desc: "Para voar de São Francisco a Dubai ou de Londres a Los Angeles em linha reta pelo globo, qual ponto cardeal você segue? Desmascare as ilusões de direção de Mercator.",
+    icon: "ph-fill ph-compass",
+    cover: "/assets/img/atlas/jogos/rumo-da-bussola.webp",
+    link: "/jogos/rumo-da-bussola/",
+    categoria: "Mapa Mudo & Localização",
+    badge: "DESAFIO DIÁRIO",
+    tags: ["rumo da bussola", "azimute geodesico", "ortodromia", "circulo maximo", "direcao cardeal", "mercator", "diario", "sobrevivencia", "blitz"]
+  },
+  {
     id: "quantos-cabem",
     titulo: "Quantos Cabem?",
     desc: "Quantos Portugais cabem no Brasil? Quantas Groenlândias cabem no Brasil? Estime a proporção territorial real dos países sem a distorção de Mercator.",

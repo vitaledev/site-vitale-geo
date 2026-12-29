@@ -237,5 +237,12 @@ const toolsDB = [
         icon: "ph-bold ph-swatches",
         cover: "/assets/img/ferramentas/decodificador-bandeiras.svg",
         link: "/ferramentas/decodificador-bandeiras/"
+    },
+    {
+        titulo: "Filtro por Paleta de Cores e Proporções Raras",
+        desc: "Filtre 198 bandeiras por combinações exatas de cores, tons raros como roxo e laranja, e proporções incomuns como 1:1, 11:28 e Nepal.",
+        icon: "ph-bold ph-funnel",
+        cover: "/assets/img/ferramentas/filtro-cores-proporcoes.svg",
+        link: "/ferramentas/filtro-cores-proporcoes/"
     }
 ];

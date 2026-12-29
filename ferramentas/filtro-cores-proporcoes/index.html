@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth bg-[#F5F2EB]">
+<head>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="canonical" href="https://www.vitalegeo.com.br/ferramentas/filtro-cores-proporcoes/">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filtro por Paleta de Cores e Proporções Raras | VitaleGeo</title>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="alternate" type="application/rss+xml" title="VitaleGeo | Feed RSS" href="https://www.vitalegeo.com.br/rss.xml">
+    <meta name="description" content="Filtre as 198 bandeiras nacionais por combinações exatas de cores, tons raros como roxo e laranja, número de pigmentos e proporções geométricas incomuns (1:1, 11:28, Nepal).">
+    <meta name="keywords" content="filtro de bandeiras, cores das bandeiras, bandeira com roxo, bandeira quadrada 1:1, suica vaticano, nepal bandeira, catar 11:28, proporcoes bandeiras, vexilologia, vitalegeo">
+
+    <!-- Open Graph / Redes Sociais -->
+    <meta property="og:title" content="Filtro por Paleta de Cores e Proporções Raras | VitaleGeo">
+    <meta property="og:description" content="Descubra quais bandeiras têm só duas cores, quais usam roxo ou laranja e compare proporções geométricas raras como 1:1, 11:28 e o recorte do Nepal.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.vitalegeo.com.br/ferramentas/filtro-cores-proporcoes/">
+    <meta property="og:image" content="https://www.vitalegeo.com.br/assets/img/ferramentas/filtro-cores-proporcoes.svg">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Filtro por Paleta de Cores e Proporções Raras | VitaleGeo">
+    <meta name="twitter:description" content="Filtre 198 bandeiras por paletas de cores exatas e proporções geométricas raras no mapa mundial.">
+    <meta name="twitter:image" content="https://www.vitalegeo.com.br/assets/img/ferramentas/filtro-cores-proporcoes.svg">
+
+    <!-- Google AdSense Oficial VitaleGeo -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6879770260785828" crossorigin="anonymous"></script>
+
+    <!-- Tailwind CSS & Estilos VitaleGeo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/assets/css/style.css">
+
+    <!-- Tipografia Oficial VitaleGeo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- D3.js v7 & TopoJSON -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://unpkg.com/topojson-client@3"></script>
+
+    <!-- Cérebro Geográfico Local & Telemetria -->
+    <script src="/assets/js/cerebro-geo.js"></script>
+    <script defer src="/assets/js/measure.js"></script>
+
+    <!-- Schema.org Estruturado -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Filtro por Paleta de Cores e Proporções Raras",
+      "url": "https://www.vitalegeo.com.br/ferramentas/filtro-cores-proporcoes/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "pt-BR",
+      "description": "Motor de filtragem vexilológica para explorar as 198 bandeiras nacionais por combinações de cores, códigos HEX, quantidade de pigmentos e proporções geométricas oficiais.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "VitaleGeo"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      }
+    }
+    </script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'system-ui', 'sans-serif'],
+                        heading: ['Montserrat', 'system-ui', 'sans-serif'],
+                        display: ['Orbitron', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    },
+                    colors: {
+                        geoBg: '#F5F2EB',
+                        geoCard: '#FFFFFF',
+                        geoNavy: '#0A192F',
+                        geoSage: '#A8C3A6',
+                        geoRed: '#C8102E',
+                        geoSlate: '#53647C'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .dropdown-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .dropdown-scroll::-webkit-scrollbar-thumb {
+            background: rgba(10, 25, 47, 0.25);
+            border-radius: 9999px;
+        }
+        .sphere-ocean {
+            fill: #EAF0F6;
+            stroke: #0A192F;
+            stroke-width: 1.1;
+            stroke-opacity: 0.28;
+        }
+        .graticule-line {
+            fill: none;
+            stroke: #0A192F;
+            stroke-width: 0.45;
+            stroke-opacity: 0.1;
+            pointer-events: none;
+        }
+        .country-poly {
+            stroke: #0A192F;
+            stroke-width: 0.5;
+            stroke-opacity: 0.34;
+            cursor: pointer;
+            transition: opacity 0.16s ease, stroke-width 0.16s ease;
+        }
+        .country-poly:hover {
+            opacity: 0.86;
+            stroke-width: 1.25;
+            stroke-opacity: 0.9;
+        }
+        .color-chip {
+            transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+        }
+        .color-chip:active {
+            transform: scale(0.97);
+        }
+        .ratio-shape-btn {
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, background-color 0.2s ease;
+        }
+        .ratio-shape-btn:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body data-atlas="ferramentas" class="bg-[#F5F2EB] text-[#0A192F] font-sans antialiased selection:bg-[#C8102E] selection:text-white min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+    <!-- Navegação Flutuante em Pílula -->
+    <nav class="floating-pill-nav">
+        <div class="px-4 sm:px-6 h-16 flex justify-between items-center w-full">
+            <a href="/" class="flex items-center gap-2.5 group" aria-label="VitaleGeo Início">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center text-[#0A192F] group-hover:text-[#C8102E] group-hover:scale-105 transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" class="w-full h-full" fill="none">
+                        <path stroke="currentColor" stroke-width="15" stroke-linecap="butt" stroke-linejoin="miter" d="M 193 63 A 92 92 0 1 0 220 128 L 154 128" />
+                        <rect x="123" y="14" width="10" height="20" rx="2" fill="currentColor"/>
+                        <rect x="123" y="222" width="10" height="20" rx="2" fill="currentColor"/>
+                        <rect x="14" y="123" width="20" height="10" rx="2" fill="currentColor"/>
+                        <ellipse cx="128" cy="128" rx="48" ry="92" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5" opacity="0.4"/>
+                        <line x1="128" y1="36" x2="128" y2="220" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 5" opacity="0.35"/>
+                        <line x1="36" y1="128" x2="136" y2="128" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5" opacity="0.4"/>
+                        <path fill="currentColor" d="M 74 76 L 94 76 L 118 156 L 142 76 L 162 76 L 128 180 C 124 190 112 190 108 180 Z"/>
+                    </svg>
+                </div>
+                <span class="text-base sm:text-lg font-['Orbitron',sans-serif] font-black tracking-wider leading-none text-[#0A192F] group-hover:text-[#C8102E] transition">
+                    VITALEGEO
+                </span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-1 text-xs font-medium text-[#53647C] bg-white/75 p-1 rounded-full border border-[#0A192F]/10 shadow-sm">
+                <a href="/" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Início</a>
+                <a href="/blog" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Posts</a>
+                <a href="/ferramentas" class="px-3 py-1 rounded-full text-[#0A192F] bg-white font-semibold shadow-xs">Ferramentas</a>
+                <a href="/jogos" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Jogos</a>
+                <a href="/videos" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Vídeos</a>
+            </div>
+
+            <a href="/ferramentas" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0A192F] hover:text-[#C8102E] transition px-3 min-h-[44px] sm:min-h-[36px] rounded-full bg-white border border-[#0A192F]/10 shadow-sm">
+                <i class="ph-bold ph-arrow-left"></i>
+                <span class="hidden sm:inline">Ferramentas</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Grade Desktop 3 Colunas com AdSense Lateral Não Intrusivo -->
+    <div class="w-full max-w-[1700px] mx-auto flex justify-center gap-6 px-4 pt-28 sm:pt-32 pb-12">
+
+        <!-- Skyscraper AdSense Lateral Esquerdo (Desktop xl:) -->
+        <aside class="hidden xl:flex flex-col w-[160px] 2xl:w-[200px] shrink-0 sticky top-24 h-[600px] items-center justify-center bg-white/50 rounded-xl border border-[#0A192F]/10 overflow-hidden text-center text-xs text-[#53647C]">
+            <ins class="adsbygoogle"
+                 style="display:inline-block;width:160px;height:600px"
+                 data-ad-client="ca-pub-6879770260785828"
+                 data-ad-slot="5140105675"></ins>
+            <script>
+                 try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+            </script>
+        </aside>
+
+        <!-- Área Principal da Ferramenta -->
+        <main class="max-w-5xl flex-1 w-full min-w-0">
+
+            <!-- Cabeçalho Enxuto com Popover Explicativo -->
+            <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 pb-4 border-b border-[#0A192F]/12">
+                <div>
+                    <span class="text-[11px] font-mono font-semibold uppercase tracking-[0.15em] text-[#C8102E] block mb-1">
+                        Vexilologia &amp; Geometria
+                    </span>
+                    <h1 class="text-2xl sm:text-3xl font-heading font-extrabold text-[#0A192F] tracking-tight">
+                        Filtro por Paleta de Cores e Proporções Raras
+                    </h1>
+                    <p class="text-xs sm:text-sm text-[#53647C] mt-1 max-w-2xl">
+                        Combine cores exatas, isole raridades cromáticas e compare formatos oficiais de todas as 198 bandeiras nacionais.
+                    </p>
+                </div>
+
+                <div class="hover-info-container self-start sm:self-end shrink-0">
+                    <button type="button" id="btnInfoPopover" class="hover-info-trigger min-h-[44px] sm:min-h-[38px]" aria-label="Critérios de cor e proporção">
+                        <i class="ph-bold ph-info text-[#C8102E]"></i>
+                        <span>Como funciona?</span>
+                    </button>
+                    <div class="hover-info-popover">
+                        <h4 class="font-heading font-bold text-[#0A192F] text-xs uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <i class="ph-fill ph-funnel text-[#C8102E]"></i> Lógica Cromática e Geométrica
+                        </h4>
+                        <p class="mb-2 text-[#1F334E]">
+                            As paletas de cada bandeira foram extraídas diretamente dos vetores oficiais, medindo o percentual de área de cada pigmento.
+                        </p>
+                        <ul class="space-y-1.5 text-[11px] text-[#53647C] border-t border-[#0A192F]/10 pt-2">
+                            <li><strong>Contém todas:</strong> exibe bandeiras que possuem todas as cores selecionadas (e possivelmente outras).</li>
+                            <li><strong>Apenas estas:</strong> restringe a busca a bandeiras formadas exclusivamente pelas cores marcadas.</li>
+                            <li><strong>Microdetalhes de brasões:</strong> ativa tons presentes em escudos e emblemas pequenos, como o arco-íris na Nicarágua e El Salvador.</li>
+                            <li><strong>Proporção (Altura:Largura):</strong> segue o formato constitucional oficial (1:1 na Suíça e Vaticano, 11:28 no Catar, 7:10 no Brasil).</li>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Descobertas Rápidas (Atalhos Virais) -->
+            <section class="mb-5" aria-label="Atalhos de curiosidades vexilológicas">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#53647C] flex items-center gap-1.5">
+                        <i class="ph-bold ph-sparkle text-[#C8102E]"></i> Filtros Rápidos
+                    </span>
+                    <button type="button" id="btnLimparTudo" class="hidden text-[11px] font-mono font-bold text-[#C8102E] hover:underline inline-flex items-center gap-1 min-h-[32px]">
+                        <i class="ph-bold ph-x"></i>
+                        <span>Limpar filtros</span>
+                    </button>
+                </div>
+                <div id="presetsWrap" class="flex flex-wrap gap-2"></div>
+            </section>
+
+            <!-- Painel Construtor de Filtros -->
+            <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm p-4 sm:p-5 mb-5" aria-label="Construtor de filtros de cor e proporção">
+                <!-- Linha 1: Modo Lógico + Swatches de Cor -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 mb-4 border-b border-[#0A192F]/10">
+                    <div>
+                        <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#53647C] block mb-2">
+                            1. Selecione as Cores
+                        </span>
+                        <div id="colorChipsWrap" class="flex flex-wrap gap-2"></div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row lg:flex-col gap-2 shrink-0">
+                        <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#53647C] block">
+                            Modo de Combinação
+                        </span>
+                        <div class="inline-flex bg-[#F5F2EB] p-1 rounded-xl border border-[#0A192F]/12">
+                            <button type="button" data-mode="all" class="mode-btn min-h-[38px] px-3 py-1 rounded-lg bg-[#0A192F] text-white font-mono text-[11px] font-bold transition">Contém</button>
+                            <button type="button" data-mode="only" class="mode-btn min-h-[38px] px-3 py-1 rounded-lg text-[#53647C] hover:text-[#0A192F] font-mono text-[11px] font-bold transition">Apenas estas</button>
+                            <button type="button" data-mode="exclude" class="mode-btn min-h-[38px] px-3 py-1 rounded-lg text-[#53647C] hover:text-[#0A192F] font-mono text-[11px] font-bold transition">Excluir</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Linha 2: Proporção + Quantidade de Cores + Continente + Busca + Microdetalhes -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
+                    <div>
+                        <label for="selProporcao" class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#53647C] block mb-1.5">
+                            2. Proporção Oficial
+                        </label>
+                        <select id="selProporcao" class="w-full min-h-[44px] px-3 py-2 bg-[#F5F2EB]/70 border border-[#0A192F]/15 rounded-xl text-xs font-bold text-[#0A192F] focus:outline-none focus:ring-2 focus:ring-[#0A192F]/25">
+                            <option value="all">Todas as proporções (198)</option>
+                            <option value="raras">Todas as proporções raras / únicas</option>
+                            <option value="1:1">1:1 — Quadrada perfeita (2)</option>
+                            <option value="1.219:1">1.219:1 — Não-retangular (Nepal)</option>
+                            <option value="11:28">11:28 — Ultra-alongada (Catar)</option>
+                            <option value="1:1.618">1:1.618 — Proporção Áurea (Togo)</option>
+                            <option value="7:10">7:10 — Módulos 14×20 (Brasil)</option>
+                            <option value="28:37">28:37 — Dannebrog (Dinamarca)</option>
+                            <option value="18:25">18:25 (Islândia)</option>
+                            <option value="11:18">11:18 (Finlândia)</option>
+                            <option value="8:11">8:11 (Noruega &amp; Israel)</option>
+                            <option value="10:19">10:19 (EUA, Libéria, Marshall, Micronésia)</option>
+                            <option value="13:15">13:15 (Bélgica)</option>
+                            <option value="4:5">4:5 (Mônaco)</option>
+                            <option value="6:7">6:7 (Níger)</option>
+                            <option value="5:7">5:7 (Albânia)</option>
+                            <option value="4:7">4:7 (México &amp; Irã)</option>
+                            <option value="5:8">5:8 (Suécia, Argentina, Guatemala, Palau)</option>
+                            <option value="3:4">3:4 (Gabão, Papua, RD Congo, San Marino)</option>
+                            <option value="3:5">3:5 (Alemanha, Costa Rica, Guiana...)</option>
+                            <option value="1:2">1:2 — Alongada dupla</option>
+                            <option value="2:3">2:3 — Retangular clássica</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="selQtdCores" class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#53647C] block mb-1.5">
+                            3. Número de Cores
+                        </label>
+                        <select id="selQtdCores" class="w-full min-h-[44px] px-3 py-2 bg-[#F5F2EB]/70 border border-[#0A192F]/15 rounded-xl text-xs font-bold text-[#0A192F] focus:outline-none focus:ring-2 focus:ring-[#0A192F]/25">
+                            <option value="all">Qualquer quantidade</option>
+                            <option value="2">Exatamente 2 cores</option>
+                            <option value="3">Exatamente 3 cores</option>
+                            <option value="4">Exatamente 4 cores</option>
+                            <option value="5+">5 ou mais cores</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="selContinente" class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#53647C] block mb-1.5">
+                            4. Continente
+                        </label>
+                        <select id="selContinente" class="w-full min-h-[44px] px-3 py-2 bg-[#F5F2EB]/70 border border-[#0A192F]/15 rounded-xl text-xs font-bold text-[#0A192F] focus:outline-none focus:ring-2 focus:ring-[#0A192F]/25">
+                            <option value="all">Todo o planeta</option>
+                            <option value="América do Sul">América do Sul</option>
+                            <option value="América do Norte">América do Norte</option>
+                            <option value="América Central">América Central &amp; Caribe</option>
+                            <option value="Europa">Europa</option>
+                            <option value="África">África</option>
+                            <option value="Ásia">Ásia</option>
+                            <option value="Oceania">Oceania</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="inputBusca" class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#53647C] block mb-1.5">
+                            5. Buscar País
+                        </label>
+                        <input id="inputBusca" type="text" autocomplete="off" placeholder="Ex: Brasil, Suíça, Catar..."
+                               class="w-full min-h-[44px] px-3 py-2 bg-[#F5F2EB]/70 border border-[#0A192F]/15 rounded-xl text-xs font-bold text-[#0A192F] placeholder-[#53647C] focus:outline-none focus:ring-2 focus:ring-[#0A192F]/25">
+                    </div>
+                </div>
+
+                <!-- Linha 3: Toggle Microdetalhes + Compartilhar -->
+                <div class="mt-4 pt-3.5 border-t border-[#0A192F]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <label class="inline-flex items-center gap-2.5 cursor-pointer select-none min-h-[38px]">
+                        <input id="chkMicro" type="checkbox" class="w-4 h-4 accent-[#C8102E] rounded cursor-pointer">
+                        <span class="text-xs font-semibold text-[#0A192F]">
+                            Incluir microdetalhes de brasões <span class="text-[#53647C] font-normal">(ex: arco-íris na Nicarágua e El Salvador)</span>
+                        </span>
+                    </label>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <a id="btnShareWhatsApp" href="#" target="_blank" rel="noopener noreferrer"
+                           class="min-h-[44px] px-4 py-2 rounded-xl bg-[#0A192F] hover:bg-[#C8102E] text-white font-heading font-bold text-xs inline-flex items-center justify-center gap-1.5 transition shadow-sm">
+                            <i class="ph-bold ph-whatsapp-logo text-base"></i>
+                            <span>Compartilhar no WhatsApp</span>
+                        </a>
+                        <button type="button" id="btnDownloadPNG"
+                                class="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F5F2EB] hover:bg-[#C8102E] text-[#0A192F] hover:text-white border border-[#0A192F]/15 font-mono font-bold text-xs inline-flex items-center justify-center gap-1.5 transition">
+                            <i class="ph-bold ph-image"></i>
+                            <span>Card PNG</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4 KPIs em Tempo Real -->
+            <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5" aria-label="Resumo estatístico do filtro">
+                <div class="bg-white rounded-xl p-4 border border-[#0A192F]/12 shadow-sm">
+                    <span class="font-mono text-[10px] uppercase tracking-wider text-[#53647C] block">Bandeiras Filtradas</span>
+                    <div class="mt-2 flex items-baseline gap-1.5">
+                        <span class="font-display font-black text-2xl sm:text-3xl text-[#C8102E]" id="kpiTotal">—</span>
+                        <span class="font-mono text-xs text-[#53647C]">/ 198</span>
+                    </div>
+                    <span id="kpiPct" class="font-mono text-[10.5px] text-[#53647C] mt-1.5 block leading-snug">—</span>
+                </div>
+
+                <div class="bg-white rounded-xl p-4 border border-[#0A192F]/12 shadow-sm">
+                    <span class="font-mono text-[10px] uppercase tracking-wider text-[#53647C] block">Proporção Líder</span>
+                    <div class="mt-2 font-display font-black text-2xl sm:text-3xl text-[#0A192F]" id="kpiRatioLider">—</div>
+                    <span id="kpiRatioNota" class="font-mono text-[10.5px] text-[#53647C] mt-1.5 block leading-snug">—</span>
+                </div>
+
+                <div class="bg-white rounded-xl p-4 border border-[#0A192F]/12 shadow-sm">
+                    <span class="font-mono text-[10px] uppercase tracking-wider text-[#53647C] block">Cor Predominante</span>
+                    <div class="mt-2 font-heading font-extrabold text-base sm:text-lg text-[#0A192F] flex items-center gap-2" id="kpiCorLider">—</div>
+                    <span id="kpiCorNota" class="font-mono text-[10.5px] text-[#53647C] mt-1.5 block leading-snug">—</span>
+                </div>
+
+                <div class="bg-white rounded-xl p-4 border border-[#0A192F]/12 shadow-sm">
+                    <span class="font-mono text-[10px] uppercase tracking-wider text-[#53647C] block">Maior Concentração</span>
+                    <div class="mt-2 font-heading font-extrabold text-base sm:text-lg text-[#0A192F] leading-snug truncate" id="kpiContLider">—</div>
+                    <span id="kpiContNota" class="font-mono text-[10.5px] text-[#53647C] mt-1.5 block leading-snug">—</span>
+                </div>
+            </section>
+
+            <!-- Comparador Visual de Proporções Geométricas -->
+            <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm overflow-hidden mb-5" aria-label="Comparador geométrico de proporções">
+                <div class="px-4 sm:px-5 py-3 border-b border-[#0A192F]/10 bg-[#F5F2EB]/45 flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 class="font-heading font-bold text-sm sm:text-base text-[#0A192F]">
+                            Comparador Geométrico de Proporções (Altura Base H Idêntica)
+                        </h2>
+                        <p class="text-[11px] font-mono text-[#53647C]">
+                            Toque em qualquer formato abaixo para filtrar as bandeiras com aquela razão exata
+                        </p>
+                    </div>
+                    <span class="font-mono text-[10.5px] font-bold text-[#C8102E] bg-white px-2.5 py-1 rounded-lg border border-[#0A192F]/10">
+                        1:1 até 11:28
+                    </span>
+                </div>
+                <div id="ratioVisualStrip" class="p-4 sm:p-5 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5 items-end"></div>
+            </section>
+
+            <!-- Grade de Resultados + Inspetor Selecionado -->
+            <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm overflow-hidden mb-5" aria-label="Resultados filtrados de bandeiras">
+                <div class="px-4 sm:px-5 py-3 border-b border-[#0A192F]/10 bg-[#F5F2EB]/45 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#53647C]">
+                            Resultados
+                        </span>
+                        <span id="lblFiltroAtivo" class="text-xs font-bold text-[#0A192F]">Todas as 198 bandeiras</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <label for="selOrdem" class="sr-only">Ordenar resultados</label>
+                        <select id="selOrdem" class="min-h-[36px] px-2.5 py-1 rounded-lg bg-white border border-[#0A192F]/15 font-mono text-[11px] font-bold text-[#0A192F] focus:outline-none">
+                            <option value="nome">Ordem alfabética</option>
+                            <option value="largura-desc">Mais alongadas primeiro</option>
+                            <option value="largura-asc">Mais quadradas primeiro</option>
+                            <option value="cores-asc">Menos cores primeiro</option>
+                            <option value="cores-desc">Mais cores primeiro</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Painel do País Selecionado no Resultado -->
+                <div id="inspectorBox" class="hidden p-4 sm:p-5 border-b border-[#0A192F]/10 bg-[#F5F2EB]/55"></div>
+
+                <!-- Grid de Cards das Bandeiras -->
+                <div id="resultsGrid" class="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[640px] overflow-y-auto dropdown-scroll"></div>
+            </section>
+
+            <!-- Mapa Mundial de Distribuição do Filtro -->
+            <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm overflow-hidden mb-5" aria-label="Mapa mundial das bandeiras filtradas">
+                <div class="px-4 sm:px-5 py-3 border-b border-[#0A192F]/10 bg-[#F5F2EB]/45 flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 class="font-heading font-bold text-sm sm:text-base text-[#0A192F]" id="lblTituloMapa">
+                            Distribuição Geográfica do Filtro
+                        </h2>
+                        <p class="text-[11px] font-mono text-[#53647C]" id="lblSubMapa">
+                            Países destacados correspondem à combinação atual de cores e proporções
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="inline-flex bg-white p-0.5 rounded-xl border border-[#0A192F]/12">
+                            <button type="button" data-view="flat" class="view-btn min-h-[38px] px-3 py-1 rounded-lg bg-[#0A192F] text-white font-mono text-[11px] font-bold transition">Planisfério</button>
+                            <button type="button" data-view="globe" class="view-btn min-h-[38px] px-3 py-1 rounded-lg text-[#53647C] hover:text-[#0A192F] font-mono text-[11px] font-bold transition">Globo 3D</button>
+                        </div>
+                        <button type="button" id="btnResetMapa"
+                                class="min-h-[38px] px-3 py-1 rounded-xl bg-white hover:bg-[#0A192F] text-[#0A192F] hover:text-white border border-[#0A192F]/12 font-mono text-[11px] font-bold inline-flex items-center gap-1.5 transition">
+                            <i class="ph-bold ph-arrows-out-simple"></i>
+                            <span>Global</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="relative w-full h-[360px] sm:h-[430px] bg-[#F5F2EB]">
+                    <div id="loadingMap" class="absolute inset-0 flex flex-col items-center justify-center z-10 text-[#53647C] bg-[#F5F2EB]/90">
+                        <i class="ph-bold ph-spinner animate-spin text-2xl text-[#C8102E] mb-2"></i>
+                        <span class="text-xs font-mono">Carregando malha cartográfica local...</span>
+                    </div>
+                    <svg id="svgMapa" class="w-full h-full block"></svg>
+
+                    <div id="mapTooltip" class="hidden pointer-events-none absolute bottom-3 right-3 z-20 bg-[#0A192F] text-white rounded-xl px-3.5 py-2.5 shadow-lg max-w-[270px]">
+                        <div class="flex items-center gap-2">
+                            <img id="mttFlag" src="" alt="" class="w-5 h-3.5 object-cover rounded-[2px] border border-white/20 hidden">
+                            <span id="mttNome" class="font-heading font-bold text-xs truncate"></span>
+                        </div>
+                        <span id="mttStatus" class="font-mono text-[10px] text-[#A8C3A6] block mt-1"></span>
+                    </div>
+                </div>
+
+                <div class="px-4 py-2.5 border-t border-[#0A192F]/10 bg-[#F5F2EB]/40 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-[#53647C]">
+                    <div class="flex flex-wrap items-center gap-3.5">
+                        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 rounded-xs bg-[#C8102E] inline-block"></span> Corresponde ao filtro</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 rounded-xs bg-[#0A192F] inline-block"></span> País inspecionado</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 rounded-xs bg-white border border-[#0A192F]/35 inline-block"></span> Fora do filtro</span>
+                    </div>
+                    <span>Toque em um país no mapa para inspecionar sua paleta</span>
+                </div>
+            </section>
+
+            <!-- Banner AdSense Inferior Responsivo -->
+            <div class="w-full my-6 text-center min-h-[120px] sm:min-h-[250px] bg-white/50 rounded-xl border border-[#0A192F]/10 flex items-center justify-center overflow-hidden">
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-client="ca-pub-6879770260785828"
+                     data-ad-slot="5140105675"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"></ins>
+                <script>
+                     try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+                </script>
+            </div>
+
+            <!-- Box Discreto de Navegação Vexilológica -->
+            <div class="p-5 rounded-2xl bg-[#0A192F] text-white flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                    <h4 class="font-heading font-bold text-sm text-white">Quer decodificar cada símbolo e estrela de uma bandeira?</h4>
+                    <p class="text-xs text-slate-300 mt-1">Inspecione a história dos brasões, notas NAVA e linhagens heráldicas país por país.</p>
+                </div>
+                <a href="/ferramentas/decodificador-bandeiras/" class="min-h-[44px] px-4 py-2 rounded-xl bg-[#C8102E] hover:bg-[#A00D24] text-white font-heading font-bold text-xs inline-flex items-center gap-2 transition shadow-sm shrink-0">
+                    <i class="ph-bold ph-swatches"></i>
+                    <span>Abrir Decodificador</span>
+                </a>
+            </div>
+
+        </main>
+
+        <!-- Skyscraper AdSense Lateral Direito (Desktop xl:) -->
+        <aside class="hidden xl:flex flex-col w-[160px] 2xl:w-[200px] shrink-0 sticky top-24 h-[600px] items-center justify-center bg-white/50 rounded-xl border border-[#0A192F]/10 overflow-hidden text-center text-xs text-[#53647C]">
+            <ins class="adsbygoogle"
+                 style="display:inline-block;width:160px;height:600px"
+                 data-ad-client="ca-pub-6879770260785828"
+                 data-ad-slot="5140105675"></ins>
+            <script>
+                 try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+            </script>
+        </aside>
+
+    </div>
+
+    <!-- Rodapé VitaleGeo -->
+    <footer class="border-t border-[#0A192F]/10 bg-white py-8 px-6 text-center text-xs text-[#53647C]">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <span class="font-mono">© 2026 VitaleGeo — Observatório &amp; Cartografia Independente</span>
+            <div class="flex items-center gap-4">
+                <a href="/sobre" class="hover:text-[#0A192F] transition">Sobre</a>
+                <a href="/politica" class="hover:text-[#0A192F] transition">Privacidade</a>
+                <a href="/ferramentas" class="hover:text-[#0A192F] transition">Ferramentas</a>
+                <a href="/jogos" class="hover:text-[#0A192F] transition">Jogos</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            const CEREBRO = (window.CerebroGeo && window.CerebroGeo.paises) ? window.CerebroGeo.paises : [];
+            const norm = (s) => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+            // Dados verificados dos vetores oficiais (/assets/flags/*.svg) e razões constitucionais
+            const FLAG_DATA = {"br":{"r":"7:10","c":[["verde","#229E45",63.3],["amarelo","#F8E509",21.9],["azul","#2B49A3",14.1],["branco","#FFFFFF",0.6]],"m":[]},"ar":{"r":"5:8","c":[["azul","#74ACDF",68.8],["branco","#FFFFFF",30.7],["amarelo","#F6B40E",0.5]],"m":["laranja"]},"co":{"r":"2:3","c":[["amarelo","#FFE800",50.3],["azul","#00148E",24.8],["vermelho","#DA0010",24.8]],"m":[]},"pe":{"r":"2:3","c":[["vermelho","#D91023",66.7],["branco","#FFFFFF",33.3]],"m":[]},"cl":{"r":"2:3","c":[["vermelho","#D52B1E",50.2],["branco","#FFFFFF",32.7],["azul","#0039A6",17.1]],"m":["preto"]},"ve":{"r":"2:3","c":[["amarelo","#FFCC00",33.7],["vermelho","#CF142B",33.7],["azul","#00247D",31.9],["branco","#FFFFFF",0.8]],"m":[]},"ec":{"r":"2:3","c":[["amarelo","#FFE800",44.8],["vermelho","#DA0010",27.4],["azul","#00148E",21],["laranja","#984000",4.1],["branco","#FFFFFF",1.3],["verde","#AFFF7B",1.2]],"m":["preto"]},"bo":{"r":"15:22","c":[["vermelho","#D52B1E",34.9],["verde","#007934",34.4],["amarelo","#FFE000",29.7],["laranja","#E8A30E",0.7]],"m":["preto","branco","azul"]},"py":{"r":"11:20","c":[["vermelho","#D52B1E",34.2],["azul","#0038A8",34.2],["branco","#FFFFFF",31.5]],"m":["preto","verde","amarelo"]},"uy":{"r":"2:3","c":[["branco","#FFFFFF",61.5],["azul","#0038A8",36.5],["amarelo","#FCD116",2]],"m":["preto"]},"gy":{"r":"3:5","c":[["verde","#399408",52.8],["vermelho","#DE2110",18.6],["amarelo","#FFDE08",17.7],["branco","#FFFFFF",6.8],["preto","#000001",4.2]],"m":[]},"sr":{"r":"3:5","c":[["verde","#377E3F",40.2],["vermelho","#B40A2D",36.5],["branco","#FFFFFF",20.1],["amarelo","#ECC81D",3.1]],"m":[]},"us":{"r":"10:19","c":[["vermelho","#BD3D44",36.8],["branco","#FFFFFF",36.8],["azul","#192F5D",26.3]],"m":["preto"]},"ca":{"r":"1:2","c":[["vermelho","#D52B1E",57],["branco","#FFFFFF",43]],"m":[]},"mx":{"r":"4:7","c":[["verde","#006847",34.2],["vermelho","#CE1126",34.2],["branco","#FFFFFF",29.8],["laranja","#5C3A1D",1],["amarelo","#C6C7A6",0.7]],"m":["azul","preto"]},"pa":{"r":"2:3","c":[["branco","#FFFFFF",47],["azul","#0000AB",28.5],["vermelho","#DB0000",24.5]],"m":["preto"]},"cr":{"r":"3:5","c":[["branco","#FFFFFF",34.2],["azul","#0000B4",32.9],["vermelho","#D90000",32.9]],"m":[]},"gt":{"r":"5:8","c":[["azul","#4997D0",69.1],["branco","#FFFFFF",29.8],["verde","#67923D",0.6],["amarelo","#F9F0AA",0.4]],"m":["vermelho","preto","laranja"]},"hn":{"r":"1:2","c":[["azul","#18C3DF",68],["branco","#FFFFFF",32]],"m":["preto"]},"sv":{"r":"189:335","c":[["azul","#0F47AF",68.7],["branco","#FFFFFF",30.6]],"m":["preto","vermelho","verde","amarelo","roxo","laranja"]},"ni":{"r":"2:3","c":[["azul","#0067C6",68.2],["branco","#FFFFFF",31.4]],"m":["vermelho","amarelo","verde","laranja","roxo","preto"]},"bz":{"r":"3:5","c":[["azul","#003F87",57.2],["branco","#FFFFFF",20.4],["vermelho","#CE1126",16.5],["verde","#289400",4.1],["amarelo","#FFD83C",0.6],["laranja","#552300",0.6]],"m":["preto"]},"cu":{"r":"1:2","c":[["azul","#002A8F",43.4],["vermelho","#CB1515",30.4],["branco","#FFFFFF",26.2]],"m":["preto"]},"do":{"r":"2:3","c":[["vermelho","#CE1126",34.9],["azul","#002D62",34.8],["branco","#FFFFFF",30.3]],"m":["preto","amarelo","verde"]},"ht":{"r":"2:3","c":[["azul","#00209F",48.9],["vermelho","#D21034",48.7],["branco","#FFFFFF",2]],"m":["amarelo","preto","verde","laranja"]},"jm":{"r":"1:2","c":[["amarelo","#FFCC00",33.5],["verde","#009900",33.3],["preto","#000001",33.3]],"m":[]},"tt":{"r":"3:5","c":[["vermelho","#E00000",73.8],["preto","#000001",18.5],["branco","#FFFFFF",7.8]],"m":[]},"bs":{"r":"1:2","c":[["azul","#08CED6",53.1],["preto","#000001",30.7],["amarelo","#FFE900",16.2]],"m":["branco"]},"bb":{"r":"2:3","c":[["azul","#00267F",67.4],["amarelo","#FFC726",29.7],["preto","#000001",2.9]],"m":[]},"lc":{"r":"1:2","c":[["azul","#65CFFF",80.4],["amarelo","#FFCE00",10.1],["preto","#000001",5.1],["branco","#FFFFFF",4.3]],"m":[]},"vc":{"r":"2:3","c":[["amarelo","#F4F100",47.1],["verde","#199A00",29.4],["azul","#0058AA",23.4]],"m":[]},"gd":{"r":"3:5","c":[["vermelho","#CE1126",43.8],["amarelo","#FCD116",30.1],["verde","#007A5E",26.1]],"m":[]},"ag":{"r":"2:3","c":[["vermelho","#CE1126",50.9],["preto","#000001",23.7],["azul","#0072C6",10.7],["amarelo","#FCD116",7.6],["branco","#FFFFFF",7.2]],"m":[]},"dm":{"r":"1:2","c":[["verde","#108C00",58.2],["vermelho","#E72910",13.1],["branco","#FFFFFF",9.7],["preto","#000001",9.3],["amarelo","#FFD600",9.3],["roxo","#804BFF",0.4]],"m":["laranja"]},"kn":{"r":"2:3","c":[["preto","#000001",33.1],["vermelho","#C70000",29.4],["verde","#35A100",28.2],["amarelo","#FFE900",7.2],["branco","#FFFFFF",2]],"m":[]},"pt":{"r":"2:3","c":[["vermelho","#FF0000",60.1],["verde","#006600",37.2],["branco","#FFFFFF",1.3],["amarelo","#FFFF00",1.2]],"m":["preto","azul"]},"es":{"r":"2:3","c":[["vermelho","#AA151B",53.9],["amarelo","#F1BF00",45.4],["branco","#CCCCCC",0.6]],"m":["preto","verde","azul","laranja"]},"fr":{"r":"2:3","c":[["azul","#000091",33.3],["branco","#FFFFFF",33.3],["vermelho","#E1000F",33.3]],"m":[]},"gb":{"r":"1:2","c":[["vermelho","#C8102E",43.2],["branco","#FFFFFF",35.4],["azul","#012169",21.4]],"m":[]},"ie":{"r":"1:2","c":[["verde","#009A49",33.3],["branco","#FFFFFF",33.3],["laranja","#FF7900",33.3]],"m":[]},"de":{"r":"3:5","c":[["preto","#000001",33.3],["vermelho","#FF0000",33.3],["amarelo","#FFCC00",33.3]],"m":[]},"it":{"r":"2:3","c":[["verde","#009246",33.3],["branco","#FFFFFF",33.3],["vermelho","#CE2B37",33.3]],"m":[]},"ch":{"r":"1:1","c":[["vermelho","#FF0000",85.3],["branco","#FFFFFF",14.7]],"m":["preto"]},"at":{"r":"2:3","c":[["vermelho","#C8102E",66.7],["branco","#FFFFFF",33.3]],"m":[]},"be":{"r":"13:15","c":[["preto","#000001",33.3],["amarelo","#FFD90C",33.3],["vermelho","#F31830",33.3]],"m":[]},"nl":{"r":"2:3","c":[["vermelho","#AE1C28",33.3],["branco","#FFFFFF",33.3],["azul","#21468B",33.3]],"m":[]},"lu":{"r":"2:3","c":[["vermelho","#ED2939",33.3],["branco","#FFFFFF",33.3],["azul","#00A1DE",33.3]],"m":[]},"mc":{"r":"4:5","c":[["vermelho","#F31830",50],["branco","#FFFFFF",50]],"m":[]},"ad":{"r":"2:3","c":[["vermelho","#D0103A",34.9],["azul","#0018A8",34],["amarelo","#FEDF00",31]],"m":["laranja","branco","preto"]},"li":{"r":"3:5","c":[["vermelho","#CE1126",51.8],["azul","#002B7F",46.5],["amarelo","#FFD83D",1.2],["preto","#000001",0.5]],"m":[]},"sm":{"r":"3:4","c":[["branco","#FFFFFF",48.5],["azul","#19B6EF",46.3],["verde","#4FD46B",2.8],["amarelo","#FFDD00",1.4],["laranja","#B97700",0.5]],"m":["preto","vermelho"]},"va":{"r":"1:1","c":[["amarelo","#FFE000",53],["branco","#FFFFFF",47]],"m":["preto","vermelho"]},"mt":{"r":"2:3","c":[["vermelho","#CF142B",52.8],["branco","#FFFFFF",47.2]],"m":["preto"]},"gr":{"r":"2:3","c":[["azul","#0D5EAF",56.7],["branco","#FFFFFF",43.3]],"m":["preto"]},"cy":{"r":"2:3","c":[["branco","#FFFFFF",89.5],["laranja","#D47600",9.6],["verde","#435125",0.9]],"m":[]},"pl":{"r":"2:3","c":[["branco","#FFFFFF",50],["vermelho","#DC143C",50]],"m":[]},"cz":{"r":"2:3","c":[["vermelho","#D7141A",36.1],["branco","#FFFFFF",36],["azul","#11457E",28]],"m":[]},"sk":{"r":"2:3","c":[["vermelho","#EE1C25",39.9],["branco","#FFFFFF",34],["azul","#0B4EA2",26.1]],"m":[]},"hu":{"r":"1:2","c":[["vermelho","#D43516",33.3],["branco","#FFFFFF",33.3],["verde","#388D00",33.3]],"m":[]},"ro":{"r":"2:3","c":[["azul","#00319C",33.3],["amarelo","#FFDE00",33.3],["vermelho","#DE2110",33.3]],"m":[]},"bg":{"r":"3:5","c":[["branco","#FFFFFF",33.3],["verde","#00966E",33.3],["vermelho","#D62612",33.3]],"m":[]},"no":{"r":"8:11","c":[["vermelho","#ED2939",62.9],["azul","#002664",20.7],["branco","#FFFFFF",16.3]],"m":[]},"se":{"r":"5:8","c":[["azul","#005293",68],["amarelo","#FECB00",32]],"m":[]},"fi":{"r":"11:18","c":[["branco","#FFFFFF",57.9],["azul","#002F6C",42.1]],"m":[]},"dk":{"r":"28:37","c":[["vermelho","#C8102E",77.5],["branco","#FFFFFF",22.5]],"m":[]},"is":{"r":"18:25","c":[["azul","#003897",66.9],["vermelho","#D72828",18.6],["branco","#FFFFFF",14.6]],"m":["preto"]},"ee":{"r":"7:11","c":[["azul","#1791FF",33.3],["preto","#000001",33.3],["branco","#FFFFFF",33.3]],"m":[]},"lv":{"r":"1:2","c":[["vermelho","#981E32",80],["branco","#FFFFFF",20]],"m":[]},"lt":{"r":"2:3","c":[["verde","#006A44",33.8],["amarelo","#FDB913",33.1],["vermelho","#C1272D",33.1]],"m":[]},"ua":{"r":"2:3","c":[["azul","#0057B8",50],["amarelo","#FFD700",50]],"m":[]},"by":{"r":"1:2","c":[["vermelho","#CE1720",65.8],["verde","#007C30",29.1],["branco","#FFFFFF",5.1]],"m":["preto"]},"md":{"r":"2:3","c":[["vermelho","#DE2110",37.1],["azul","#00319C",35.3],["amarelo","#FFDE00",20.7],["laranja","#A77B3B",6.1],["verde","#008F00",0.8]],"m":["preto","branco"]},"al":{"r":"5:7","c":[["vermelho","#FF0000",88.6],["preto","#000001",11.4]],"m":[]},"mk":{"r":"1:2","c":[["vermelho","#D20000",66.6],["amarelo","#FFE600",33.4]],"m":[]},"me":{"r":"1:2","c":[["vermelho","#C40308",73.8],["amarelo","#D3AE3B",23.8],["laranja","#B96B29",1.3],["azul","#1D5E91",0.6],["verde","#6D8C3E",0.4]],"m":[]},"rs":{"r":"2:3","c":[["branco","#FFFFFF",36.8],["vermelho","#C6363C",36.3],["azul","#0C4076",26.4]],"m":["preto","amarelo"]},"ba":{"r":"1:2","c":[["azul","#000099",56.9],["amarelo","#FFCC00",38.2],["branco","#FFFFFF",4.9]],"m":["preto"]},"hr":{"r":"1:2","c":[["azul","#171796",35.5],["vermelho","#FF0000",34.9],["branco","#FFFFFF",29.5]],"m":["preto","amarelo"]},"si":{"r":"1:2","c":[["azul","#0000BF",34.4],["vermelho","#D50000",34.2],["branco","#FFFFFF",31.4]],"m":["amarelo","preto"]},"xk":{"r":"2:3","c":[["azul","#244AA5",89.3],["laranja","#D0A650",9.6],["branco","#FFFFFF",1.1]],"m":[]},"ru":{"r":"2:3","c":[["branco","#FFFFFF",33.3],["azul","#0039A6",33.3],["vermelho","#D52B1E",33.3]],"m":[]},"cn":{"r":"2:3","c":[["vermelho","#EE1C25",97.6],["amarelo","#FFFF00",2.4]],"m":[]},"jp":{"r":"2:3","c":[["branco","#FFFFFF",77.5],["vermelho","#BC002D",22.5]],"m":["preto"]},"kr":{"r":"2:3","c":[["branco","#FFFFFF",77.7],["preto","#000001",7.5],["vermelho","#CD2E3A",7.4],["azul","#0047A0",7.4]],"m":[]},"kp":{"r":"1:2","c":[["vermelho","#C60000",46.6],["azul","#3E5698",37.5],["branco","#FFFFFF",15.9]],"m":["preto"]},"in":{"r":"2:3","c":[["laranja","#FF9933",34.2],["verde","#128807",34.2],["branco","#FFFFFF",30.9],["azul","#000088",0.8]],"m":["preto"]},"pk":{"r":"2:3","c":[["verde","#0C590B",73.9],["branco","#FFFFFF",26.1]],"m":["preto"]},"id":{"r":"2:3","c":[["vermelho","#E70011",50],["branco","#FFFFFF",50]],"m":[]},"ph":{"r":"1:2","c":[["vermelho","#CE1126",34.7],["azul","#0038A8",34.7],["branco","#FFFFFF",26.3],["amarelo","#FCD116",4.3]],"m":[]},"vn":{"r":"2:3","c":[["vermelho","#DA251D",92.5],["amarelo","#FFFF00",7.5]],"m":["preto"]},"th":{"r":"2:3","c":[["vermelho","#A51931",34],["azul","#2D2A4A",33.3],["branco","#F4F5F8",32.7]],"m":[]},"my":{"r":"1:2","c":[["vermelho","#CC0000",36],["branco","#FFFFFF",35.6],["azul","#000066",25.6],["amarelo","#FFCC00",2.9]],"m":[]},"sg":{"r":"2:3","c":[["branco","#FFFFFF",53.3],["vermelho","#DF0000",46.7]],"m":["preto"]},"kz":{"r":"1:2","c":[["azul","#00ABC2",90.4],["amarelo","#FFEC2D",9.6]],"m":["preto"]},"uz":{"r":"1:2","c":[["branco","#FFFFFF",33.2],["verde","#1EB53A",32.4],["azul","#0099B5",30.4],["vermelho","#CE1126",4]],"m":["preto"]},"tm":{"r":"2:3","c":[["verde","#00843D",89.9],["vermelho","#D22630",8.2],["amarelo","#FFC72C",1],["branco","#FFFFFF",0.8]],"m":["preto"]},"kg":{"r":"2:3","c":[["vermelho","#FF0000",93],["amarelo","#FFFF00",7]],"m":[]},"tj":{"r":"1:2","c":[["branco","#FFFFFF",40.6],["vermelho","#CC0000",28.9],["verde","#006600",28.9],["amarelo","#F8C300",1.6]],"m":["preto"]},"sa":{"r":"2:3","c":[["verde","#165D31",94.4],["branco","#FFFFFF",5.6]],"m":["preto"]},"ir":{"r":"4:7","c":[["branco","#FFFFFF",33.8],["vermelho","#DA0000",33.6],["verde","#239F40",32.5]],"m":["preto"]},"iq":{"r":"2:3","c":[["vermelho","#CE1126",33.8],["preto","#000001",33.8],["branco","#FFFFFF",30.4],["verde","#007A3D",1.9]],"m":[]},"tr":{"r":"2:3","c":[["vermelho","#E30A17",93.7],["branco","#FFFFFF",6.3]],"m":[]},"il":{"r":"8:11","c":[["branco","#FFFFFF",71.2],["azul","#0038B8",28.8]],"m":["preto"]},"ps":{"r":"1:2","c":[["preto","#000000",27.9],["verde","#009639",27.9],["vermelho","#ED2E38",24.8],["branco","#FFFFFF",19.5]],"m":[]},"jo":{"r":"1:2","c":[["vermelho","#FF0000",36.9],["preto","#000001",25.2],["verde","#009900",25.2],["branco","#FFFFFF",12.8]],"m":[]},"lb":{"r":"2:3","c":[["vermelho","#EE161F",51.1],["branco","#FFFFFF",40.5],["verde","#00A850",8.4]],"m":["preto"]},"sy":{"r":"2:3","c":[["verde","#007A3D",33.8],["preto","#000000",33.8],["branco","#FFFFFF",28.2],["vermelho","#CE1126",4.2]],"m":[]},"ae":{"r":"1:2","c":[["vermelho","#FF0000",34.2],["verde","#00732F",21.9],["branco","#FFFFFF",21.9],["preto","#000001",21.9]],"m":[]},"qa":{"r":"11:28","c":[["vermelho","#8D1B3D",67.9],["branco","#FFFFFF",32.1]],"m":[]},"kw":{"r":"1:2","c":[["vermelho","#F31830",27.2],["verde","#00D941",27.1],["preto","#000001",24.8],["branco","#FFFFFF",21]],"m":[]},"om":{"r":"2:3","c":[["vermelho","#EF2D29",50.8],["verde","#009025",25],["branco","#FFFFFF",24.2]],"m":["preto"]},"ye":{"r":"2:3","c":[["branco","#FFFFFF",33.8],["vermelho","#F10600",33.1],["preto","#000001",33.1]],"m":[]},"bh":{"r":"2:3","c":[["vermelho","#CE1126",76.6],["branco","#FFFFFF",23.4]],"m":[]},"af":{"r":"2:3","c":[["preto","#000001",35.7],["verde","#009900",35.7],["vermelho","#BF0000",27.6],["branco","#FFFFFF",1]],"m":["laranja"]},"bd":{"r":"3:5","c":[["verde","#006A4E",74.1],["vermelho","#F42A41",25.9]],"m":[]},"lk":{"r":"1:2","c":[["vermelho","#8D2029",44.1],["amarelo","#FFB700",30.2],["laranja","#FF5B00",13],["verde","#005641",12.5]],"m":["preto"]},"np":{"r":"1.219:1","c":[["vermelho","#CE0000",65.9],["azul","#000063",20.3],["branco","#FFFFFF",13.7]],"m":["preto"]},"bt":{"r":"2:3","c":[["amarelo","#FFD520",47.8],["laranja","#FF4E12",44],["branco","#FFFFFF",8.2]],"m":["preto"]},"mv":{"r":"2:3","c":[["vermelho","#D21034",69.3],["verde","#007E3A",29.3],["branco","#FFFFFF",1.3]],"m":[]},"mn":{"r":"1:2","c":[["vermelho","#DA2032",58.8],["azul","#0066B3",34],["amarelo","#FFD900",7.1]],"m":["preto"]},"tw":{"r":"2:3","c":[["vermelho","#FF0000",73],["azul","#000095",24],["branco","#FFFFFF",3]],"m":["preto"]},"mm":{"r":"2:3","c":[["amarelo","#FECB00",33],["vermelho","#EA2839",31.5],["verde","#34B233",25.1],["branco","#FFFFFF",10.4]],"m":[]},"kh":{"r":"2:3","c":[["azul","#032EA1",54.8],["vermelho","#E00025",41.1],["branco","#FFFFFF",4.1]],"m":["preto"]},"la":{"r":"2:3","c":[["vermelho","#CE1126",50.3],["azul","#002868",38.8],["branco","#FFFFFF",10.8]],"m":["preto"]},"bn":{"r":"2:3","c":[["amarelo","#F7E017",56.4],["branco","#FFFFFF",20.7],["preto","#000001",16.3],["vermelho","#CF1126",6.7]],"m":[]},"tl":{"r":"1:2","c":[["vermelho","#CB000F",63.3],["preto","#000001",22.5],["amarelo","#F8C00C",12.1],["branco","#FFFFFF",2.1]],"m":[]},"ge":{"r":"2:3","c":[["branco","#FFFFFF",63.6],["vermelho","#FF0000",36.4]],"m":[]},"am":{"r":"1:2","c":[["vermelho","#D90012",33.3],["azul","#0033A0",33.3],["amarelo","#F2A800",33.3]],"m":[]},"az":{"r":"1:2","c":[["azul","#00B9E4",33.6],["verde","#3F9C35",33.6],["vermelho","#ED2939",30.6],["branco","#FFFFFF",2.1]],"m":[]},"eg":{"r":"2:3","c":[["vermelho","#CE1126",34.4],["preto","#000001",34.4],["branco","#FFFFFF",30.5],["amarelo","#C09300",0.7]],"m":[]},"za":{"r":"2:3","c":[["verde","#007847",33.6],["vermelho","#E1392D",20],["azul","#000C8A",19.7],["branco","#FFFFFF",11.2],["preto","#000001",9.8],["amarelo","#FFB915",5.5]],"m":[]},"ng":{"r":"2:3","c":[["verde","#008753",66.7],["branco","#FFFFFF",33.3]],"m":[]},"dz":{"r":"2:3","c":[["branco","#FFFFFF",47.9],["verde","#006233",45.9],["vermelho","#D21034",6.3]],"m":[]},"ma":{"r":"2:3","c":[["vermelho","#C1272D",98.4],["verde","#006233",1.6]],"m":[]},"et":{"r":"1:2","c":[["verde","#298C08",35.3],["vermelho","#EF2118",32.8],["amarelo","#FFC621",24.5],["azul","#006BC6",7.4]],"m":["preto"]},"ke":{"r":"2:3","c":[["preto","#000001",31],["verde","#006600",29.8],["vermelho","#BB0000",29.4],["branco","#FFFFFF",9.9]],"m":[]},"tz":{"r":"2:3","c":[["preto","#000001",31.4],["verde","#009900",28.6],["azul","#0099FF",28.5],["amarelo","#FFFF00",11.5]],"m":[]},"cd":{"r":"3:4","c":[["azul","#007FFF",68.3],["vermelho","#CE1021",20],["amarelo","#F7D618",11.7]],"m":[]},"cg":{"r":"2:3","c":[["amarelo","#FFFF00",36.7],["verde","#00CA00",31.6],["vermelho","#FF0000",31.6]],"m":["preto"]},"ao":{"r":"2:3","c":[["vermelho","#FF0000",48],["preto","#000001",47.9],["amarelo","#FFEC00",4]],"m":[]},"gh":{"r":"2:3","c":[["vermelho","#CE1126",33.5],["verde","#006B3F",33.5],["amarelo","#FCD116",30.4],["preto","#000001",2.5]],"m":[]},"ci":{"r":"2:3","c":[["laranja","#FF9A00",33.3],["branco","#FFFFFF",33.3],["verde","#00CD00",33.3]],"m":[]},"sn":{"r":"2:3","c":[["verde","#0B7226",36.9],["vermelho","#BC0000",33.6],["amarelo","#FFFF00",29.6]],"m":[]},"gm":{"r":"2:3","c":[["azul","#000099",30.1],["vermelho","#FF0000",28.1],["verde","#009900",28.1],["branco","#FFFFFF",13.7]],"m":["preto"]},"ml":{"r":"2:3","c":[["verde","#009A00",33.3],["amarelo","#FFFF00",33.3],["vermelho","#FF0000",33.3]],"m":[]},"bf":{"r":"2:3","c":[["vermelho","#DE0000",45.3],["verde","#35A100",43.9],["amarelo","#FFF300",10.8]],"m":[]},"ne":{"r":"6:7","c":[["laranja","#E05206",38],["verde","#0DB02B",33.5],["branco","#FFFFFF",28.5]],"m":[]},"td":{"r":"2:3","c":[["azul","#002664",33.3],["amarelo","#FECB00",33.3],["vermelho","#C60C30",33.3]],"m":[]},"sd":{"r":"1:2","c":[["preto","#000001",27.9],["vermelho","#FF0000",27.8],["verde","#009A00",24.9],["branco","#FFFFFF",19.4]],"m":[]},"ss":{"r":"1:2","c":[["azul","#0F47AF",30.2],["verde","#078930",24.5],["preto","#000001",24.5],["vermelho","#DA121A",13.2],["branco","#FFFFFF",5.5],["amarelo","#FCDD09",2]],"m":[]},"ug":{"r":"2:3","c":[["amarelo","#FFE700",33.9],["preto","#000001",31.1],["laranja","#DE3908",30.9],["branco","#FFFDFF",3.9]],"m":["vermelho"]},"rw":{"r":"2:3","c":[["azul","#00A1DE",48.4],["amarelo","#FAD201",26.1],["verde","#20603D",25.4]],"m":[]},"bi":{"r":"3:5","c":[["branco","#FFFFFF",41],["vermelho","#CF0921",36.5],["verde","#18B637",22.4]],"m":["preto"]},"so":{"r":"2:3","c":[["azul","#40A6FF",94.5],["branco","#FFFFFF",5.5]],"m":["preto"]},"dj":{"r":"2:3","c":[["azul","#6699FF",36.3],["verde","#00CC00",35.9],["branco","#FFFEFE",27],["vermelho","#FF0000",0.7]],"m":["preto"]},"er":{"r":"1:2","c":[["vermelho","#BE0027",39.8],["verde","#239E46",26],["azul","#B4D7F4",26],["amarelo","#F3E295",8.3]],"m":[]},"mg":{"r":"2:3","c":[["vermelho","#FC3D32",33.4],["verde","#007E3A",33.4],["branco","#FFFFFF",33.2]],"m":[]},"mz":{"r":"2:3","c":[["amarelo","#FFCA00",28.4],["verde","#009A00",26.8],["vermelho","#FF0000",21.7],["preto","#000001",19.1],["branco","#FFFFFF",4]],"m":[]},"zm":{"r":"2:3","c":[["verde","#198A00",73.1],["laranja","#EF7D00",10],["vermelho","#DE2010",8.6],["preto","#000001",8.3]],"m":[]},"zw":{"r":"1:2","c":[["verde","#006400",26.7],["amarelo","#FFD200",22.8],["branco","#FFFFFF",20.9],["vermelho","#D40000",20.1],["preto","#000001",9.5]],"m":["azul"]},"na":{"r":"2:3","c":[["vermelho","#C70000",36.2],["verde","#38A100",29.3],["azul","#3662A2",25.3],["branco","#FFFFFF",7.2],["amarelo","#FFE700",2]],"m":["preto"]},"bw":{"r":"2:3","c":[["azul","#00CBFF",67.6],["preto","#000001",21.6],["branco","#FFFFFF",10.8]],"m":[]},"ls":{"r":"2:3","c":[["branco","#FFFFFF",36.2],["azul","#00209F",30.4],["verde","#009543",30.4],["preto","#000000",2.9]],"m":[]},"sz":{"r":"2:3","c":[["azul","#3E5EB9",40.6],["vermelho","#B10C0C",31.9],["amarelo","#FFD900",12.1],["preto","#000000",8.5],["branco","#FFFFFF",6.8]],"m":[]},"ly":{"r":"2:3","c":[["preto","#000001",48.2],["vermelho","#E70013",25.2],["verde","#239E46",25.2],["branco","#FFFFFF",1.4]],"m":[]},"tn":{"r":"2:3","c":[["vermelho","#E70013",90.2],["branco","#FFFFFF",9.8]],"m":[]},"mr":{"r":"2:3","c":[["verde","#006233",64.4],["vermelho","#CD2A3E",30.1],["amarelo","#FFC400",5.5]],"m":[]},"cm":{"r":"2:3","c":[["amarelo","#FCD116",34.5],["verde","#007A5E",33.4],["vermelho","#CE1126",32.1]],"m":["preto"]},"ga":{"r":"3:4","c":[["verde","#36A100",33.3],["amarelo","#FFE700",33.3],["azul","#006DBC",33.3]],"m":[]},"gq":{"r":"2:3","c":[["verde","#3E9A00",31.2],["vermelho","#E32118",30.9],["branco","#FFFFFF",23.6],["azul","#0073CE",14.2]],"m":["preto","laranja","amarelo"]},"cv":{"r":"2:3","c":[["azul","#081873",75],["branco","#FFFFFF",15.3],["vermelho","#DE3929",7.6],["amarelo","#FFCE08",2.1]],"m":["preto"]},"st":{"r":"1:2","c":[["verde","#12AD2B",51.3],["amarelo","#FFCE00",26.7],["vermelho","#D21034",19],["preto","#000001",3]],"m":[]},"sc":{"r":"1:2","c":[["vermelho","#D92223",33.5],["azul","#003D88",16.8],["verde","#007A39",16.7],["amarelo","#FCD955",16.6],["branco","#FFFFFF",16.4]],"m":[]},"mu":{"r":"2:3","c":[["vermelho","#EE2737",25],["azul","#151F6D",25],["amarelo","#FFCD00",25],["verde","#00A04D",25]],"m":[]},"km":{"r":"3:5","c":[["verde","#239E46",24.1],["azul","#3B5AA3",21.8],["amarelo","#FFFF00",21.8],["branco","#FFFFFF",17.8],["vermelho","#BE0027",14.6]],"m":["preto"]},"cf":{"r":"2:3","c":[["amarelo","#FFFF00",21.5],["verde","#009A00",20.6],["branco","#FFFFFF",20.1],["azul","#0000FF",19.3],["vermelho","#FF0000",18.5]],"m":["preto"]},"gn":{"r":"2:3","c":[["vermelho","#FF0000",33.3],["amarelo","#FFFF00",33.3],["verde","#009900",33.3]],"m":[]},"gw":{"r":"3:5","c":[["amarelo","#FCD116",33.1],["verde","#009E49",33.1],["vermelho","#CE1126",31.8],["preto","#000001",2.1]],"m":[]},"lr":{"r":"10:19","c":[["vermelho","#CC0000",45.1],["branco","#FFFFFF",41],["azul","#000066",13.9]],"m":["preto"]},"sl":{"r":"2:3","c":[["verde","#00CD00",33.8],["branco","#FFFFFF",33.1],["azul","#0000CD",33.1]],"m":[]},"tg":{"r":"1:1.618","c":[["verde","#118600",43.1],["amarelo","#FFE300",29.8],["vermelho","#D80000",25.3],["branco","#FFFFFF",1.9]],"m":["preto"]},"bj":{"r":"2:3","c":[["verde","#319400",39.7],["amarelo","#FFD600",30.2],["vermelho","#DE2110",30.2]],"m":["preto"]},"mw":{"r":"2:3","c":[["vermelho","#F41408",39.1],["verde","#21873B",34.3],["preto","#000001",26.6]],"m":[]},"eh":{"r":"1:2","c":[["vermelho","#C4111B",26.7],["preto","#000001",25],["verde","#007A3D",25],["branco","#FFFFFF",23.2]],"m":[]},"au":{"r":"1:2","c":[["azul","#00008B",77.5],["branco","#FFFFFF",12.4],["vermelho","#FF0000",10.2]],"m":[]},"nz":{"r":"1:2","c":[["azul","#00247D",81.3],["vermelho","#C8102E",10.6],["branco","#FFFFFF",8.1]],"m":["preto"]},"pg":{"r":"3:4","c":[["preto","#000001",48.7],["vermelho","#FF0000",43.9],["amarelo","#FFCC00",6.2],["branco","#FFFFFF",1.1]],"m":[]},"fj":{"r":"2:3","c":[["azul","#68BFE5",75.3],["vermelho","#C8102E",13.4],["branco","#FFFFFF",10.6],["amarelo","#FFD100",0.5]],"m":["preto","verde"]},"sb":{"r":"1:2","c":[["azul","#0000D6",57.7],["verde","#006000",28.8],["amarelo","#FFCC00",10.1],["branco","#FFFFFF",3.5]],"m":["preto"]},"vu":{"r":"2:3","c":[["vermelho","#D21034",32.6],["verde","#009543",32.6],["preto","#000000",25.5],["amarelo","#FDCE12",9.3]],"m":[]},"ws":{"r":"1:2","c":[["vermelho","#CE1126",75.7],["azul","#002B7F",23.1],["branco","#FFFFFF",1.2]],"m":[]},"to":{"r":"1:2","c":[["vermelho","#C10000",87.1],["branco","#FFFFFF",12.9]],"m":["preto"]},"fm":{"r":"10:19","c":[["azul","#6797D6",96.8],["branco","#FFFFFF",3.2]],"m":["preto"]},"pw":{"r":"5:8","c":[["azul","#4AADD6",81.5],["amarelo","#FFDE00",18.5]],"m":["preto"]},"mh":{"r":"10:19","c":[["azul","#3B5AA3",71.5],["branco","#FFFFFF",18.5],["laranja","#E2AE57",9.9]],"m":[]},"ki":{"r":"1:2","c":[["vermelho","#E73E2D",49.5],["azul","#005989",22.2],["branco","#FFFFFF",20.8],["amarelo","#FEC74A",7.1],["laranja","#D9A43E",0.5]],"m":["preto"]},"tv":{"r":"1:2","c":[["azul","#009FCA",78.2],["vermelho","#C8102E",10.2],["branco","#FFFFFF",8],["amarelo","#FFF40D",3.6]],"m":[]},"nr":{"r":"1:2","c":[["azul","#002170",88.8],["amarelo","#FFB20D",8.2],["branco","#FFFFFF",3]],"m":["preto"]}};
+
+            const CORES = [
+                { id: 'vermelho', label: 'Vermelho', hex: '#C8102E', border: '#9B0B23' },
+                { id: 'azul', label: 'Azul', hex: '#1D4ED8', border: '#1E3A8A' },
+                { id: 'branco', label: 'Branco', hex: '#FFFFFF', border: '#0A192F' },
+                { id: 'verde', label: 'Verde', hex: '#15803D', border: '#14532D' },
+                { id: 'amarelo', label: 'Amarelo', hex: '#FACC15', border: '#A16207' },
+                { id: 'preto', label: 'Preto', hex: '#0A192F', border: '#0A192F' },
+                { id: 'laranja', label: 'Laranja', hex: '#EA580C', border: '#9A3412' },
+                { id: 'roxo', label: 'Roxo', hex: '#7C3AED', border: '#4C1D95' }
+            ];
+            const corById = new Map(CORES.map(c => [c.id, c]));
+
+            const RARE_RATIOS = new Set(['1:1', '1.219:1', '11:28', '1:1.618', '7:10', '28:37', '18:25', '11:18', '8:11', '10:19', '13:15', '4:5', '6:7', '5:7', '4:7', '5:8', '3:4', '15:22', '11:20', '7:11', '189:335']);
+
+            const RATIO_STRIP = [
+                { ratio: '1:1', label: '1:1', sub: 'Suíça / Vaticano', w: 38, h: 38, note: 'Quadrada' },
+                { ratio: '13:15', label: '13:15', sub: 'Bélgica', w: 44, h: 38, note: 'Quase quadrada' },
+                { ratio: '4:5', label: '4:5', sub: 'Mônaco', w: 48, h: 38, note: 'Compacta' },
+                { ratio: '1.219:1', label: 'Nepal', sub: 'Não-retangular', w: 33, h: 38, nepal: true, note: 'Única' },
+                { ratio: '7:10', label: '7:10', sub: 'Brasil', w: 54, h: 38, note: '14×20' },
+                { ratio: '2:3', label: '2:3', sub: 'Clássica', w: 57, h: 38, note: 'Padrão' },
+                { ratio: '1:2', label: '1:2', sub: 'Alongada', w: 76, h: 38, note: 'Dupla' },
+                { ratio: '11:28', label: '11:28', sub: 'Catar', w: 97, h: 38, note: 'Recorde' }
+            ];
+
+            const PRESETS = [
+                { id: 'roxo', label: 'Tem Roxo', apply: { colors: ['roxo'], mode: 'all', ratio: 'all', qtd: 'all', cont: 'all', micro: true } },
+                { id: 'quadrada', label: 'Quadradas 1:1', apply: { colors: [], mode: 'all', ratio: '1:1', qtd: 'all', cont: 'all', micro: false } },
+                { id: 'nepal', label: 'Não-retangular', apply: { colors: [], mode: 'all', ratio: '1.219:1', qtd: 'all', cont: 'all', micro: false } },
+                { id: 'azul-amarelo', label: 'Só Azul e Amarelo', apply: { colors: ['azul', 'amarelo'], mode: 'only', ratio: 'all', qtd: 'all', cont: 'all', micro: false } },
+                { id: 'verm-branco', label: 'Só Vermelho e Branco', apply: { colors: ['vermelho', 'branco'], mode: 'only', ratio: 'all', qtd: 'all', cont: 'all', micro: false } },
+                { id: 'verde-branco', label: 'Só Verde e Branco', apply: { colors: ['verde', 'branco'], mode: 'only', ratio: 'all', qtd: 'all', cont: 'all', micro: false } },
+                { id: 'sem-rwb', label: 'Sem Azul, Vermelho ou Branco', apply: { colors: ['azul', 'vermelho', 'branco'], mode: 'exclude', ratio: 'all', qtd: 'all', cont: 'all', micro: false } },
+                { id: 'catar', label: 'Mais Longa (11:28)', apply: { colors: [], mode: 'all', ratio: '11:28', qtd: 'all', cont: 'all', micro: false } },
+                { id: 'aurea', label: 'Proporção Áurea (Togo)', apply: { colors: [], mode: 'all', ratio: '1:1.618', qtd: 'all', cont: 'all', micro: false } },
+                { id: 'laranja', label: 'Tem Laranja', apply: { colors: ['laranja'], mode: 'all', ratio: 'all', qtd: 'all', cont: 'all', micro: false } }
+            ];
+
+            function parseRatioValue(ratioStr) {
+                if (!ratioStr) return 1.5;
+                const parts = String(ratioStr).split(':');
+                const h = parseFloat(parts[0]) || 2;
+                const w = parseFloat(parts[1]) || 3;
+                if (ratioStr === '1.219:1') return 1 / 1.219; // Nepal é mais alta que larga (~0.82)
+                return w / h;
+            }
+
+            const PAISES = CEREBRO.map(c => {
+                const iso2 = c.iso2.toLowerCase();
+                const fd = FLAG_DATA[iso2] || { r: '2:3', c: [['azul', '#0A192F', 50], ['branco', '#FFFFFF', 50]], m: [] };
+                return {
+                    ...c,
+                    iso2,
+                    ratio: fd.r,
+                    ratioNum: parseRatioValue(fd.r),
+                    colors: fd.c.map(([fam, hex, pct]) => ({ fam, hex, pct })),
+                    microFams: fd.m || [],
+                    mainFams: fd.c.map(x => x[0]),
+                    allFams: [...new Set([...fd.c.map(x => x[0]), ...(fd.m || [])])]
+                };
+            });
+            const paisByIso = new Map(PAISES.map(p => [p.iso2, p]));
+
+            const estado = {
+                colors: [],
+                mode: 'all',      // 'all' | 'only' | 'exclude'
+                ratio: 'all',
+                qtd: 'all',
+                cont: 'all',
+                search: '',
+                micro: false,
+                order: 'nome',
+                selectedIso: null,
+                viewMode: 'flat',
+                rotation: [0, -15, 0],
+                zoomTransform: d3.zoomIdentity,
+                activePreset: null
+            };
+
+            function matchesCountry(p) {
+                const fams = estado.micro ? p.allFams : p.mainFams;
+                const famSet = new Set(fams);
+
+                if (estado.colors.length > 0) {
+                    if (estado.mode === 'all') {
+                        for (const c of estado.colors) {
+                            if (!famSet.has(c)) return false;
+                        }
+                    } else if (estado.mode === 'only') {
+                        const selSet = new Set(estado.colors);
+                        if (p.mainFams.length !== selSet.size) return false;
+                        for (const f of p.mainFams) {
+                            if (!selSet.has(f)) return false;
+                        }
+                    } else if (estado.mode === 'exclude') {
+                        for (const c of estado.colors) {
+                            if (famSet.has(c)) return false;
+                        }
+                    }
+                }
+
+                if (estado.ratio !== 'all') {
+                    if (estado.ratio === 'raras') {
+                        if (!RARE_RATIOS.has(p.ratio)) return false;
+                    } else if (p.ratio !== estado.ratio) {
+                        return false;
+                    }
+                }
+
+                if (estado.qtd !== 'all') {
+                    const n = p.mainFams.length;
+                    if (estado.qtd === '5+') {
+                        if (n < 5) return false;
+                    } else if (n !== Number(estado.qtd)) {
+                        return false;
+                    }
+                }
+
+                if (estado.cont !== 'all' && p.continente !== estado.cont) return false;
+
+                if (estado.search) {
+                    const q = norm(estado.search);
+                    const hay = norm(`${p.nome} ${p.iso2} ${p.ratio} ${p.continente}`);
+                    if (!hay.includes(q)) return false;
+                }
+
+                return true;
+            }
+
+            function getFiltered() {
+                const list = PAISES.filter(matchesCountry);
+                list.sort((a, b) => {
+                    if (estado.order === 'largura-desc') return b.ratioNum - a.ratioNum || a.nome.localeCompare(b.nome, 'pt-BR');
+                    if (estado.order === 'largura-asc') return a.ratioNum - b.ratioNum || a.nome.localeCompare(b.nome, 'pt-BR');
+                    if (estado.order === 'cores-asc') return a.mainFams.length - b.mainFams.length || a.nome.localeCompare(b.nome, 'pt-BR');
+                    if (estado.order === 'cores-desc') return b.mainFams.length - a.mainFams.length || a.nome.localeCompare(b.nome, 'pt-BR');
+                    return a.nome.localeCompare(b.nome, 'pt-BR');
+                });
+                return list;
+            }
+
+            function hasActiveFilter() {
+                return estado.colors.length > 0 || estado.ratio !== 'all' || estado.qtd !== 'all' || estado.cont !== 'all' || Boolean(estado.search) || estado.micro;
+            }
+
+            function describeActiveFilter(count) {
+                const parts = [];
+                if (estado.colors.length > 0) {
+                    const names = estado.colors.map(c => corById.get(c)?.label || c).join(' + ');
+                    if (estado.mode === 'only') parts.push(`Apenas ${names}`);
+                    else if (estado.mode === 'exclude') parts.push(`Sem ${names}`);
+                    else parts.push(`Contém ${names}`);
+                }
+                if (estado.ratio === 'raras') parts.push('Proporções raras');
+                else if (estado.ratio !== 'all') parts.push(`Proporção ${estado.ratio}`);
+                if (estado.qtd !== 'all') parts.push(`${estado.qtd} cores`);
+                if (estado.cont !== 'all') parts.push(estado.cont);
+                if (estado.search) parts.push(`"${estado.search}"`);
+                if (parts.length === 0) return `Todas as ${count} bandeiras`;
+                return `${parts.join(' · ')} (${count})`;
+            }
+
+            function renderPresets() {
+                const wrap = document.getElementById('presetsWrap');
+                wrap.innerHTML = PRESETS.map(pr => {
+                    const active = estado.activePreset === pr.id;
+                    return `
+                        <button type="button" data-preset="${pr.id}"
+                                class="min-h-[38px] px-3 py-1.5 rounded-xl border text-xs font-bold transition inline-flex items-center gap-1.5 ${active ? 'bg-[#C8102E] text-white border-[#C8102E] shadow-xs' : 'bg-white hover:bg-[#EDE8DF] text-[#0A192F] border-[#0A192F]/12'}">
+                            <span>${pr.label}</span>
+                        </button>
+                    `;
+                }).join('');
+
+                wrap.querySelectorAll('button[data-preset]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const pr = PRESETS.find(x => x.id === btn.getAttribute('data-preset'));
+                        if (!pr) return;
+                        estado.colors = [...pr.apply.colors];
+                        estado.mode = pr.apply.mode;
+                        estado.ratio = pr.apply.ratio;
+                        estado.qtd = pr.apply.qtd;
+                        estado.cont = pr.apply.cont;
+                        estado.micro = pr.apply.micro;
+                        estado.search = '';
+                        estado.activePreset = pr.id;
+                        estado.selectedIso = null;
+                        syncControlsFromState();
+                        renderAll();
+                    });
+                });
+            }
+
+            function renderColorChips() {
+                const wrap = document.getElementById('colorChipsWrap');
+                wrap.innerHTML = CORES.map(c => {
+                    const active = estado.colors.includes(c.id);
+                    const isExclude = active && estado.mode === 'exclude';
+                    return `
+                        <button type="button" data-color="${c.id}" aria-pressed="${active}"
+                                class="color-chip min-h-[42px] px-3 py-1.5 rounded-xl border text-xs font-bold inline-flex items-center gap-2 ${active ? (isExclude ? 'bg-[#0A192F]/10 text-[#C8102E] border-[#C8102E] line-through' : 'bg-[#0A192F] text-white border-[#0A192F] shadow-xs') : 'bg-[#F5F2EB]/65 hover:bg-[#EDE8DF] text-[#0A192F] border-[#0A192F]/15'}">
+                            <span class="w-4 h-4 rounded-full border shrink-0" style="background-color:${c.hex}; border-color:${active && c.id === 'preto' ? '#FFFFFF' : c.border}"></span>
+                            <span>${c.label}</span>
+                        </button>
+                    `;
+                }).join('');
+
+                wrap.querySelectorAll('button[data-color]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const cid = btn.getAttribute('data-color');
+                        const idx = estado.colors.indexOf(cid);
+                        if (idx >= 0) estado.colors.splice(idx, 1);
+                        else estado.colors.push(cid);
+                        estado.activePreset = null;
+                        estado.selectedIso = null;
+                        renderAll();
+                    });
+                });
+            }
+
+            function renderRatioStrip() {
+                const wrap = document.getElementById('ratioVisualStrip');
+                wrap.innerHTML = RATIO_STRIP.map(item => {
+                    const active = estado.ratio === item.ratio;
+                    const shapeSvg = item.nepal
+                        ? `<svg width="${item.w}" height="${item.h}" viewBox="0 0 33 38" class="mx-auto block"><polygon points="1,1 31,20 12,20 32,37 1,37" fill="${active ? '#C8102E' : '#0A192F'}" fill-opacity="${active ? '0.18' : '0.08'}" stroke="${active ? '#C8102E' : '#0A192F'}" stroke-width="2" stroke-linejoin="round"/></svg>`
+                        : `<svg width="${item.w}" height="${item.h}" viewBox="0 0 ${item.w} ${item.h}" class="mx-auto block max-w-full"><rect x="1" y="1" width="${item.w - 2}" height="${item.h - 2}" rx="3" fill="${active ? '#C8102E' : '#0A192F'}" fill-opacity="${active ? '0.18' : '0.08'}" stroke="${active ? '#C8102E' : '#0A192F'}" stroke-width="2"/></svg>`;
+                    return `
+                        <button type="button" data-ratio-pick="${item.ratio}"
+                                class="ratio-shape-btn p-2.5 rounded-xl border text-center flex flex-col items-center justify-end min-h-[106px] ${active ? 'bg-[#F5F2EB] border-[#C8102E] ring-1 ring-[#C8102E]/30' : 'bg-[#F5F2EB]/45 hover:bg-[#F5F2EB] border-[#0A192F]/12'}">
+                            <div class="w-full flex items-end justify-center h-[42px] mb-2 overflow-hidden">${shapeSvg}</div>
+                            <span class="font-mono text-xs font-bold ${active ? 'text-[#C8102E]' : 'text-[#0A192F]'}">${item.label}</span>
+                            <span class="text-[10px] text-[#53647C] leading-tight mt-0.5 truncate w-full">${item.sub}</span>
+                        </button>
+                    `;
+                }).join('');
+
+                wrap.querySelectorAll('button[data-ratio-pick]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const r = btn.getAttribute('data-ratio-pick');
+                        estado.ratio = estado.ratio === r ? 'all' : r;
+                        estado.activePreset = null;
+                        estado.selectedIso = null;
+                        syncControlsFromState();
+                        renderAll();
+                    });
+                });
+            }
+
+            function renderKPIs(filtered) {
+                const n = filtered.length;
+                const pct = ((n / PAISES.length) * 100).toFixed(1);
+                document.getElementById('kpiTotal').textContent = n;
+                document.getElementById('kpiPct').textContent = `${pct}% dos países catalogados`;
+
+                if (n === 0) {
+                    document.getElementById('kpiRatioLider').textContent = '—';
+                    document.getElementById('kpiRatioNota').textContent = 'Ajuste os critérios acima';
+                    document.getElementById('kpiCorLider').textContent = '—';
+                    document.getElementById('kpiCorNota').textContent = 'Sem resultados';
+                    document.getElementById('kpiContLider').textContent = '—';
+                    document.getElementById('kpiContNota').textContent = 'Sem resultados';
+                    return;
+                }
+
+                // Proporção líder
+                const ratioCounts = new Map();
+                const corSums = new Map();
+                const contCounts = new Map();
+                filtered.forEach(p => {
+                    ratioCounts.set(p.ratio, (ratioCounts.get(p.ratio) || 0) + 1);
+                    contCounts.set(p.continente, (contCounts.get(p.continente) || 0) + 1);
+                    p.colors.forEach(c => {
+                        corSums.set(c.fam, (corSums.get(c.fam) || 0) + c.pct);
+                    });
+                });
+
+                const topRatio = [...ratioCounts.entries()].sort((a, b) => b[1] - a[1])[0];
+                document.getElementById('kpiRatioLider').textContent = topRatio[0];
+                document.getElementById('kpiRatioNota').textContent = `${topRatio[1]} ${topRatio[1] === 1 ? 'país' : 'países'} neste grupo`;
+
+                const topCor = [...corSums.entries()].sort((a, b) => b[1] - a[1])[0];
+                const corObj = corById.get(topCor[0]) || { label: topCor[0], hex: '#0A192F', border: '#0A192F' };
+                document.getElementById('kpiCorLider').innerHTML = `
+                    <span class="w-4 h-4 rounded-full border shrink-0 inline-block" style="background-color:${corObj.hex}; border-color:${corObj.border}"></span>
+                    <span>${corObj.label}</span>
+                `;
+                document.getElementById('kpiCorNota').textContent = `${(topCor[1] / n).toFixed(1)}% de área média no grupo`;
+
+                const topCont = [...contCounts.entries()].sort((a, b) => b[1] - a[1])[0];
+                document.getElementById('kpiContLider').textContent = topCont[0];
+                document.getElementById('kpiContNota').textContent = `${topCont[1]} ${topCont[1] === 1 ? 'bandeira' : 'bandeiras'} (${((topCont[1] / n) * 100).toFixed(0)}%)`;
+            }
+
+            function renderInspector() {
+                const box = document.getElementById('inspectorBox');
+                if (!estado.selectedIso || !paisByIso.has(estado.selectedIso)) {
+                    box.classList.add('hidden');
+                    box.innerHTML = '';
+                    return;
+                }
+                const p = paisByIso.get(estado.selectedIso);
+                const wPreview = Math.min(180, Math.max(66, Math.round(96 * p.ratioNum)));
+                const hPreview = 96;
+                const totalPct = p.colors.reduce((acc, c) => acc + c.pct, 0) || 100;
+
+                box.classList.remove('hidden');
+                box.innerHTML = `
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="flex items-start sm:items-center gap-4 min-w-0">
+                            <div class="shrink-0 bg-white p-2 rounded-xl border border-[#0A192F]/15 shadow-xs flex items-center justify-center" style="min-width:${wPreview + 16}px">
+                                <img src="/assets/flags/${p.iso2}.svg" alt="Bandeira de ${p.nome}"
+                                     style="width:${wPreview}px; height:${hPreview}px"
+                                     class="object-fill rounded-[3px] border border-[#0A192F]/20">
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 class="font-heading font-extrabold text-base sm:text-lg text-[#0A192F]">${p.nome}</h3>
+                                    <span class="px-2 py-0.5 rounded bg-[#0A192F] text-white font-mono text-[10px] font-bold">Proporção ${p.ratio}</span>
+                                    ${RARE_RATIOS.has(p.ratio) ? '<span class="px-2 py-0.5 rounded bg-[#C8102E] text-white font-mono text-[10px] font-bold">Proporção Rara</span>' : ''}
+                                </div>
+                                <p class="text-xs text-[#53647C] mt-1">${p.continente} · Capital: ${p.capital}</p>
+                                <div class="mt-2.5 flex flex-wrap gap-1.5">
+                                    ${p.colors.map(c => `
+                                        <button type="button" data-copy-hex="${c.hex}" title="Copiar ${c.hex}"
+                                                class="px-2 py-1 rounded-lg bg-white hover:bg-[#0A192F] hover:text-white border border-[#0A192F]/15 font-mono text-[10.5px] font-bold inline-flex items-center gap-1.5 transition">
+                                            <span class="w-3 h-3 rounded-xs border border-[#0A192F]/25" style="background-color:${c.hex}"></span>
+                                            <span>${c.hex} · ${c.pct}%</span>
+                                        </button>
+                                    `).join('')}
+                                </div>
+                                <div class="mt-2 w-full max-w-md h-2.5 rounded-full overflow-hidden flex border border-[#0A192F]/15 bg-white">
+                                    ${p.colors.map(c => `<div style="width:${((c.pct / totalPct) * 100).toFixed(1)}%; background-color:${c.hex}" class="h-full"></div>`).join('')}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            <a href="/ferramentas/decodificador-bandeiras/?pais=${p.iso2}"
+                               class="min-h-[42px] px-3.5 py-2 rounded-xl bg-[#0A192F] hover:bg-[#C8102E] text-white font-heading font-bold text-xs inline-flex items-center gap-1.5 transition">
+                                <i class="ph-bold ph-swatches"></i>
+                                <span>Decodificar símbolos</span>
+                            </a>
+                            <button type="button" id="btnFecharInsp"
+                                    class="min-h-[42px] px-3 py-2 rounded-xl bg-white hover:bg-[#EDE8DF] text-[#0A192F] border border-[#0A192F]/15 font-mono text-xs font-bold transition">
+                                Fechar
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                box.querySelectorAll('button[data-copy-hex]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const hex = btn.getAttribute('data-copy-hex');
+                        navigator.clipboard.writeText(hex).then(() => {
+                            const span = btn.querySelectorAll('span')[1];
+                            const old = span.textContent;
+                            span.textContent = 'Copiado!';
+                            setTimeout(() => { span.textContent = old; }, 1200);
+                        }).catch(() => {});
+                    });
+                });
+
+                document.getElementById('btnFecharInsp').addEventListener('click', () => {
+                    estado.selectedIso = null;
+                    renderInspector();
+                    drawMap();
+                });
+            }
+
+            function renderResults(filtered) {
+                const grid = document.getElementById('resultsGrid');
+                document.getElementById('lblFiltroAtivo').textContent = describeActiveFilter(filtered.length);
+                document.getElementById('btnLimparTudo').classList.toggle('hidden', !hasActiveFilter());
+
+                if (filtered.length === 0) {
+                    grid.innerHTML = `
+                        <div class="col-span-full py-12 text-center">
+                            <i class="ph-bold ph-funnel-x text-3xl text-[#C8102E] mb-2 block"></i>
+                            <p class="font-heading font-bold text-sm text-[#0A192F]">Nenhuma bandeira combina todos esses critérios simultaneamente.</p>
+                            <p class="text-xs text-[#53647C] mt-1">Tente alternar o modo para "Contém", ativar microdetalhes de brasões ou limpar um filtro.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                grid.innerHTML = filtered.map(p => {
+                    const active = p.iso2 === estado.selectedIso;
+                    const totalPct = p.colors.reduce((acc, c) => acc + c.pct, 0) || 100;
+                    const rareBadge = RARE_RATIOS.has(p.ratio);
+                    return `
+                        <button type="button" data-iso="${p.iso2}"
+                                class="text-left p-3.5 rounded-xl border transition flex flex-col gap-2.5 ${active ? 'bg-[#0A192F] text-white border-[#0A192F] shadow-md' : 'bg-[#F5F2EB]/55 hover:bg-[#EDE8DF] text-[#0A192F] border-[#0A192F]/12'}">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-16 h-11 rounded-[4px] bg-white border border-[#0A192F]/15 flex items-center justify-center p-1 shrink-0 overflow-hidden">
+                                    <img src="/assets/flags/${p.iso2}.svg" alt="${p.nome}" loading="lazy" class="max-w-full max-h-full object-contain">
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center justify-between gap-1.5">
+                                        <span class="font-heading font-bold text-xs sm:text-[13px] truncate">${p.nome}</span>
+                                        <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded shrink-0 ${active ? 'bg-[#C8102E] text-white' : (rareBadge ? 'bg-[#C8102E]/10 text-[#C8102E]' : 'bg-white text-[#53647C] border border-[#0A192F]/10')}">${p.ratio}</span>
+                                    </div>
+                                    <span class="font-mono text-[10px] block mt-0.5 truncate ${active ? 'text-[#A8C3A6]' : 'text-[#53647C]'}">
+                                        ${p.colors.length} cores · ${p.continente}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Barra de Proporção Cromática -->
+                            <div class="w-full h-2 rounded-full overflow-hidden flex border ${active ? 'border-white/25' : 'border-[#0A192F]/15'} bg-white">
+                                ${p.colors.map(c => `<div title="${c.hex} (${c.pct}%)" style="width:${((c.pct / totalPct) * 100).toFixed(1)}%; background-color:${c.hex}" class="h-full"></div>`).join('')}
+                            </div>
+
+                            <div class="flex flex-wrap gap-1">
+                                ${p.colors.slice(0, 4).map(c => `
+                                    <span class="font-mono text-[9.5px] px-1.5 py-0.5 rounded ${active ? 'bg-white/10 text-white' : 'bg-white text-[#53647C] border border-[#0A192F]/10'}">${c.hex}</span>
+                                `).join('')}
+                            </div>
+                        </button>
+                    `;
+                }).join('');
+
+                grid.querySelectorAll('button[data-iso]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const iso = btn.getAttribute('data-iso');
+                        estado.selectedIso = estado.selectedIso === iso ? null : iso;
+                        renderInspector();
+                        renderResults(filtered);
+                        drawMap();
+                    });
+                });
+            }
+
+            // Motor Cartográfico D3 + TopoJSON
+            const svg = d3.select('#svgMapa');
+            let worldFeatures = null;
+            const isoByFeature = new Map();
+            const featureByKey = new Map();
+
+            function mapearFeatures(features) {
+                isoByFeature.clear();
+                featureByKey.clear();
+                const usados = new Set();
+
+                const specials = [
+                    { match: f => f.properties && f.properties.name === 'N. Cyprus', key: 'nc' },
+                    { match: f => f.properties && f.properties.name === 'Somaliland', key: 'so' },
+                    { match: f => f.properties && f.properties.name === 'Kosovo', key: 'xk' },
+                    { match: f => String(f.id) === '158', key: 'tw' },
+                    { match: f => String(f.id) === '275', key: 'ps' },
+                    { match: f => String(f.id) === '376', key: 'il' },
+                    { match: f => String(f.id) === '732', key: 'eh' },
+                    { match: f => String(f.id) === '196', key: 'cy' }
+                ];
+
+                specials.forEach(s => {
+                    const ft = features.find(f => !usados.has(f) && s.match(f));
+                    if (ft) {
+                        isoByFeature.set(ft, s.key);
+                        if (!featureByKey.has(s.key)) featureByKey.set(s.key, ft);
+                        usados.add(ft);
+                    }
+                });
+
+                PAISES.forEach(p => {
+                    if (featureByKey.has(p.iso2)) return;
+                    let match = features.find(ft => !usados.has(ft) && d3.geoContains(ft, [p.lng, p.lat]));
+                    if (!match) {
+                        let best = null, bestD = Infinity;
+                        features.forEach(ft => {
+                            if (usados.has(ft)) return;
+                            const c = d3.geoCentroid(ft);
+                            const d = Math.hypot(c[0] - p.lng, c[1] - p.lat);
+                            if (d < bestD) { bestD = d; best = ft; }
+                        });
+                        if (bestD < 4.5) match = best;
+                    }
+                    if (match) {
+                        isoByFeature.set(match, p.iso2);
+                        featureByKey.set(p.iso2, match);
+                        usados.add(match);
+                    }
+                });
+            }
+
+            const zoomBehavior = d3.zoom()
+                .scaleExtent([1, 8])
+                .on('zoom', (event) => {
+                    estado.zoomTransform = event.transform;
+                    svg.select('.viewport').attr('transform', event.transform);
+                });
+
+            function drawMap(filteredList) {
+                if (!worldFeatures) return;
+                const filtered = filteredList || getFiltered();
+                const filteredSet = new Set(filtered.map(p => p.iso2));
+
+                const el = document.getElementById('svgMapa');
+                const width = el.clientWidth || 800;
+                const height = el.clientHeight || 420;
+
+                svg.attr('viewBox', `0 0 ${width} ${height}`);
+                svg.selectAll('*').remove();
+
+                const projection = estado.viewMode === 'flat'
+                    ? d3.geoNaturalEarth1().fitExtent([[18, 18], [width - 18, height - 18]], { type: 'Sphere' })
+                    : d3.geoOrthographic().scale(Math.min(width, height) * 0.43).translate([width / 2, height / 2]).rotate(estado.rotation).clipAngle(90);
+
+                const path = d3.geoPath(projection);
+                const vp = svg.append('g').attr('class', 'viewport');
+
+                vp.append('path').datum({ type: 'Sphere' }).attr('class', 'sphere-ocean').attr('d', path);
+                vp.append('path').datum(d3.geoGraticule10()).attr('class', 'graticule-line').attr('d', path);
+
+                const tooltip = document.getElementById('mapTooltip');
+
+                vp.selectAll('.country-poly')
+                    .data(worldFeatures)
+                    .join('path')
+                    .attr('class', 'country-poly')
+                    .attr('d', path)
+                    .attr('fill', d => {
+                        const key = isoByFeature.get(d);
+                        if (!key) return '#FFFFFF';
+                        if (key === estado.selectedIso) return '#0A192F';
+                        if (filteredSet.has(key)) return '#C8102E';
+                        return '#FFFFFF';
+                    })
+                    .on('mouseenter', (event, d) => {
+                        const key = isoByFeature.get(d);
+                        const p = key ? paisByIso.get(key) : null;
+                        const flag = document.getElementById('mttFlag');
+                        const statusEl = document.getElementById('mttStatus');
+                        if (p) {
+                            flag.src = `/assets/flags/${p.iso2}.svg`;
+                            flag.classList.remove('hidden');
+                            document.getElementById('mttNome').textContent = p.nome;
+                            const inFilter = filteredSet.has(p.iso2);
+                            statusEl.textContent = `${p.ratio} · ${p.colors.length} cores${inFilter ? ' · No filtro' : ''}`;
+                        } else {
+                            flag.classList.add('hidden');
+                            document.getElementById('mttNome').textContent = (d.properties && d.properties.name) || 'Território';
+                            statusEl.textContent = '';
+                        }
+                        tooltip.classList.remove('hidden');
+                    })
+                    .on('mouseleave', () => tooltip.classList.add('hidden'))
+                    .on('click', (event, d) => {
+                        const key = isoByFeature.get(d);
+                        if (key && paisByIso.has(key)) {
+                            estado.selectedIso = key;
+                            renderInspector();
+                            renderResults(filtered);
+                            drawMap(filtered);
+                        }
+                    });
+
+                if (estado.viewMode === 'flat') {
+                    svg.call(zoomBehavior);
+                    svg.call(zoomBehavior.transform, estado.zoomTransform);
+                } else {
+                    svg.on('.zoom', null);
+                    const dragGlobe = d3.drag().on('drag', (event) => {
+                        const k = 75 / projection.scale();
+                        estado.rotation = [
+                            estado.rotation[0] + event.dx * k,
+                            Math.max(-80, Math.min(80, estado.rotation[1] - event.dy * k)),
+                            0
+                        ];
+                        drawMap(filtered);
+                    });
+                    svg.call(dragGlobe);
+                }
+            }
+
+            function syncControlsFromState() {
+                document.getElementById('selProporcao').value = estado.ratio;
+                document.getElementById('selQtdCores').value = estado.qtd;
+                document.getElementById('selContinente').value = estado.cont;
+                document.getElementById('inputBusca').value = estado.search;
+                document.getElementById('chkMicro').checked = estado.micro;
+                document.getElementById('selOrdem').value = estado.order;
+                document.querySelectorAll('.mode-btn').forEach(b => {
+                    const act = b.getAttribute('data-mode') === estado.mode;
+                    b.className = act
+                        ? 'mode-btn min-h-[38px] px-3 py-1 rounded-lg bg-[#0A192F] text-white font-mono text-[11px] font-bold transition'
+                        : 'mode-btn min-h-[38px] px-3 py-1 rounded-lg text-[#53647C] hover:text-[#0A192F] font-mono text-[11px] font-bold transition';
+                });
+            }
+
+            function syncUrlAndShare(filtered) {
+                try {
+                    const u = new URL(location.href);
+                    if (estado.colors.length) u.searchParams.set('cores', estado.colors.join(',')); else u.searchParams.delete('cores');
+                    if (estado.mode !== 'all') u.searchParams.set('modo', estado.mode); else u.searchParams.delete('modo');
+                    if (estado.ratio !== 'all') u.searchParams.set('prop', estado.ratio); else u.searchParams.delete('prop');
+                    if (estado.qtd !== 'all') u.searchParams.set('qtd', estado.qtd); else u.searchParams.delete('qtd');
+                    if (estado.cont !== 'all') u.searchParams.set('cont', estado.cont); else u.searchParams.delete('cont');
+                    if (estado.micro) u.searchParams.set('micro', '1'); else u.searchParams.delete('micro');
+                    history.replaceState(null, '', u);
+                } catch {}
+
+                const shareUrl = location.href;
+                const desc = describeActiveFilter(filtered.length);
+                const exemplos = filtered.slice(0, 4).map(p => p.nome).join(', ');
+                const shareTxt = `Filtro de Bandeiras VitaleGeo — ${desc}${exemplos ? ` (ex: ${exemplos})` : ''}. Explore todas as cores e proporções raras: ${shareUrl}`;
+                document.getElementById('btnShareWhatsApp').href = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareTxt)}`;
+            }
+
+            function renderAll() {
+                const filtered = getFiltered();
+                renderPresets();
+                renderColorChips();
+                renderRatioStrip();
+                renderKPIs(filtered);
+                renderInspector();
+                renderResults(filtered);
+                drawMap(filtered);
+                syncUrlAndShare(filtered);
+            }
+
+            // Listeners de Controles
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    estado.mode = btn.getAttribute('data-mode');
+                    estado.activePreset = null;
+                    syncControlsFromState();
+                    renderAll();
+                });
+            });
+
+            document.getElementById('selProporcao').addEventListener('change', (e) => {
+                estado.ratio = e.target.value;
+                estado.activePreset = null;
+                estado.selectedIso = null;
+                renderAll();
+            });
+
+            document.getElementById('selQtdCores').addEventListener('change', (e) => {
+                estado.qtd = e.target.value;
+                estado.activePreset = null;
+                estado.selectedIso = null;
+                renderAll();
+            });
+
+            document.getElementById('selContinente').addEventListener('change', (e) => {
+                estado.cont = e.target.value;
+                estado.activePreset = null;
+                estado.selectedIso = null;
+                renderAll();
+            });
+
+            document.getElementById('inputBusca').addEventListener('input', (e) => {
+                estado.search = e.target.value;
+                estado.activePreset = null;
+                renderAll();
+            });
+
+            document.getElementById('chkMicro').addEventListener('change', (e) => {
+                estado.micro = e.target.checked;
+                estado.activePreset = null;
+                renderAll();
+            });
+
+            document.getElementById('selOrdem').addEventListener('change', (e) => {
+                estado.order = e.target.value;
+                renderAll();
+            });
+
+            document.getElementById('btnLimparTudo').addEventListener('click', () => {
+                estado.colors = [];
+                estado.mode = 'all';
+                estado.ratio = 'all';
+                estado.qtd = 'all';
+                estado.cont = 'all';
+                estado.search = '';
+                estado.micro = false;
+                estado.activePreset = null;
+                estado.selectedIso = null;
+                syncControlsFromState();
+                renderAll();
+            });
+
+            // Controles do Mapa
+            document.querySelectorAll('.view-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    estado.viewMode = btn.getAttribute('data-view');
+                    document.querySelectorAll('.view-btn').forEach(b => {
+                        const act = b.getAttribute('data-view') === estado.viewMode;
+                        b.className = act
+                            ? 'view-btn min-h-[38px] px-3 py-1 rounded-lg bg-[#0A192F] text-white font-mono text-[11px] font-bold transition'
+                            : 'view-btn min-h-[38px] px-3 py-1 rounded-lg text-[#53647C] hover:text-[#0A192F] font-mono text-[11px] font-bold transition';
+                    });
+                    drawMap();
+                });
+            });
+
+            document.getElementById('btnResetMapa').addEventListener('click', () => {
+                estado.zoomTransform = d3.zoomIdentity;
+                estado.rotation = [0, -15, 0];
+                if (estado.viewMode === 'flat') {
+                    svg.transition().duration(360).call(zoomBehavior.transform, d3.zoomIdentity);
+                } else {
+                    drawMap();
+                }
+            });
+
+            // Exportar Card PNG 1200x675
+            document.getElementById('btnDownloadPNG').addEventListener('click', async () => {
+                const filtered = getFiltered();
+                const canvas = document.createElement('canvas');
+                canvas.width = 1200;
+                canvas.height = 675;
+                const ctx = canvas.getContext('2d');
+
+                ctx.fillStyle = '#F5F2EB';
+                ctx.fillRect(0, 0, 1200, 675);
+
+                ctx.fillStyle = '#53647C';
+                ctx.font = 'bold 18px "JetBrains Mono", monospace';
+                ctx.fillText('VITALEGEO · PALETAS & PROPORÇÕES DE BANDEIRAS', 70, 72);
+
+                ctx.fillStyle = '#0A192F';
+                ctx.font = '900 40px "Montserrat", sans-serif';
+                ctx.fillText(describeActiveFilter(filtered.length), 70, 128);
+
+                ctx.fillStyle = '#C8102E';
+                ctx.fillRect(70, 148, 130, 5);
+
+                ctx.fillStyle = '#FFFFFF';
+                ctx.strokeStyle = 'rgba(10,25,47,0.16)';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.roundRect(70, 180, 1060, 395, 20);
+                ctx.fill();
+                ctx.stroke();
+
+                const sample = filtered.slice(0, 8);
+                const loadImg = (src) => new Promise(res => {
+                    const img = new Image();
+                    img.onload = () => res(img);
+                    img.onerror = () => res(null);
+                    img.src = src;
+                });
+
+                const imgs = await Promise.all(sample.map(p => loadImg(`/assets/flags/${p.iso2}.svg`)));
+
+                sample.forEach((p, idx) => {
+                    const col = idx % 4;
+                    const row = Math.floor(idx / 4);
+                    const x = 104 + col * 255;
+                    const y = 212 + row * 172;
+
+                    ctx.fillStyle = '#F5F2EB';
+                    ctx.beginPath();
+                    ctx.roundRect(x, y, 228, 148, 12);
+                    ctx.fill();
+
+                    if (imgs[idx]) {
+                        ctx.drawImage(imgs[idx], x + 18, y + 14, 136, 90);
+                    }
+                    ctx.strokeStyle = 'rgba(10,25,47,0.18)';
+                    ctx.lineWidth = 1.2;
+                    ctx.strokeRect(x + 18, y + 14, 136, 90);
+
+                    ctx.fillStyle = '#0A192F';
+                    ctx.font = 'bold 14px "Montserrat", sans-serif';
+                    ctx.fillText(p.nome.slice(0, 19), x + 18, y + 128);
+
+                    ctx.fillStyle = '#C8102E';
+                    ctx.font = 'bold 13px "JetBrains Mono", monospace';
+                    ctx.fillText(p.ratio, x + 164, y + 66);
+                });
+
+                if (filtered.length === 0) {
+                    ctx.fillStyle = '#53647C';
+                    ctx.font = 'bold 22px "Montserrat", sans-serif';
+                    ctx.fillText('Nenhuma bandeira encontrada para esta combinação.', 280, 380);
+                }
+
+                ctx.fillStyle = '#53647C';
+                ctx.font = 'bold 16px "JetBrains Mono", monospace';
+                ctx.fillText('vitalegeo.com.br/ferramentas/filtro-cores-proporcoes/', 70, 626);
+
+                const a = document.createElement('a');
+                a.download = 'filtro-bandeiras-vitalegeo.png';
+                a.href = canvas.toDataURL('image/png');
+                a.click();
+            });
+
+            // Popover touch fallback
+            const btnInfo = document.getElementById('btnInfoPopover');
+            const popoverBox = btnInfo ? btnInfo.closest('.hover-info-container') : null;
+            if (btnInfo && popoverBox) {
+                btnInfo.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    popoverBox.classList.toggle('is-active');
+                });
+                document.addEventListener('click', (e) => {
+                    if (!popoverBox.contains(e.target)) popoverBox.classList.remove('is-active');
+                });
+            }
+
+            // Leitura inicial de parâmetros na URL
+            try {
+                const sp = new URL(location.href).searchParams;
+                const coresParam = (sp.get('cores') || '').split(',').map(s => s.trim()).filter(s => corById.has(s));
+                if (coresParam.length) estado.colors = coresParam;
+                if (['all', 'only', 'exclude'].includes(sp.get('modo'))) estado.mode = sp.get('modo');
+                if (sp.get('prop')) estado.ratio = sp.get('prop');
+                if (sp.get('qtd')) estado.qtd = sp.get('qtd');
+                if (sp.get('cont')) estado.cont = sp.get('cont');
+                if (sp.get('micro') === '1') estado.micro = true;
+            } catch {}
+
+            syncControlsFromState();
+            window.addEventListener('resize', () => drawMap());
+
+            d3.json('/data/maps/countries-110m.json').then(world => {
+                const feats = topojson.feature(world, world.objects.countries).features
+                    .filter(f => !(f.properties && f.properties.name === 'Antarctica'));
+                worldFeatures = feats;
+                mapearFeatures(feats);
+                const loader = document.getElementById('loadingMap');
+                if (loader) loader.style.display = 'none';
+                renderAll();
+            }).catch(() => {
+                const loader = document.getElementById('loadingMap');
+                if (loader) loader.innerHTML = '<span class="text-xs font-mono text-[#C8102E]">Erro ao carregar malha cartográfica local.</span>';
+                renderAll();
+            });
+        })();
+    </script>
+</body>
+</html>
