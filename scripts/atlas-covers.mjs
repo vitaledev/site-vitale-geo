@@ -50,6 +50,7 @@ function draw(id,i,game){
   let art;
   switch(id){
     case 'quantos-cabem': art=country(76,262,180,360,305,navy)+seq(12).map(j=>country(620,420+j%4*40,87+Math.floor(j/4)*84,50,72,j===0?red:paper,navy)).join('');break;
+    case 'linhas-do-globo': art=world(162,18,320,180)+path('M172 135Q320 154 468 135','none',paper,3.5)+path('M158 180Q320 202 482 180','none',red,5)+path('M172 225Q320 245 468 225','none',paper,3.5)+path('M320 18Q346 180 320 342','none',sun,3.5)+dot(320,188,10,red,paper,3);break;
     case 'rumo-da-bussola': art=world(156,35,235,180)+route(178,236,302,102,paper)+pin(178,236)+group('translate(475 180)',dot(0,0,104,paper,navy,6)+dot(0,0,76,'none',sage,2)+seq(8).map(j=>group('rotate('+j*45+')',box(-2,-98,4,14,j===0?red:navy))).join('')+group('rotate(32)',path('M0 -72 L14 0 L-14 0 Z',red)+path('M0 64 L14 0 L-14 0 Z',navy))+dot(0,0,10,navy,paper,3));break;
     case 'comparador-paises':art=country(76,264,181,360,305,sage,paper)+group('',country(304,378,173,205,234,red,paper),.89);break;
     case 'que-horas-sao':art=world(216,30,230,222)+clock(441,176,115,10,10);break;
@@ -75,6 +76,7 @@ function draw(id,i,game){
     case 'criador-bandeiras':art=flag(306,175,[navy,navy,navy],-6)+dot(306,175,43,sun)+[red,paper,sage,sun,navy].map((c,j)=>dot(211+j*52,287,19,c,ink,2)).join('');break;
     case 'decodificador-bandeiras':art=flag(290,175,[navy,sage,red],-4)+dot(290,175,42,paper,navy,4)+path('M290 85V265M170 175H410','none',sun,3)+[red,paper,sage,navy].map((c,j)=>box(445,95+j*46,115,32,c,6)).join('');break;
     case 'filtro-cores-proporcoes':art=group('translate(80 96)',box(0,0,126,126,red,6)+box(52,24,22,78,paper)+box(24,52,78,22,paper)+label(63,156,'1:1',22,ink))+group('translate(254 96)',path('M0 0L92 58H36L102 126H0Z',navy,red,4)+dot(29,94,11,paper)+label(50,156,'NEPAL',20,ink))+group('translate(402 118)',box(0,0,164,64,paper,4)+path('M48 0H164V64H48L38 56L48 48L38 40L48 32L38 24L48 16L38 8Z',navy)+label(82,134,'11:28',22,red))+[red,navy,sage,paper,sun,'#7C47EE'].map((c,j)=>dot(170+j*60,296,19,c,ink,2)).join('');break;
+    case 'auditor-bandeiras':art=group('translate(76 68)',box(0,0,224,218,paper,14)+box(22,22,180,108,bg,8)+dot(112,76,28,red)+label(58,178,'9.8',42,navy)+box(112,152,92,28,sage,6)+label(158,171,'APROVADA',13,navy))+group('translate(340 68)',box(0,0,224,218,paper,14)+box(22,22,180,108,navy,8)+dot(112,76,22,paper,red,3)+box(78,104,68,8,paper,2)+label(58,178,'2.4',42,red)+box(112,152,92,28,red,6)+label(158,171,'REPROVADA',12,paper));break;
     case 'fuso-solar-real':case 'luz-solar':art=dot(326,155,105,sun)+world(330,-20,320,510)+ (id==='fuso-solar-real'?clock(435,203,78,12,15):path('M0 180H640','none',ink,4));break;
     case 'simulador-blocos':art=regional([620,724,250,276,826,56,528,380,756,40,616,203,348,191,705,703],[navy,sage,red,navy,sage,blue,blue,blue,sage,red,sage,blue,navy,red,navy,blue]);break;
     case 'fusao-paises':art=country(724,246,160,277,198,ink)+country(620,448,212,114,200,red)+label(344,205,'+',56,sun);break;

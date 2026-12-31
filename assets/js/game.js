@@ -1,6 +1,14 @@
 // BANCO DE DADOS DE JOGOS — VITALEGEO ARCADE
 const gamesDB = [
     {
+        titulo: "Linhas do Globo",
+        desc: "A Linha do Equador corta o Peru? O Meridiano de Greenwich passa pela Espanha? Descubra qual paralelo ou meridiano corta 64 países no globo interativo.",
+        icon: "ph-fill ph-globe-hemisphere-east",
+        cover: "/assets/img/jogos/linhas-do-globo.svg",
+        link: "/jogos/linhas-do-globo/",
+        badge: "DESAFIO DIÁRIO"
+    },
+    {
         titulo: "Rumo da Bússola",
         desc: "Para voar de São Francisco a Dubai ou de Londres a Los Angeles em linha reta pelo globo, qual ponto cardeal você segue? Desmascare as ilusões de direção de Mercator.",
         icon: "ph-fill ph-compass",

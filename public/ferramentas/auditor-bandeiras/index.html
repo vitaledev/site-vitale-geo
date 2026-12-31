@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth bg-[#F5F2EB]">
+<head>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="canonical" href="https://www.vitalegeo.com.br/ferramentas/auditor-bandeiras/">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auditor de Bandeiras (Testador NAVA) | VitaleGeo</title>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="alternate" type="application/rss+xml" title="VitaleGeo | Feed RSS" href="https://www.vitalegeo.com.br/rss.xml">
+    <meta name="description" content="Avalie 198 países, os 27 estados do Brasil ou envie sua própria bandeira segundo as 5 regras da vexilologia (NAVA). Simule a visibilidade à distância e gere um laudo de 0 a 10.">
+    <meta name="keywords" content="auditor de bandeiras, regras da vexilologia, nava bandeiras, good flag bad flag, nota bandeiras brasil, bandeiras estados brasileiros, testar bandeira, vitalegeo">
+
+    <!-- Open Graph / Redes Sociais -->
+    <meta property="og:title" content="Auditor de Bandeiras (Testador NAVA) | VitaleGeo">
+    <meta property="og:description" content="Descubra quais países e estados brasileiros passam ou reprovam nas 5 regras oficiais da vexilologia, com simulador de distância e envio de bandeira própria.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.vitalegeo.com.br/ferramentas/auditor-bandeiras/">
+    <meta property="og:image" content="https://www.vitalegeo.com.br/assets/img/ferramentas/auditor-bandeiras.svg">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Auditor de Bandeiras (Testador NAVA) | VitaleGeo">
+    <meta name="twitter:description" content="Avalie 198 países e os 27 estados do Brasil pelas 5 regras da vexilologia com nota de 0 a 10.">
+    <meta name="twitter:image" content="https://www.vitalegeo.com.br/assets/img/ferramentas/auditor-bandeiras.svg">
+
+    <!-- Google AdSense Oficial VitaleGeo -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6879770260785828" crossorigin="anonymous"></script>
+
+    <!-- Tailwind CSS & Estilos VitaleGeo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/assets/css/style.css">
+
+    <!-- Tipografia Oficial VitaleGeo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- D3.js v7 & TopoJSON -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://unpkg.com/topojson-client@3"></script>
+
+    <!-- Cérebro Geográfico Local & Telemetria -->
+    <script src="/assets/js/cerebro-geo.js"></script>
+    <script defer src="/assets/js/measure.js"></script>
+
+    <!-- Schema.org Estruturado -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Auditor de Bandeiras (Testador NAVA)",
+      "url": "https://www.vitalegeo.com.br/ferramentas/auditor-bandeiras/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "pt-BR",
+      "description": "Auditor vexilológico interativo que avalia bandeiras de 198 países, 27 unidades federativas do Brasil e arquivos enviados pelo usuário com base nos 5 princípios da NAVA.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "VitaleGeo"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      }
+    }
+    </script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'system-ui', 'sans-serif'],
+                        heading: ['Montserrat', 'system-ui', 'sans-serif'],
+                        display: ['Orbitron', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    },
+                    colors: {
+                        geoBg: '#F5F2EB',
+                        geoCard: '#FFFFFF',
+                        geoNavy: '#0A192F',
+                        geoSage: '#A8C3A6',
+                        geoRed: '#C8102E',
+                        geoSlate: '#53647C'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .dropdown-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .dropdown-scroll::-webkit-scrollbar-thumb {
+            background: rgba(10, 25, 47, 0.25);
+            border-radius: 9999px;
+        }
+        .sphere-ocean {
+            fill: #EAF0F6;
+            stroke: #0A192F;
+            stroke-width: 1.1;
+            stroke-opacity: 0.28;
+        }
+        .graticule-line {
+            fill: none;
+            stroke: #0A192F;
+            stroke-width: 0.45;
+            stroke-opacity: 0.1;
+            pointer-events: none;
+        }
+        .country-poly {
+            stroke: #0A192F;
+            stroke-width: 0.5;
+            stroke-opacity: 0.34;
+            cursor: pointer;
+            transition: opacity 0.16s ease, stroke-width 0.16s ease;
+        }
+        .country-poly:hover {
+            opacity: 0.88;
+            stroke-width: 1.25;
+            stroke-opacity: 0.9;
+        }
+        input[type="range"].nava-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 8px;
+            background: rgba(10, 25, 47, 0.1);
+            border-radius: 9999px;
+            outline: none;
+            cursor: pointer;
+        }
+        input[type="range"].nava-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 9999px;
+            background: #0A192F;
+            border: 2.5px solid #FFFFFF;
+            box-shadow: 0 2px 6px rgba(10, 25, 47, 0.3);
+            transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.15s ease;
+        }
+        input[type="range"].nava-slider::-webkit-slider-thumb:hover {
+            background: #C8102E;
+            transform: scale(1.1);
+        }
+        input[type="range"].nava-slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 9999px;
+            background: #0A192F;
+            border: 2.5px solid #FFFFFF;
+            box-shadow: 0 2px 6px rgba(10, 25, 47, 0.3);
+        }
+        .checker-bg {
+            background-image:
+                linear-gradient(45deg, rgba(10, 25, 47, 0.04) 25%, transparent 25%),
+                linear-gradient(-45deg, rgba(10, 25, 47, 0.04) 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, rgba(10, 25, 47, 0.04) 75%),
+                linear-gradient(-45deg, transparent 75%, rgba(10, 25, 47, 0.04) 75%);
+            background-size: 16px 16px;
+            background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+        }
+    </style>
+</head>
+<body data-atlas="ferramentas" class="bg-[#F5F2EB] text-[#0A192F] font-sans antialiased selection:bg-[#C8102E] selection:text-white min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+    <!-- Navegação Flutuante em Pílula -->
+    <nav class="floating-pill-nav">
+        <div class="px-4 sm:px-6 h-16 flex justify-between items-center w-full">
+            <a href="/" class="flex items-center gap-2.5 group" aria-label="VitaleGeo Início">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center text-[#0A192F] group-hover:text-[#C8102E] group-hover:scale-105 transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" class="w-full h-full" fill="none">
+                        <path stroke="currentColor" stroke-width="15" stroke-linecap="butt" stroke-linejoin="miter" d="M 193 63 A 92 92 0 1 0 220 128 L 154 128" />
+                        <rect x="123" y="14" width="10" height="20" rx="2" fill="currentColor"/>
+                        <rect x="123" y="222" width="10" height="20" rx="2" fill="currentColor"/>
+                        <rect x="14" y="123" width="20" height="10" rx="2" fill="currentColor"/>
+                        <ellipse cx="128" cy="128" rx="48" ry="92" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5" opacity="0.4"/>
+                        <line x1="128" y1="36" x2="128" y2="220" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 5" opacity="0.35"/>
+                        <line x1="36" y1="128" x2="136" y2="128" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5" opacity="0.4"/>
+                        <path fill="currentColor" d="M 74 76 L 94 76 L 118 156 L 142 76 L 162 76 L 128 180 C 124 190 112 190 108 180 Z"/>
+                    </svg>
+                </div>
+                <span class="text-base sm:text-lg font-['Orbitron',sans-serif] font-black tracking-wider leading-none text-[#0A192F] group-hover:text-[#C8102E] transition">
+                    VITALEGEO
+                </span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-1 text-xs font-medium text-[#53647C] bg-white/75 p-1 rounded-full border border-[#0A192F]/10 shadow-sm">
+                <a href="/" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Início</a>
+                <a href="/blog" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Posts</a>
+                <a href="/ferramentas" class="px-3 py-1 rounded-full text-[#0A192F] bg-white font-semibold shadow-xs">Ferramentas</a>
+                <a href="/jogos" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Jogos</a>
+                <a href="/videos" class="px-3 py-1 rounded-full hover:text-[#0A192F] hover:bg-white transition">Vídeos</a>
+            </div>
+
+            <a href="/ferramentas" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0A192F] hover:text-[#C8102E] transition px-3 min-h-[44px] sm:min-h-[36px] rounded-full bg-white border border-[#0A192F]/10 shadow-sm">
+                <i class="ph-bold ph-arrow-left"></i>
+                <span class="hidden sm:inline">Ferramentas</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Grade Desktop 3 Colunas com AdSense Lateral Não Intrusivo -->
+    <div class="w-full max-w-[1700px] mx-auto flex justify-center gap-6 px-4 pt-28 sm:pt-32 pb-12">
+
+        <!-- Skyscraper AdSense Lateral Esquerdo (Desktop xl:) -->
+        <aside class="hidden xl:flex flex-col w-[160px] 2xl:w-[200px] shrink-0 sticky top-24 h-[600px] items-center justify-center bg-white/50 rounded-xl border border-[#0A192F]/10 overflow-hidden text-center text-xs text-[#53647C]">
+            <ins class="adsbygoogle"
+                 style="display:inline-block;width:160px;height:600px"
+                 data-ad-client="ca-pub-6879770260785828"
+                 data-ad-slot="5140105675"></ins>
+            <script>
+                 try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+            </script>
+        </aside>
+
+        <!-- Área Principal da Ferramenta -->
+        <main class="max-w-5xl flex-1 w-full min-w-0">
+
+            <!-- Cabeçalho Enxuto com Popover Explicativo -->
+            <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 pb-4 border-b border-[#0A192F]/12">
+                <div>
+                    <span class="text-[11px] font-mono font-semibold uppercase tracking-[0.15em] text-[#C8102E] block mb-1">
+                        Vexilologia &amp; Padrão NAVA
+                    </span>
+                    <h1 class="text-2xl sm:text-3xl font-heading font-extrabold text-[#0A192F] tracking-tight">
+                        Auditor de Bandeiras (Testador NAVA)
+                    </h1>
+                    <p class="text-xs sm:text-sm text-[#53647C] mt-1 max-w-2xl">
+                        Avalie 198 países, os 27 estados do Brasil ou envie sua própria bandeira pelos 5 princípios oficiais do bom design vexilológico.
+                    </p>
+                </div>
+
+                <div class="hover-info-container self-start sm:self-end shrink-0">
+                    <button type="button" id="btnInfoPopover" class="hover-info-trigger min-h-[44px] sm:min-h-[38px]" aria-label="Como funcionam as 5 regras da NAVA">
+                        <i class="ph-bold ph-info text-[#C8102E]"></i>
+                        <span>Como funciona?</span>
+                    </button>
+                    <div class="hover-info-popover">
+                        <h4 class="font-heading font-bold text-[#0A192F] text-xs uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <i class="ph-fill ph-seal-check text-[#C8102E]"></i> As 5 Regras da NAVA
+                        </h4>
+                        <p class="mb-2 text-[#1F334E]">
+                            Codificadas por Ted Kaye no guia <em>Good Flag, Bad Flag</em> (North American Vexillological Association), medem se uma bandeira funciona ao vento, de longe e em tamanho reduzido.
+                        </p>
+                        <ul class="space-y-1.5 text-[11px] text-[#53647C] border-t border-[#0A192F]/10 pt-2">
+                            <li><strong>1. Simplicidade:</strong> uma criança consegue desenhar de memória.</li>
+                            <li><strong>2. Simbolismo:</strong> cores e formas comunicam algo real sobre o lugar.</li>
+                            <li><strong>3. 2 a 3 Cores Básicas:</strong> contraste limpo sem excesso de pigmentos.</li>
+                            <li><strong>4. Sem Textos ou Selos:</strong> letras e brasões somem à distância e espelham no verso.</li>
+                            <li><strong>5. Distintividade:</strong> não se confunde com outra bandeira (ou assume parentesco histórico).</li>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Barra de Seleção de Alvo + Atalhos Rápidos -->
+            <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm p-4 sm:p-5 mb-5" aria-label="Selecionar bandeira para auditoria">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 mb-4 border-b border-[#0A192F]/10">
+                    <div class="inline-flex bg-[#F5F2EB] p-1 rounded-xl border border-[#0A192F]/12 self-start">
+                        <button type="button" data-scope="paises" class="scope-btn min-h-[40px] px-3.5 py-1.5 rounded-lg bg-[#0A192F] text-white font-mono text-xs font-bold transition">198 Países</button>
+                        <button type="button" data-scope="estados" class="scope-btn min-h-[40px] px-3.5 py-1.5 rounded-lg text-[#53647C] hover:text-[#0A192F] font-mono text-xs font-bold transition">27 Estados (BR)</button>
+                        <button type="button" data-scope="upload" class="scope-btn min-h-[40px] px-3.5 py-1.5 rounded-lg text-[#53647C] hover:text-[#0A192F] font-mono text-xs font-bold transition inline-flex items-center gap-1.5">
+                            <i class="ph-bold ph-upload-simple"></i>
+                            <span>Enviar Bandeira</span>
+                        </button>
+                    </div>
+
+                    <div id="quickPresets" class="flex flex-wrap gap-1.5"></div>
+                </div>
+
+                <!-- Controles de Busca ou Upload -->
+                <div id="panelSelector" class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+                    <div class="md:col-span-5">
+                        <label for="inputBusca" class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#53647C] block mb-1.5">
+                            Buscar País ou Estado
+                        </label>
+                        <div class="relative">
+                            <i class="ph-bold ph-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-[#53647C]"></i>
+                            <input id="inputBusca" type="text" autocomplete="off" placeholder="Ex: Brasil, Japão, Minas Gerais, SP..."
+                                   class="w-full min-h-[44px] pl-9 pr-3 py-2 bg-[#F5F2EB]/70 border border-[#0A192F]/15 rounded-xl text-xs font-bold text-[#0A192F] placeholder-[#53647C] focus:outline-none focus:ring-2 focus:ring-[#0A192F]/25">
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-5">
+                        <label for="selAlvo" class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#53647C] block mb-1.5">
+                            Selecionar na Lista
+                        </label>
+                        <select id="selAlvo" class="w-full min-h-[44px] px-3 py-2 bg-[#F5F2EB]/70 border border-[#0A192F]/15 rounded-xl text-xs font-bold text-[#0A192F] focus:outline-none focus:ring-2 focus:ring-[#0A192F]/25"></select>
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <button type="button" id="btnAleatorio"
+                                class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[#F5F2EB] hover:bg-[#0A192F] text-[#0A192F] hover:text-white border border-[#0A192F]/15 font-mono font-bold text-xs inline-flex items-center justify-center gap-1.5 transition">
+                            <i class="ph-bold ph-shuffle"></i>
+                            <span>Sortear</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Painel de Upload de Bandeira Própria -->
+                <div id="panelUpload" class="hidden">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center bg-[#F5F2EB]/70 border border-dashed border-[#0A192F]/30 rounded-xl p-4">
+                        <div class="md:col-span-5">
+                            <label for="inputNomeCustom" class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#53647C] block mb-1.5">
+                                Nome da Bandeira / Município
+                            </label>
+                            <input id="inputNomeCustom" type="text" value="Minha Bandeira" maxlength="40"
+                                   class="w-full min-h-[44px] px-3 py-2 bg-white border border-[#0A192F]/15 rounded-xl text-xs font-bold text-[#0A192F] focus:outline-none focus:ring-2 focus:ring-[#0A192F]/25">
+                        </div>
+                        <div class="md:col-span-7 flex flex-col sm:flex-row items-stretch sm:items-end gap-2.5">
+                            <div class="flex-1">
+                                <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#53647C] block mb-1.5">
+                                    Arquivo Local (PNG, JPG, WebP ou SVG)
+                                </span>
+                                <label for="inputFileFlag" class="min-h-[44px] px-4 py-2 rounded-xl bg-[#0A192F] hover:bg-[#C8102E] text-white font-heading font-bold text-xs inline-flex items-center justify-center gap-2 cursor-pointer transition w-full">
+                                    <i class="ph-bold ph-image"></i>
+                                    <span id="lblFileName">Escolher arquivo de imagem</span>
+                                </label>
+                                <input id="inputFileFlag" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="hidden">
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-[11px] font-mono text-[#53647C] mt-2">
+                        Processado integralmente no seu navegador: o analisador lê os pixels da imagem, extrai a paleta predominante e testa a nitidez em mastro distante.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Palco Principal de Auditoria (Bandeira + Teste de Distância + Painel de 5 Regras) -->
+            <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-5" aria-label="Bancada de auditoria NAVA">
+
+                <!-- Coluna Esquerda: Bandeira, Veredito e Simulador de Distância -->
+                <div class="lg:col-span-6 bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm overflow-hidden flex flex-col">
+                    <div class="px-4 sm:px-5 py-3.5 border-b border-[#0A192F]/10 bg-[#F5F2EB]/45 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <span id="lblMetaTipo" class="font-mono text-[10px] uppercase tracking-wider text-[#53647C] block">—</span>
+                            <h2 id="lblNomeAlvo" class="font-heading font-extrabold text-base sm:text-lg text-[#0A192F] truncate">—</h2>
+                        </div>
+                        <span id="badgeVeredito" class="px-2.5 py-1 rounded-lg font-mono text-[11px] font-bold shrink-0 border">—</span>
+                    </div>
+
+                    <!-- Visor Principal da Bandeira -->
+                    <div class="p-5 checker-bg border-b border-[#0A192F]/10 flex flex-col items-center justify-center min-h-[230px]">
+                        <div id="flagMainWrap" class="w-full max-w-[340px] flex items-center justify-center"></div>
+                        <div id="paletteDotsWrap" class="flex flex-wrap items-center justify-center gap-2 mt-4"></div>
+                    </div>
+
+                    <!-- Nota Monumental + Barra de Progresso -->
+                    <div class="p-4 sm:p-5 border-b border-[#0A192F]/10 flex items-center justify-between gap-4">
+                        <div>
+                            <span class="font-mono text-[10px] uppercase tracking-wider text-[#53647C] block">Nota NAVA Geral</span>
+                            <div class="flex items-baseline gap-1 mt-1">
+                                <span id="lblNotaFinal" class="font-display font-black text-4xl sm:text-5xl text-[#0A192F]">0.0</span>
+                                <span class="font-mono text-sm font-bold text-[#53647C]">/ 10</span>
+                            </div>
+                        </div>
+                        <div class="flex-1 max-w-[230px]">
+                            <div class="flex justify-between font-mono text-[10px] text-[#53647C] mb-1.5">
+                                <span>0.0</span>
+                                <span id="lblNotaStatus" class="font-bold text-[#0A192F]">—</span>
+                                <span>10.0</span>
+                            </div>
+                            <div class="w-full h-3 bg-[#F5F2EB] rounded-full overflow-hidden border border-[#0A192F]/10">
+                                <div id="barNotaFinal" class="h-full bg-[#0A192F] transition-all duration-300" style="width: 0%"></div>
+                            </div>
+                            <p id="lblDiagnosticoCurto" class="text-[11px] text-[#53647C] mt-2 leading-snug">—</p>
+                        </div>
+                    </div>
+
+                    <!-- Simulador de Distância Real & Monocromático -->
+                    <div class="p-4 sm:p-5 bg-[#F5F2EB]/40">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0A192F] flex items-center gap-1.5">
+                                <i class="ph-bold ph-binoculars text-[#C8102E]"></i> Teste do Mastro Distante
+                            </span>
+                            <span class="text-[10px] font-mono text-[#53647C]">Legibilidade real</span>
+                        </div>
+                        <div class="grid grid-cols-4 gap-2 items-end text-center">
+                            <div class="bg-white rounded-xl p-2.5 border border-[#0A192F]/10 flex flex-col items-center justify-between min-h-[78px]">
+                                <div id="dist100" class="flex items-center justify-center flex-1"></div>
+                                <span class="font-mono text-[9.5px] font-bold text-[#53647C] mt-1.5">100 m</span>
+                            </div>
+                            <div class="bg-white rounded-xl p-2.5 border border-[#0A192F]/10 flex flex-col items-center justify-between min-h-[78px]">
+                                <div id="dist50" class="flex items-center justify-center flex-1"></div>
+                                <span class="font-mono text-[9.5px] font-bold text-[#53647C] mt-1.5">50 m</span>
+                            </div>
+                            <div class="bg-white rounded-xl p-2.5 border border-[#0A192F]/10 flex flex-col items-center justify-between min-h-[78px]">
+                                <div id="dist10" class="flex items-center justify-center flex-1"></div>
+                                <span class="font-mono text-[9.5px] font-bold text-[#53647C] mt-1.5">10 m</span>
+                            </div>
+                            <div class="bg-white rounded-xl p-2.5 border border-[#0A192F]/10 flex flex-col items-center justify-between min-h-[78px]">
+                                <div id="distMono" class="flex items-center justify-center flex-1 grayscale contrast-125"></div>
+                                <span class="font-mono text-[9.5px] font-bold text-[#53647C] mt-1.5">P&amp;B</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna Direita: Os 5 Critérios Interativos + Compartilhamento -->
+                <div class="lg:col-span-6 bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm p-4 sm:p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-[#0A192F]/10">
+                            <div>
+                                <h3 class="font-heading font-bold text-sm sm:text-base text-[#0A192F]">
+                                    Painel dos 5 Princípios (0.0 – 2.0 cada)
+                                </h3>
+                                <p class="text-[11px] font-mono text-[#53647C]">
+                                    Ajuste os controles se quiser recalibrar a nota da sua auditoria
+                                </p>
+                            </div>
+                            <button type="button" id="btnRestaurarNota" class="hidden min-h-[36px] px-2.5 py-1 rounded-lg bg-[#F5F2EB] hover:bg-[#0A192F] text-[#0A192F] hover:text-white border border-[#0A192F]/15 font-mono text-[10.5px] font-bold transition">
+                                Restaurar
+                            </button>
+                        </div>
+
+                        <div id="criteriosWrap" class="space-y-4"></div>
+                    </div>
+
+                    <!-- Notas de Auditoria + Ações Virais -->
+                    <div class="mt-5 pt-4 border-t border-[#0A192F]/10">
+                        <div id="auditSummaryBox" class="p-3.5 rounded-xl bg-[#F5F2EB]/75 border border-[#0A192F]/10 text-xs text-[#1F334E] leading-relaxed mb-4">
+                            —
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <a id="btnShareWhatsApp" href="#" target="_blank" rel="noopener noreferrer"
+                               class="flex-1 min-w-[200px] min-h-[44px] px-4 py-2 rounded-xl bg-[#0A192F] hover:bg-[#C8102E] text-white font-heading font-bold text-xs inline-flex items-center justify-center gap-1.5 transition shadow-sm">
+                                <i class="ph-bold ph-whatsapp-logo text-base"></i>
+                                <span>Compartilhar no WhatsApp</span>
+                            </a>
+                            <button type="button" id="btnDownloadPNG"
+                                    class="min-h-[44px] px-4 py-2 rounded-xl bg-[#F5F2EB] hover:bg-[#C8102E] text-[#0A192F] hover:text-white border border-[#0A192F]/15 font-mono font-bold text-xs inline-flex items-center justify-center gap-1.5 transition">
+                                <i class="ph-bold ph-download-simple"></i>
+                                <span>Laudo PNG</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Ranking Comparativo (Países & Estados do Brasil) -->
+            <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm overflow-hidden mb-5" aria-label="Ranking comparativo das notas NAVA">
+                <div class="px-4 sm:px-5 py-3.5 border-b border-[#0A192F]/10 bg-[#F5F2EB]/45 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="font-heading font-bold text-sm sm:text-base text-[#0A192F]">
+                            Ranking da Auditoria Vexilológica
+                        </h2>
+                        <p class="text-[11px] font-mono text-[#53647C]">
+                            Toque em qualquer bandeira para abrir o laudo completo acima
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="inline-flex bg-white p-0.5 rounded-xl border border-[#0A192F]/12">
+                            <button type="button" data-rank="estados" class="rank-tab min-h-[36px] px-2.5 py-1 rounded-lg bg-[#0A192F] text-white font-mono text-[11px] font-bold transition">Estados BR (27)</button>
+                            <button type="button" data-rank="paises-top" class="rank-tab min-h-[36px] px-2.5 py-1 rounded-lg text-[#53647C] hover:text-[#0A192F] font-mono text-[11px] font-bold transition">Melhores Países</button>
+                            <button type="button" data-rank="paises-low" class="rank-tab min-h-[36px] px-2.5 py-1 rounded-lg text-[#53647C] hover:text-[#0A192F] font-mono text-[11px] font-bold transition">Reprovadas (&lt; 5)</button>
+                            <button type="button" data-rank="paises-all" class="rank-tab min-h-[36px] px-2.5 py-1 rounded-lg text-[#53647C] hover:text-[#0A192F] font-mono text-[11px] font-bold transition">Todos (198)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="rankingGrid" class="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-[480px] overflow-y-auto dropdown-scroll"></div>
+            </section>
+
+            <!-- Mapa Mundial das Notas NAVA -->
+            <section class="bg-white rounded-2xl border border-[#0A192F]/12 shadow-sm overflow-hidden mb-5" aria-label="Mapa mundial das notas NAVA">
+                <div class="px-4 sm:px-5 py-3 border-b border-[#0A192F]/10 bg-[#F5F2EB]/45 flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 class="font-heading font-bold text-sm sm:text-base text-[#0A192F]">
+                            Mapa Mundial do Design Vexilológico
+                        </h2>
+                        <p class="text-[11px] font-mono text-[#53647C]">
+                            Desempenho dos 198 países nas 5 regras da NAVA (clique em um país para auditar)
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="inline-flex bg-white p-0.5 rounded-xl border border-[#0A192F]/12">
+                            <button type="button" data-view="flat" class="view-btn min-h-[38px] px-3 py-1 rounded-lg bg-[#0A192F] text-white font-mono text-[11px] font-bold transition">Planisfério</button>
+                            <button type="button" data-view="globe" class="view-btn min-h-[38px] px-3 py-1 rounded-lg text-[#53647C] hover:text-[#0A192F] font-mono text-[11px] font-bold transition">Globo 3D</button>
+                        </div>
+                        <button type="button" id="btnResetMapa"
+                                class="min-h-[38px] px-3 py-1 rounded-xl bg-white hover:bg-[#0A192F] text-[#0A192F] hover:text-white border border-[#0A192F]/12 font-mono text-[11px] font-bold inline-flex items-center gap-1.5 transition">
+                            <i class="ph-bold ph-arrows-out-simple"></i>
+                            <span>Global</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="relative w-full h-[360px] sm:h-[430px] bg-[#F5F2EB]">
+                    <div id="loadingMap" class="absolute inset-0 flex flex-col items-center justify-center z-10 text-[#53647C] bg-[#F5F2EB]/90">
+                        <i class="ph-bold ph-spinner animate-spin text-2xl text-[#C8102E] mb-2"></i>
+                        <span class="text-xs font-mono">Carregando malha cartográfica local...</span>
+                    </div>
+                    <svg id="svgMapa" class="w-full h-full block"></svg>
+
+                    <div id="mapTooltip" class="hidden pointer-events-none absolute bottom-3 right-3 z-20 bg-[#0A192F] text-white rounded-xl px-3.5 py-2.5 shadow-lg max-w-[270px]">
+                        <div class="flex items-center gap-2">
+                            <img id="mttFlag" src="" alt="" class="w-5 h-3.5 object-cover rounded-[2px] border border-white/20 hidden">
+                            <span id="mttNome" class="font-heading font-bold text-xs truncate"></span>
+                        </div>
+                        <span id="mttStatus" class="font-mono text-[10px] text-[#A8C3A6] block mt-1"></span>
+                    </div>
+                </div>
+
+                <div class="px-4 py-2.5 border-t border-[#0A192F]/10 bg-[#F5F2EB]/40 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-[#53647C]">
+                    <div class="flex flex-wrap items-center gap-3.5">
+                        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 rounded-xs bg-[#0A192F] inline-block"></span> Mérito (8.5 – 10.0)</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 rounded-xs bg-[#A8C3A6] border border-[#0A192F]/25 inline-block"></span> Aprovada (6.5 – 8.4)</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 rounded-xs bg-[#D8CFC0] border border-[#0A192F]/25 inline-block"></span> Em revisão (5.0 – 6.4)</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 rounded-xs bg-[#C8102E] inline-block"></span> Reprovada (&lt; 5.0)</span>
+                    </div>
+                    <span>Clique no mapa para auditar o país</span>
+                </div>
+            </section>
+
+            <!-- Banner AdSense Inferior Responsivo -->
+            <div class="w-full my-6 text-center min-h-[120px] sm:min-h-[250px] bg-white/50 rounded-xl border border-[#0A192F]/10 flex items-center justify-center overflow-hidden">
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-client="ca-pub-6879770260785828"
+                     data-ad-slot="5140105675"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"></ins>
+                <script>
+                     try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+                </script>
+            </div>
+
+            <!-- Box Discreto de Navegação Vexilológica -->
+            <div class="p-5 rounded-2xl bg-[#0A192F] text-white flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                    <h4 class="font-heading font-bold text-sm text-white">Quer desenhar uma bandeira que tire nota 10 no teste?</h4>
+                    <p class="text-xs text-slate-300 mt-1">Crie divisões heráldicas, escolha 2 ou 3 cores contrastantes e exporte sua criação em SVG e PNG.</p>
+                </div>
+                <a href="/ferramentas/criador-bandeiras/" class="min-h-[44px] px-4 py-2 rounded-xl bg-[#C8102E] hover:bg-[#A00D24] text-white font-heading font-bold text-xs inline-flex items-center gap-2 transition shadow-sm shrink-0">
+                    <i class="ph-bold ph-flag-pennant"></i>
+                    <span>Abrir Criador</span>
+                </a>
+            </div>
+
+        </main>
+
+        <!-- Skyscraper AdSense Lateral Direito (Desktop xl:) -->
+        <aside class="hidden xl:flex flex-col w-[160px] 2xl:w-[200px] shrink-0 sticky top-24 h-[600px] items-center justify-center bg-white/50 rounded-xl border border-[#0A192F]/10 overflow-hidden text-center text-xs text-[#53647C]">
+            <ins class="adsbygoogle"
+                 style="display:inline-block;width:160px;height:600px"
+                 data-ad-client="ca-pub-6879770260785828"
+                 data-ad-slot="5140105675"></ins>
+            <script>
+                 try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+            </script>
+        </aside>
+
+    </div>
+
+    <!-- Rodapé VitaleGeo -->
+    <footer class="border-t border-[#0A192F]/10 bg-white py-8 px-6 text-center text-xs text-[#53647C]">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <span class="font-mono">© 2026 VitaleGeo — Observatório &amp; Cartografia Independente</span>
+            <div class="flex items-center gap-4">
+                <a href="/sobre" class="hover:text-[#0A192F] transition">Sobre</a>
+                <a href="/politica" class="hover:text-[#0A192F] transition">Privacidade</a>
+                <a href="/ferramentas" class="hover:text-[#0A192F] transition">Ferramentas</a>
+                <a href="/jogos" class="hover:text-[#0A192F] transition">Jogos</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            const CEREBRO = (window.CerebroGeo && window.CerebroGeo.paises) ? window.CerebroGeo.paises : [];
+            const norm = (s) => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+            const REGRAS = [
+                { id: 'r1', nome: '1. Simplicidade', desc: 'Uma criança consegue desenhar de memória?', icon: 'ph-pencil-simple-line' },
+                { id: 'r2', nome: '2. Simbolismo', desc: 'Cores e formas carregam sentido claro?', icon: 'ph-compass' },
+                { id: 'r3', nome: '3. 2 a 3 Cores Básicas', desc: 'Paleta enxuta com contraste nítido?', icon: 'ph-palette' },
+                { id: 'r4', nome: '4. Sem Textos ou Selos', desc: 'Livre de letras, lemas ou brasões detalhados?', icon: 'ph-text-aa' },
+                { id: 'r5', nome: '5. Distintividade', desc: 'Inconfundível ao longe sem copiar vizinhos?', icon: 'ph-eye' }
+            ];
+
+            // Paletas e quantidade de cores principais dos 198 países
+            const COUNTRY_META = {
+                br: { cols: ['#229E45','#F8E509','#2B49A3','#FFFFFF'], text: true, seal: true, sim: false },
+                jp: { cols: ['#FFFFFF','#BC002D'], text: false, seal: false, sim: false },
+                ch: { cols: ['#FF0000','#FFFFFF'], text: false, seal: false, sim: false },
+                ca: { cols: ['#D52B1E','#FFFFFF'], text: false, seal: false, sim: false },
+                za: { cols: ['#007847','#E1392D','#000C8A','#FFFFFF','#000001','#FFB915'], text: false, seal: false, sim: false },
+                gb: { cols: ['#C8102E','#FFFFFF','#012169'], text: false, seal: false, sim: false },
+                us: { cols: ['#BD3D44','#FFFFFF','#192F5D'], text: false, seal: false, sim: false },
+                fr: { cols: ['#000091','#FFFFFF','#E1000F'], text: false, seal: false, sim: false },
+                de: { cols: ['#000001','#FF0000','#FFCC00'], text: false, seal: false, sim: false },
+                it: { cols: ['#009246','#FFFFFF','#CE2B37'], text: false, seal: false, sim: false },
+                es: { cols: ['#AA151B','#F1BF00','#FFFFFF'], text: true, seal: true, sim: false },
+                pt: { cols: ['#FF0000','#006600','#FFFFFF','#FFFF00'], text: false, seal: true, sim: false },
+                ar: { cols: ['#74ACDF','#FFFFFF','#F6B40E'], text: false, seal: false, sim: false },
+                uy: { cols: ['#FFFFFF','#0038A8','#FCD116'], text: false, seal: false, sim: false },
+                py: { cols: ['#D52B1E','#0038A8','#FFFFFF'], text: true, seal: true, sim: false },
+                bo: { cols: ['#D52B1E','#007934','#FFE000'], text: false, seal: true, sim: false },
+                ec: { cols: ['#FFE800','#DA0010','#00148E','#984000'], text: false, seal: true, sim: true },
+                ve: { cols: ['#FFCC00','#CF142B','#00247D','#FFFFFF'], text: false, seal: false, sim: true },
+                co: { cols: ['#FFE800','#00148E','#DA0010'], text: false, seal: false, sim: true },
+                pe: { cols: ['#D91023','#FFFFFF'], text: false, seal: false, sim: false },
+                cl: { cols: ['#D52B1E','#FFFFFF','#0039A6'], text: false, seal: false, sim: false },
+                mx: { cols: ['#006847','#CE1126','#FFFFFF','#5C3A1D'], text: false, seal: true, sim: false },
+                bz: { cols: ['#003F87','#FFFFFF','#CE1126','#289400','#FFD83C'], text: true, seal: true, sim: false },
+                gt: { cols: ['#4997D0','#FFFFFF','#67923D','#F9F0AA'], text: true, seal: true, sim: true },
+                sv: { cols: ['#0F47AF','#FFFFFF','#FCD116','#007A3D'], text: true, seal: true, sim: true },
+                ni: { cols: ['#0067C6','#FFFFFF','#009900','#FCD116'], text: true, seal: true, sim: true },
+                ht: { cols: ['#00209F','#D21034','#FFFFFF','#009900'], text: true, seal: true, sim: false },
+                do: { cols: ['#CE1126','#002D62','#FFFFFF','#007A3D'], text: true, seal: true, sim: false },
+                sa: { cols: ['#165D31','#FFFFFF'], text: true, seal: false, sim: false },
+                ir: { cols: ['#FFFFFF','#DA0000','#239F40'], text: true, seal: false, sim: false },
+                iq: { cols: ['#CE1126','#000001','#FFFFFF','#007A3D'], text: true, seal: false, sim: false },
+                af: { cols: ['#000001','#009900','#BF0000','#FFFFFF'], text: true, seal: true, sim: false },
+                va: { cols: ['#FFE000','#FFFFFF'], text: false, seal: true, sim: false },
+                sm: { cols: ['#FFFFFF','#19B6EF','#4FD46B','#FFDD00'], text: true, seal: true, sim: false },
+                ad: { cols: ['#D0103A','#0018A8','#FEDF00'], text: true, seal: true, sim: true },
+                md: { cols: ['#DE2110','#00319C','#FFDE00','#A77B3B'], text: false, seal: true, sim: true },
+                ro: { cols: ['#00319C','#FFDE00','#DE2110'], text: false, seal: false, sim: true },
+                td: { cols: ['#002664','#FECB00','#C60C30'], text: false, seal: false, sim: true },
+                id: { cols: ['#E70011','#FFFFFF'], text: false, seal: false, sim: true },
+                mc: { cols: ['#F31830','#FFFFFF'], text: false, seal: false, sim: true },
+                pl: { cols: ['#FFFFFF','#DC143C'], text: false, seal: false, sim: true },
+                ie: { cols: ['#009A49','#FFFFFF','#FF7900'], text: false, seal: false, sim: true },
+                ci: { cols: ['#FF9A00','#FFFFFF','#00CD00'], text: false, seal: false, sim: true },
+                nl: { cols: ['#AE1C28','#FFFFFF','#21468B'], text: false, seal: false, sim: true },
+                lu: { cols: ['#ED2939','#FFFFFF','#00A1DE'], text: false, seal: false, sim: true },
+                ru: { cols: ['#FFFFFF','#0039A6','#D52B1E'], text: false, seal: false, sim: true },
+                sk: { cols: ['#EE1C25','#FFFFFF','#0B4EA2'], text: false, seal: true, sim: true },
+                si: { cols: ['#0000BF','#D50000','#FFFFFF','#FFD83D'], text: false, seal: true, sim: true },
+                rs: { cols: ['#FFFFFF','#C6363C','#0C4076','#FFD83D'], text: false, seal: true, sim: true },
+                hr: { cols: ['#171796','#FF0000','#FFFFFF'], text: false, seal: true, sim: true },
+                me: { cols: ['#C40308','#D3AE3B','#1D5E91'], text: false, seal: true, sim: false },
+                mt: { cols: ['#CF142B','#FFFFFF'], text: true, seal: true, sim: false },
+                eg: { cols: ['#CE1126','#000001','#FFFFFF','#C09300'], text: true, seal: true, sim: false },
+                tm: { cols: ['#00843D','#D22630','#FFC72C','#FFFFFF'], text: false, seal: true, sim: false },
+                kz: { cols: ['#00ABC2','#FFEC2D'], text: false, seal: true, sim: false },
+                kh: { cols: ['#032EA1','#E00025','#FFFFFF'], text: false, seal: true, sim: false },
+                lk: { cols: ['#8D2029','#FFB700','#FF5B00','#005641'], text: false, seal: true, sim: false },
+                dm: { cols: ['#108C00','#E72910','#FFFFFF','#000001','#FFD600','#804BFF'], text: false, seal: true, sim: false },
+                fj: { cols: ['#68BFE5','#C8102E','#FFFFFF','#FFD100'], text: true, seal: true, sim: true },
+                au: { cols: ['#00008B','#FFFFFF','#FF0000'], text: false, seal: false, sim: true },
+                nz: { cols: ['#00247D','#C8102E','#FFFFFF'], text: false, seal: false, sim: true },
+                tv: { cols: ['#009FCA','#C8102E','#FFFFFF','#FFF40D'], text: false, seal: false, sim: true },
+                mz: { cols: ['#FFCA00','#009A00','#FF0000','#000001','#FFFFFF'], text: false, seal: true, sim: false },
+                np: { cols: ['#CE0000','#000063','#FFFFFF'], text: false, seal: false, sim: false },
+                ua: { cols: ['#0057B8','#FFD700'], text: false, seal: false, sim: false },
+                se: { cols: ['#005293','#FECB00'], text: false, seal: false, sim: false },
+                dk: { cols: ['#C8102E','#FFFFFF'], text: false, seal: false, sim: false },
+                fi: { cols: ['#FFFFFF','#002F6C'], text: false, seal: false, sim: false },
+                no: { cols: ['#ED2939','#002664','#FFFFFF'], text: false, seal: false, sim: false },
+                is: { cols: ['#003897','#D72828','#FFFFFF'], text: false, seal: false, sim: false },
+                tr: { cols: ['#E30A17','#FFFFFF'], text: false, seal: false, sim: false },
+                kr: { cols: ['#FFFFFF','#000001','#CD2E3A','#0047A0'], text: false, seal: false, sim: false },
+                cn: { cols: ['#EE1C25','#FFFF00'], text: false, seal: false, sim: false },
+                in: { cols: ['#FF9933','#128807','#FFFFFF','#000088'], text: false, seal: false, sim: false },
+                il: { cols: ['#FFFFFF','#0038B8'], text: false, seal: false, sim: false },
+                gr: { cols: ['#0D5EAF','#FFFFFF'], text: false, seal: false, sim: false },
+                jm: { cols: ['#FFCC00','#009900','#000001'], text: false, seal: false, sim: false },
+                pw: { cols: ['#4AADD6','#FFDE00'], text: false, seal: false, sim: false },
+                bd: { cols: ['#006A4E','#F42A41'], text: false, seal: false, sim: false },
+                mk: { cols: ['#D20000','#FFE600'], text: false, seal: false, sim: false },
+                sc: { cols: ['#D92223','#003D88','#007A39','#FCD955','#FFFFFF'], text: false, seal: false, sim: false },
+                cf: { cols: ['#FFFF00','#009A00','#FFFFFF','#0000FF','#FF0000'], text: false, seal: false, sim: false },
+                bn: { cols: ['#F7E017','#FFFFFF','#000001','#CF1126'], text: true, seal: true, sim: false },
+                sz: { cols: ['#3E5EB9','#B10C0C','#FFD900','#000000','#FFFFFF'], text: false, seal: true, sim: false },
+                ug: { cols: ['#FFE700','#000001','#DE3908','#FFFFFF'], text: false, seal: true, sim: false },
+                zw: { cols: ['#006400','#FFD200','#FFFFFF','#D40000','#000001'], text: false, seal: true, sim: false },
+                om: { cols: ['#EF2D29','#009025','#FFFFFF'], text: false, seal: true, sim: false },
+                bt: { cols: ['#FFD520','#FF4E12','#FFFFFF'], text: false, seal: true, sim: false },
+                mn: { cols: ['#DA2032','#0066B3','#FFD900'], text: false, seal: true, sim: false },
+                gq: { cols: ['#3E9A00','#E32118','#FFFFFF','#0073CE'], text: true, seal: true, sim: false }
+            };
+
+            const CURATED_COUNTRIES = {
+                jp: { scores: [2.0, 2.0, 2.0, 2.0, 2.0], nota: 'Referência máxima da NAVA: duas cores, geometria absoluta e zero texto.' },
+                ch: { scores: [2.0, 2.0, 2.0, 2.0, 1.8], nota: 'Proporção quadrada 1:1 icônica, cruz simples e reconhecimento instantâneo à distância.' },
+                ca: { scores: [1.8, 2.0, 2.0, 2.0, 1.8], nota: 'Folha de bordo marcante com apenas vermelho e branco em alto contraste.' },
+                dk: { scores: [2.0, 1.9, 2.0, 2.0, 1.7], nota: 'O Dannebrog medieval inspirou todas as cruzes nórdicas com simplicidade exemplar.' },
+                ua: { scores: [2.0, 2.0, 2.0, 2.0, 1.6], nota: 'Bicolor simples evocando céu azul sobre campos dourados de trigo.' },
+                pw: { scores: [2.0, 2.0, 2.0, 2.0, 1.6], nota: 'Lua cheia dourada deslocada sobre o azul do Pacífico; minimalismo puro.' },
+                bd: { scores: [2.0, 2.0, 2.0, 2.0, 1.5], nota: 'Disco vermelho deslocado para a tralha em verde profundo para compensar a perspectiva ao vento.' },
+                za: { scores: [1.7, 2.0, 0.9, 2.0, 1.9], nota: 'Usa 6 cores, mas a fimbriação e o Y convergente são tão bem resolvidos que viraram clássico.' },
+                gb: { scores: [1.6, 2.0, 2.0, 2.0, 1.8], nota: 'Sobreposição geométrica precisa das três cruzes históricas do Reino Unido.' },
+                us: { scores: [1.4, 2.0, 2.0, 2.0, 1.6], nota: '50 estrelas e 13 faixas tornam o desenho detalhado para crianças, mas o conjunto é inconfundível.' },
+                br: { scores: [1.2, 2.0, 1.4, 0.4, 2.0], nota: 'Silhueta mundialmente única (verde, losango ouro e esfera azul), mas perde pontos pelas 27 estrelas e pelo lema escrito na faixa.' },
+                np: { scores: [1.5, 2.0, 2.0, 2.0, 2.0], nota: 'Única bandeira nacional não-retangular do mundo; geometria descrita em fórmula na Constituição.' },
+                ar: { scores: [1.6, 1.9, 2.0, 1.6, 1.7], nota: 'O Sol de Maio tem rosto detalhado, mas as três faixas celeste e branca garantem leitura forte.' },
+                pt: { scores: [1.1, 1.9, 1.3, 0.9, 1.8], nota: 'Partição assimétrica marcante, porém o brasão com esfera armilar e sete castelos complica o desenho.' },
+                es: { scores: [1.3, 1.8, 1.8, 0.5, 1.7], nota: 'As faixas ouro e carmesim brilham ao vento, mas o escudo real inclui coroa, colunas e o lema "Plus Ultra".' },
+                sa: { scores: [1.3, 1.9, 2.0, 0.3, 1.9], nota: 'Alto contraste em duas cores e espada limpa, porém a caligrafia da Shahada viola a regra contra textos.' },
+                mz: { scores: [1.1, 1.8, 1.1, 0.7, 1.9], nota: 'Única bandeira com fuzil AK-47, enxada e livro aberto; simbolismo forte, mas execução muito carregada.' },
+                bz: { scores: [0.4, 1.4, 0.7, 0.1, 1.2], nota: 'Um dos casos mais críticos pela NAVA: 5+ cores, brasão complexo com duas figuras humanas e faixa com lema em latim.' },
+                sv: { scores: [0.9, 1.5, 1.2, 0.1, 0.9], nota: 'Brasão central minuciosíssimo com arco-íris, barrete e dois textos longos circundando o emblema.' },
+                ni: { scores: [0.9, 1.5, 1.2, 0.1, 0.9], nota: 'Quase idêntica a Honduras/El Salvador de longe, com triângulo detalhado e texto circular completo.' },
+                gt: { scores: [0.9, 1.5, 1.2, 0.2, 1.1], nota: 'Quetzal e rifles cruzados com pergaminho datado "15 de Setembro de 1821" invisível a 50 metros.' },
+                ht: { scores: [1.0, 1.6, 1.2, 0.2, 1.3], nota: 'Retângulo branco central abriga um troféu de armas complexo e a faixa "L\'Union Fait La Force".' },
+                do: { scores: [1.1, 1.7, 1.3, 0.3, 1.4], nota: 'Cruz branca nítida, mas carrega bíblia aberta, ramos e lema "Dios Patria Libertad" no centro.' },
+                tm: { scores: [0.7, 1.6, 1.3, 0.9, 1.7], nota: 'Cinco medalhões de tapete (guls) com dezenas de micro-formas impossíveis de reproduzir à mão.' },
+                ec: { scores: [1.0, 1.6, 1.2, 0.6, 0.8], nota: 'Sem o brasão detalhado, confunde-se facilmente à distância com Colômbia e Venezuela.' },
+                ro: { scores: [2.0, 1.7, 2.0, 2.0, 0.5], nota: 'Geometria perfeita em três faixas, mas praticamente indistinguível da bandeira do Chade.' },
+                td: { scores: [2.0, 1.7, 2.0, 2.0, 0.5], nota: 'Execução simples e limpa, porém quase idêntica à da Romênia — o azul varia poucos graus.' },
+                mc: { scores: [2.0, 1.7, 2.0, 2.0, 0.5], nota: 'Bicolor clássica, diferenciada da Indonésia quase exclusivamente pela proporção 4:5 vs 2:3.' },
+                id: { scores: [2.0, 1.7, 2.0, 2.0, 0.5], nota: 'Duas faixas limpas e expressivas, porém partilhadas com Mônaco e invertidas em relação à Polônia.' },
+                va: { scores: [1.2, 1.9, 1.9, 0.8, 1.8], nota: 'Formato quadrado incomum e duas cores, penalizada pelas chaves e tiara detalhadas no campo branco.' },
+                kr: { scores: [1.5, 2.0, 1.5, 2.0, 2.0], nota: 'Taegeuk central e trigramas geométricos: zero texto e identidade instantânea.' }
+            };
+
+            function computeCountryAudit(c) {
+                const iso2 = c.iso2.toLowerCase();
+                if (CURATED_COUNTRIES[iso2]) {
+                    const cur = CURATED_COUNTRIES[iso2];
+                    const meta = COUNTRY_META[iso2] || { cols: ['#0A192F', '#FFFFFF'], text: false, seal: false, sim: false };
+                    return {
+                        id: iso2,
+                        scope: 'paises',
+                        nome: c.nome,
+                        subtitulo: `${c.continente} · Capital: ${c.capital}`,
+                        flagType: 'img',
+                        flagSrc: `/assets/flags/${iso2}.svg`,
+                        cols: meta.cols,
+                        scores: [...cur.scores],
+                        nota: cur.nota,
+                        tags: [meta.text ? 'texto' : null, meta.seal ? 'brasao' : null, meta.sim ? 'gemea' : null].filter(Boolean)
+                    };
+                }
+
+                const meta = COUNTRY_META[iso2] || { cols: ['#0A192F', '#C8102E', '#FFFFFF'], text: false, seal: false, sim: false };
+                const nCols = meta.cols.length;
+                const r3 = nCols <= 3 ? 2.0 : (nCols === 4 ? 1.4 : 0.9);
+                const r4 = meta.text ? 0.3 : (meta.seal ? 0.8 : 2.0);
+                const r1 = meta.seal ? 1.1 : (nCols >= 5 ? 1.4 : 1.9);
+                const r2 = 1.8;
+                const r5 = meta.sim ? 0.8 : (meta.seal ? 1.5 : 1.7);
+
+                const motivos = [];
+                if (meta.text) motivos.push('contém texto ou caligrafia visível');
+                if (meta.seal) motivos.push('traz brasão ou emblema detalhado difícil de replicar à mão');
+                if (nCols >= 4) motivos.push(`combina ${nCols} cores distintas`);
+                if (meta.sim) motivos.push('guarda forte semelhança visual com outro país');
+                if (!motivos.length) motivos.push('segue paleta enxuta de fácil memorização e leitura limpa à distância');
+
+                return {
+                    id: iso2,
+                    scope: 'paises',
+                    nome: c.nome,
+                    subtitulo: `${c.continente} · Capital: ${c.capital}`,
+                    flagType: 'img',
+                    flagSrc: `/assets/flags/${iso2}.svg`,
+                    cols: meta.cols,
+                    scores: [Number(r1.toFixed(1)), Number(r2.toFixed(1)), Number(r3.toFixed(1)), Number(r4.toFixed(1)), Number(r5.toFixed(1))],
+                    nota: `Análise técnica: ${motivos.join('; ')}.`,
+                    tags: [meta.text ? 'texto' : null, meta.seal ? 'brasao' : null, meta.sim ? 'gemea' : null].filter(Boolean)
+                };
+            }
+
+            // 27 Estados Brasileiros (vetores SVG fiéis às geometrias oficiais)
+            const ESTADOS_BR = [
+                {
+                    uf: 'DF', nome: 'Distrito Federal', regiao: 'Centro-Oeste',
+                    cols: ['#FFFFFF', '#009B3A', '#FEDF00'],
+                    scores: [2.0, 2.0, 2.0, 2.0, 1.9],
+                    nota: 'Referência nacional segundo a NAVA: quatro setas formando a Cruz de Brasília sobre losango ouro, zero texto e apenas 3 cores.',
+                    svg: `<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="200" fill="#FFFFFF"/><rect x="95" y="45" width="110" height="110" fill="#009B3A"/><polygon points="150,55 170,92 158,92 158,100 142,100 142,92 130,92" fill="#FEDF00"/><polygon points="150,145 170,108 158,108 158,100 142,100 142,108 130,108" fill="#FEDF00"/><polygon points="105,100 142,80 142,92 150,92 150,108 142,108 142,120" fill="#FEDF00"/><polygon points="195,100 158,80 158,92 150,92 150,108 158,108 158,120" fill="#FEDF00"/></svg>`
+                },
+                {
+                    uf: 'MG', nome: 'Minas Gerais', regiao: 'Sudeste',
+                    cols: ['#FFFFFF', '#D92223'],
+                    scores: [2.0, 2.0, 2.0, 0.5, 1.8],
+                    nota: 'Desenho minimalista brilhante (triângulo equilátero vermelho sobre branco), penalizado apenas pela inscrição latina nas bordas.',
+                    svg: `<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="200" fill="#FFFFFF"/><polygon points="150,48 92,150 208,150" fill="#D92223"/><text x="150" y="36" text-anchor="middle" font-size="11" font-family="serif" font-weight="bold" fill="#0A192F">LIBERTAS QUÆ SERA TAMEN</text></svg>`
+                },
+                {
+                    uf: 'TO', nome: 'Tocantins', regiao: 'Norte',
+                    cols: ['#0055A4', '#FFFFFF', '#FFD700'],
+                    scores: [1.8, 1.9, 2.0, 2.0, 1.7],
+                    nota: 'Faixa diagonal branca, zero letras e um sol estilizado limpo com três cores vibrantes e ótimo contraste.',
+                    svg: `<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="200" fill="#FFFFFF"/><polygon points="0,0 185,0 0,130" fill="#0055A4"/><polygon points="300,200 115,200 300,70" fill="#FFD700"/><circle cx="150" cy="100" r="24" fill="#FFD700"/><g stroke="#FFD700" stroke-width="4"><line x1="150" y1="62" x2="150" y2="138"/><line x1="112" y1="100" x2="188" y2="100"/><line x1="123" y1="73" x2="177" y2="127"/><line x1="177" y1="73" x2="123" y2="127"/></g></svg>`
+                },
+                {
+                    uf: 'RN', nome: 'Rio Grande do Norte', regiao: 'Nordeste',
+                    cols: ['#009B3A', '#FFFFFF', '#FEDF00', '#002776'],
+                    scores: [1.3, 1.8, 1.3, 1.0, 1.6],
+                    nota: 'Bicolor verde e branca forte, mas perde pontos pelo brasão central detalhado com jangada, coqueiro e escudo.',
+                    svg: `<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="100" fill="#009B3A"/><rect y="100" width="300" height="100" fill="#FFFFFF"/><circle cx="150" cy="100" r="34" fill="#FFFFFF" stroke="#0A192F" stroke-width="2"/><polygon points="150,74 172,108 128,108" fill="#002776"/><rect x="132" y="108" width="36" height="8" fill="#FEDF00"/></svg>`
+                },
+                {
+                    uf: 'AP', nome: 'Amapá', regiao: 'Norte',
+                    cols: ['#009B3A', '#FEDF00', '#002776', '#FFFFFF', '#000000'],
+                    scores: [1.6, 1.9, 1.1, 2.0, 1.8],
+                    nota: 'Geometria limpa em cinco cores com o símbolo da Fortaleza de São José sem qualquer texto ou selo complexo.',
+                    svg: `<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="66.6" fill="#002776"/><rect y="66.6" width="300" height="66.8" fill="#009B3A"/><rect y="133.4" width="300" height="66.6" fill="#FEDF00"/><polygon points="0,0 110,100 0,200" fill="#FFFFFF" stroke="#000000" stroke-width="4"/><path d="M18 100 L42 78 L66 100 L42 122 Z" fill="none" stroke="#000000" stroke-width="5"/></svg>`
+                },
+                {
+                    uf: 'RR', nome: 'Roraima', regiao: 'Norte',
+                    cols: ['#0088CE', '#FFFFFF', '#009B3A', '#FEDF00', '#D92223'],
+                    scores: [1.6, 1.9, 1.1, 2.0, 1.8],
+                    nota: 'Sem textos nem brasões: faixa diagonal fina vermelha do Equador e estrela dourada solitária de fácil leitura.',
+                    svg: `<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="200" fill="#FFFFFF"/><polygon points="0,0 215,0 0,145" fill="#0088CE"/><polygon points="300,200 85,200 300,55" fill="#009B3A"/><polygon points="150,68 158,92 183,92 163,106 171,130 150,116 129,130 137,106 117,92 142,92" fill="#FEDF00"/><line x1="0" y1="184" x2="300" y2="184" stroke="#D92223" stroke-width="10"/></svg>`
+                },
+                {
+                    uf: 'BA', nome: 'Bahia', regiao: 'Nordeste',
+                    cols: ['#002776', '#D92223', '#FFFFFF'],
+                    scores: [1.9, 1.8, 2.0, 2.0, 1.3],
+                    nota: 'Quatro faixas horizontais em vermelho e branco com triângulo branco no cantão azul; zero texto e paleta enxuta, embora lembre o padrão dos EUA/Libéria.',
+                    svg: `<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="50" fill="#FFFFFF"/><rect y="50" width="300" height="50" fill="#D92223"/><rect y="100" width="300" height="50" fill="#FFFFFF"/><rect y="150" width="300" height="50" fill="#D92223"/><rect width="120" height="100" fill="#002776"/><polygon points="60,22 28,80 92,80" fill="#FFFFFF"/></svg>`
+                },
+                {
+                    uf: 'AC', nome: 'Acre', regiao: 'Norte',
+                    cols: ['#FEDF00', '#009B3A', '#D92223'],
+                    scores: [2.0, 1.9, 2.0, 2.0, 1.6],
+                    nota: 'Divisão diagonal nítida amarelo-verde com estrela solitária vermelha: três cores, zero texto, desenho rápido para qualquer criança.',
+                    svg: `<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><polygon points="0,0 300,0 0,200" fill="#FEDF00"/><polygon points="300,0 300,200 0,200" fill="#009B3A"/><polygon points="48,24 54,42 73,42 58,53 64,71 48,60 32,71 38,53 23,42 42,42" fill="#D92223"/></svg>`
+                },
+                {
+                    uf: 'AM', nome: 'Amazonas', regiao: 'Norte',
+                    cols: ['#FFFFFF', '#D92223', '#002776'],
+                    scores: [1.5, 1.8, 2.0, 2.0, 1.5],
+                    nota: 'Três faixas limpas sem texto, com 25 estrelas no cantão azul que reduzem a simplicidade de reprodução manual.',
+                    svg: `<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="66.6" fill="#FFFFFF"/><rect y="66.6" width="300" height="66.8" fill="#D92223"/><rect y="133.4" width="300" height="66.6" fill="#FFFFFF"/><rect width="125" height="100" fill="#002776"/><circle cx="62" cy="50" r="10" fill="#FFFFFF"/><circle cx="32" cy="24" r="3" fill="#FFFFFF"/><circle cx="92" cy="24" r="3" fill="#FFFFFF"/><circle cx="32" cy="76" r="3" fill="#FFFFFF"/><circle cx="92" cy="76" r="3" fill="#FFFFFF"/></svg>`
+                },
+                {
+                    uf: 'SE', nome: 'Sergipe', regiao: 'Nordeste',
+                    cols: ['#009B3A', '#FEDF00', '#002776', '#FFFFFF'],
+                    scores: [1.7, 1.8, 1.5, 2.0, 1.6],
+                    nota: 'Faixas alternadas verde e ouro com cinco estrelas limpas no cantão azul; zero letras e forte contraste.',
+                    svg: `<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="50" fill="#009B3A"/><rect y="50" width="300" height="50" fill="#FEDF00"/><rect y="100" width="300" height="50" fill="#009B3A"/><rect y="150" width="300" height="50" fill="#FEDF00"/><rect width="110" height="100" fill="#002776"/><circle cx="55" cy="50" r="10" fill="#FFFFFF"/><circle cx="28" cy="25" r="5" fill="#FFFFFF"/><circle cx="82" cy="25" r="5" fill="#FFFFFF"/><circle cx="28" cy="75" r="5" fill="#FFFFFF"/><circle cx="82" cy="75" r="5" fill="#FFFFFF"/></svg>`
+                },
+                {
+                    uf: 'RO', nome: 'Rondônia', regiao: 'Norte',
+                    cols: ['#0055A4', '#FEDF00', '#009B3A', '#FFFFFF'],
+                    scores: [1.8, 1.8, 1.5, 2.0, 1.7],
+                    nota: 'Estrela branca solitária sobre vértice azul, verde e ouro; moderna, sem texto e muito legível a 100 metros.',
+                    svg: `<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="100" fill="#0055A4"/><rect y="100" width="300" height="100" fill="#FEDF00"/><polygon points="0,200 150,100 300,200" fill="#009B3A"/><polygon points="150,62 159,88 186,88 164,104 172,130 150,114 128,130 136,104 114,88 141,88" fill="#FFFFFF"/></svg>`
+                },
+                {
+                    uf: 'PA', nome: 'Pará', regiao: 'Norte',
+                    cols: ['#D92223', '#FFFFFF', '#002776'],
+                    scores: [2.0, 1.9, 2.0, 2.0, 1.8],
+                    nota: 'Banda diagonal branca sobre campo vermelho e estrela azul no centro: simplicidade impecável e zero texto.',
+                    svg: `<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="200" fill="#D92223"/><polygon points="0,0 52,0 300,165 300,200 248,200 0,35" fill="#FFFFFF"/><polygon points="150,74 157,94 178,94 161,106 167,126 150,114 133,126 139,106 122,94 143,94" fill="#002776"/></svg>`
+                },
+                {
+                    uf: 'PI', nome: 'Piauí', regiao: 'Nordeste',
+                    cols: ['#009B3A', '#FEDF00', '#002776', '#FFFFFF'],
+                    scores: [1.5, 1.7, 1.4, 1.2, 1.3],
+                    nota: 'Listras verde e ouro com estrela no cantão azul e data escrita ("13 DE MARÇO DE 1823") que dificulta a leitura à distância.',
+                    svg: `<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="200" fill="#009B3A"/><rect y="30" width="300" height="28" fill="#FEDF00"/><rect y="86" width="300" height="28" fill="#FEDF00"/><rect y="142" width="300" height="28" fill="#FEDF00"/><rect width="120" height="114" fill="#002776"/><polygon points="60,26 67,46 88,46 71,58 77,78 60,66 43,78 49,58 32,46 53,46" fill="#FFFFFF"/><text x="60" y="102" text-anchor="middle" font-size="7" font-family="sans-serif" fill="#FFFFFF">13 DE MARÇO 1823</text></svg>`
+                },
+                {
+                    uf: 'MA', nome: 'Maranhão', regiao: 'Nordeste',
+                    cols: ['#D92223', '#FFFFFF', '#000000', '#002776'],
+                    scores: [1.7, 1.8, 1.5, 2.0, 1.7],
+                    nota: 'Listras tricolores simbolizando diversidade e estrela branca em cantão azul: sem letras nem brasões complexos.',
+                    svg: `<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="22" fill="#D92223"/><rect y="22" width="300" height="22" fill="#FFFFFF"/><rect y="44" width="300" height="22" fill="#000000"/><rect y="66" width="300" height="22" fill="#FFFFFF"/><rect y="88" width="300" height="22" fill="#D92223"/><rect y="110" width="300" height="22" fill="#FFFFFF"/><rect y="132" width="300" height="22" fill="#000000"/><rect y="154" width="300" height="22" fill="#FFFFFF"/><rect y="176" width="300" height="24" fill="#D92223"/><rect width="110" height="110" fill="#002776"/><polygon points="55,28 62,48 83,48 66,60 72,80 55,68 38,80 44,60 27,48 48,48" fill="#FFFFFF"/></svg>`
+                },
+                {
+                    uf: 'PB', nome: 'Paraíba', regiao: 'Nordeste',
+                    cols: ['#D92223', '#000000', '#FFFFFF'],
+                    scores: [1.9, 1.9, 2.0, 0.2, 1.9],
+                    nota: 'Visual extremamente forte e marcante em duas faixas, porém a palavra gigante "NEGO" no centro viola frontalmente a Regra 4 da NAVA.',
+                    svg: `<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><rect width="98" height="200" fill="#000000"/><rect x="98" width="202" height="200" fill="#D92223"/><text x="199" y="116" text-anchor="middle" font-size="44" font-family="sans-serif" font-weight="900" fill="#FFFFFF">NEGO</text></svg>`
+                },
+                {
+                    uf: 'PE', nome: 'Pernambuco', regiao: 'Nordeste',
+                    cols: ['#0055A4', '#FFFFFF', '#D92223', '#FEDF00', '#009B3A'],
+                    scores: [1.3, 2.0, 1.0, 1.7, 1.9],
+                    nota: 'Arco-íris, estrela, sol e cruz formam um conjunto histórico singular e reconhecível, embora utilize 5 cores e muitos elementos.',
+                    svg: `<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="128" fill="#0055A4"/><rect y="128" width="300" height="72" fill="#FFFFFF"/><path d="M55 128 A95 85 0 0 1 245 128" fill="none" stroke="#D92223" stroke-width="10"/><path d="M65 128 A85 75 0 0 1 235 128" fill="none" stroke="#FEDF00" stroke-width="10"/><path d="M75 128 A75 65 0 0 1 225 128" fill="none" stroke="#009B3A" stroke-width="10"/><circle cx="150" cy="96" r="14" fill="#FEDF00"/><polygon points="150,20 155,34 170,34 158,42 162,56 150,48 138,56 142,42 130,34 145,34" fill="#FEDF00"/><rect x="144" y="144" width="12" height="40" fill="#D92223"/><rect x="132" y="156" width="36" height="12" fill="#D92223"/></svg>`
+                },
+                {
+                    uf: 'SP', nome: 'São Paulo', regiao: 'Sudeste',
+                    cols: ['#000000', '#FFFFFF', '#D92223'],
+                    scores: [1.2, 1.8, 2.0, 1.1, 1.6],
+                    nota: 'Três cores clássicas e listras marcantes, mas o cantão mistura disco branco, silhueta do mapa do Brasil e quatro estrelas difíceis de desenhar.',
+                    svg: `<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="200" fill="#FFFFFF"/>${Array.from({length:7}).map((_,i)=>`<rect y="${i*30.7}" width="300" height="15.4" fill="#000000"/>`).join('')}<rect width="122" height="108" fill="#D92223"/><circle cx="61" cy="54" r="34" fill="#FFFFFF"/><polygon points="56,30 78,44 74,66 58,80 44,58" fill="#0055A4"/></svg>`
+                },
+                {
+                    uf: 'MS', nome: 'Mato Grosso do Sul', regiao: 'Centro-Oeste',
+                    cols: ['#009B3A', '#FFFFFF', '#0088CE', '#FEDF00'],
+                    scores: [1.8, 1.9, 1.5, 2.0, 1.8],
+                    nota: 'Moderna e limpa: faixa diagonal branca separando verde e azul celeste com estrela dourada solitária e zero texto.',
+                    svg: `<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="200" fill="#0088CE"/><polygon points="0,0 185,0 0,145" fill="#009B3A"/><polygon points="185,0 235,0 0,185 0,145" fill="#FFFFFF"/><polygon points="228,125 235,146 258,146 240,159 246,180 228,167 210,180 216,159 198,146 221,146" fill="#FEDF00"/></svg>`
+                },
+                {
+                    uf: 'ES', nome: 'Espírito Santo', regiao: 'Sudeste',
+                    cols: ['#4FC3F7', '#FFFFFF', '#F48FB1', '#002776'],
+                    scores: [1.8, 1.7, 1.9, 0.2, 1.8],
+                    nota: 'Paleta raríssima (azul celeste, branco e rosa) de leitura instantânea, mas derrubada pelo lema gigante "TRABALHA E CONFIA" na faixa central.',
+                    svg: `<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="66.6" fill="#4FC3F7"/><rect y="66.6" width="300" height="66.8" fill="#FFFFFF"/><rect y="133.4" width="300" height="66.6" fill="#F48FB1"/><text x="150" y="108" text-anchor="middle" font-size="18" font-family="sans-serif" font-weight="800" fill="#002776">TRABALHA E CONFIA</text></svg>`
+                },
+                {
+                    uf: 'GO', nome: 'Goiás', regiao: 'Centro-Oeste',
+                    cols: ['#009B3A', '#FEDF00', '#002776', '#FFFFFF'],
+                    scores: [1.5, 1.6, 1.5, 2.0, 0.9],
+                    nota: 'Sem textos nem selos, mas a semelhança visual direta com a bandeira dos Estados Unidos reduz sua distintividade.',
+                    svg: `<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="200" fill="#FEDF00"/>${Array.from({length:4}).map((_,i)=>`<rect y="${i*50}" width="300" height="25" fill="#009B3A"/>`).join('')}<rect width="120" height="100" fill="#002776"/><circle cx="60" cy="50" r="8" fill="#FFFFFF"/><circle cx="32" cy="26" r="5" fill="#FFFFFF"/><circle cx="88" cy="26" r="5" fill="#FFFFFF"/><circle cx="32" cy="74" r="5" fill="#FFFFFF"/><circle cx="88" cy="74" r="5" fill="#FFFFFF"/></svg>`
+                },
+                {
+                    uf: 'MT', nome: 'Mato Grosso', regiao: 'Centro-Oeste',
+                    cols: ['#002776', '#FFFFFF', '#009B3A', '#FEDF00'],
+                    scores: [1.7, 1.8, 1.5, 2.0, 1.6],
+                    nota: 'Referência direta à bandeira nacional com leitura geométrica limpa, zero palavras e estrela dourada destacada no disco verde.',
+                    svg: `<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="200" fill="#002776"/><polygon points="150,24 276,100 150,176 24,100" fill="#FFFFFF"/><circle cx="150" cy="100" r="46" fill="#009B3A"/><polygon points="150,64 158,88 184,88 163,103 171,128 150,113 129,128 137,103 116,88 142,88" fill="#FEDF00"/></svg>`
+                },
+                {
+                    uf: 'SC', nome: 'Santa Catarina', regiao: 'Sul',
+                    cols: ['#D92223', '#FFFFFF', '#009B3A', '#FEDF00'],
+                    scores: [1.1, 1.6, 1.2, 0.5, 1.5],
+                    nota: 'Fundo de faixas limpo, mas comprometido pelo brasão estadual complexo no centro do losango verde.',
+                    svg: `<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="66.6" fill="#D92223"/><rect y="66.6" width="300" height="66.8" fill="#FFFFFF"/><rect y="133.4" width="300" height="66.6" fill="#D92223"/><polygon points="150,48 214,100 150,152 86,100" fill="#009B3A"/><circle cx="150" cy="100" r="22" fill="#FEDF00" stroke="#002776" stroke-width="2"/><polygon points="150,84 162,108 138,108" fill="#D92223"/></svg>`
+                },
+                {
+                    uf: 'PR', nome: 'Paraná', regiao: 'Sul',
+                    cols: ['#009B3A', '#FFFFFF', '#002776'],
+                    scores: [1.1, 1.7, 1.6, 0.4, 1.5],
+                    nota: 'Faixa diagonal expressiva, mas inclui esfera azul com 5 estrelas, ramos de pinheiro e erva-mate e a palavra "PARANÁ" escrita.',
+                    svg: `<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="200" fill="#009B3A"/><polygon points="0,0 74,0 300,150 300,200 226,200 0,50" fill="#FFFFFF"/><circle cx="150" cy="100" r="34" fill="#002776"/><rect x="122" y="94" width="56" height="12" fill="#FFFFFF"/><text x="150" y="103" text-anchor="middle" font-size="8" font-family="sans-serif" font-weight="bold" fill="#009B3A">PARANÁ</text></svg>`
+                },
+                {
+                    uf: 'CE', nome: 'Ceará', regiao: 'Nordeste',
+                    cols: ['#009B3A', '#FEDF00', '#FFFFFF', '#002776'],
+                    scores: [1.0, 1.6, 1.2, 0.7, 1.1],
+                    nota: 'A base verde e amarela confunde-se de longe com a bandeira do Brasil, e o brasão central detalhado foge à simplicidade da NAVA.',
+                    svg: `<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="200" fill="#009B3A"/><polygon points="150,24 276,100 150,176 24,100" fill="#FEDF00"/><circle cx="150" cy="100" r="42" fill="#FFFFFF"/><path d="M132 76 H168 V110 Q150 128 132 110 Z" fill="#002776" stroke="#009B3A" stroke-width="2"/></svg>`
+                },
+                {
+                    uf: 'RS', nome: 'Rio Grande do Sul', regiao: 'Sul',
+                    cols: ['#009B3A', '#D92223', '#FEDF00', '#FFFFFF'],
+                    scores: [0.9, 1.7, 1.1, 0.3, 1.5],
+                    nota: 'Tricolor diagonal marcante, porém carrega no centro um brasão altamente detalhado com barrete frígio, sabres e lema escrito.',
+                    svg: `<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><polygon points="0,0 200,0 0,135" fill="#009B3A"/><polygon points="200,0 300,0 300,70 100,200 0,200 0,135" fill="#D92223"/><polygon points="300,70 300,200 100,200" fill="#FEDF00"/><ellipse cx="150" cy="100" rx="22" ry="28" fill="#FFFFFF" stroke="#002776" stroke-width="2.5"/><path d="M136 86 H164 V112 Q150 122 136 112 Z" fill="#009B3A"/></svg>`
+                },
+                {
+                    uf: 'AL', nome: 'Alagoas', regiao: 'Nordeste',
+                    cols: ['#D92223', '#FFFFFF', '#002776'],
+                    scores: [0.9, 1.5, 1.3, 0.4, 1.3],
+                    nota: 'Tricolor vertical lembra a França à distância, enquanto o brasão central mistura peixes, ramos, castelo e faixa escrita.',
+                    svg: `<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="200" fill="#D92223"/><rect x="100" width="100" height="200" fill="#FFFFFF"/><rect x="200" width="100" height="200" fill="#002776"/><path d="M132 74 H168 V112 Q150 132 132 112 Z" fill="#FEDF00" stroke="#0A192F" stroke-width="2"/><circle cx="150" cy="96" r="8" fill="#009B3A"/></svg>`
+                },
+                {
+                    uf: 'RJ', nome: 'Rio de Janeiro', regiao: 'Sudeste',
+                    cols: ['#FFFFFF', '#4FC3F7', '#002776', '#FEDF00', '#009B3A'],
+                    scores: [0.5, 1.5, 0.7, 0.2, 1.2],
+                    nota: 'Reprovada pela NAVA: combina quartelado azul e branco com brasão complexo de águia, esfera, ramos de café e cana-de-açúcar e lema escrito.',
+                    svg: `<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><rect width="150" height="100" fill="#FFFFFF"/><rect x="150" width="150" height="100" fill="#4FC3F7"/><rect y="100" width="150" height="100" fill="#4FC3F7"/><rect x="150" y="100" width="150" height="100" fill="#FFFFFF"/><path d="M126 68 H174 V116 Q150 138 126 116 Z" fill="#002776" stroke="#FEDF00" stroke-width="3"/><circle cx="150" cy="94" r="12" fill="#FEDF00"/><rect x="116" y="136" width="68" height="11" rx="3" fill="#0055A4"/></svg>`
+                }
+            ].map(e => ({
+                id: 'br-' + e.uf.toLowerCase(),
+                uf: e.uf,
+                scope: 'estados',
+                nome: `${e.nome} (${e.uf})`,
+                subtitulo: `Estado do Brasil · Região ${e.regiao}`,
+                flagType: 'svg',
+                flagSvg: e.svg,
+                cols: e.cols,
+                scores: e.scores,
+                nota: e.nota,
+                tags: [e.scores[3] <= 0.6 ? 'texto' : null, e.scores[0] <= 1.2 ? 'brasao' : null].filter(Boolean)
+            }));
+
+            const PAISES_LIST = CEREBRO.map(computeCountryAudit);
+            const ALL_ITEMS = [...PAISES_LIST, ...ESTADOS_BR];
+            const ITEM_MAP = new Map(ALL_ITEMS.map(x => [x.id, x]));
+
+            const PRESETS = [
+                { id: 'jp', label: 'Japão (10.0)', scope: 'paises' },
+                { id: 'br', label: 'Brasil (7.0)', scope: 'paises' },
+                { id: 'bz', label: 'Belize (3.8)', scope: 'paises' },
+                { id: 'br-df', label: 'Distrito Federal (9.9)', scope: 'estados' },
+                { id: 'br-mg', label: 'Minas Gerais (8.3)', scope: 'estados' },
+                { id: 'br-pb', label: 'Paraíba (7.9)', scope: 'estados' },
+                { id: 'br-rj', label: 'Rio de Janeiro (4.1)', scope: 'estados' }
+            ];
+
+            const estado = {
+                scope: 'paises', // 'paises' | 'estados' | 'upload'
+                activeId: 'br',
+                search: '',
+                rankTab: 'estados',
+                viewMode: 'flat',
+                rotation: [0, -15, 0],
+                zoomTransform: d3.zoomIdentity,
+                customScores: null,
+                customItem: null
+            };
+
+            function sumScore(arr) {
+                return Number(arr.reduce((a, b) => a + b, 0).toFixed(1));
+            }
+
+            function getVeredito(total) {
+                if (total >= 8.5) return { label: 'Aprovada com Mérito', short: 'Mérito NAVA', badgeCls: 'bg-[#A8C3A6]/35 text-[#0A192F] border-[#0A192F]/25', barColor: '#0A192F', textColor: '#0A192F' };
+                if (total >= 6.5) return { label: 'Aprovada na Auditoria', short: 'Aprovada', badgeCls: 'bg-[#A8C3A6]/25 text-[#0A192F] border-[#A8C3A6]', barColor: '#A8C3A6', textColor: '#0A192F' };
+                if (total >= 5.0) return { label: 'Em Revisão', short: 'Revisar', badgeCls: 'bg-[#F5F2EB] text-[#0A192F] border-[#0A192F]/25', barColor: '#53647C', textColor: '#0A192F' };
+                return { label: 'Reprovada na Auditoria', short: 'Reprovada', badgeCls: 'bg-[#C8102E] text-white border-[#C8102E]', barColor: '#C8102E', textColor: '#C8102E' };
+            }
+
+            function getActiveItem() {
+                if (estado.scope === 'upload' && estado.customItem) return estado.customItem;
+                return ITEM_MAP.get(estado.activeId) || PAISES_LIST[0];
+            }
+
+            function getActiveScores() {
+                const item = getActiveItem();
+                return estado.customScores ? estado.customScores : item.scores;
+            }
+
+            function renderFlagMarkup(item, sizeClass, extraStyle = '') {
+                if (item.flagType === 'img') {
+                    return `<img src="${item.flagSrc}" alt="Bandeira de ${item.nome}" class="${sizeClass} object-contain rounded-[4px] border border-[#0A192F]/18 shadow-xs" style="${extraStyle}">`;
+                }
+                if (item.flagType === 'dataurl') {
+                    return `<img src="${item.flagSrc}" alt="Bandeira enviada" class="${sizeClass} object-contain rounded-[4px] border border-[#0A192F]/18 shadow-xs" style="${extraStyle}">`;
+                }
+                return `<div class="${sizeClass} overflow-hidden rounded-[4px] border border-[#0A192F]/18 shadow-xs bg-white" style="${extraStyle}">${item.flagSvg}</div>`;
+            }
+
+            function renderPresets() {
+                const wrap = document.getElementById('quickPresets');
+                wrap.innerHTML = PRESETS.map(pr => {
+                    const active = estado.scope !== 'upload' && estado.activeId === pr.id;
+                    return `<button type="button" data-preset="${pr.id}" data-pscope="${pr.scope}"
+                        class="min-h-[34px] px-2.5 py-1 rounded-lg border text-[11px] font-mono font-bold transition ${active ? 'bg-[#C8102E] text-white border-[#C8102E]' : 'bg-[#F5F2EB]/70 hover:bg-[#EDE8DF] text-[#0A192F] border-[#0A192F]/12'}">${pr.label}</button>`;
+                }).join('');
+                wrap.querySelectorAll('button[data-preset]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        setScope(btn.getAttribute('data-pscope'));
+                        selectTarget(btn.getAttribute('data-preset'));
+                    });
+                });
+            }
+
+            function populateSelect() {
+                const sel = document.getElementById('selAlvo');
+                const pool = estado.scope === 'estados' ? ESTADOS_BR : PAISES_LIST;
+                const q = norm(estado.search);
+                const filtered = pool.filter(x => !q || norm(x.nome).includes(q) || norm(x.subtitulo).includes(q) || (x.uf && norm(x.uf).includes(q)));
+                const sorted = [...filtered].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+
+                if (sorted.length === 0) {
+                    sel.innerHTML = '<option value="">Nenhum resultado encontrado</option>';
+                    return;
+                }
+                sel.innerHTML = sorted.map(x => {
+                    const total = sumScore(x.scores).toFixed(1);
+                    return `<option value="${x.id}">${x.nome} — ${total}/10</option>`;
+                }).join('');
+
+                if (sorted.some(x => x.id === estado.activeId)) {
+                    sel.value = estado.activeId;
+                } else {
+                    estado.activeId = sorted[0].id;
+                    sel.value = sorted[0].id;
+                }
+            }
+
+            function renderCriterios() {
+                const item = getActiveItem();
+                const scores = getActiveScores();
+                const wrap = document.getElementById('criteriosWrap');
+
+                wrap.innerHTML = REGRAS.map((r, idx) => {
+                    const val = scores[idx];
+                    const pct = (val / 2) * 100;
+                    const barClr = val >= 1.5 ? '#0A192F' : (val >= 1.0 ? '#53647C' : '#C8102E');
+                    return `
+                        <div class="p-3 rounded-xl bg-[#F5F2EB]/55 border border-[#0A192F]/10">
+                            <div class="flex items-center justify-between gap-2 mb-1.5">
+                                <div class="flex items-center gap-2 min-w-0">
+                                    <i class="ph-bold ${r.icon} text-[#C8102E] shrink-0"></i>
+                                    <span class="font-heading font-bold text-xs sm:text-sm text-[#0A192F] truncate">${r.nome}</span>
+                                </div>
+                                <span id="val_${r.id}" class="font-mono text-xs font-bold px-2 py-0.5 rounded-md bg-white border border-[#0A192F]/12 text-[#0A192F] shrink-0">${val.toFixed(1)} / 2.0</span>
+                            </div>
+                            <p class="text-[11px] text-[#53647C] mb-2">${r.desc}</p>
+                            <div class="flex items-center gap-3">
+                                <input type="range" min="0" max="2" step="0.1" value="${val}" data-ridx="${idx}"
+                                       aria-label="${r.nome}" class="nava-slider">
+                            </div>
+                            <div class="w-full h-1.5 bg-white rounded-full overflow-hidden mt-2 border border-[#0A192F]/8">
+                                <div id="bar_${r.id}" class="h-full transition-all duration-200" style="width:${pct}%; background:${barClr};"></div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                wrap.querySelectorAll('input[data-ridx]').forEach(slider => {
+                    slider.addEventListener('input', (e) => {
+                        const i = Number(e.target.getAttribute('data-ridx'));
+                        const base = estado.customScores ? [...estado.customScores] : [...item.scores];
+                        base[i] = Number(parseFloat(e.target.value).toFixed(1));
+                        estado.customScores = base;
+                        document.getElementById('btnRestaurarNota').classList.remove('hidden');
+                        updateScoreDisplayOnly();
+                    });
+                });
+            }
+
+            function updateScoreDisplayOnly() {
+                const item = getActiveItem();
+                const scores = getActiveScores();
+                const total = sumScore(scores);
+                const ver = getVeredito(total);
+
+                REGRAS.forEach((r, idx) => {
+                    const v = scores[idx];
+                    const lbl = document.getElementById(`val_${r.id}`);
+                    const bar = document.getElementById(`bar_${r.id}`);
+                    if (lbl) lbl.textContent = `${v.toFixed(1)} / 2.0`;
+                    if (bar) {
+                        bar.style.width = `${(v / 2) * 100}%`;
+                        bar.style.background = v >= 1.5 ? '#0A192F' : (v >= 1.0 ? '#53647C' : '#C8102E');
+                    }
+                });
+
+                const lblNota = document.getElementById('lblNotaFinal');
+                lblNota.textContent = total.toFixed(1);
+                lblNota.style.color = ver.textColor;
+
+                const barFinal = document.getElementById('barNotaFinal');
+                barFinal.style.width = `${Math.min(100, total * 10)}%`;
+                barFinal.style.backgroundColor = ver.barColor;
+
+                const badge = document.getElementById('badgeVeredito');
+                badge.textContent = ver.label;
+                badge.className = `px-2.5 py-1 rounded-lg font-mono text-[11px] font-bold shrink-0 border ${ver.badgeCls}`;
+
+                document.getElementById('lblNotaStatus').textContent = ver.short;
+                document.getElementById('lblDiagnosticoCurto').textContent = total >= 8.5
+                    ? 'Excelente clareza à distância e proporção memorável.'
+                    : (total >= 6.5 ? 'Boa leitura geral, com pequenos pontos de melhoria.' : 'Excessos de detalhes, texto ou baixa distintividade.');
+
+                updateShareLink(item, total, ver);
+            }
+
+            function updateShareLink(item, total, ver) {
+                const urlBase = 'https://www.vitalegeo.com.br/ferramentas/auditor-bandeiras/';
+                const shareUrl = estado.scope !== 'upload' ? `${urlBase}?alvo=${encodeURIComponent(item.id)}` : urlBase;
+                const msg = `Auditei a bandeira de ${item.nome} no VitaleGeo: nota ${total.toFixed(1)}/10 (${ver.label}) pelas 5 Regras da Vexilologia (NAVA). Teste seu país ou estado: ${shareUrl}`;
+                document.getElementById('btnShareWhatsApp').href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+            }
+
+            function renderAuditor() {
+                const item = getActiveItem();
+                const scores = getActiveScores();
+                const total = sumScore(scores);
+                const ver = getVeredito(total);
+
+                document.getElementById('lblMetaTipo').textContent = item.subtitulo;
+                document.getElementById('lblNomeAlvo').textContent = item.nome;
+
+                document.getElementById('flagMainWrap').innerHTML = renderFlagMarkup(item, 'w-full max-h-[180px]');
+                document.getElementById('dist100').innerHTML = renderFlagMarkup(item, 'w-[28px] h-[20px]');
+                document.getElementById('dist50').innerHTML = renderFlagMarkup(item, 'w-[54px] h-[36px]');
+                document.getElementById('dist10').innerHTML = renderFlagMarkup(item, 'w-[76px] h-[52px]');
+                document.getElementById('distMono').innerHTML = renderFlagMarkup(item, 'w-[62px] h-[42px]');
+
+                const colsWrap = document.getElementById('paletteDotsWrap');
+                const nCols = item.cols ? item.cols.length : 0;
+                colsWrap.innerHTML = (item.cols || []).map(hex => `
+                    <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-white border border-[#0A192F]/12 font-mono text-[10px] font-bold text-[#0A192F]">
+                        <span class="w-3 h-3 rounded-xs border border-[#0A192F]/25" style="background:${hex}"></span>
+                        <span>${hex.toUpperCase()}</span>
+                    </span>
+                `).join('') + `<span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-md ${nCols <= 3 ? 'bg-[#A8C3A6]/35 text-[#0A192F]' : 'bg-[#C8102E]/10 text-[#C8102E]'}">${nCols} ${nCols === 1 ? 'cor' : 'cores'}</span>`;
+
+                document.getElementById('auditSummaryBox').innerHTML = `<strong class="text-[#0A192F] font-bold">Parecer Técnico:</strong> ${item.nota}`;
+                document.getElementById('btnRestaurarNota').classList.toggle('hidden', !estado.customScores);
+
+                renderCriterios();
+                updateScoreDisplayOnly();
+                renderPresets();
+            }
+
+            function renderRanking() {
+                const grid = document.getElementById('rankingGrid');
+                let list = [];
+                if (estado.rankTab === 'estados') {
+                    list = [...ESTADOS_BR].sort((a, b) => sumScore(b.scores) - sumScore(a.scores));
+                } else if (estado.rankTab === 'paises-top') {
+                    list = [...PAISES_LIST].sort((a, b) => sumScore(b.scores) - sumScore(a.scores)).slice(0, 30);
+                } else if (estado.rankTab === 'paises-low') {
+                    list = [...PAISES_LIST].filter(p => sumScore(p.scores) < 5.0).sort((a, b) => sumScore(a.scores) - sumScore(b.scores));
+                } else {
+                    list = [...PAISES_LIST].sort((a, b) => sumScore(b.scores) - sumScore(a.scores));
+                }
+
+                grid.innerHTML = list.map((item, idx) => {
+                    const tot = sumScore(item.scores);
+                    const ver = getVeredito(tot);
+                    const isSel = estado.scope !== 'upload' && estado.activeId === item.id;
+                    return `
+                        <button type="button" data-pick="${item.id}" data-pick-scope="${item.scope}"
+                                class="text-left p-3 rounded-xl border transition flex items-center gap-3 min-h-[68px] ${isSel ? 'bg-[#0A192F] text-white border-[#0A192F]' : 'bg-[#F5F2EB]/55 hover:bg-white text-[#0A192F] border-[#0A192F]/12'}">
+                            <span class="font-mono text-[11px] font-bold w-6 text-center shrink-0 ${isSel ? 'text-[#A8C3A6]' : 'text-[#53647C]'}">#${idx + 1}</span>
+                            <div class="w-12 h-8 shrink-0 flex items-center justify-center">
+                                ${renderFlagMarkup(item, 'w-12 h-8')}
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <div class="font-heading font-bold text-xs truncate">${item.nome}</div>
+                                <div class="font-mono text-[10px] truncate ${isSel ? 'text-slate-300' : 'text-[#53647C]'}">${ver.short}</div>
+                            </div>
+                            <span class="font-display font-black text-sm shrink-0 ${tot < 5 && !isSel ? 'text-[#C8102E]' : ''}">${tot.toFixed(1)}</span>
+                        </button>
+                    `;
+                }).join('');
+
+                grid.querySelectorAll('button[data-pick]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        setScope(btn.getAttribute('data-pick-scope'));
+                        selectTarget(btn.getAttribute('data-pick'));
+                        window.scrollTo({ top: 180, behavior: 'smooth' });
+                    });
+                });
+            }
+
+            function setScope(nextScope) {
+                estado.scope = nextScope;
+                document.querySelectorAll('.scope-btn').forEach(b => {
+                    const act = b.getAttribute('data-scope') === nextScope;
+                    b.className = act
+                        ? 'scope-btn min-h-[40px] px-3.5 py-1.5 rounded-lg bg-[#0A192F] text-white font-mono text-xs font-bold transition inline-flex items-center gap-1.5'
+                        : 'scope-btn min-h-[40px] px-3.5 py-1.5 rounded-lg text-[#53647C] hover:text-[#0A192F] font-mono text-xs font-bold transition inline-flex items-center gap-1.5';
+                });
+
+                const isUp = nextScope === 'upload';
+                document.getElementById('panelSelector').classList.toggle('hidden', isUp);
+                document.getElementById('panelUpload').classList.toggle('hidden', !isUp);
+
+                if (!isUp) {
+                    const pool = nextScope === 'estados' ? ESTADOS_BR : PAISES_LIST;
+                    if (!pool.some(x => x.id === estado.activeId)) {
+                        estado.activeId = nextScope === 'estados' ? 'br-df' : 'br';
+                    }
+                    estado.search = '';
+                    document.getElementById('inputBusca').value = '';
+                    populateSelect();
+                }
+            }
+
+            function selectTarget(id) {
+                estado.activeId = id;
+                estado.customScores = null;
+                populateSelect();
+                renderAuditor();
+                renderRanking();
+                drawMap();
+            }
+
+            // Analisador local de imagem enviada (PNG/SVG/JPG) via Canvas
+            function analyzeUploadedImage(dataUrl, fileName) {
+                const img = new Image();
+                img.onload = () => {
+                    const c = document.createElement('canvas');
+                    const w = 96;
+                    const h = Math.max(48, Math.round((img.height / Math.max(1, img.width)) * 96));
+                    c.width = w;
+                    c.height = h;
+                    const ctx = c.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+                    const data = ctx.getImageData(0, 0, w, h).data;
+
+                    const buckets = new Map();
+                    let edgeSum = 0;
+                    const totalPx = w * h;
+
+                    for (let y = 0; y < h; y++) {
+                        for (let x = 0; x < w; x++) {
+                            const i = (y * w + x) * 4;
+                            if (data[i + 3] < 60) continue;
+                            const rq = Math.round(data[i] / 48) * 48;
+                            const gq = Math.round(data[i + 1] / 48) * 48;
+                            const bq = Math.round(data[i + 2] / 48) * 48;
+                            const key = `${Math.min(255, rq)},${Math.min(255, gq)},${Math.min(255, bq)}`;
+                            buckets.set(key, (buckets.get(key) || 0) + 1);
+
+                            if (x > 0 && y > 0) {
+                                const il = (y * w + (x - 1)) * 4;
+                                const diff = Math.abs(data[i] - data[il]) + Math.abs(data[i + 1] - data[il + 1]) + Math.abs(data[i + 2] - data[il + 2]);
+                                if (diff > 90) edgeSum++;
+                            }
+                        }
+                    }
+
+                    const significant = [...buckets.entries()]
+                        .filter(([, cnt]) => cnt / totalPx >= 0.015)
+                        .sort((a, b) => b[1] - a[1]);
+
+                    const palette = significant.slice(0, 6).map(([rgb]) => {
+                        const [r, g, b] = rgb.split(',').map(Number);
+                        return '#' + [r, g, b].map(v => v.toString(16).padStart(2, '0')).join('');
+                    });
+
+                    const nCols = Math.max(1, significant.length);
+                    const edgeRatio = edgeSum / totalPx;
+                    const r1 = edgeRatio < 0.07 ? 1.9 : (edgeRatio < 0.14 ? 1.4 : 0.8);
+                    const r3 = nCols <= 3 ? 2.0 : (nCols === 4 ? 1.4 : 0.8);
+                    const r4 = edgeRatio > 0.13 ? 0.7 : 1.7;
+
+                    const nome = document.getElementById('inputNomeCustom').value.trim() || fileName.replace(/\.[^.]+$/, '');
+                    estado.customItem = {
+                        id: 'custom',
+                        scope: 'upload',
+                        nome,
+                        subtitulo: `Arquivo local · ${img.naturalWidth || w}×${img.naturalHeight || h}px`,
+                        flagType: 'dataurl',
+                        flagSrc: dataUrl,
+                        cols: palette.length ? palette : ['#0A192F'],
+                        scores: [Number(r1.toFixed(1)), 1.6, Number(r3.toFixed(1)), Number(r4.toFixed(1)), 1.6],
+                        nota: `Leitura automática estimou ${nCols} cores dominantes e densidade de contornos de ${(edgeRatio * 100).toFixed(1)}%. Ajuste os sliders acima caso a bandeira possua texto ou simbolismo específico.`
+                    };
+                    estado.customScores = null;
+                    renderAuditor();
+                };
+                img.src = dataUrl;
+            }
+
+            // Mapa Mundial D3 (Planisfério + Globo 3D)
+            const svg = d3.select('#svgMapa');
+            let worldFeatures = [];
+            const featureByIso = new Map();
+
+            const isoNumToIso2 = {
+                '076':'br','032':'ar','170':'co','604':'pe','152':'cl','862':'ve','218':'ec','068':'bo','600':'py','858':'uy','328':'gy','740':'sr',
+                '840':'us','124':'ca','484':'mx','591':'pa','188':'cr','320':'gt','340':'hn','222':'sv','558':'ni','084':'bz','192':'cu','214':'do',
+                '332':'ht','388':'jm','780':'tt','044':'bs','052':'bb','662':'lc','670':'vc','308':'gd','028':'ag','212':'dm','659':'kn',
+                '620':'pt','724':'es','250':'fr','826':'gb','372':'ie','276':'de','380':'it','756':'ch','040':'at','056':'be','528':'nl','442':'lu',
+                '492':'mc','020':'ad','438':'li','674':'sm','336':'va','470':'mt','300':'gr','196':'cy','616':'pl','203':'cz','703':'sk','348':'hu',
+                '642':'ro','100':'bg','578':'no','752':'se','246':'fi','208':'dk','352':'is','233':'ee','428':'lv','440':'lt','804':'ua','112':'by',
+                '498':'md','008':'al','807':'mk','499':'me','688':'rs','070':'ba','191':'hr','705':'si','643':'ru','156':'cn','392':'jp','410':'kr',
+                '408':'kp','356':'in','586':'pk','360':'id','608':'ph','704':'vn','764':'th','458':'my','702':'sg','398':'kz','860':'uz','795':'tm',
+                '417':'kg','762':'tj','682':'sa','364':'ir','368':'iq','792':'tr','376':'il','275':'ps','400':'jo','422':'lb','760':'sy','784':'ae',
+                '634':'qa','414':'kw','512':'om','887':'ye','048':'bh','004':'af','050':'bd','144':'lk','524':'np','064':'bt','462':'mv','496':'mn',
+                '158':'tw','104':'mm','116':'kh','418':'la','096':'bn','626':'tl','268':'ge','051':'am','031':'az','818':'eg','710':'za','566':'ng',
+                '012':'dz','504':'ma','231':'et','404':'ke','834':'tz','180':'cd','178':'cg','024':'ao','288':'gh','384':'ci','686':'sn','270':'gm',
+                '466':'ml','854':'bf','562':'ne','148':'td','729':'sd','728':'ss','800':'ug','646':'rw','108':'bi','706':'so','262':'dj','232':'er',
+                '450':'mg','508':'mz','894':'zm','716':'zw','516':'na','072':'bw','426':'ls','748':'sz','434':'ly','788':'tn','478':'mr','120':'cm',
+                '266':'ga','226':'gq','132':'cv','678':'st','690':'sc','480':'mu','174':'km','140':'cf','324':'gn','624':'gw','430':'lr','694':'sl',
+                '768':'tg','204':'bj','454':'mw','732':'eh','036':'au','554':'nz','598':'pg','242':'fj','090':'sb','548':'vu','882':'ws','776':'to',
+                '583':'fm','585':'pw','584':'mh','296':'ki','798':'tv','520':'nr'
+            };
+
+            function mapearFeatures(feats) {
+                const byName = new Map(PAISES_LIST.map(p => [norm(p.nome), p.iso2]));
+                feats.forEach(f => {
+                    const num = String(f.id || '').padStart(3, '0');
+                    let iso2 = isoNumToIso2[num] || null;
+                    if (!iso2 && f.properties && f.properties.name) {
+                        const n = norm(f.properties.name);
+                        if (byName.has(n)) iso2 = byName.get(n);
+                        else if (n.includes('kosovo')) iso2 = 'xk';
+                        else if (n.includes('taiwan')) iso2 = 'tw';
+                        else if (n.includes('somaliland')) iso2 = 'so';
+                    }
+                    f._iso2 = iso2;
+                    if (iso2 && !featureByIso.has(iso2)) featureByIso.set(iso2, f);
+                });
+            }
+
+            function getMapFill(iso2) {
+                if (!iso2) return '#FFFFFF';
+                const p = ITEM_MAP.get(iso2);
+                if (!p) return '#FFFFFF';
+                const tot = sumScore(p.scores);
+                if (tot >= 8.5) return '#0A192F';
+                if (tot >= 6.5) return '#A8C3A6';
+                if (tot >= 5.0) return '#D8CFC0';
+                return '#C8102E';
+            }
+
+            const zoomBehavior = d3.zoom()
+                .scaleExtent([1, 7])
+                .on('zoom', (event) => {
+                    if (estado.viewMode === 'flat') {
+                        estado.zoomTransform = event.transform;
+                        svg.select('g.map-layer').attr('transform', event.transform);
+                    }
+                });
+
+            const dragGlobe = d3.drag()
+                .on('drag', (event) => {
+                    if (estado.viewMode === 'globe') {
+                        const k = 0.35;
+                        estado.rotation = [
+                            estado.rotation[0] + event.dx * k,
+                            Math.max(-85, Math.min(85, estado.rotation[1] - event.dy * k)),
+                            0
+                        ];
+                        drawMap();
+                    }
+                });
+
+            svg.call(zoomBehavior).call(dragGlobe);
+
+            function drawMap() {
+                if (!worldFeatures.length) return;
+                const box = document.getElementById('svgMapa').getBoundingClientRect();
+                const w = Math.max(300, box.width || 800);
+                const h = Math.max(300, box.height || 420);
+                svg.attr('viewBox', `0 0 ${w} ${h}`);
+
+                const proj = estado.viewMode === 'globe'
+                    ? d3.geoOrthographic().fitExtent([[20, 18], [w - 20, h - 18]], { type: 'Sphere' }).rotate(estado.rotation)
+                    : d3.geoNaturalEarth1().fitExtent([[12, 12], [w - 12, h - 12]], { type: 'Sphere' });
+
+                const pathGen = d3.geoPath(proj);
+                svg.selectAll('*').remove();
+
+                const g = svg.append('g').attr('class', 'map-layer');
+                if (estado.viewMode === 'flat') g.attr('transform', estado.zoomTransform);
+
+                g.append('path').datum({ type: 'Sphere' }).attr('class', 'sphere-ocean').attr('d', pathGen);
+                g.append('path').datum(d3.geoGraticule10()).attr('class', 'graticule-line').attr('d', pathGen);
+
+                const tt = document.getElementById('mapTooltip');
+                const ttFlag = document.getElementById('mttFlag');
+                const ttNome = document.getElementById('mttNome');
+                const ttStatus = document.getElementById('mttStatus');
+
+                g.selectAll('path.country-poly')
+                    .data(worldFeatures)
+                    .enter()
+                    .append('path')
+                    .attr('class', 'country-poly')
+                    .attr('d', pathGen)
+                    .attr('fill', d => getMapFill(d._iso2))
+                    .attr('stroke', d => d._iso2 === estado.activeId ? '#C8102E' : '#0A192F')
+                    .attr('stroke-width', d => d._iso2 === estado.activeId ? 1.8 : 0.5)
+                    .on('mouseenter', function(event, d) {
+                        const p = d._iso2 ? ITEM_MAP.get(d._iso2) : null;
+                        const label = p ? p.nome : (d.properties?.name || 'Território');
+                        ttNome.textContent = label;
+                        if (p) {
+                            ttFlag.src = p.flagSrc;
+                            ttFlag.classList.remove('hidden');
+                            const tot = sumScore(p.scores);
+                            ttStatus.textContent = `Nota NAVA: ${tot.toFixed(1)}/10 · ${getVeredito(tot).short}`;
+                        } else {
+                            ttFlag.classList.add('hidden');
+                            ttStatus.textContent = 'Sem auditoria registrada';
+                        }
+                        tt.classList.remove('hidden');
+                    })
+                    .on('mouseleave', () => tt.classList.add('hidden'))
+                    .on('click', (event, d) => {
+                        if (d._iso2 && ITEM_MAP.has(d._iso2)) {
+                            setScope('paises');
+                            selectTarget(d._iso2);
+                            window.scrollTo({ top: 180, behavior: 'smooth' });
+                        }
+                    });
+            }
+
+            // Exportar Laudo PNG (1200x675)
+            document.getElementById('btnDownloadPNG').addEventListener('click', async () => {
+                const item = getActiveItem();
+                const scores = getActiveScores();
+                const total = sumScore(scores);
+                const ver = getVeredito(total);
+
+                const canvas = document.createElement('canvas');
+                canvas.width = 1200;
+                canvas.height = 675;
+                const ctx = canvas.getContext('2d');
+
+                ctx.fillStyle = '#F5F2EB';
+                ctx.fillRect(0, 0, 1200, 675);
+
+                ctx.fillStyle = '#53647C';
+                ctx.font = 'bold 18px "JetBrains Mono", monospace';
+                ctx.fillText('VITALEGEO · AUDITORIA VEXILOLÓGICA NAVA', 70, 68);
+
+                ctx.fillStyle = '#0A192F';
+                ctx.font = '900 38px "Montserrat", sans-serif';
+                ctx.fillText(item.nome.slice(0, 36), 70, 118);
+
+                ctx.fillStyle = '#C8102E';
+                ctx.fillRect(70, 138, 120, 5);
+
+                // Card branco central
+                ctx.fillStyle = '#FFFFFF';
+                ctx.strokeStyle = 'rgba(10,25,47,0.16)';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.roundRect(70, 168, 1060, 412, 22);
+                ctx.fill();
+                ctx.stroke();
+
+                // Desenhar bandeira à esquerda
+                const drawFlagImg = async () => {
+                    return new Promise(res => {
+                        const img = new Image();
+                        img.onload = () => res(img);
+                        img.onerror = () => res(null);
+                        if (item.flagType === 'svg') {
+                            img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(item.flagSvg);
+                        } else {
+                            img.src = item.flagSrc;
+                        }
+                    });
+                };
+
+                const fImg = await drawFlagImg();
+                if (fImg) {
+                    ctx.drawImage(fImg, 110, 206, 360, 240);
+                }
+                ctx.strokeStyle = 'rgba(10,25,47,0.22)';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(110, 206, 360, 240);
+
+                // Nota monumental à esquerda abaixo da bandeira
+                ctx.fillStyle = ver.textColor;
+                ctx.font = '900 66px "Orbitron", sans-serif';
+                ctx.fillText(total.toFixed(1), 110, 535);
+
+                ctx.fillStyle = '#53647C';
+                ctx.font = 'bold 24px "JetBrains Mono", monospace';
+                ctx.fillText('/ 10', 258, 535);
+
+                ctx.fillStyle = total < 5 ? '#C8102E' : '#0A192F';
+                ctx.font = 'bold 18px "Montserrat", sans-serif';
+                ctx.fillText(ver.label.toUpperCase(), 110, 562);
+
+                // 5 Barras NAVA à direita
+                REGRAS.forEach((r, idx) => {
+                    const y = 212 + idx * 72;
+                    const v = scores[idx];
+                    ctx.fillStyle = '#0A192F';
+                    ctx.font = 'bold 17px "Montserrat", sans-serif';
+                    ctx.fillText(r.nome, 520, y);
+
+                    ctx.fillStyle = '#53647C';
+                    ctx.font = 'bold 16px "JetBrains Mono", monospace';
+                    ctx.fillText(`${v.toFixed(1)} / 2.0`, 1005, y);
+
+                    ctx.fillStyle = '#F5F2EB';
+                    ctx.beginPath();
+                    ctx.roundRect(520, y + 14, 570, 18, 9);
+                    ctx.fill();
+
+                    ctx.fillStyle = v >= 1.5 ? '#0A192F' : (v >= 1.0 ? '#53647C' : '#C8102E');
+                    ctx.beginPath();
+                    ctx.roundRect(520, y + 14, Math.max(12, (v / 2) * 570), 18, 9);
+                    ctx.fill();
+                });
+
+                ctx.fillStyle = '#53647C';
+                ctx.font = 'bold 16px "JetBrains Mono", monospace';
+                ctx.fillText('vitalegeo.com.br/ferramentas/auditor-bandeiras/', 70, 628);
+
+                const a = document.createElement('a');
+                a.download = `auditoria-nava-${item.id}.png`;
+                a.href = canvas.toDataURL('image/png');
+                a.click();
+            });
+
+            // Eventos de UI
+            document.querySelectorAll('.scope-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const sc = btn.getAttribute('data-scope');
+                    setScope(sc);
+                    if (sc === 'upload' && !estado.customItem) {
+                        estado.customItem = {
+                            id: 'custom',
+                            scope: 'upload',
+                            nome: document.getElementById('inputNomeCustom').value.trim() || 'Minha Bandeira',
+                            subtitulo: 'Modelo de demonstração — envie sua imagem',
+                            flagType: 'svg',
+                            flagSvg: `<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="200" fill="#F5F2EB"/><rect width="100" height="200" fill="#0A192F"/><circle cx="200" cy="100" r="36" fill="#C8102E"/></svg>`,
+                            cols: ['#0A192F', '#F5F2EB', '#C8102E'],
+                            scores: [1.9, 1.8, 2.0, 2.0, 1.7],
+                            nota: 'Selecione uma imagem PNG, JPG ou SVG do seu dispositivo para analisar cores e nitidez à distância.'
+                        };
+                    }
+                    renderAuditor();
+                });
+            });
+
+            document.getElementById('inputBusca').addEventListener('input', (e) => {
+                estado.search = e.target.value;
+                populateSelect();
+                renderAuditor();
+                renderRanking();
+                drawMap();
+            });
+
+            document.getElementById('selAlvo').addEventListener('change', (e) => {
+                if (e.target.value) selectTarget(e.target.value);
+            });
+
+            document.getElementById('btnAleatorio').addEventListener('click', () => {
+                const pool = estado.scope === 'estados' ? ESTADOS_BR : PAISES_LIST;
+                const pick = pool[Math.floor(Math.random() * pool.length)];
+                if (pick) selectTarget(pick.id);
+            });
+
+            document.getElementById('btnRestaurarNota').addEventListener('click', () => {
+                estado.customScores = null;
+                renderAuditor();
+            });
+
+            document.getElementById('inputFileFlag').addEventListener('change', (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                document.getElementById('lblFileName').textContent = file.name.slice(0, 28);
+                const reader = new FileReader();
+                reader.onload = (ev) => analyzeUploadedImage(ev.target.result, file.name);
+                reader.readAsDataURL(file);
+            });
+
+            document.getElementById('inputNomeCustom').addEventListener('input', (e) => {
+                if (estado.scope === 'upload' && estado.customItem) {
+                    estado.customItem.nome = e.target.value.trim() || 'Minha Bandeira';
+                    document.getElementById('lblNomeAlvo').textContent = estado.customItem.nome;
+                    updateScoreDisplayOnly();
+                }
+            });
+
+            document.querySelectorAll('.rank-tab').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    estado.rankTab = btn.getAttribute('data-rank');
+                    document.querySelectorAll('.rank-tab').forEach(b => {
+                        const act = b.getAttribute('data-rank') === estado.rankTab;
+                        b.className = act
+                            ? 'rank-tab min-h-[36px] px-2.5 py-1 rounded-lg bg-[#0A192F] text-white font-mono text-[11px] font-bold transition'
+                            : 'rank-tab min-h-[36px] px-2.5 py-1 rounded-lg text-[#53647C] hover:text-[#0A192F] font-mono text-[11px] font-bold transition';
+                    });
+                    renderRanking();
+                });
+            });
+
+            document.querySelectorAll('.view-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    estado.viewMode = btn.getAttribute('data-view');
+                    document.querySelectorAll('.view-btn').forEach(b => {
+                        const act = b.getAttribute('data-view') === estado.viewMode;
+                        b.className = act
+                            ? 'view-btn min-h-[38px] px-3 py-1 rounded-lg bg-[#0A192F] text-white font-mono text-[11px] font-bold transition'
+                            : 'view-btn min-h-[38px] px-3 py-1 rounded-lg text-[#53647C] hover:text-[#0A192F] font-mono text-[11px] font-bold transition';
+                    });
+                    drawMap();
+                });
+            });
+
+            document.getElementById('btnResetMapa').addEventListener('click', () => {
+                estado.zoomTransform = d3.zoomIdentity;
+                estado.rotation = [0, -15, 0];
+                if (estado.viewMode === 'flat') {
+                    svg.transition().duration(360).call(zoomBehavior.transform, d3.zoomIdentity);
+                } else {
+                    drawMap();
+                }
+            });
+
+            // Popover touch fallback
+            const btnInfo = document.getElementById('btnInfoPopover');
+            const popoverBox = btnInfo ? btnInfo.closest('.hover-info-container') : null;
+            if (btnInfo && popoverBox) {
+                btnInfo.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    popoverBox.classList.toggle('is-active');
+                });
+                document.addEventListener('click', (e) => {
+                    if (!popoverBox.contains(e.target)) popoverBox.classList.remove('is-active');
+                });
+            }
+
+            // Parâmetro inicial de URL (?alvo=br-df ou ?alvo=jp)
+            try {
+                const sp = new URL(location.href).searchParams;
+                const alvo = (sp.get('alvo') || '').toLowerCase().trim();
+                if (alvo && ITEM_MAP.has(alvo)) {
+                    estado.activeId = alvo;
+                    estado.scope = ITEM_MAP.get(alvo).scope;
+                }
+            } catch {}
+
+            setScope(estado.scope);
+            renderAuditor();
+            renderRanking();
+            window.addEventListener('resize', () => drawMap());
+
+            d3.json('/data/maps/countries-110m.json').then(world => {
+                const feats = topojson.feature(world, world.objects.countries).features
+                    .filter(f => !(f.properties && f.properties.name === 'Antarctica'));
+                worldFeatures = feats;
+                mapearFeatures(feats);
+                const loader = document.getElementById('loadingMap');
+                if (loader) loader.style.display = 'none';
+                drawMap();
+            }).catch(() => {
+                const loader = document.getElementById('loadingMap');
+                if (loader) loader.innerHTML = '<span class="text-xs font-mono text-[#C8102E]">Erro ao carregar malha cartográfica local.</span>';
+            });
+        })();
+    </script>
+</body>
+</html>

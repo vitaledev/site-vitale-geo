@@ -244,5 +244,12 @@ const toolsDB = [
         icon: "ph-bold ph-funnel",
         cover: "/assets/img/ferramentas/filtro-cores-proporcoes.svg",
         link: "/ferramentas/filtro-cores-proporcoes/"
+    },
+    {
+        titulo: "Auditor de Bandeiras (Testador NAVA)",
+        desc: "Avalie 198 países, os 27 estados do Brasil ou envie sua própria bandeira pelas 5 regras da vexilologia, com simulador de distância e nota de 0 a 10.",
+        icon: "ph-bold ph-seal-check",
+        cover: "/assets/img/ferramentas/auditor-bandeiras.svg",
+        link: "/ferramentas/auditor-bandeiras/"
     }
 ];

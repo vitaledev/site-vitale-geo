@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <pattern id="grid-bg" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#0A192F" stroke-width="1" stroke-opacity="0.06"/>
+    </pattern>
+  </defs>
+
+  <!-- Fundo Bege Cartográfico Oficial -->
+  <rect width="800" height="500" fill="#F5F2EB"/>
+  <rect width="800" height="500" fill="url(#grid-bg)"/>
+
+  <!-- Curvas Topográficas Contínuas de Canto (Verde Sálvia) -->
+  <g fill="none" stroke="#A8C3A6" stroke-width="1.5" opacity="0.48">
+    <circle cx="0" cy="0" r="145"/>
+    <circle cx="0" cy="0" r="205"/>
+    <circle cx="800" cy="500" r="150"/>
+    <circle cx="800" cy="500" r="215"/>
+  </g>
+
+  <!-- Moldura Externa -->
+  <rect x="24" y="24" width="752" height="452" rx="16" fill="none" stroke="#0A192F" stroke-width="2" stroke-opacity="0.18"/>
+
+  <!-- Cabeçalho Minimalista -->
+  <text x="400" y="64" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#53647C" text-anchor="middle" letter-spacing="3">EQUADOR • TRÓPICOS • GREENWICH • POLAR</text>
+  <text x="400" y="100" font-family="Orbitron, sans-serif" font-size="26" font-weight="900" fill="#0A192F" text-anchor="middle" letter-spacing="1.2">LINHAS DO <tspan fill="#C8102E">GLOBO</tspan></text>
+
+  <!-- Prancha Central Editorial -->
+  <g transform="translate(70, 124)">
+    <rect x="0" y="0" width="660" height="276" rx="18" fill="#FFFFFF" stroke="#0A192F" stroke-width="2" stroke-opacity="0.18"/>
+
+    <!-- Bloco Esquerdo: Globo com Paralelos e Meridiano -->
+    <g transform="translate(42, 22)">
+      <rect x="0" y="0" width="276" height="232" rx="14" fill="#FAF8F5" stroke="#0A192F" stroke-width="1.5" stroke-opacity="0.22"/>
+      <circle cx="138" cy="116" r="88" fill="#FFFFFF" stroke="#0A192F" stroke-width="2.2"/>
+
+      <!-- Massas continentais estilizadas em Verde Sálvia -->
+      <path d="M 88 74 Q 108 58 122 76 Q 130 95 112 114 Q 98 128 92 108 Z" fill="#A8C3A6" opacity="0.72"/>
+      <path d="M 142 66 Q 186 58 198 92 Q 192 128 168 156 Q 146 144 148 112 Z" fill="#A8C3A6" opacity="0.72"/>
+      <path d="M 102 134 Q 124 134 130 162 Q 114 186 98 172 Z" fill="#0A192F" opacity="0.82"/>
+
+      <!-- Círculo Polar Ártico (66.6 N) -->
+      <path d="M 80 48 Q 138 56 196 48" fill="none" stroke="#0A192F" stroke-width="1.6" stroke-dasharray="4 4" opacity="0.65"/>
+      <!-- Trópico de Câncer (23.4 N) -->
+      <path d="M 58 84 Q 138 96 218 84" fill="none" stroke="#0A192F" stroke-width="1.8" stroke-dasharray="6 4" opacity="0.75"/>
+      <!-- Linha do Equador (0 deg) em Vermelho Destaque -->
+      <path d="M 50 116 Q 138 130 226 116" fill="none" stroke="#C8102E" stroke-width="3.2"/>
+      <!-- Trópico de Capricórnio (23.4 S) -->
+      <path d="M 58 148 Q 138 160 218 148" fill="none" stroke="#0A192F" stroke-width="1.8" stroke-dasharray="6 4" opacity="0.75"/>
+      <!-- Meridiano de Greenwich (0 deg) -->
+      <path d="M 138 28 Q 158 116 138 204" fill="none" stroke="#C8102E" stroke-width="2" stroke-dasharray="5 3" opacity="0.85"/>
+
+      <circle cx="138" cy="123" r="6" fill="#C8102E" stroke="#FFFFFF" stroke-width="2"/>
+      <text x="138" y="220" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#53647C" text-anchor="middle" letter-spacing="1">PARALELOS &amp; MERIDIANO</text>
+    </g>
+
+    <!-- Bloco Direito: Cartões de Leitura Geodésica -->
+    <g transform="translate(344, 22)">
+      <rect x="0" y="0" width="284" height="232" rx="14" fill="#FAF8F5" stroke="#0A192F" stroke-width="1.5" stroke-opacity="0.22"/>
+
+      <g transform="translate(18, 18)">
+        <rect x="0" y="0" width="248" height="40" rx="8" fill="#FFFFFF" stroke="#0A192F" stroke-width="1.2" stroke-opacity="0.2"/>
+        <text x="14" y="24" font-family="Montserrat, sans-serif" font-size="12" font-weight="700" fill="#0A192F">Círculo Polar Ártico</text>
+        <text x="234" y="24" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#53647C" text-anchor="end">66,6° N</text>
+      </g>
+
+      <g transform="translate(18, 68)">
+        <rect x="0" y="0" width="248" height="40" rx="8" fill="#FFFFFF" stroke="#0A192F" stroke-width="1.2" stroke-opacity="0.2"/>
+        <text x="14" y="24" font-family="Montserrat, sans-serif" font-size="12" font-weight="700" fill="#0A192F">Trópico de Câncer</text>
+        <text x="234" y="24" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#53647C" text-anchor="end">23,4° N</text>
+      </g>
+
+      <g transform="translate(18, 118)">
+        <rect x="0" y="0" width="248" height="42" rx="8" fill="#FFF5F6" stroke="#C8102E" stroke-width="2"/>
+        <text x="14" y="25" font-family="Montserrat, sans-serif" font-size="12" font-weight="800" fill="#0A192F">Linha do Equador</text>
+        <text x="234" y="25" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#C8102E" text-anchor="end">0,0°</text>
+      </g>
+
+      <g transform="translate(18, 170)">
+        <rect x="0" y="0" width="248" height="40" rx="8" fill="#FFFFFF" stroke="#0A192F" stroke-width="1.2" stroke-opacity="0.2"/>
+        <text x="14" y="24" font-family="Montserrat, sans-serif" font-size="12" font-weight="700" fill="#0A192F">Trópico de Capricórnio</text>
+        <text x="234" y="24" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#53647C" text-anchor="end">23,4° S</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Barra Inferior -->
+  <rect x="95" y="422" width="610" height="34" rx="17" fill="#0A192F"/>
+  <text x="400" y="443" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#F5F2EB" text-anchor="middle" letter-spacing="1.2">64 PAÍSES • DIÁRIO • SOBREVIVÊNCIA • BLITZ</text>
+</svg>

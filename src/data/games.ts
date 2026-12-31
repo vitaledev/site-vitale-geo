@@ -12,6 +12,17 @@ export interface GameItem {
 
 export const gamesDB: GameItem[] = [
   {
+    id: "linhas-do-globo",
+    titulo: "Linhas do Globo",
+    desc: "A Linha do Equador corta o Peru? O Meridiano de Greenwich passa pela Espanha? Descubra qual paralelo ou meridiano corta 64 países no globo interativo.",
+    icon: "ph-fill ph-globe-hemisphere-east",
+    cover: "/assets/img/atlas/jogos/linhas-do-globo.webp",
+    link: "/jogos/linhas-do-globo/",
+    categoria: "Mapa Mudo & Localização",
+    badge: "DESAFIO DIÁRIO",
+    tags: ["linhas do globo", "linha do equador", "tropico de cancer", "tropico de capricornio", "meridiano de greenwich", "circulo polar artico", "paralelos", "diario", "sobrevivencia", "blitz"]
+  },
+  {
     id: "rumo-da-bussola",
     titulo: "Rumo da Bússola",
     desc: "Para voar de São Francisco a Dubai ou de Londres a Los Angeles em linha reta pelo globo, qual ponto cardeal você segue? Desmascare as ilusões de direção de Mercator.",
