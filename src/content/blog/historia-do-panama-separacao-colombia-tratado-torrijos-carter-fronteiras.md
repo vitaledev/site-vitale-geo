@@ -1,6 +1,6 @@
 ---
 titulo: "Como o Panamá Se Separou da Colômbia em 1903 e Recuperou o Canal Até Fixar Suas Fronteiras?"
-resumo: "Da secessão de 3 de novembro de 1903 e da Guerra de Coto (1921) aos Tratados Torrijos-Carter e à entrega em 31 de dezembro de 1999: veja como nasceu o mapa do Panamá."
+resumo: "Da secessão de 1903 e da Guerra de Coto (1921) aos Tratados Torrijos-Carter e à entrega em 31 de dezembro de 1999: como nasceu o mapa de 75.417 km² do Panamá."
 categoria: "História"
 data: "31 Dez 2026 - 07:30"
 img: "/assets/img/blog/historia-do-panama-separacao-colombia-tratado-torrijos-carter-fronteiras.jpg"

@@ -1,6 +1,6 @@
 ---
 titulo: "Por Que Mônaco e Indonésia Têm Bandeiras Quase Idênticas Mesmo a Milhares de Quilômetros?"
-resumo: "Codificada por Mônaco em 1881 e adotada pela Indonésia em 1945, a bicolor vermelha e branca gerou protesto diplomático e só se distingue pela proporção 4:5 vs 2:3."
+resumo: "Codificada por Mônaco em 1881 e adotada pela Indonésia em 1945, a bicolor vermelha e branca gerou protesto e só se distingue pela proporção 4:5 vs 2:3."
 categoria: "Curiosidades"
 data: "31 Dez 2026 - 21:00"
 img: "/assets/img/blog/bandeiras-semelhantes-monaco-indonesia-polonia-vexilologia.png"
@@ -79,6 +79,11 @@ Separe dois países por cerca de 11.600 quilômetros de distância, de um microe
 <h2>Por que desenhos bicolores simples criam colisões inevitáveis no mapa</h2>
 <p>Quanto menor o número de elementos gráficos em um pavilhão nacional, maior a probabilidade matemática de coincidência histórica entre nações distantes. Enquanto países como Brasil, Índia ou Canadá incorporam constelações, rodas de dharma ou folhas de bordo exclusivas, bandeiras bicolores de duas cores primárias tornaram-se raras nas independências posteriores a 1960 justamente pelo risco de duplicação visual.</p>
 <p>Mesmo assim, Mônaco e Indonésia transformaram essa coincidência de 1881 e 1945 em uma das curiosidades mais célebres da vexilologia moderna — lembrando que nem sempre uma semelhança perfeita no mapa simboliza qualquer parentesco histórico.</p>
+
+<h2>O caso de Singapura, da Groenlândia e de outras bandeiras da mesma família visual</h2>
+<p>A paleta vermelha e branca horizontal também aparece em outros pontos do mapa mundial, mas sempre com um símbolo distintivo para eliminar qualquer risco de confusão diplomática. Ao sul da Malásia e a pouco mais de mil quilômetros de Jacarta, <strong>Singapura</strong> adotou em 3 de dezembro de 1959 a mesma divisão horizontal de vermelho sobre branco usada pela vizinha Indonésia — acrescentando porém uma lua crescente branca e cinco estrelas de cinco pontas no canto superior esquerdo junto ao mastro.</p>
+<p>No Atlântico Norte, a <strong>Groenlândia</strong> adotou em 21 de junho de 1985 a bandeira chamada <em>Erfalasorput</em>, desenhada por Thue Christiansen. Embora combine exatamente branco e vermelho em duas metades horizontais, o território autônomo dinamarquês rompeu com a Cruz Nórdica tradicional ao posicionar o branco em cima e inserir um disco deslocado para a esquerda com as cores invertidas, simbolizando o sol nascente sobre a calota polar.</p>
+<p>Outro parente próximo na Europa Central surge nos pavilhões regionais da <strong>Áustria</strong> (como Tirol e Alta Áustria) e nas bandeiras históricas de estados alemães como Hesse e Turíngia, todas derivadas de brasões medievais que escolhiam branco e vermelho pela alta visibilidade à distância contra o céu cinzento e pela durabilidade dos pigmentos minerais e naturais de tinturaria antes da era industrial.</p>
 
 <div class="my-8 p-6 bg-slate-900 border border-white/10 rounded-2xl not-prose text-center">
 <div class="w-10 h-10 rounded-full bg-amber-400/10 border border-amber-400/20 text-amber-400 flex items-center justify-center mx-auto mb-3">

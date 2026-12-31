@@ -1,6 +1,6 @@
 ---
 titulo: "Quais São os Dez Países Que Mais Produzem Aço no Mundo?"
-resumo: "De 960,8 milhões de toneladas na China à disputa entre EUA (82 Mt) e Japão (80,7 Mt) e ao 9º lugar do Brasil (33,4 Mt): veja o Top 10 mundial do aço segundo a WorldSteel."
+resumo: "De 960,8 Mt na China à disputa entre EUA (82 Mt) e Japão (80,7 Mt) e ao 9º lugar do Brasil (33,4 Mt): veja o Top 10 do aço segundo a WorldSteel."
 categoria: "Rankings"
 data: "31 Dez 2026 - 22:30"
 img: "/assets/img/blog/ranking-maiores-produtores-de-aco-do-mundo-worldsteel.jpg"
@@ -79,6 +79,11 @@ Nenhum país ergue ferrovias, navios mercantes, pontes, turbinas eólicas ou bli
 <h2>A guerra comercial das chapas de aço e a rota da descarbonização</h2>
 <p>Quando o mercado imobiliário chinês desacelera, parte do excedente de quase um bilhão de toneladas produzido na Ásia busca compradores no exterior a preços comprimidos. Essa pressão reativou barreiras tarifárias em série entre 2024 e 2026 nos Estados Unidos, União Europeia, Brasil e México, transformando a siderurgia em tema central de segurança industrial e proteção de empregos fabris.</p>
 <p>Ao mesmo tempo, o setor responde por cerca de 7% a 8% das emissões globais de carbono por depender do carvão coque nos altos-fornos tradicionais. Países com energia renovável abundante, sucata metálica ou gás natural de baixo custo — como Estados Unidos, Turquia e Brasil — ganham vantagem estrutural na transição para fornos elétricos e hidrogênio verde frente a parques industriais mais antigos da Ásia Oriental e da Europa Central.</p>
+
+<h2>Alto-forno a carvão versus forno elétrico a arco: a geografia energética do aço</h2>
+<p>Nem toda tonelada de aço constante neste ranking nasce da mesma rota tecnológica — e essa diferença explica por que certos países ganham ou perdem posições rapidamente. A rota integrada clássica, baseada em <strong>alto-forno e conversor a oxigênio (BF-BOF)</strong>, depende de grandes volumes de minério de ferro e carvão metalúrgico para reduzir o óxido de ferro em gusa líquido, respondendo por mais de 70% da produção mundial e predominando em China, Japão, Coreia do Sul e Brasil.</p>
+<p>Já a rota de <strong>forno elétrico a arco (EAF)</strong> funde sucata ferrosa ou ferro-esponja usando eletricidade em alta tensão, exigindo menos investimento inicial de capital e emitindo uma fração do carbono quando acoplada a redes elétricas limpas. Nos Estados Unidos e na Turquia, mais de 65% de todo o aço bruto sai de fornos elétricos — permitindo ajustar rapidamente a produção quando o preço da sucata ou da energia oscila, sem precisar desligar altos-fornos que operam continuamente por anos.</p>
+<p>Essa divisão geográfica explica também por que países como o <strong>Vietnã</strong>, a <strong>Indonésia</strong> e a <strong>Arábia Saudita</strong> despontam logo abaixo do Top 10 e pressionam a tabela para a próxima década: enquanto o Sudeste Asiático instala novos complexos costeiros para substituir importações da China, o Oriente Médio aposta em usinas de redução direta movidas a gás barato e energia solar para fabricar aço de baixo carbono destinado à Europa.</p>
 
 <div class="my-8 p-6 bg-slate-900 border border-white/10 rounded-2xl not-prose text-center">
 <div class="w-10 h-10 rounded-full bg-amber-400/10 border border-amber-400/20 text-amber-400 flex items-center justify-center mx-auto mb-3">

@@ -3,6 +3,86 @@
 
 const blogPosts = [
     {
+        titulo: "Como o Panamá Se Separou da Colômbia em 1903 e Recuperou o Canal Até Fixar Suas Fronteiras?",
+        categoria: "História",
+        data: "31 Dez 2026 - 07:30",
+        img: "/assets/img/blog/historia-do-panama-separacao-colombia-tratado-torrijos-carter-fronteiras.jpg",
+        link: "historia-do-panama-separacao-colombia-tratado-torrijos-carter-fronteiras/",
+        resumo: "Da secessão de 1903 e da Guerra de Coto (1921) aos Tratados Torrijos-Carter e à entrega em 31 de dezembro de 1999: como nasceu o mapa de 75.417 km² do Panamá."
+    },
+    {
+        titulo: "Por Que o Uzbequistão Precisa Cruzar Dois Países Para Chegar ao Oceano e Virou Pivô da Ásia Central?",
+        categoria: "Geopolítica",
+        data: "31 Dez 2026 - 09:15",
+        img: "/assets/img/blog/geopolitica-do-uzbequistao-pais-duplamente-encravado-asia-central.jpg",
+        link: "geopolitica-do-uzbequistao-pais-duplamente-encravado-asia-central/",
+        resumo: "Único país da Ásia Central que faz fronteira com todos os vizinhos da região, o Uzbequistão é duplamente encravado e negocia novas ferrovias rumo ao mar."
+    },
+    {
+        titulo: "Como a Mina de Oyu Tolgoi e as Terras Raras do Gobi Moldam a Geoeconomia da Mongólia?",
+        categoria: "Geoeconomia",
+        data: "31 Dez 2026 - 11:00",
+        img: "/assets/img/blog/geoeconomia-da-mongolia-cobre-oyu-tolgoi-carvao-terras-raras.jpg",
+        link: "geoeconomia-da-mongolia-cobre-oyu-tolgoi-carvao-terras-raras/",
+        resumo: "Presa entre Rússia e China, a Mongólia aposta no cobre de Oyu Tolgoi, no urânio francês em Zuuvch-Ovoo e em terras raras para atrair novos parceiros."
+    },
+    {
+        titulo: "Como a Ferrovia de 1.035 Quilômetros Ligou a China ao Laos e Mudou o Mapa do Sudeste Asiático?",
+        categoria: "Geopolítica",
+        data: "31 Dez 2026 - 12:45",
+        img: "/assets/img/blog/ferrovia-china-laos-kunming-vientiane-sudeste-asiatico.jpg",
+        link: "ferrovia-china-laos-kunming-vientiane-sudeste-asiatico/",
+        resumo: "Com 167 túneis e mais de 96 milhões de toneladas transportadas até 2026, a Ferrovia China-Laos tirou o Laos do isolamento e abriu rota rumo a Cingapura."
+    },
+    {
+        titulo: "Por Que Um Estreito de 27 Quilômetros Entre Letônia e Estônia Decide a Defesa do Golfo de Riga?",
+        categoria: "Geopolítica",
+        data: "31 Dez 2026 - 14:30",
+        img: "/assets/img/blog/estreito-de-irbe-golfo-de-riga-letonia-estonia-baltico.jpg",
+        link: "estreito-de-irbe-golfo-de-riga-letonia-estonia-baltico/",
+        resumo: "Entre a ilha estoniana de Saaremaa e o Cabo Kolka na Letônia, o Estreito de Irbe guarda Riga com águas rasas, canal dragado e tratado marítimo de 1996."
+    },
+    {
+        titulo: "Por Que Um Porco Quase Causou Uma Guerra e Mudou a Fronteira Entre Estados Unidos e Canadá?",
+        categoria: "Fronteiras",
+        data: "31 Dez 2026 - 16:15",
+        img: "/assets/img/blog/ilhas-san-juan-guerra-do-porco-fronteira-eua-canada-1859.png",
+        link: "ilhas-san-juan-guerra-do-porco-fronteira-eua-canada-1859/",
+        resumo: "Uma frase ambígua no Tratado de Oregon (1846) e um tiro contra um porco em 1859 levaram EUA e Reino Unido a dividir a Ilha de San Juan até a arbitragem de 1872."
+    },
+    {
+        titulo: "Por Que Cinco Ilhotas Desabitadas Colocam Japão, China e Taiwan em Alerta no Mar da China Oriental?",
+        categoria: "Fronteiras",
+        data: "31 Dez 2026 - 18:00",
+        img: "/assets/img/blog/ilhas-senkaku-diaoyu-disputa-japao-china-mar-china-oriental.png",
+        link: "ilhas-senkaku-diaoyu-disputa-japao-china-mar-china-oriental/",
+        resumo: "Com apenas 7 km², as Ilhas Senkaku/Diaoyu registram patrulhas recordes da Guarda Costeira chinesa em 2025 e 2026 entre reservas offshore e defesa insular."
+    },
+    {
+        titulo: "Por Que a Índia Construiu Chandigarh do Zero e Transformou a Cidade na Capital de Dois Estados?",
+        categoria: "Urbanismo",
+        data: "31 Dez 2026 - 19:30",
+        img: "/assets/img/blog/chandigarh-india-capital-planejada-le-corbusier-particao-1947.jpg",
+        link: "chandigarh-india-capital-planejada-le-corbusier-particao-1947/",
+        resumo: "Após perder Lahore para o Paquistão em 1947, a Índia chamou Le Corbusier para erguer Chandigarh em 114 km², hoje capital conjunta de Punjab e Haryana."
+    },
+    {
+        titulo: "Por Que Mônaco e Indonésia Têm Bandeiras Quase Idênticas Mesmo a Milhares de Quilômetros?",
+        categoria: "Curiosidades",
+        data: "31 Dez 2026 - 21:00",
+        img: "/assets/img/blog/bandeiras-semelhantes-monaco-indonesia-polonia-vexilologia.png",
+        link: "bandeiras-semelhantes-monaco-indonesia-polonia-vexilologia/",
+        resumo: "Codificada por Mônaco em 1881 e adotada pela Indonésia em 1945, a bicolor vermelha e branca gerou protesto e só se distingue pela proporção 4:5 vs 2:3."
+    },
+    {
+        titulo: "Quais São os Dez Países Que Mais Produzem Aço no Mundo?",
+        categoria: "Rankings",
+        data: "31 Dez 2026 - 22:30",
+        img: "/assets/img/blog/ranking-maiores-produtores-de-aco-do-mundo-worldsteel.jpg",
+        link: "ranking-maiores-produtores-de-aco-do-mundo-worldsteel/",
+        resumo: "De 960,8 Mt na China à disputa entre EUA (82 Mt) e Japão (80,7 Mt) e ao 9º lugar do Brasil (33,4 Mt): veja o Top 10 do aço segundo a WorldSteel."
+    },
+    {
         titulo: "Como o Equador Perdeu Metade do Território Amazônico Até Fixar Suas Fronteiras Atuais?",
         categoria: "História",
         data: "29 Dez 2026 - 07:30",

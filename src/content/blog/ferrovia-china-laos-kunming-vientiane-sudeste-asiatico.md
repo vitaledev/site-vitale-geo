@@ -1,6 +1,6 @@
 ---
 titulo: "Como a Ferrovia de 1.035 Quilômetros Ligou a China ao Laos e Mudou o Mapa do Sudeste Asiático?"
-resumo: "Com 167 túneis e mais de 96 milhões de toneladas transportadas até 2026, a Ferrovia China-Laos tirou o Laos do isolamento e abriu rota terrestre rumo a Cingapura."
+resumo: "Com 167 túneis e mais de 96 milhões de toneladas transportadas até 2026, a Ferrovia China-Laos tirou o Laos do isolamento e abriu rota rumo a Cingapura."
 categoria: "Geopolítica"
 data: "31 Dez 2026 - 12:45"
 img: "/assets/img/blog/ferrovia-china-laos-kunming-vientiane-sudeste-asiatico.jpg"
@@ -77,7 +77,9 @@ Até dezembro de 2021, o Laos possuía apenas 3,5 quilômetros de ferrovia funci
 
 <h2>Por que a ferrovia preocupa o Vietnã e redefine a geopolítica da ASEAN</h2>
 <p>Durante décadas, a geografia empurrou o comércio exterior do Laos para leste, através das passagens rodoviárias rumo aos portos vietnamitas de Da Nang e Vung Ang no Mar da China Meridional. A abertura do corredor norte-sul para Kunming e o transbordo crescente para a Tailândia deslocaram o centro de gravidade econômico laosiano em direção a Pequim e Bangkok, estimulando Hanói a acelerar estudos de uma ferrovia transversal ligando Vientiane ao litoral vietnamita.</p>
-<p>Na escala continental, a linha prova como infraestrutura sobre trilhos pode reescrever o valor estratégico de um país pequeno e montanhoso: quem antes estava isolado nas dobras da Indochina tornou-se a dobradiça terrestre indispensável entre a segunda maior economia do mundo e os 680 milhões de consumidores da ASEAN.</p>
+<p>No plano continental, a linha prova como infraestrutura sobre trilhos pode reescrever o valor estratégico de um país pequeno e montanhoso: quem antes estava isolado nas dobras da Indochina tornou-se a dobradiça terrestre indispensável entre a segunda maior economia do mundo e os 680 milhões de consumidores da ASEAN.</p>
+<p>Outro efeito visível no mapa regional aparece na redistribuição do turismo e da cadeia agrícola de alto valor. Trens refrigerados agora embarcam frutas tropicais perecíveis de Chiang Mai e Nong Khai diretamente para supermercados de Kunming, Chengdu e Chongqing em cerca de quarenta horas totais de viagem porta a porta — metade do tempo e com cerca de 30% menos custo logístico do que as antigas frotas de caminhões atravessando estradas sinuosas pela fronteira entre Mianmar e Yunnan.</p>
+<p>Para os governos do Sudeste Asiático, o sucesso operacional de cinco anos da linha Kunming–Vientiane também funciona como vitrine concreta e alerta geopolítico simultâneo: acelera planos de integração ferroviária da Tailândia e da Malásia, ao mesmo tempo em que obriga bancos multilaterais e capitais vizinhas a observar com rigor os termos financeiros de concessões de longo prazo.</p>
 
 <div class="my-8 p-6 bg-slate-900 border border-white/10 rounded-2xl not-prose text-center">
 <div class="w-10 h-10 rounded-full bg-amber-400/10 border border-amber-400/20 text-amber-400 flex items-center justify-center mx-auto mb-3">

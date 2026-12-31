@@ -1,6 +1,6 @@
 ---
 titulo: "Por Que Cinco Ilhotas Desabitadas Colocam Japão, China e Taiwan em Alerta no Mar da China Oriental?"
-resumo: "Com apenas 7 km², as Ilhas Senkaku/Diaoyu viraram epicentro de patrulhas recordes da Guarda Costeira chinesa em 2025 e 2026 entre reservas offshore e defesa insular."
+resumo: "Com apenas 7 km², as Ilhas Senkaku/Diaoyu registram patrulhas recordes da Guarda Costeira chinesa em 2025 e 2026 entre reservas offshore e defesa insular."
 categoria: "Fronteiras"
 data: "31 Dez 2026 - 18:00"
 img: "/assets/img/blog/ilhas-senkaku-diaoyu-disputa-japao-china-mar-china-oriental.png"

@@ -1,6 +1,6 @@
 ---
 titulo: "Por Que a Índia Construiu Chandigarh do Zero e Transformou a Cidade na Capital de Dois Estados?"
-resumo: "Após perder Lahore para o Paquistão em 1947, a Índia chamou Le Corbusier para projetar Chandigarh em 114 km², que hoje é Território da União e capital de Punjab e Haryana."
+resumo: "Após perder Lahore para o Paquistão em 1947, a Índia chamou Le Corbusier para erguer Chandigarh em 114 km², hoje capital conjunta de Punjab e Haryana."
 categoria: "Urbanismo"
 data: "31 Dez 2026 - 19:30"
 img: "/assets/img/blog/chandigarh-india-capital-planejada-le-corbusier-particao-1947.jpg"
@@ -79,6 +79,7 @@ Quando o traçado colonial britânico dividiu o subcontinente indiano em agosto 
 <h2>Lições urbanas de sete décadas entre o ideal modernista e a realidade indiana</h2>
 <p>Mais de setenta anos após a fundação, Chandigarh exibe contrastes nítidos. De um lado, mantém alguns dos maiores índices de arborização urbana, renda per capita e cobertura de saneamento de toda a Índia, com suas alamedas largas e praças cívicas preservadas contra a verticalização desordenada no núcleo histórico.</p>
 <p>De outro, o modelo concebido para automóveis e baixa densidade populacional nos anos 1950 enfrenta hoje congestionamentos severos nas ligações com Mohali e Panchkula e alta segregação econômica entre os setores nobres ao norte e as periferias de trabalhadores fora do perímetro protegido — provando, assim como Brasília, como planos modernistas moldam o mapa político muito além da prancheta original.</p>
+<p>Ainda hoje, cada eleição estadual em Punjab ou Haryana reabre o debate sobre quem deveria herdar o controle definitivo do território de 114 km². Enquanto o impasse político persiste há seis décadas, Chandigarh segue como o único exemplo na Índia de cidade planejada do zero que governa simultaneamente dois Estados rivais sob tutela federal direta de Nova Délhi.</p>
 
 <div class="my-8 p-6 bg-slate-900 border border-white/10 rounded-2xl not-prose text-center">
 <div class="w-10 h-10 rounded-full bg-amber-400/10 border border-amber-400/20 text-amber-400 flex items-center justify-center mx-auto mb-3">

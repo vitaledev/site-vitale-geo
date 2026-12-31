@@ -1,6 +1,6 @@
 ---
 titulo: "Como a Mina de Oyu Tolgoi e as Terras Raras do Gobi Moldam a Geoeconomia da Mongólia?"
-resumo: "Presa entre Rússia e China, a Mongólia aposta no megaprojeto de cobre de Oyu Tolgoi, no urânio francês em Zuuvch-Ovoo e em terras raras para atrair terceiros parceiros."
+resumo: "Presa entre Rússia e China, a Mongólia aposta no cobre de Oyu Tolgoi, no urânio francês em Zuuvch-Ovoo e em terras raras para atrair novos parceiros."
 categoria: "Geoeconomia"
 data: "31 Dez 2026 - 11:00"
 img: "/assets/img/blog/geoeconomia-da-mongolia-cobre-oyu-tolgoi-carvao-terras-raras.jpg"
@@ -52,7 +52,7 @@ Em plena estepe árida do sul do Deserto de Gobi, a apenas 80 quilômetros da fr
 </h3>
 <table class="w-full text-left text-xs font-mono border border-white/10 rounded-xl overflow-hidden bg-slate-900/60">
 <thead class="bg-slate-800 text-amber-400 uppercase border-b border-white/10">
-<tr><th class="p-3 font-semibold">Recurso</th><th class="p-3 font-semibold">Jazida Principal</th><th class="p-3 font-semibold">Escala / Meta</th><th class="p-3 font-semibold">Eixo Geopolítico</th></tr>
+<tr><th class="p-3 font-semibold">Recurso</th><th class="p-3 font-semibold">Jazida Principal</th><th class="p-3 font-semibold">Volume / Meta</th><th class="p-3 font-semibold">Eixo Geopolítico</th></tr>
 </thead>
 <tbody class="divide-y divide-white/5 text-slate-300">
 <tr><td class="p-3 font-bold text-white">Cobre e Ouro</td><td class="p-3 font-bold text-amber-400">Oyu Tolgoi (Ömnögovi)</td><td class="p-3">~500 mil t Cu/ano (2028–2036)</td><td class="p-3">Rio Tinto (Reino Unido/Austrália) e Estado mongol</td></tr>
@@ -77,7 +77,7 @@ Em plena estepe árida do sul do Deserto de Gobi, a apenas 80 quilômetros da fr
 </div>
 
 <h2>Como um país sem saída para o mar transforma minérios em seguro diplomático</h2>
-<p>Ao combinar cobre de escala global, carvão metalúrgico barato para Pequim, urânio contratado com a França e terras raras mapeadas com engenharia ocidental, a Mongólia construiu uma rede de interesses cruzados dentro do próprio território. Nenhuma potência vizinha pode isolar economicamente Ulaanbaatar sem afetar cadeias industriais próprias ou provocar reação imediata de investidores asiáticos e europeus.</p>
+<p>Ao combinar cobre de porte global, carvão metalúrgico barato para Pequim, urânio contratado com a França e terras raras mapeadas com engenharia ocidental, a Mongólia construiu uma rede de interesses cruzados dentro do próprio território. Nenhuma potência vizinha pode isolar economicamente Ulaanbaatar sem afetar cadeias industriais próprias ou provocar reação imediata de investidores asiáticos e europeus.</p>
 <p>O desafio da próxima década será menos geológico e mais industrial: substituir caminhões na fronteira por ferrovias integradas, erguer usinas de refino e processamento químico para minerais críticos e evitar que a transição energética chinesa reduza abruptamente as receitas do carvão antes que o cobre e o urânio assumam o protagonismo integral da pauta exportadora.</p>
 
 <div class="my-8 p-6 bg-slate-900 border border-white/10 rounded-2xl not-prose text-center">

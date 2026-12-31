@@ -1,6 +1,6 @@
 ---
 titulo: "Por Que Um Estreito de 27 Quilômetros Entre Letônia e Estônia Decide a Defesa do Golfo de Riga?"
-resumo: "Entre a ilha estoniana de Saaremaa e o Cabo Kolka na Letônia, o Estreito de Irbe guarda o porto de Riga com águas rasas, um canal dragado e acordo marítimo de 1996."
+resumo: "Entre a ilha estoniana de Saaremaa e o Cabo Kolka na Letônia, o Estreito de Irbe guarda Riga com águas rasas, canal dragado e tratado marítimo de 1996."
 categoria: "Geopolítica"
 data: "31 Dez 2026 - 14:30"
 img: "/assets/img/blog/estreito-de-irbe-golfo-de-riga-letonia-estonia-baltico.jpg"
@@ -79,6 +79,7 @@ Quem olha para o mapa do Mar Báltico costuma notar o Golfo da Finlândia até S
 <h2>Por que o estreito ganhou peso militar renovado com a entrada de Suécia e Finlândia na OTAN</h2>
 <p>Desde 2004, quando Estônia e Letônia ingressaram na OTAN, o Golfo de Riga funciona como um espaço marítimo interior protegido da Aliança Atlântica — desde que o Estreito de Irbe permaneça desimpedido. Com o ingresso da Finlândia (2023) e da Suécia (2024), quase toda a bacia báltica passou ao controle de aliados ocidentais, enquanto o exclave russo de Kaliningrado permanece ao sul monitorando as rotas marítimas, situação ligada diretamente ao papel dos <a href="/blog/estreitos-dinamarqueses-chokepoint-baltico-otan-russia/">Estreitos Dinamarqueses na saída do Báltico</a>.</p>
 <p>Nesse novo tabuleiro, o Estreito de Irbe acumula três funções simultâneas: proteger os portos de Riga, Pärnu e Liepāja como retaguarda logística para reforços militares aliados, abrigar corredores de cabos submarinos e futuros parques eólicos offshore compartilhados entre Tallinn e Riga (projeto ELWIND), e manter o controle de radar sobre qualquer embarcação que se aproxime da costa leste do Báltico.</p>
+<p>Nos meses de inverno rigoroso, a formação de gelo marinho no Golfo de Riga adiciona outra camada geográfica à equação do estreito. Como as águas pouco profundas e de baixa salinidade congelam muito mais rápido do que o Báltico central, navios quebra-gelo letões e estonianos concentram seus esforços exatamente na passagem entre o Cabo Kolka e a Península de Sõrve para impedir que o porto de Riga fique isolado durante semanas de frio extremo.</p>
 
 <div class="my-8 p-6 bg-slate-900 border border-white/10 rounded-2xl not-prose text-center">
 <div class="w-10 h-10 rounded-full bg-amber-400/10 border border-amber-400/20 text-amber-400 flex items-center justify-center mx-auto mb-3">

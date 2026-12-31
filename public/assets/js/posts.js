@@ -3,6 +3,166 @@
 
 const blogPosts = [
     {
+        titulo: "Como o Panamá Se Separou da Colômbia em 1903 e Recuperou o Canal Até Fixar Suas Fronteiras?",
+        categoria: "História",
+        data: "31 Dez 2026 - 07:30",
+        img: "/assets/img/blog/historia-do-panama-separacao-colombia-tratado-torrijos-carter-fronteiras.jpg",
+        link: "historia-do-panama-separacao-colombia-tratado-torrijos-carter-fronteiras/",
+        resumo: "Da secessão de 1903 e da Guerra de Coto (1921) aos Tratados Torrijos-Carter e à entrega em 31 de dezembro de 1999: como nasceu o mapa de 75.417 km² do Panamá."
+    },
+    {
+        titulo: "Por Que o Uzbequistão Precisa Cruzar Dois Países Para Chegar ao Oceano e Virou Pivô da Ásia Central?",
+        categoria: "Geopolítica",
+        data: "31 Dez 2026 - 09:15",
+        img: "/assets/img/blog/geopolitica-do-uzbequistao-pais-duplamente-encravado-asia-central.jpg",
+        link: "geopolitica-do-uzbequistao-pais-duplamente-encravado-asia-central/",
+        resumo: "Único país da Ásia Central que faz fronteira com todos os vizinhos da região, o Uzbequistão é duplamente encravado e negocia novas ferrovias rumo ao mar."
+    },
+    {
+        titulo: "Como a Mina de Oyu Tolgoi e as Terras Raras do Gobi Moldam a Geoeconomia da Mongólia?",
+        categoria: "Geoeconomia",
+        data: "31 Dez 2026 - 11:00",
+        img: "/assets/img/blog/geoeconomia-da-mongolia-cobre-oyu-tolgoi-carvao-terras-raras.jpg",
+        link: "geoeconomia-da-mongolia-cobre-oyu-tolgoi-carvao-terras-raras/",
+        resumo: "Presa entre Rússia e China, a Mongólia aposta no cobre de Oyu Tolgoi, no urânio francês em Zuuvch-Ovoo e em terras raras para atrair novos parceiros."
+    },
+    {
+        titulo: "Como a Ferrovia de 1.035 Quilômetros Ligou a China ao Laos e Mudou o Mapa do Sudeste Asiático?",
+        categoria: "Geopolítica",
+        data: "31 Dez 2026 - 12:45",
+        img: "/assets/img/blog/ferrovia-china-laos-kunming-vientiane-sudeste-asiatico.jpg",
+        link: "ferrovia-china-laos-kunming-vientiane-sudeste-asiatico/",
+        resumo: "Com 167 túneis e mais de 96 milhões de toneladas transportadas até 2026, a Ferrovia China-Laos tirou o Laos do isolamento e abriu rota rumo a Cingapura."
+    },
+    {
+        titulo: "Por Que Um Estreito de 27 Quilômetros Entre Letônia e Estônia Decide a Defesa do Golfo de Riga?",
+        categoria: "Geopolítica",
+        data: "31 Dez 2026 - 14:30",
+        img: "/assets/img/blog/estreito-de-irbe-golfo-de-riga-letonia-estonia-baltico.jpg",
+        link: "estreito-de-irbe-golfo-de-riga-letonia-estonia-baltico/",
+        resumo: "Entre a ilha estoniana de Saaremaa e o Cabo Kolka na Letônia, o Estreito de Irbe guarda Riga com águas rasas, canal dragado e tratado marítimo de 1996."
+    },
+    {
+        titulo: "Por Que Um Porco Quase Causou Uma Guerra e Mudou a Fronteira Entre Estados Unidos e Canadá?",
+        categoria: "Fronteiras",
+        data: "31 Dez 2026 - 16:15",
+        img: "/assets/img/blog/ilhas-san-juan-guerra-do-porco-fronteira-eua-canada-1859.png",
+        link: "ilhas-san-juan-guerra-do-porco-fronteira-eua-canada-1859/",
+        resumo: "Uma frase ambígua no Tratado de Oregon (1846) e um tiro contra um porco em 1859 levaram EUA e Reino Unido a dividir a Ilha de San Juan até a arbitragem de 1872."
+    },
+    {
+        titulo: "Por Que Cinco Ilhotas Desabitadas Colocam Japão, China e Taiwan em Alerta no Mar da China Oriental?",
+        categoria: "Fronteiras",
+        data: "31 Dez 2026 - 18:00",
+        img: "/assets/img/blog/ilhas-senkaku-diaoyu-disputa-japao-china-mar-china-oriental.png",
+        link: "ilhas-senkaku-diaoyu-disputa-japao-china-mar-china-oriental/",
+        resumo: "Com apenas 7 km², as Ilhas Senkaku/Diaoyu registram patrulhas recordes da Guarda Costeira chinesa em 2025 e 2026 entre reservas offshore e defesa insular."
+    },
+    {
+        titulo: "Por Que a Índia Construiu Chandigarh do Zero e Transformou a Cidade na Capital de Dois Estados?",
+        categoria: "Urbanismo",
+        data: "31 Dez 2026 - 19:30",
+        img: "/assets/img/blog/chandigarh-india-capital-planejada-le-corbusier-particao-1947.jpg",
+        link: "chandigarh-india-capital-planejada-le-corbusier-particao-1947/",
+        resumo: "Após perder Lahore para o Paquistão em 1947, a Índia chamou Le Corbusier para erguer Chandigarh em 114 km², hoje capital conjunta de Punjab e Haryana."
+    },
+    {
+        titulo: "Por Que Mônaco e Indonésia Têm Bandeiras Quase Idênticas Mesmo a Milhares de Quilômetros?",
+        categoria: "Curiosidades",
+        data: "31 Dez 2026 - 21:00",
+        img: "/assets/img/blog/bandeiras-semelhantes-monaco-indonesia-polonia-vexilologia.png",
+        link: "bandeiras-semelhantes-monaco-indonesia-polonia-vexilologia/",
+        resumo: "Codificada por Mônaco em 1881 e adotada pela Indonésia em 1945, a bicolor vermelha e branca gerou protesto e só se distingue pela proporção 4:5 vs 2:3."
+    },
+    {
+        titulo: "Quais São os Dez Países Que Mais Produzem Aço no Mundo?",
+        categoria: "Rankings",
+        data: "31 Dez 2026 - 22:30",
+        img: "/assets/img/blog/ranking-maiores-produtores-de-aco-do-mundo-worldsteel.jpg",
+        link: "ranking-maiores-produtores-de-aco-do-mundo-worldsteel/",
+        resumo: "De 960,8 Mt na China à disputa entre EUA (82 Mt) e Japão (80,7 Mt) e ao 9º lugar do Brasil (33,4 Mt): veja o Top 10 do aço segundo a WorldSteel."
+    },
+    {
+        titulo: "Como o Equador Perdeu Metade do Território Amazônico Até Fixar Suas Fronteiras Atuais?",
+        categoria: "História",
+        data: "29 Dez 2026 - 07:30",
+        img: "/assets/img/blog/historia-do-equador-gran-colombia-protocolo-do-rio-1942-fronteiras.png",
+        link: "historia-do-equador-gran-colombia-protocolo-do-rio-1942-fronteiras/",
+        resumo: "Da dissolução da Grã-Colômbia em 1830 ao Protocolo do Rio (1942) e ao Acordo de Brasília (1998): entenda como nasceu o mapa de 276.841 km² do Equador."
+    },
+    {
+        titulo: "Por Que Um País Cercado Pela Índia Virou Disputa Portuária Entre China e Japão no Golfo de Bengala?",
+        categoria: "Geopolítica",
+        data: "29 Dez 2026 - 09:15",
+        img: "/assets/img/blog/geopolitica-de-bangladesh-delta-bengala-india-china-mar-bengala.jpg",
+        link: "geopolitica-de-bangladesh-delta-bengala-india-china-mar-bengala/",
+        resumo: "Com 4.096 km de fronteira com a Índia em três lados, Bangladesh atrai o porto japonês de Matarbari (18,5 m) e obras chinesas em Payra no Golfo de Bengala."
+    },
+    {
+        titulo: "Como a Quarta Maior Reserva de Gás do Planeta Transformou a Geoeconomia do Turcomenistão?",
+        categoria: "Geoeconomia",
+        data: "29 Dez 2026 - 11:00",
+        img: "/assets/img/blog/geoeconomia-do-turcomenistao-gas-natural-galkynysh-mar-caspio.png",
+        link: "geoeconomia-do-turcomenistao-gas-natural-galkynysh-mar-caspio/",
+        resumo: "Apoiado no megacampo de Galkynysh (27,4 trilhões de m³) e em dutos para a China, o Turcomenistão busca novas saídas pelo Mar Cáspio e pelo projeto TAPI."
+    },
+    {
+        titulo: "Como o Corredor de 7.200 Quilômetros Quer Ligar a Rússia à Índia Sem Passar Pelo Canal de Suez?",
+        categoria: "Geopolítica",
+        data: "29 Dez 2026 - 12:45",
+        img: "/assets/img/blog/corredor-norte-sul-instc-russia-ira-india-mar-caspio-suez.jpg",
+        link: "corredor-norte-sul-instc-russia-ira-india-mar-caspio-suez/",
+        resumo: "De Mumbai a São Petersburgo via Irã, Cáspio e Azerbaijão: entenda como o corredor INSTC corta até 40% do tempo marítimo tradicional pelo Canal de Suez."
+    },
+    {
+        titulo: "Por Que o Estreito de Øresund Entre Dinamarca e Suécia É Um dos Gargalos Mais Vigiados da Europa?",
+        categoria: "Geopolítica",
+        data: "29 Dez 2026 - 14:30",
+        img: "/assets/img/blog/estreito-de-oresund-dinamarca-suecia-ponte-tunel-mar-baltico.jpg",
+        link: "estreito-de-oresund-dinamarca-suecia-ponte-tunel-mar-baltico/",
+        resumo: "Com apenas 4 km no trecho mais estreito e uma ponte-túnel de 16 km, o Øresund decide quem entra e sai do Mar Báltico sob a Convenção de 1857."
+    },
+    {
+        titulo: "Por Que Uma Vila Foi Cortada ao Meio Por Uma Fronteira Entre a Eslováquia e a Ucrânia?",
+        categoria: "Fronteiras",
+        data: "29 Dez 2026 - 16:15",
+        img: "/assets/img/blog/vila-dividida-fronteira-eslovaquia-ucrania-slemence-1946.jpg",
+        link: "vila-dividida-fronteira-eslovaquia-ucrania-slemence-1946/",
+        resumo: "Em 1946, o traçado soviético partiu Nagyszelmenc entre Tchecoslováquia e URSS: famílias separadas por metros só voltaram a cruzar a rua em 2005."
+    },
+    {
+        titulo: "Por Que Um Planalto de 89 Quilômetros Quadrados Coloca Índia, China e Butão Frente a Frente?",
+        categoria: "Fronteiras",
+        data: "29 Dez 2026 - 18:00",
+        img: "/assets/img/blog/planalto-de-doklam-triplice-fronteira-india-china-butao-chumbi.png",
+        link: "planalto-de-doklam-triplice-fronteira-india-china-butao-chumbi/",
+        resumo: "Cravado abaixo do Vale de Chumbi e acima do Corredor de Siliguri (22 km), o Planalto de Doklam desencadeou um impasse militar de 73 dias no Himalaia."
+    },
+    {
+        titulo: "Por Que o Paquistão Abandonou Karachi no Litoral Para Construir Islamabad aos Pés do Himalaia?",
+        categoria: "Urbanismo",
+        data: "29 Dez 2026 - 19:30",
+        img: "/assets/img/blog/islamabad-paquistao-capital-planejada-karachi-himalaia-1960.jpg",
+        link: "islamabad-paquistao-capital-planejada-karachi-himalaia-1960/",
+        resumo: "Em 1960, o Paquistão trocou o porto de Karachi por uma capital planejada por Constantinos Doxiadis em 906 km² ao pé das Colinas de Margalla."
+    },
+    {
+        titulo: "Por Que Cinco Países Europeus Usam a Mesma Cruz Deslocada Para a Esquerda em Suas Bandeiras?",
+        categoria: "Curiosidades",
+        data: "29 Dez 2026 - 21:00",
+        img: "/assets/img/blog/cruz-nordica-bandeiras-dinamarca-suecia-noruega-vexilologia.jpg",
+        link: "cruz-nordica-bandeiras-dinamarca-suecia-noruega-vexilologia/",
+        resumo: "Nascida com o Dannebrog de 1219 e difundida pela União de Kalmar, a Cruz Nórdica une hoje Dinamarca, Suécia, Noruega, Finlândia e Islândia no mapa."
+    },
+    {
+        titulo: "Quais São os Dez Países Que Mais Exportam Gás Natural Liquefeito no Mundo?",
+        categoria: "Rankings",
+        data: "29 Dez 2026 - 22:30",
+        img: "/assets/img/blog/ranking-maiores-exportadores-gnl-do-mundo-igu.jpg",
+        link: "ranking-maiores-exportadores-gnl-do-mundo-igu/",
+        resumo: "De 109,1 milhões de toneladas dos EUA à disputa entre Catar (80,5 Mt) e Austrália (78,8 Mt): conheça o Top 10 dos maiores exportadores de GNL do planeta."
+    },
+    {
         titulo: "Como o Uruguai Nasceu Como Estado-Tampão e Fixou Suas Fronteiras Com Brasil e Argentina?",
         categoria: "História",
         data: "25 Dez 2026 - 07:30",
@@ -81,6 +241,86 @@ const blogPosts = [
         img: "/assets/img/blog/ranking-paises-maiores-hidrovias-navegaveis-do-mundo-factbook.jpg",
         link: "ranking-paises-maiores-hidrovias-navegaveis-do-mundo-factbook/",
         resumo: "Dos 102.000 km da Rússia e 50.000 km do Brasil aos deltas do Vietnã e à revisão da China no CIA World Factbook: conheça o Top 10 das hidrovias."
+    },
+    {
+        titulo: "Como o Paraguai Perdeu Territórios em 1870 e Reconquistou o Chaco Até Fixar Suas Fronteiras Atuais?",
+        categoria: "História",
+        data: "22 Dez 2026 - 07:30",
+        img: "/assets/img/blog/historia-do-paraguai-tratados-triplice-alianca-chaco-fronteiras.jpg",
+        link: "historia-do-paraguai-tratados-triplice-alianca-chaco-fronteiras/",
+        resumo: "Dos tratados coloniais de 1750 e 1777 às perdas de 1872 e 1876, ao Laudo Hayes e à Guerra do Chaco (1938): veja como nasceu o mapa de 406.752 km² do Paraguai."
+    },
+    {
+        titulo: "Por Que Uma Ilha ao Sul da Índia Virou Disputa Direta Entre Pequim e Nova Délhi no Oceano Índico?",
+        categoria: "Geopolítica",
+        data: "22 Dez 2026 - 09:15",
+        img: "/assets/img/blog/geopolitica-do-sri-lanka-hambantota-trincomalee-oceano-indico.jpg",
+        link: "geopolitica-do-sri-lanka-hambantota-trincomalee-oceano-indico/",
+        resumo: "A apenas 30 km da Índia e na rota do petróleo entre Ormuz e Malaca, o Sri Lanka divide Hambantota com a China e Trincomalee com Nova Délhi no xadrez naval."
+    },
+    {
+        titulo: "Como o Maior Salar de Lítio do Planeta e Três Saídas Fluviais Redefinem a Geoeconomia da Bolívia?",
+        categoria: "Geoeconomia",
+        data: "22 Dez 2026 - 11:00",
+        img: "/assets/img/blog/geoeconomia-da-bolivia-salar-uyuni-litio-mutun-hidrovias.jpg",
+        link: "geoeconomia-da-bolivia-salar-uyuni-litio-mutun-hidrovias/",
+        resumo: "Com 23 milhões de toneladas de recursos de lítio em Uyuni, 40 bilhões de toneladas de ferro em Mutún e saída pela Hidrovia Paraguai-Paraná, entenda a Bolívia."
+    },
+    {
+        titulo: "Como a Rota Bioceânica de Capricórnio Quer Ligar o Brasil ao Pacífico Sem Passar Pelo Canal do Panamá?",
+        categoria: "Geopolítica",
+        data: "22 Dez 2026 - 12:45",
+        img: "/assets/img/blog/corredor-bioceanico-capricornio-brasil-paraguai-argentina-chile.jpg",
+        link: "corredor-bioceanico-capricornio-brasil-paraguai-argentina-chile/",
+        resumo: "Com 2.396 km entre Campo Grande e os portos de Antofagasta e Iquique no Chile, a Rota Bioceânica corta até duas semanas de navegação rumo aos mercados da Ásia."
+    },
+    {
+        titulo: "Por Que Um Estreito de Apenas Dois Quilômetros Entre Albânia e Grécia Entrou Para a História Militar da Europa?",
+        categoria: "Geopolítica",
+        data: "22 Dez 2026 - 14:30",
+        img: "/assets/img/blog/estreito-de-corfu-albania-grecia-mar-jonico-adriatico.png",
+        link: "estreito-de-corfu-albania-grecia-mar-jonico-adriatico/",
+        resumo: "Separando a ilha grega de Corfu da costa da Albânia por 2 km, o Canal de Corfu foi palco do incidente de 1946 e originou o primeiro julgamento da Corte de Haia."
+    },
+    {
+        titulo: "Por Que Uma Linha Reta Colonial Corta Casas e Divide a Ilha de Sebatik Entre Indonésia e Malásia?",
+        categoria: "Fronteiras",
+        data: "22 Dez 2026 - 16:15",
+        img: "/assets/img/blog/ilha-sebatik-fronteira-reta-indonesia-malasia-casa-dividida.jpg",
+        link: "ilha-sebatik-fronteira-reta-indonesia-malasia-casa-dividida/",
+        resumo: "Traçada pela Convenção Anglo-Holandesa de 20 de junho de 1891 no paralelo 4°10'N, a fronteira de Sebatik divide uma ilha de 452 km² ao meio entre dois países."
+    },
+    {
+        titulo: "Por Que Três Ilhotas Desabitadas de Portugal Perturbam a Fronteira Marítima da Espanha no Atlântico?",
+        categoria: "Fronteiras",
+        data: "22 Dez 2026 - 18:00",
+        img: "/assets/img/blog/ilhas-selvagens-portugal-espanha-zee-atlantico.jpg",
+        link: "ilhas-selvagens-portugal-espanha-zee-atlantico/",
+        resumo: "Com apenas 2,73 km² e mais perto das Canárias (165 km) que da Madeira (280 km), as Ilhas Selvagens disputam 200 milhas de ZEE sob o Artigo 121 da ONU."
+    },
+    {
+        titulo: "Por Que a Coreia do Sul Construiu Uma Capital Administrativa Planejada a 120 Quilômetros de Seul?",
+        categoria: "Urbanismo",
+        data: "22 Dez 2026 - 19:30",
+        img: "/assets/img/blog/sejong-coreia-do-sul-capital-administrativa-planejada-seul.jpg",
+        link: "sejong-coreia-do-sul-capital-administrativa-planejada-seul/",
+        resumo: "Ergida a 120 km ao sul de Seul após decisão constitucional de 2004, Sejong ocupa 465 km² e abriga a maior parte dos ministérios para descongestionar a capital."
+    },
+    {
+        titulo: "Por Que Quase Nenhuma Bandeira Nacional do Mundo Usa a Cor Roxa?",
+        categoria: "Curiosidades",
+        data: "22 Dez 2026 - 21:00",
+        img: "/assets/img/blog/cor-roxa-bandeiras-nacionais-dominica-nicaragua-vexilologia.png",
+        link: "cor-roxa-bandeiras-nacionais-dominica-nicaragua-vexilologia/",
+        resumo: "Produzir 1 grama de púrpura tíria exigia cerca de 10.000 caracóis Bolinus brandaris: veja por que apenas Dominica e Nicarágua têm roxo visível."
+    },
+    {
+        titulo: "Quais São os Dez Países Com as Maiores Redes de Trens de Alta Velocidade do Mundo?",
+        categoria: "Rankings",
+        data: "22 Dez 2026 - 22:30",
+        img: "/assets/img/blog/ranking-paises-maior-rede-trens-alta-velocidade-uic.jpg",
+        link: "ranking-paises-maior-rede-trens-alta-velocidade-uic/",
+        resumo: "Dos mais de 45.000 km da China à liderança europeia da Espanha (3.993 km) e ao pioneirismo do Japão (3.147 km): veja o ranking completo pelos critérios da UIC."
     },
     {
         titulo: "Como a Noruega Perdeu Metade do Atlântico Norte Até Fixar Suas Fronteiras Atuais?",
